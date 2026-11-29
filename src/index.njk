@@ -1,0 +1,144 @@
+---
+layout: base.njk
+title: OVERNEXT
+corpo: home
+descrizione: "...il vostro personal trainer tecnologico... Manuele Cesarini overnext: assistenza tecnica, reti, Apple ACMT, Tecnico Certificato Tesla, software iSINAPSi, blog, progetti sul territorio."
+permalink: /
+---
+{%- set dl = downloads.products -%}
+<section class="eroe" style="--foto:url('/img/brand/hero-neowise.jpg')">
+ <div class="in">
+  <div class="eroe-testo">
+   <p class="occhiello mono">Manuele Cesarini · overnext</p>
+   <h1>OVERNEXT</h1>
+   <p class="motto mono">{{ sito.motto }}</p>
+   <p class="slogan">{{ bio.hero }}</p>
+   <p class="sottotesto">{{ sito.slogan }}</p>
+   <p class="sottotesto">sono un instancabile punto interrogativo che si nutre di scoperte e creazioni... scrivo codice per integrare, connettere, risolvere e per divertimento...</p>
+   <p class="azioni"><a class="btn primario" href="#servizi">Cosa faccio</a> <a class="btn" href="/software/">Software <span class="nc">iSINAPSi</span></a> <a class="btn" href="#contatti">Contatti</a></p>
+   <p class="badges"><span class="badge mono">✓ {{ sito.qualifica }}</span> <span class="badge mono">✓ {{ sito.qualifica2 }}</span></p>
+  </div>
+  <div class="eroe-img"><img src="/img/brand/cyberdoc.jpg" alt="CyberDoc, la mascotte di overnext" width="720" height="720"></div>
+ </div>
+ <p class="didascalia mono">C/2020 F3 NEOWISE · #iPhonegraphy · foto di Manuele overnext</p>
+ <div class="hud mono" aria-hidden="true"><span class="ql">VELOCITÀ</span><span class="seg7 vel" data-g="88">88</span><span class="ql">KM/H</span></div>
+ <a class="scendi mono" href="#tempo" aria-label="Scorri">▼</a>
+</section>
+
+<section class="sez tempo" id="tempo">
+ <div class="in">
+  <h2 class="titolo mono"><span>//</span> Quadrante temporale</h2>
+  {% include "quadrante.njk" %}
+  <div class="flusso" aria-hidden="true"><i></i><i></i><i></i></div>
+ </div>
+</section>
+
+<section class="sez bio-home" id="chi-sono">
+ <div class="in">
+  <h2 class="titolo mono"><span>00</span> Chi sono</h2>
+  <div class="bio">{% for p in bio.paragrafi %}<p>{{ p | mdInline | safe }}</p>{% endfor %}</div>
+  <p><a class="btn" href="/chi-sono/">Leggi di più →</a></p>
+ </div>
+</section>
+
+<section class="sez" id="servizi">
+ <div class="in">
+  <h2 class="titolo mono"><span>01</span> Cosa faccio</h2>
+  <div class="griglia g4">
+   <article class="scheda"><h3>Reti e telefonia</h3><p>Router, switch, telefonia e centralini, anche come partner VIANOVA. Un sistema operativo per router fatto in casa: bonding, failover, bilanciamento del carico e firewall.</p><a href="/chi-sono/">Chi sono →</a></article>
+   <article class="scheda"><h3>Starlink</h3><p>Oltre cento installazioni in tutta Italia, con una rete di gestione privata out-of-band, separata e senza traffico dei clienti.</p><a href="#contatti">Contatti →</a></article>
+   <article class="scheda"><h3>Videosorveglianza</h3><p>Sistemi AJAX; per Hikvision, un convertitore software per il controllo presenze.</p><a href="/amici-help-desk/">Help Desk →</a></article>
+   <article class="scheda"><h3>Energia</h3><p>Tecnico Certificato Tesla: Powerwall e Wall Connector. Energie rinnovabili (FER) con ELECTROSYSTEM, la società di cui sono socio: informatica, energia e sicurezza.</p><a href="https://www.esygsa.com">esygsa.com ↗</a></article>
+   <article class="scheda"><h3>Apple</h3><p>{{ sito.qualifica }}. Curiosità e storie dal mondo Apple su #Applespace.</p><a href="/applespace/">#Applespace →</a></article>
+   <article class="scheda"><h3>Assistenza tecnica e remota</h3><p>link utili per assistenza remota e servizi tecnici informatici. <em>NON ESISTONO DOMANDE STUPIDE!</em></p><a href="/amici-help-desk/">AMiCi Help Desk →</a></article>
+   <article class="scheda"><h3>Software e integrazioni</h3><p>scrivo codice per integrare, connettere, risolvere e per divertimento... Software per tecnici con il marchio iSINAPSi.</p><a href="/software/">Software <span class="nc">iSINAPSi</span> →</a></article>
+   <article class="scheda"><h3>Museo-laboratorio</h3><p>Computer Apple storici, stampa 3D Massivit, NTP Stratum-1 con GPS su Raspberry Pi, astrofotografia con l'#HACKerscopio.</p><a href="/passioni/">Passioni →</a></article>
+  </div>
+ </div>
+</section>
+
+<section class="sez isx" id="software">
+ <div class="in">
+  <h2 class="titolo mono"><span>02</span> Software <span class="nc">iSINAPSi</span></h2>
+  <p class="intro mono">Programmi per tecnici, nati dal lavoro quotidiano di un sistemista. Niente account, niente telemetria, niente azioni automatiche.</p>
+  <div class="griglia g3">
+   {%- set prodotti = [
+     {id:'pcxx1', nome:'iSINAPSi PCXX1', logo:'logo-pcxx1.png', desc:'Il coltellino svizzero per Windows. Due edizioni, Lite e Pro: pulizia, analisi dello spazio, rete, report e, nella Pro, gli strumenti da tecnico.', url:'https://maloxplay.github.io/iSINAPSi-PCXX1/pcxx1.html'},
+     {id:'networking', nome:'iSINAPSi networKING', logo:'logo-networking.png', desc:'Il coltellino svizzero per le reti: scansione, diagnostica, schede, speed test e manutenzione.', url:'https://maloxplay.github.io/iSINAPSi-PCXX1/networking.html'},
+     {id:'mailx', nome:'iSINAPSi mailx', logo:'logo-mailx.png', desc:'Conversione di archivi di posta, migrazione verso caselle IMAP ed estrazione della rubrica.', url:'https://maloxplay.github.io/iSINAPSi-PCXX1/mailx.html'}
+   ] -%}
+   {%- for p in prodotti %}{% set d = dl[p.id] %}
+   <article class="scheda prodotto" data-prodotto="{{ p.id }}">
+    <img src="/img/brand/{{ p.logo }}" alt="" width="64" height="64">
+    <h3 class="mono">{{ p.nome }}</h3>
+    <p>{{ p.desc }}</p>
+    {%- if d and d.status == 'available' %}
+    <p class="contatore mono"><span class="ql">DOWNLOAD</span><strong class="n seg7" data-g="8888">{{ d.total | pad(4) }}</strong><br><span class="ult">ultima: {{ d.releases[0].tag }} ({{ d.releases[0].download_count }})</span></p>
+    {%- else %}
+    <p class="contatore mono attesa"><span class="ql">DOWNLOAD</span><strong class="seg7" data-g="8888">----</strong><br><span class="ult">&gt; In arrivo_</span></p>
+    {%- endif %}
+    <a class="btn mx" href="{{ p.url }}">{% if d and d.status == 'available' %}Scheda e download{% else %}Anteprima{% endif %} →</a>
+   </article>
+   {%- endfor %}
+  </div>
+  <p class="nota mono">Download dalle release GitHub, pre-release incluse · aggiornato il <span class="agg">{{ downloads.updated_at | dataOraIt }}</span> · iSINAPSi · powered by Manuele overnext</p>
+ </div>
+</section>
+
+<section class="sez" id="blog">
+ <div class="in">
+  <h2 class="titolo mono"><span>03</span> Dal blog</h2>
+  <div class="griglia g3">
+  {%- for p in blog.post | limita(6) %}
+   <a class="scheda articolo" href="{{ p.url }}">
+    {% if p.img %}<img src="{{ p.img }}" alt="" loading="lazy">{% endif %}
+    <span class="data mono">{{ p.data | dataIt }}</span>
+    <h3>{{ p.titolo or ('Articolo del ' + (p.data | dataIt)) }}</h3>
+   </a>
+  {%- endfor %}
+  </div>
+  <p class="centro"><a class="btn" href="/blog/">Tutti i {{ blog.totale }} articoli →</a></p>
+ </div>
+</section>
+
+<section class="sez" id="progetti">
+ <div class="in">
+  <h2 class="titolo mono"><span>04</span> Progetti e territorio</h2>
+  <div class="griglia g4">
+   <a class="scheda foto" href="/museo-civico-di-scheggia-e-pascelupo/"><img src="/img/museo-civico-di-scheggia-e-pascelupo/01.webp" alt="" loading="lazy"><h3>Museo Civico di Scheggia e Pascelupo</h3><p>La Bottega di Albertino, l'Antiquarium e la Torre Civica.</p></a>
+   <a class="scheda foto" href="/grotta-di-monte-cucco-a-360/"><img src="/img/home/04.webp" alt="" loading="lazy"><h3>Grotta di Monte Cucco a 360°</h3><p>esplorazione 360° della Grotta di Monte Cucco in Umbria</p></a>
+   <a class="scheda foto" href="/sigillo-meteo-pg/"><img src="/img/home/05.webp" alt="" loading="lazy"><h3>SIGILLO METEO PG</h3><p>La stazione meteo di Sigillo, powered by ELECTROSYSTEM.</p></a>
+   <a class="scheda foto" href="/speedtest/"><img src="/img/amici-help-desk/03.webp" alt="" loading="lazy"><h3>speedtest</h3><p>Misura la velocità della tua connessione.</p></a>
+  </div>
+ </div>
+</section>
+
+<section class="sez" id="passioni">
+ <div class="in">
+  <h2 class="titolo mono"><span>05</span> Passioni</h2>
+  <p class="intro">questo è il mio spazio creativo dove scienza e tecnologia si trasformano in emozione... sono appassionato di scienza e di arte, unisco questi due mondi per dar forma alle mie passioni... <em>Think Different</em></p>
+  <div class="griglia g4">
+   <a class="scheda foto" href="/applespace/"><img src="/img/home/02.webp" alt="" loading="lazy"><h3>#Applespace</h3><p>curiosità e storie dal mondo Apple...</p></a>
+   <a class="scheda foto" href="/iphonegraphy/"><img src="/img/home/03.webp" alt="" loading="lazy"><h3>#iPhonegraphy</h3><p>foto e video passion dalla mia tasca</p></a>
+   <a class="scheda foto" href="/astrophoton/"><img src="/img/astrophoton/01.webp" alt="" loading="lazy"><h3>#astrophoton</h3><p>astrofotografia passion</p></a>
+   <a class="scheda foto" href="/24124-40-apple-macintosh/"><img src="/img/applespace/01.webp" alt="" loading="lazy"><h3>24|1|24 · 40° Apple Macintosh</h3><p>Quarant'anni fa, il 24 gennaio 1984...</p></a>
+  </div>
+  <div class="riga n2 giochi">
+   <div class="col"><h3 class="mono">PROVA IL MIO GIOCO BREAKOUT</h3><p>nella versione Steve Jobs retro style!</p>{% gioco "breakout-game", "Breakout Game" %}</div>
+   <div class="col"><h3 class="mono">e adesso provate "2025 SPAROLA"</h3><p>&nbsp;</p>{% gioco "2025-sparola", "2025 Sparola" %}</div>
+  </div>
+  <div class="video">{% youtube "iNLZ5CFjpOk", "La Cascata dei Frati dell’Eremo di Monte Cucco" %}</div>
+  <p class="citazione mono">"digitalis custos"</p>
+ </div>
+</section>
+
+<section class="sez contatti">
+ <div class="in">
+  <h2 class="titolo mono"><span>06</span> Contatti</h2>
+  <div class="griglia g3">
+   <a class="scheda" href="mailto:{{ sito.email }}"><h3>Email</h3><p>{{ sito.email }}</p></a>
+   <a class="scheda" href="tel:{{ sito.telefono }}"><h3>Telefono</h3><p>{{ sito.telefono_vis }}</p></a>
+   <div class="scheda"><h3>Social</h3><p>{% for s in sito.social %}<a href="{{ s.url }}" rel="noopener">{{ s.nome }}</a><br>{% endfor %}</p></div>
+  </div>
+ </div>
+</section>

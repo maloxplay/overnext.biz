@@ -1,0 +1,17 @@
+---
+layout: base.njk
+---
+<section class="eroe-pagina"{% if hero %} style="--sfondo:url('{{ hero }}')"{% endif %}>
+ <div class="in">
+  {% if sezione == 'progetti' or sezione == 'passioni' %}<p class="briciole mono"><a href="/">home</a> / <a href="/{{ sezione }}/">{{ sezione }}</a></p>{% endif %}
+  <h1>{{ title }}</h1>
+  {%- set extra = [] %}{% for r in hero_testo or [] %}{% if (title | piano).indexOf(r | piano) == -1 and (r | piano).indexOf(title | piano) == -1 %}{% set extra = (extra.push(r), extra) %}{% endif %}{% endfor %}
+  {% if extra.length %}<p>{% for r in extra %}{{ r | mdInline | safe }}{% if not loop.last %}<br>{% endif %}{% endfor %}</p>{% endif %}
+ </div>
+</section>
+<article class="testo">
+{% if page.fileSlug == "chi-sono" %}<section class="bio"><p class="bio-hero mono">{{ bio.hero }}</p>{% for p in bio.paragrafi %}<p>{{ p | mdInline | safe }}</p>{% endfor %}</section>
+<hr class="sez"><p class="origine mono">dal sito precedente</p>
+{% endif %}{{ content | safe }}
+{% if origine %}<p class="origine mono">pagina importata da Google Sites · <a href="{{ origine }}" rel="nofollow noopener">originale</a></p>{% endif %}
+</article>

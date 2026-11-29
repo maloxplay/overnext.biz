@@ -1,0 +1,20 @@
+{#- Quadrante temporale: tre righe in stile display a segmenti. Dati reali: ultimo articolo, sito aggiornato, ultima release PCXX1. -#}
+{%- set rel = downloads.products.pcxx1.releases[0] -%}
+{%- set righe = [
+  { cls: 'r1', etichetta: 'ULTIMO ARTICOLO DEL BLOG', d: (blog.post[0].data | tc), link: blog.post[0].url },
+  { cls: 'r2', etichetta: 'SITO AGGIORNATO', d: (build.ora | tc), link: '' },
+  { cls: 'r3', etichetta: 'ULTIMA PARTENZA · PCXX1 ' + rel.tag, d: (rel.published_at | tc), link: 'https://github.com/maloxplay/iSINAPSi-PCXX1/releases/tag/' + rel.tag }
+] -%}
+<div class="quadrante" role="group" aria-label="Quadrante temporale">
+{%- for r in righe %}
+ <div class="qriga {{ r.cls }}">
+  <div class="qcampi">
+   <div class="qc"><span class="ql">MESE</span><span class="seg14" data-g="~~~">{{ r.d.mese }}</span></div>
+   <div class="qc"><span class="ql">GIORNO</span><span class="seg7" data-g="88">{{ r.d.giorno }}</span></div>
+   <div class="qc"><span class="ql">ANNO</span><span class="seg7" data-g="8888">{{ r.d.anno }}</span></div>
+   <div class="qc"><span class="ql">ORA</span><span class="seg7" data-g="88:88">{{ r.d.ora }}:{{ r.d.min }}</span></div>
+  </div>
+  <p class="qetich mono">{% if r.link %}<a href="{{ r.link }}">{{ r.etichetta }}</a>{% else %}{{ r.etichetta }}{% endif %}<span class="sr"> — {{ r.d.giorno }} {{ r.d.mese }} {{ r.d.anno }}, {{ r.d.ora }}:{{ r.d.min }}</span></p>
+ </div>
+{%- endfor %}
+</div>

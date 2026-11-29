@@ -1,0 +1,58 @@
+# overnext.biz — build Eleventy e pubblicazione su GitHub Pages.
+# Parte a ogni push su main, a mano e ogni mattina alle 06:40 ora di Roma
+# (cron GitHub è in UTC: due orari, uno per l'ora solare e uno per la legale; parte solo quello giusto).
+name: Pubblica overnext.biz
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "40 4 * * *"   # 06:40 a Roma con l'ora legale (UTC+2)
+    - cron: "40 5 * * *"   # 06:40 a Roma con l'ora solare (UTC+1)
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Solo alle 06 ora di Roma (per i lanci programmati)
+        id: ora
+        run: |
+          if [ "${{ github.event_name }}" = "schedule" ] && [ "$(TZ=Europe/Rome date +%H)" != "06" ]; then echo "salta=1" >> "$GITHUB_OUTPUT"; else echo "salta=0" >> "$GITHUB_OUTPUT"; fi
+      - if: steps.ora.outputs.salta == '0'
+        uses: actions/checkout@v4
+      - if: steps.ora.outputs.salta == '0'
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - if: steps.ora.outputs.salta == '0'
+        run: npm ci
+      - if: steps.ora.outputs.salta == '0'
+        name: Aggiorna feed del blog e contatori download
+        run: node strumenti/aggiorna-dati.mjs
+      - if: steps.ora.outputs.salta == '0'
+        name: Build
+        run: npx @11ty/eleventy --output=_site
+      - if: steps.ora.outputs.salta == '0'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+    outputs:
+      salta: ${{ steps.ora.outputs.salta }}
+  deploy:
+    needs: build
+    if: needs.build.outputs.salta == '0'
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

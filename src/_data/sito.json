@@ -1,0 +1,66 @@
+{
+ "url": "https://www.overnext.biz",
+ "nome": "OVERNEXT",
+ "autore": "Manuele Cesarini overnext",
+ "motto": "ab ignorantia ad victoriam | overnext",
+ "slogan": "...il vostro personal trainer tecnologico...",
+ "chiusura": "...l'arte è l'azione che stupisce...",
+ "email": "manuele@overnext.biz",
+ "telefono": "+393286728417",
+ "telefono_vis": "+39 328 672 8417",
+ "qualifica": "Tecnico Certificato Apple ACMT",
+ "marchi": "tutti i marchi appartengono ai rispettivi proprietari",
+ "social": [
+  {
+   "nome": "Facebook overnext",
+   "url": "https://www.facebook.com/overnext"
+  },
+  {
+   "nome": "Instagram overnext_wecanlab",
+   "url": "https://www.instagram.com/overnext_wecanlab/"
+  },
+  {
+   "nome": "il blog di overnext",
+   "url": "https://overnextblog.blogspot.com/"
+  },
+  {
+   "nome": "GitHub maloxplay",
+   "url": "https://github.com/maloxplay"
+  }
+ ],
+ "menu": [
+  {
+   "t": "Home",
+   "u": "/"
+  },
+  {
+   "t": "Chi sono",
+   "u": "/chi-sono/"
+  },
+  {
+   "t": "Software",
+   "u": "/software/"
+  },
+  {
+   "t": "Blog",
+   "u": "/blog/"
+  },
+  {
+   "t": "Progetti",
+   "u": "/progetti/"
+  },
+  {
+   "t": "Passioni",
+   "u": "/passioni/"
+  },
+  {
+   "t": "Help Desk",
+   "u": "/amici-help-desk/"
+  },
+  {
+   "t": "Contatti",
+   "u": "/#contatti"
+  }
+ ],
+ "qualifica2": "Tecnico Certificato Tesla"
+}

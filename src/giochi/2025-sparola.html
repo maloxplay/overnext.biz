@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <title>2025 Sparola</title>
+    <style>
+        body {
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background: #1a1a1a;
+            font-family: Arial, sans-serif;
+        }
+        #gameCanvas {
+            border: 2px solid #00ffcc;
+            background: #000;
+        }
+        #inputDisplay {
+            position: absolute;
+            bottom: 20px;
+            color: #00ffcc;
+            font-size: 20px;
+            text-align: center;
+            width: 600px;
+        }
+    </style>
+</head>
+<body>
+    <canvas id="gameCanvas" width="600" height="600"></canvas>
+    <div id="inputDisplay"></div>
+
+    <script>
+        const canvas = document.getElementById('gameCanvas');
+        const ctx = canvas.getContext('2d');
+        const inputDisplay = document.getElementById('inputDisplay');
+
+        // Lista di parole informatiche
+        const paroleInformatiche = [
+            'bit', 'byte', 'cpu', 'ram', 'rom', 'usb', 'app', 'web',
+            'server', 'client', 'debug', 'array', 'stack', 'queue', 'loop', 'code',
+            'algorithm', 'compiler', 'database', 'firewall', 'protocol', 'encryption', 'interface', 'recursion'
+        ];
+
+        // Variabili di gioco
+        let nemici = [];
+        let punteggio = 0;
+        let inputCorrente = '';
+
+        // Classe Nemico
+        class Nemico {
+            constructor() {
+                this.parola = paroleInformatiche[Math.floor(Math.random() * paroleInformatiche.length)];
+                this.x = Math.random() * (canvas.width - 100);
+                this.y = -20;
+                this.velocita = 1 + Math.random() * 1;
+            }
+
+            disegna() {
+                ctx.fillStyle = '#00ffcc'; // Colore neon cyan
+                ctx.font = '20px Arial';
+                ctx.fillText(this.parola, this.x, this.y);
+            }
+
+            muovi() {
+                this.y += this.velocita;
+            }
+        }
+
+        // Genera un nuovo nemico
+        function spawnNemico() {
+            nemici.push(new Nemico());
+        }
+
+        // Gestione input
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Backspace') {
+                inputCorrente = inputCorrente.slice(0, -1);
+            } else if (e.key.length === 1) {
+                inputCorrente += e.key;
+                controllaParola();
+            }
+            inputDisplay.textContent = 'Digita: ' + inputCorrente;
+        });
+
+        // Controlla se la parola digitata corrisponde a un nemico
+        function controllaParola() {
+            for (let i = 0; i < nemici.length; i++) {
+                if (inputCorrente === nemici[i].parola) {
+                    nemici.splice(i, 1);
+                    punteggio += 10;
+                    inputCorrente = '';
+                    break;
+                }
+            }
+        }
+
+        // Loop di gioco
+        function gameLoop() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            // Disegna punteggio
+            ctx.fillStyle = '#fff';
+            ctx.font = '20px Arial';
+            ctx.fillText('Punteggio: ' + punteggio, 10, 30);
+
+            // Genera nemici casualmente
+            if (Math.random() < 0.03) spawnNemico();
+
+            // Aggiorna e disegna nemici
+            for (let i = nemici.length - 1; i >= 0; i--) {
+                nemici[i].muovi();
+                nemici[i].disegna();
+                if (nemici[i].y > canvas.height) {
+                    nemici.splice(i, 1); // Rimuovi nemici che escono dallo schermo
+                    punteggio -= 5; // Penalità
+                }
+            }
+
+            requestAnimationFrame(gameLoop);
+        }
+
+        // Avvia il gioco
+        gameLoop();
+    </script>
+</body>
+</html>

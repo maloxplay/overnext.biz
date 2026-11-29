@@ -1,0 +1,15 @@
+---
+layout: base.njk
+title: Il blog di overnext
+descrizione: "Gli articoli de il blog di overnext: astrofotografia, spazio, Apple, Sigillo Meteo."
+permalink: /blog/
+---
+<section class="eroe-pagina" style="--sfondo:url('/img/home/03.webp')"><div class="in"><h1>il blog di overnext</h1><p>{{ blog.totale }} articoli su <a href="{{ blog.fonte }}" style="color:#fff">overnextblog.blogspot.com</a></p></div></section>
+<article class="testo">
+ <ul class="elenco-blog">
+ {%- for p in blog.post %}
+  <li><span class="data">{{ p.data | dataIt }}{% if p.etichette.length %} · {{ p.etichette | join(", ") }}{% endif %}</span><a href="{{ p.url }}">{{ p.titolo or ('Articolo del ' + (p.data | dataIt)) }}</a><p>{{ p.estratto }}</p></li>
+ {%- endfor %}
+ </ul>
+ <p class="origine mono">Elenco aggiornato automaticamente dal feed del blog il {{ blog.aggiornato | dataOraIt }}.</p>
+</article>

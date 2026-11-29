@@ -1,0 +1,54 @@
+{
+ "updated_at": "2026-11-29T11:20:24+01:00",
+ "products": {
+  "pcxx1": {
+   "id": "pcxx1",
+   "name": "PCXX1",
+   "repo": "maloxplay/iSINAPSi-PCXX1",
+   "status": "available",
+   "total": 76,
+   "releases": [
+    {
+     "tag": "v1.4.0-beta13",
+     "prerelease": true,
+     "published_at": "2026-11-27T23:36:20Z",
+     "download_count": 20
+    },
+    {
+     "tag": "v1.4.0-beta12",
+     "prerelease": true,
+     "published_at": "2026-11-27T23:11:59Z",
+     "download_count": 15
+    },
+    {
+     "tag": "v1.4.0-beta11",
+     "prerelease": true,
+     "published_at": "2026-11-27T23:06:50Z",
+     "download_count": 12
+    },
+    {
+     "tag": "v1.3.0",
+     "prerelease": true,
+     "published_at": "2026-11-25T22:19:28Z",
+     "download_count": 29
+    }
+   ]
+  },
+  "networking": {
+   "id": "networking",
+   "name": "networKING",
+   "repo": null,
+   "status": "coming",
+   "total": null,
+   "releases": []
+  },
+  "mailx": {
+   "id": "mailx",
+   "name": "mailx",
+   "repo": null,
+   "status": "coming",
+   "total": null,
+   "releases": []
+  }
+ }
+}

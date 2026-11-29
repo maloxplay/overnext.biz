@@ -1,0 +1,20 @@
+---
+layout: base.njk
+pagination:
+  data: elenco
+  size: 1
+  addAllPagesToCollections: true
+  alias: s
+elenco:
+  - { id: progetti, titolo: "Progetti e territorio", hero: "/img/home/04.webp" }
+  - { id: passioni, titolo: "Passioni", hero: "/img/home/03.webp" }
+permalink: "/{{ s.id }}/"
+eleventyComputed:
+  title: "{{ s.titolo }}"
+---
+<section class="eroe-pagina" style="--sfondo:url('{{ s.hero }}')"><div class="in"><h1>{{ s.titolo }}</h1></div></section>
+<div class="sez" style="border:0"><div class="in"><div class="griglia g4">
+{%- for p in collections.pagine %}{% if p.data.sezione == s.id %}
+ <a class="scheda foto" href="{{ p.url }}">{% if p.data.hero %}<img src="{{ p.data.hero }}" alt="" loading="lazy">{% endif %}<h3>{{ p.data.title }}</h3><p>{{ p.data.descrizione | truncate(120) }}</p></a>
+{%- endif %}{% endfor %}
+</div></div></div>

@@ -1,0 +1,33 @@
+---
+layout: base.njk
+title: Software iSINAPSi
+descrizione: "iSINAPSi: software per tecnici di Manuele overnext. PCXX1 per Windows, networKING per le reti, mailx per la posta."
+permalink: /software/
+---
+<section class="eroe-pagina isx-eroe"><div class="in"><h1>Software <span class="nc">iSINAPSi</span></h1><p class="mono">iSINAPSi · powered by Manuele overnext</p></div></section>
+<div class="isx sez" style="border:0">
+ <div class="in">
+  <p class="intro mono">Programmi per tecnici, nati dal lavoro quotidiano di un sistemista. Niente account, niente telemetria, niente azioni automatiche, nessuna chiave di licenza.</p>
+  {%- set dl = downloads.products -%}
+  <div class="griglia g3">
+  {%- for p in [
+     {id:'pcxx1', nome:'iSINAPSi PCXX1', logo:'logo-pcxx1.png', desc:'Il coltellino svizzero per Windows. Due edizioni, Lite e Pro: pulizia, analisi dello spazio, rete, stato dell’hardware, report per il cliente e, nella Pro, riparazione, driver, programmi all’avvio, servizi, disinstallazione e automazione.', req:'Windows 10/11 · .NET Framework 4.8', url:'https://maloxplay.github.io/iSINAPSi-PCXX1/pcxx1.html', repo:'https://github.com/maloxplay/iSINAPSi-PCXX1'},
+     {id:'networking', nome:'iSINAPSi networKING', logo:'logo-networking.png', desc:'Il coltellino svizzero per le reti: scansione dei dispositivi, terminale SSH, Telnet e seriale, scheda di rete, diagnostica, speed test, manutenzione, subnet, VLAN e Wake-on-LAN. In sviluppo; non è ancora disponibile.', req:'0.1.0-alpha · Windows', url:'https://maloxplay.github.io/iSINAPSi-PCXX1/networking.html'},
+     {id:'mailx', nome:'iSINAPSi mailx', logo:'logo-mailx.png', desc:'Conversione PST → Thunderbird, archivio locale → IMAP, Thunderbird → IMAP ed estrazione della rubrica in vCard e CSV. In sviluppo; non è ancora disponibile.', req:'alpha · Windows', url:'https://maloxplay.github.io/iSINAPSi-PCXX1/mailx.html'}
+   ] %}{% set d = dl[p.id] %}
+   <article class="scheda prodotto" data-prodotto="{{ p.id }}">
+    <img src="/img/brand/{{ p.logo }}" alt="" width="64" height="64">
+    <h3 class="mono">{{ p.nome }}</h3>
+    <p>{{ p.desc }}</p><p class="mono" style="font-size:12px">{{ p.req }}</p>
+    {%- if d and d.status == 'available' %}
+    <p class="contatore mono"><span class="ql">DOWNLOAD</span><strong class="n seg7" data-g="8888">{{ d.total | pad(4) }}</strong><br><span class="ult">ultima: {{ d.releases[0].tag }} ({{ d.releases[0].download_count }})</span></p>
+    {%- else %}<p class="contatore mono attesa"><span class="ql">DOWNLOAD</span><strong class="seg7" data-g="8888">----</strong><br><span class="ult">&gt; In arrivo_</span></p>{%- endif %}
+    <a class="btn mx" href="{{ p.url }}">{% if d and d.status == 'available' %}Scheda e download{% else %}Anteprima{% endif %} →</a>
+    {% if p.repo %}<a class="mono" style="font-size:13px" href="{{ p.repo }}">Codice e release su GitHub ↗</a>{% endif %}
+   </article>
+  {%- endfor %}
+  </div>
+  <p class="intro mono" style="margin-top:30px;font-size:13px">Avvertenza: il software pubblicato è fornito «così com’è» (AS IS), senza garanzie di alcun tipo, per tecnici qualificati, solo su computer propri o autorizzati. Prima di modificare il sistema va fatto un backup completo e verificato. Testo completo nella licenza d’uso pubblicata su GitHub.</p>
+  <p class="nota mono">Download dalle release GitHub, pre-release incluse · aggiornato il <span class="agg">{{ downloads.updated_at | dataOraIt }}</span></p>
+ </div>
+</div>

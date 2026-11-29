@@ -1,0 +1,20 @@
+{
+  "name": "sorgente",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "dati": "node strumenti/aggiorna-dati.mjs",
+    "build": "eleventy",
+    "serve": "eleventy --serve",
+    "importa": "python3 strumenti/importa_google_sites.py"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "devDependencies": {
+    "@11ty/eleventy": "^3.1.8",
+    "markdown-it": "^14.3.3"
+  }
+}
