@@ -14,7 +14,7 @@
    <div class="qc"><span class="ql">ANNO</span><span class="seg7" data-g="8888">{{ r.d.anno }}</span></div>
    <div class="qc"><span class="ql">ORA</span><span class="seg7" data-g="88:88">{{ r.d.ora }}:{{ r.d.min }}</span></div>
   </div>
-  <p class="qetich mono">{% if r.link %}<a href="{{ r.link }}">{{ r.etichetta }}</a>{% else %}{{ r.etichetta }}{% endif %}<span class="sr"> — {{ r.d.giorno }} {{ r.d.mese }} {{ r.d.anno }}, {{ r.d.ora }}:{{ r.d.min }}</span></p>
+  <p class="qetich mono">{% if r.link %}<a href="{{ r.link }}" target="_blank" rel="noopener">{{ r.etichetta }}</a>{% else %}{{ r.etichetta }}{% endif %}<span class="sr"> — {{ r.d.giorno }} {{ r.d.mese }} {{ r.d.anno }}, {{ r.d.ora }}:{{ r.d.min }}</span></p>
  </div>
 {%- endfor %}
 </div>

@@ -149,7 +149,7 @@ permalink: /
   <h2 class="titolo mono"><span>04</span> Dal blog</h2>
   <div class="griglia g3">
   {%- for p in blog.post | limita(6) %}
-   <a class="scheda articolo" href="{{ p.url }}">
+   <a class="scheda articolo" href="{{ p.url }}" target="_blank" rel="noopener">
     {% if p.img %}<img src="{{ p.img }}" alt="" loading="lazy">{% endif %}
     <span class="data mono">{{ p.data | dataIt }}</span>
     <h3>{{ p.titolo or ('Articolo del ' + (p.data | dataIt)) }}</h3>
@@ -189,9 +189,11 @@ permalink: /
    <a class="scheda foto" href="/24124-40-apple-macintosh/"><img src="/img/applespace/01.webp" alt="" loading="lazy"><h3>24|1|24 · 40° Apple Macintosh</h3><p>Quarant'anni fa, il 24 gennaio 1984...</p></a>
   </div>
   <p class="centro"><a class="btn" href="/amici-help-desk/">AMiCi Help Desk →</a></p>
-  <div class="riga n2 giochi">
+  <h3 class="sotto-titolo" id="giochi">Giochi</h3>
+  <div class="riga n3 giochi">
    <div class="col"><h3 class="mono">PROVA IL MIO GIOCO BREAKOUT</h3><p>nella versione Steve Jobs retro style!</p>{% gioco "breakout-game", "Breakout Game" %}</div>
-   <div class="col"><h3 class="mono">e adesso provate "2025 SPAROLA"</h3>{% gioco "2025-sparola", "2025 Sparola" %}</div>
+   <div class="col gioco-link"><h3 class="mono">SPAROLA</h3><p>Indovina in sei tentativi il termine tecnico di 5 lettere: informatica, reti, telecomunicazioni.</p><a class="btn" href="/sparola/">Gioca a Sparola →</a></div>
+   <div class="col gioco-link"><h3 class="mono">QUAKE III ARENA</h3><p>Uno dei miei giochi preferiti. Lo trovi legalmente su Steam; ioquake3 è il motore open source, che richiede i dati del gioco originale.</p><img src="/img/giochi/q3-anteprima.webp" alt="Anteprima stilizzata di un’arena a griglia verde, creata per questo sito" width="1280" height="720" loading="lazy"><p class="links-q3"><a href="https://store.steampowered.com/app/2200/" target="_blank" rel="noopener">Quake III Arena su Steam ↗</a> · <a href="https://ioquake3.org/" target="_blank" rel="noopener">ioquake3.org ↗</a></p></div>
   </div>
   <div class="video">{% youtube "iNLZ5CFjpOk", "La Cascata dei Frati dell’Eremo di Monte Cucco" %}</div>
   <p class="citazione mono">"digitalis custos"</p>
@@ -207,7 +209,7 @@ permalink: /
    <div class="scheda">
     <h3>ELECTROSYSTEM e partner</h3>
     <p><a href="{{ sito.elettrosystem.url }}" rel="noopener">esygsa.com</a> — ELECTROSYSTEM: informatica, energia, sicurezza<br>
-    <a href="https://overnextblog.blogspot.com/" rel="noopener">overnextblog.blogspot.com</a> — il blog di overnext<br>
+    <a href="https://overnextblog.blogspot.com/" target="_blank" rel="noopener">overnextblog.blogspot.com</a> — il blog di overnext<br>
     <a href="{{ sito.vianova.url }}" rel="noopener">vianova.it</a> — partner ISP</p>
    </div>
   </div>

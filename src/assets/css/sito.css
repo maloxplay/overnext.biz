@@ -334,3 +334,34 @@ a.scheda:hover{border-color:var(--c1);transform:translateY(-2px)}
  .prove-lista li{font-size:13px;padding:8px 12px}
  .cta-finale{font-size:19px}
 }
+/* Sparola */
+.sparola{max-width:520px;margin:0 auto;display:flex;flex-direction:column;gap:14px}
+.sparola-barra{display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:center}
+.sparola-modi{display:flex;gap:6px;flex:0 1 auto}
+.sparola-modo,.sparola-icona{font:600 13px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;background:#000;color:#d5e0d8;border:1px solid var(--linea);padding:10px 12px;cursor:pointer;min-height:44px}
+.sparola-modo.attivo{border-color:var(--verde);color:var(--verde)}
+.sparola-pannello{border:1px solid var(--linea);padding:12px 16px;font-size:16px}
+.sparola-legenda{list-style:none;padding:0;margin:8px 0}.sparola-legenda li{display:flex;align-items:center;gap:10px;margin:6px 0}
+.sparola-msg{min-height:1.5em;margin:0;text-align:center;font:600 17px var(--sans);color:#fff}
+.sparola-griglia{display:grid;gap:6px;width:min(100%,360px);margin:0 auto}
+.sparola-riga{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.sparola-cella{position:relative;aspect-ratio:1;display:flex;align-items:center;justify-content:center;border:2px solid #2a3a2e;background:#000;font:700 clamp(24px,8vw,34px)/1 var(--sans);color:#fff;text-transform:uppercase}
+.sparola-cella.piena{border-color:#6f8f78}
+.sparola-cella .segno{position:absolute;right:4px;bottom:2px;font-size:13px;line-height:1}
+.sparola-cella.esatto{background:#0b7a2a;border-color:#00ff41}
+.sparola-cella.presente{background:#8a6d00;border-color:#ffd23f}
+.sparola-cella.assente{background:#2a2f2c;border-color:#2a2f2c;color:#b9c4bd}
+.sparola-cella.mini{width:40px;height:40px;font-size:18px;flex:0 0 40px}
+.sparola-def{border-left:3px solid var(--verde);padding:6px 14px}.sparola-def .parola{font:700 20px var(--mono);letter-spacing:.2em;color:var(--verde);margin:0 0 4px}.sparola-def p{margin:0}
+.sparola-tastiera{display:flex;flex-direction:column;gap:6px;user-select:none}
+.sparola-tastiera-riga{display:flex;gap:5px;justify-content:center}
+.sparola-tasto{flex:1 1 0;max-width:46px;min-width:0;height:54px;font:700 16px var(--sans);background:#1b231e;color:#fff;border:1px solid #33433a;border-radius:4px;cursor:pointer;padding:0}
+.sparola-tasto.largo{max-width:none;flex:1.6 1 0;font-size:12px;letter-spacing:.04em;text-transform:uppercase}
+.sparola-tasto.esatto{background:#0b7a2a;border-color:#00ff41}.sparola-tasto.presente{background:#8a6d00;border-color:#ffd23f}.sparola-tasto.assente{background:#0c0f0d;color:#6b766f}
+.sparola-azioni{text-align:center}
+.sparola-stat-numeri{display:flex;flex-wrap:wrap;gap:14px}.sparola-stat-numeri strong{color:var(--verde);font-size:20px}
+.sparola-dist{list-style:none;padding:0;margin:0}.sparola-dist li{display:flex;gap:8px;align-items:center;margin:4px 0}.sparola-dist .bar{background:#0b7a2a;padding:2px 6px;text-align:right;font-size:13px}
+.gioco-link .scheda img{aspect-ratio:16/9;object-fit:cover;width:100%}
+.giochi .links-q3{margin:8px 0 0}
+@media(max-width:400px){.sparola-tastiera-riga{gap:3px}.sparola-tasto{height:50px;font-size:15px}.sparola-tasto.largo{font-size:10px}}
+.sparola [hidden]{display:none!important}
