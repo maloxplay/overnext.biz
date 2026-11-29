@@ -1,9 +1,10 @@
 {
  "hero": "Solution Architect nerd autodidatta: reti, telefonia, Starlink, Apple e software per tecnici.",
  "paragrafi": [
-  "Mi chiamo Manuele Cesarini e sono un Solution Architect nerd autodidatta. Sono sempre stato uno sviluppatore, utilizzatore di linguaggi di basso livello per programmare computer vintage e sensori ed attuatori industriali per posizionamenti e controllo ambientale (temperatura, umidità, movimenti ecc.).",
-  "Ho studiato su libri di elettronica e successivamente su internet; ancora oggi internet è la mia fonte principale di studio e ricerca.",
-  "Attualmente aiuto le aziende e le industrie ad ottimizzare le infrastrutture di telecomunicazione e a implementare gli strumenti di Intelligenza Artificiale nei loro processi di lavorazione, controllo e monitoraggio.",
+  "Mi chiamo Manuele Cesarini, Solution Architect e nerd autodidatta.",
+  "Sono nato sviluppatore: ho imparato a parlare con le macchine nella loro lingua più essenziale, programmando a basso livello computer vintage e sensori e attuatori industriali per il posizionamento e il controllo ambientale, dalla temperatura all'umidità fino al movimento.",
+  "Mi sono formato sui libri di elettronica e poi su internet, che ancora oggi resta la mia principale fonte di studio e di ricerca.",
+  "Oggi affianco aziende e industrie nell'ottimizzare le infrastrutture di telecomunicazione e nell'integrare l'Intelligenza Artificiale nei processi di produzione, controllo e monitoraggio.",
   "Ho imparato partendo dal basso, da quello che succede dentro i cavi: router, switch, telefonia e centralini sono il mio pane quotidiano, anche come partner VIANOVA. Per capire fino in fondo come funziona una rete mi sono costruito un sistema operativo per router, con bonding, failover, bilanciamento del carico e firewall.",
   "Ho realizzato oltre cento installazioni Starlink in tutta Italia, sempre con una rete di gestione privata out-of-band, separata e senza traffico dei clienti. Sono Tecnico Certificato Apple ACMT e Tecnico Certificato Tesla per Powerwall e Wall Connector; mi occupo di videosorveglianza AJAX e, con [ELECTROSYSTEM](https://www.esygsa.com), la società di cui sono socio, di energie rinnovabili (FER).",
   "Nel mio museo-laboratorio i computer Apple che hanno fatto la storia convivono con strumenti nuovi: una stampante 3D Massivit, un server NTP Stratum-1 con GPS su Raspberry Pi e il telescopio Dwarf 3 con cui faccio astrofotografia: è l'#HACKerscopio.",
