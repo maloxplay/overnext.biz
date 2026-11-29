@@ -79,5 +79,18 @@ export default function (cfg) {
       return `<a${a} target="_blank">`;
     });
   });
+  // Niente "-" a fine riga: le parole composte (end-to-end, Stratum-1, …) nel testo di <main> non vanno a capo sul trattino.
+  cfg.addTransform('parole-composte-intere', function (content) {
+    if (!this.page?.outputPath?.endsWith('.html')) return content;
+    const s = String(content), a = s.indexOf('<main'), b = s.lastIndexOf('</main>');
+    if (a < 0 || b < 0) return content;
+    let dentro = null;
+    const corpo = s.slice(a, b).replace(/(<[^>]+>)|([^<]+)/g, (m, tag, testo) => {
+      if (tag) { const t = /^<(\/?)(script|style|pre|code|textarea)\b/i.exec(tag); if (t) dentro = t[1] ? null : t[2].toLowerCase(); return tag; }
+      if (dentro) return testo;
+      return testo.replace(/[\p{L}\p{N}]+(?:[-‑][\p{L}\p{N}]+)+:?/gu, w => `<span class="nobr">${w}</span>`);
+    });
+    return s.slice(0, a) + corpo + s.slice(b);
+  });
   return { pathPrefix: pubblicazione.pathPrefix, dir: { input: 'src', includes: '_includes', data: '_data', output: '../bozza' }, markdownTemplateEngine: 'njk', htmlTemplateEngine: 'njk' };
 }

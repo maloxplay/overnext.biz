@@ -379,10 +379,11 @@ a.scheda:hover{border-color:var(--c1);transform:translateY(-2px)}
 .marchio-nome .marchio-sep{color:var(--verde)}
 @media(max-width:420px){.tema-b2 .marchio{letter-spacing:.1em;font-size:16px}}
 /* Bio giustificata (Chi sono e home), con sillabazione italiana */
-.bio p:not(.bio-hero){text-align:justify;text-align-last:left;hyphens:auto;-webkit-hyphens:auto;overflow-wrap:break-word}
-/* Testo giustificato in tutto il sito (paragrafi ed elenchi di prosa), sillabazione italiana */
-main :is(p,li){text-align:justify;text-align-last:left;hyphens:auto;-webkit-hyphens:auto;overflow-wrap:break-word}
+.bio p:not(.bio-hero){text-align:justify;text-align-last:left;hyphens:manual;-webkit-hyphens:manual;word-break:normal;overflow-wrap:normal}
+/* Testo giustificato in tutto il sito (paragrafi ed elenchi di prosa), senza sillabazione: si allargano gli spazi */
+/* i link lunghi (URL) possono andare a capo senza trattino */
+main :is(p,li) a{overflow-wrap:anywhere}
+main :is(p,li){text-align:justify;text-align-last:left;hyphens:manual;-webkit-hyphens:manual;word-break:normal;overflow-wrap:normal}
 main :is(.eroe,.eroe-pagina,.sparola-sez,.prove,.quadrante,.clic,.giochi,.galleria,.lbox,.hud,figure,nav) :is(p,li),
 main :is(p,li):is(.mono:not(.intro),.centro,.contatore,.nota,.azioni,.didascalia,.bio-hero,.citazione,.origine,.foto360-manca){text-align:inherit;text-align-last:auto;hyphens:manual;-webkit-hyphens:manual}
-/* Su schermi stretti la giustificazione crea spazi vistosi: allineato a sinistra, con sillabazione */
-@media(max-width:480px){main :is(p,li){text-align:left}}
+.nobr{white-space:nowrap}
