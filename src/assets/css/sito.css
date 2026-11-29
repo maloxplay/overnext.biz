@@ -375,3 +375,6 @@ a.scheda:hover{border-color:var(--c1);transform:translateY(-2px)}
 @media(max-width:760px){.piede .mascotte,.piede .mascotte img{width:120px;height:120px}}
 .sparola-barra{flex-wrap:nowrap}.sparola-modo,.sparola-icona{white-space:nowrap;padding:10px 10px}
 @media(max-width:560px){.sparola-barra{flex-wrap:wrap}}
+
+.marchio-nome .marchio-sep{color:var(--verde)}
+@media(max-width:420px){.tema-b2 .marchio{letter-spacing:.1em;font-size:16px}}

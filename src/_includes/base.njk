@@ -3,11 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{% if title and title != "OVERNEXT" %}{{ title }} · {% endif %}OVERNEXT · Manuele Cesarini</title>
+<title>{% if title and title != "OVERNEXT" and title != sito.nome %}{{ title }} · {% endif %}{{ sito.nome }}</title>
+<meta name="application-name" content="{{ sito.nome }}">
+<meta name="apple-mobile-web-app-title" content="{{ sito.nome }}">
 <meta name="description" content="{{ (descrizione or sito.slogan) | truncate(170) }}">
 <link rel="canonical" href="{{ pubblicazione.url }}{{ page.url }}">
 <meta property="og:type" content="website">
-<meta property="og:title" content="{{ title or 'OVERNEXT' }} · OVERNEXT · Manuele Cesarini">
+<meta property="og:site_name" content="{{ sito.nome }}">
+{%- set titoloSocial = sito.nome if (page.url == "/" or not title) else (title + " · " + sito.nome) %}
+<meta property="og:title" content="{{ titoloSocial }}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{{ titoloSocial }}">
 <meta property="og:description" content="{{ (descrizione or sito.slogan) | truncate(200) }}">
 <meta property="og:url" content="{{ pubblicazione.url }}{{ page.url }}">
 <meta property="og:image" content="{{ pubblicazione.url }}{{ hero or '/img/brand/cyberdoc.jpg' }}">
@@ -62,7 +68,7 @@
 <a class="salta" href="#contenuto">Vai al contenuto</a>
 <header class="testata">
  <div class="in">
-  <a class="marchio" href="/" aria-label="OVERNEXT, home"><img src="/img/brand/logo-overnext.png" alt="" width="36" height="36"><span>OVERNEXT</span></a>
+  <a class="marchio" href="/" aria-label="{{ sito.nome }}, home"><img src="/img/brand/logo-overnext.png" alt="" width="36" height="36"><span class="marchio-nome">OVERNEXT <span class="marchio-sep">|</span> <span class="nc">iSINAPSi</span></span></a>
   <nav class="nav-desk" aria-label="Principale">
   {%- for m in sito.menu -%}
    {%- set attivo = m.u == page.url or (m.u != '/' and not m.u.startsWith('/#') and page.url.startsWith(m.u)) or (sezione and ('/' + sezione + '/') == m.u) -%}
