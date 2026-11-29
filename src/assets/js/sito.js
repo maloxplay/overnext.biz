@@ -3,7 +3,12 @@ document.addEventListener('click', e => {
   const b = e.target.closest('.clic button'); if (!b) return;
   const box = b.parentElement, f = document.createElement('iframe');
   if (box.dataset.tipo === 'yt') { f.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(box.dataset.id) + '?autoplay=1'; f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; }
-  else { f.src = box.dataset.src; f.style.aspectRatio = 'auto'; f.style.height = (box.dataset.h || 600) + 'px'; }
+  else {
+    f.src = box.dataset.src;
+    if (box.dataset.allow) f.allow = box.dataset.allow;
+    if (box.dataset.ratio) { f.style.aspectRatio = box.dataset.ratio; f.style.width = '100%'; f.style.height = 'auto'; }
+    else { f.style.aspectRatio = 'auto'; f.style.height = (box.dataset.h || 600) + 'px'; }
+  }
   f.title = box.dataset.titolo || ''; f.loading = 'lazy'; f.referrerPolicy = 'strict-origin-when-cross-origin'; f.allowFullscreen = true;
   b.replaceWith(f);
 });
@@ -26,4 +31,38 @@ document.addEventListener('click', e => {
     let n = 0; v.textContent = '00';
     const id = setInterval(() => { n = Math.min(88, n + 4); v.textContent = String(n).padStart(2, '0'); if (n >= 88) clearInterval(id); }, 45);
   }
+})();
+
+// Lightbox locale per le gallerie del museo (nessun tracker, nessuna libreria esterna)
+(() => {
+  const links = [...document.querySelectorAll('.galleria a.zoom')];
+  if (!links.length) return;
+  const d = document.createElement('dialog');
+  d.className = 'lbox';
+  d.setAttribute('aria-label', 'Foto ingrandita');
+  d.innerHTML = '<button type="button" class="lbox-chiudi" aria-label="Chiudi">×</button><button type="button" class="lbox-prev" aria-label="Foto precedente">‹</button><img class="lbox-foto" alt=""><button type="button" class="lbox-next" aria-label="Foto successiva">›</button><p class="lbox-didascalia"></p>';
+  document.body.append(d);
+  const img = d.querySelector('.lbox-foto');
+  const cap = d.querySelector('.lbox-didascalia');
+  let i = 0;
+  const apri = n => {
+    i = (n + links.length) % links.length;
+    const a = links[i];
+    img.src = a.href;
+    const c = a.parentElement.querySelector('figcaption');
+    cap.textContent = c ? c.textContent : '';
+    cap.hidden = !cap.textContent;
+    if (!d.open) d.showModal();
+  };
+  links.forEach((a, n) => a.addEventListener('click', e => { e.preventDefault(); apri(n); }));
+  d.querySelector('.lbox-chiudi').addEventListener('click', () => d.close());
+  d.querySelector('.lbox-prev').addEventListener('click', () => apri(i - 1));
+  d.querySelector('.lbox-next').addEventListener('click', () => apri(i + 1));
+  d.addEventListener('click', e => { if (e.target === d) d.close(); });
+  addEventListener('keydown', e => {
+    if (!d.open) return;
+    if (e.key === 'ArrowLeft') apri(i - 1);
+    if (e.key === 'ArrowRight') apri(i + 1);
+  });
+  d.addEventListener('close', () => { img.removeAttribute('src'); });
 })();

@@ -1,0 +1,31 @@
+{
+  "tour": {
+    "url": "https://kuula.co/share/5Tg5h/collection/7cpJt?logo=-1&info=0&fs=1&vr=1&sd=1&initload=0&thumbs=3&inst=it",
+    "fonte": "https://tinyurl.com/Grotta-di-Monte-Cucco-VR",
+    "nome": "Grotta di Monte Cucco",
+    "raccolta": "7cpJt"
+  },
+  "foto": {
+    "2": "5Tg5h",
+    "3": "5Tg50",
+    "5": "5Tg59",
+    "7": "5Tg5c",
+    "8": "5Tg53",
+    "10": "5Tg5B",
+    "11": "5Tghm",
+    "13": "5Tghq",
+    "15": "5Tghw",
+    "16": "5TgLN",
+    "17": "5TgLq",
+    "18": "5TgL8",
+    "19": "5TgLV",
+    "20": "5TgLw",
+    "21": "5TgL2",
+    "22": "5TgL3",
+    "23": "5TgLW",
+    "24": "5TgLQ",
+    "25": "5TgLB"
+  },
+  "mancanti": [1, 4, 6, 9, 12, 14],
+  "extra": { "26": "5Tgm5" }
+}

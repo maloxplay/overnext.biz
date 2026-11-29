@@ -8,13 +8,16 @@
  ],
  "origine": "https://sites.google.com/view/manuele-cesarini-overnext/grotta-di-monte-cucco-a-360",
  "layout": "pagina.njk",
- "permalink": "/grotta-di-monte-cucco-a-360/"
+ "permalink": "/grotta-di-monte-cucco-a-360/",
+ "corpo": "grotta"
 }
 ---
 
 **INTO THE MONTE CUCCO 360°**
 
 <a class="btn" href="https://tinyurl.com/Grotta-di-Monte-Cucco-VR">Grotta di Monte Cucco VR</a>
+
+{% esterno grotta360.tour.url, "Grotta di Monte Cucco a 360° — tour VR", 560 %}
 
 Il 31 luglio 2016 il sottoscritto con [Manuele Cesarini](https://www.facebook.com/maloxplay) e [Mauro Barbacci](https://www.facebook.com/mauro.barbacci), decidiamo di portare la Ricoh Theta 360° nella Grotta di Monte Cucco per arricchire l'archivio sempre più interessante di [WECANLAB](https://www.facebook.com/overnext): bella realtà per tutti gli appassionati di arte e tecnologia.  In una splendida giornata siamo arrivati sul Monte Cucco, a Pian di Monte (Decollo Sud deltaplani). Abbiamo percorso un sentiero di circa 1800m per raggiungere l'Ingresso Est della grotta a 1400 metri s.l.m.
 

@@ -9,7 +9,8 @@
  ],
  "origine": "https://sites.google.com/view/manuele-cesarini-overnext/museo-civico-di-scheggia-e-pascelupo",
  "layout": "pagina.njk",
- "permalink": "/museo-civico-di-scheggia-e-pascelupo/"
+ "permalink": "/museo-civico-di-scheggia-e-pascelupo/",
+ "corpo": "museo"
 }
 ---
 
@@ -39,221 +40,77 @@ Dal 1991 le Bighe corrono ancora per le vie del paese il giorno della festa patr
 
 Alberto Graziani ci lascia improvvisamente il 21 ottobre 2004 all’età di 90 anni ed ancora in piena attività nella sua bottega.
 
-![](/img/museo-civico-di-scheggia-e-pascelupo/02.webp)
+<div class="galleria una">
 
-<hr class="sez">
+<a href="/img/museo-civico-di-scheggia-e-pascelupo/02.webp" class="zoom"><img src="/img/museo-civico-di-scheggia-e-pascelupo/02.webp" alt="" loading="lazy"></a>
+
+</div>
 
 **Particolari di attrezzi presenti nel Laboratorio Museo di Albertino**
 
-<hr class="sez">
+<div class="galleria">
 
-<div class="riga n2">
+<a href="/img/museo-civico-di-scheggia-e-pascelupo/03.webp" class="zoom"><img src="/img/museo-civico-di-scheggia-e-pascelupo/03.webp" alt="" loading="lazy"></a>
 
-<div class="col">
+<a href="/img/museo-civico-di-scheggia-e-pascelupo/04.webp" class="zoom"><img src="/img/museo-civico-di-scheggia-e-pascelupo/04.webp" alt="" loading="lazy"></a>
 
-![](/img/museo-civico-di-scheggia-e-pascelupo/03.webp)
+<a href="/img/museo-civico-di-scheggia-e-pascelupo/05.webp" class="zoom"><img src="/img/museo-civico-di-scheggia-e-pascelupo/05.webp" alt="" loading="lazy"></a>
 
-</div>
+<a href="/img/museo-civico-di-scheggia-e-pascelupo/06.webp" class="zoom"><img src="/img/museo-civico-di-scheggia-e-pascelupo/06.webp" alt="" loading="lazy"></a>
 
-<div class="col">
+<a href="/img/museo-civico-di-scheggia-e-pascelupo/07.webp" class="zoom"><img src="/img/museo-civico-di-scheggia-e-pascelupo/07.webp" alt="" loading="lazy"></a>
 
-![](/img/museo-civico-di-scheggia-e-pascelupo/04.webp)
+<a href="/img/museo-civico-di-scheggia-e-pascelupo/08.webp" class="zoom"><img src="/img/museo-civico-di-scheggia-e-pascelupo/08.webp" alt="" loading="lazy"></a>
 
-</div>
+<a href="/img/museo-civico-di-scheggia-e-pascelupo/09.webp" class="zoom"><img src="/img/museo-civico-di-scheggia-e-pascelupo/09.webp" alt="" loading="lazy"></a>
 
-</div>
-
-<hr class="sez">
-
-<div class="riga n2">
-
-<div class="col">
-
-![](/img/museo-civico-di-scheggia-e-pascelupo/05.webp)
+<a href="/img/museo-civico-di-scheggia-e-pascelupo/10.webp" class="zoom"><img src="/img/museo-civico-di-scheggia-e-pascelupo/10.webp" alt="" loading="lazy"></a>
 
 </div>
-
-<div class="col">
-
-![](/img/museo-civico-di-scheggia-e-pascelupo/06.webp)
-
-</div>
-
-</div>
-
-<hr class="sez">
-
-<div class="riga n2">
-
-<div class="col">
-
-![](/img/museo-civico-di-scheggia-e-pascelupo/07.webp)
-
-</div>
-
-<div class="col">
-
-![](/img/museo-civico-di-scheggia-e-pascelupo/08.webp)
-
-</div>
-
-</div>
-
-<hr class="sez">
-
-<div class="riga n2">
-
-<div class="col">
-
-![](/img/museo-civico-di-scheggia-e-pascelupo/09.webp)
-
-</div>
-
-<div class="col">
-
-![](/img/museo-civico-di-scheggia-e-pascelupo/10.webp)
-
-</div>
-
-</div>
-
-<hr class="sez">
 
 **Immagini di repertorio di Albertino e della sua bottega**
 
-<hr class="sez">
+<div class="galleria">
 
-<div class="riga n2">
+<a href="/img/museo-civico-di-scheggia-e-pascelupo/11.webp" class="zoom"><img src="/img/museo-civico-di-scheggia-e-pascelupo/11.webp" alt="" loading="lazy"></a>
 
-<div class="col">
+<a href="/img/museo-civico-di-scheggia-e-pascelupo/12.webp" class="zoom"><img src="/img/museo-civico-di-scheggia-e-pascelupo/12.webp" alt="" loading="lazy"></a>
 
-![](/img/museo-civico-di-scheggia-e-pascelupo/11.webp)
+<a href="/img/museo-civico-di-scheggia-e-pascelupo/13.webp" class="zoom"><img src="/img/museo-civico-di-scheggia-e-pascelupo/13.webp" alt="" loading="lazy"></a>
 
-</div>
+<a href="/img/museo-civico-di-scheggia-e-pascelupo/14.webp" class="zoom"><img src="/img/museo-civico-di-scheggia-e-pascelupo/14.webp" alt="" loading="lazy"></a>
 
-<div class="col">
+<a href="/img/museo-civico-di-scheggia-e-pascelupo/15.webp" class="zoom"><img src="/img/museo-civico-di-scheggia-e-pascelupo/15.webp" alt="" loading="lazy"></a>
 
-![](/img/museo-civico-di-scheggia-e-pascelupo/12.webp)
+<a href="/img/museo-civico-di-scheggia-e-pascelupo/16.webp" class="zoom"><img src="/img/museo-civico-di-scheggia-e-pascelupo/16.webp" alt="" loading="lazy"></a>
 
-</div>
+<a href="/img/museo-civico-di-scheggia-e-pascelupo/17.webp" class="zoom"><img src="/img/museo-civico-di-scheggia-e-pascelupo/17.webp" alt="" loading="lazy"></a>
 
-</div>
-
-<hr class="sez">
-
-<div class="riga n2">
-
-<div class="col">
-
-![](/img/museo-civico-di-scheggia-e-pascelupo/13.webp)
+<a href="/img/museo-civico-di-scheggia-e-pascelupo/18.webp" class="zoom"><img src="/img/museo-civico-di-scheggia-e-pascelupo/18.webp" alt="" loading="lazy"></a>
 
 </div>
 
-<div class="col">
+<div class="galleria n3">
 
-![](/img/museo-civico-di-scheggia-e-pascelupo/14.webp)
+<a href="/img/museo-civico-di-scheggia-e-pascelupo/19.webp" class="zoom"><img src="/img/museo-civico-di-scheggia-e-pascelupo/19.webp" alt="" loading="lazy"></a>
 
-</div>
+<a href="/img/museo-civico-di-scheggia-e-pascelupo/20.webp" class="zoom"><img src="/img/museo-civico-di-scheggia-e-pascelupo/20.webp" alt="" loading="lazy"></a>
 
-</div>
-
-<hr class="sez">
-
-<div class="riga n2">
-
-<div class="col">
-
-![](/img/museo-civico-di-scheggia-e-pascelupo/15.webp)
+<a href="/img/museo-civico-di-scheggia-e-pascelupo/21.webp" class="zoom"><img src="/img/museo-civico-di-scheggia-e-pascelupo/21.webp" alt="" loading="lazy"></a>
 
 </div>
 
-<div class="col">
+<div class="galleria">
 
-![](/img/museo-civico-di-scheggia-e-pascelupo/16.webp)
+<a href="/img/museo-civico-di-scheggia-e-pascelupo/22.webp" class="zoom"><img src="/img/museo-civico-di-scheggia-e-pascelupo/22.webp" alt="" loading="lazy"></a>
 
-</div>
+<a href="/img/museo-civico-di-scheggia-e-pascelupo/23.webp" class="zoom"><img src="/img/museo-civico-di-scheggia-e-pascelupo/23.webp" alt="" loading="lazy"></a>
 
-</div>
+<a href="/img/museo-civico-di-scheggia-e-pascelupo/24.webp" class="zoom"><img src="/img/museo-civico-di-scheggia-e-pascelupo/24.webp" alt="" loading="lazy"></a>
 
-<hr class="sez">
-
-<div class="riga n2">
-
-<div class="col">
-
-![](/img/museo-civico-di-scheggia-e-pascelupo/17.webp)
+<a href="/img/museo-civico-di-scheggia-e-pascelupo/25.webp" class="zoom"><img src="/img/museo-civico-di-scheggia-e-pascelupo/25.webp" alt="" loading="lazy"></a>
 
 </div>
-
-<div class="col">
-
-![](/img/museo-civico-di-scheggia-e-pascelupo/18.webp)
-
-</div>
-
-</div>
-
-<hr class="sez">
-
-<div class="riga n3">
-
-<div class="col">
-
-![](/img/museo-civico-di-scheggia-e-pascelupo/19.webp)
-
-</div>
-
-<div class="col">
-
-![](/img/museo-civico-di-scheggia-e-pascelupo/20.webp)
-
-</div>
-
-<div class="col">
-
-![](/img/museo-civico-di-scheggia-e-pascelupo/21.webp)
-
-</div>
-
-</div>
-
-<hr class="sez">
-
-<div class="riga n2">
-
-<div class="col">
-
-![](/img/museo-civico-di-scheggia-e-pascelupo/22.webp)
-
-</div>
-
-<div class="col">
-
-![](/img/museo-civico-di-scheggia-e-pascelupo/23.webp)
-
-</div>
-
-</div>
-
-<hr class="sez">
-
-<div class="riga n2">
-
-<div class="col">
-
-![](/img/museo-civico-di-scheggia-e-pascelupo/24.webp)
-
-</div>
-
-<div class="col">
-
-![](/img/museo-civico-di-scheggia-e-pascelupo/25.webp)
-
-</div>
-
-</div>
-
-<hr class="sez">
 
 **Antiquarium**
 
@@ -267,44 +124,20 @@ La maggior parte dei reperti romani provengono dalla collezione privata di Mario
 
 **Pannelli descrittivi dei reperti e delle storie del Museo Civico**
 
-<hr class="sez">
+<div class="galleria una didascalie">
 
-![](/img/museo-civico-di-scheggia-e-pascelupo/26.webp)
+<figure><a href="/img/museo-civico-di-scheggia-e-pascelupo/26.webp" class="zoom"><img src="/img/museo-civico-di-scheggia-e-pascelupo/26.webp" alt="" loading="lazy"></a><figcaption><strong>LAPIDARIO</strong> — Piano Terra</figcaption></figure>
 
-**LAPIDARIO** - Piano Terra
+<figure><a href="/img/museo-civico-di-scheggia-e-pascelupo/27.webp" class="zoom"><img src="/img/museo-civico-di-scheggia-e-pascelupo/27.webp" alt="" loading="lazy"></a><figcaption><strong>TORRE CIVICA</strong> — Piano Terra</figcaption></figure>
 
-<hr class="sez">
+<figure><a href="/img/museo-civico-di-scheggia-e-pascelupo/28.webp" class="zoom"><img src="/img/museo-civico-di-scheggia-e-pascelupo/28.webp" alt="" loading="lazy"></a><figcaption><strong>MARIO CERVELLI</strong> — Ingresso Torre</figcaption></figure>
 
-![](/img/museo-civico-di-scheggia-e-pascelupo/27.webp)
+<figure><a href="/img/museo-civico-di-scheggia-e-pascelupo/29.webp" class="zoom"><img src="/img/museo-civico-di-scheggia-e-pascelupo/29.webp" alt="" loading="lazy"></a><figcaption><strong>CERAMICA SIGILLATA</strong> — Sala 1</figcaption></figure>
 
-**TORRE CIVICA** - Piano Terra
+<figure><a href="/img/museo-civico-di-scheggia-e-pascelupo/30.webp" class="zoom"><img src="/img/museo-civico-di-scheggia-e-pascelupo/30.webp" alt="" loading="lazy"></a><figcaption><strong>CERAMICA A VERNICE NERA</strong> — Sala 2</figcaption></figure>
 
-<hr class="sez">
+<figure><a href="/img/museo-civico-di-scheggia-e-pascelupo/31.webp" class="zoom"><img src="/img/museo-civico-di-scheggia-e-pascelupo/31.webp" alt="" loading="lazy"></a><figcaption><strong>NECROPOLI</strong> — Sala 3</figcaption></figure>
 
-![](/img/museo-civico-di-scheggia-e-pascelupo/28.webp)
+<figure><a href="/img/museo-civico-di-scheggia-e-pascelupo/32.webp" class="zoom"><img src="/img/museo-civico-di-scheggia-e-pascelupo/32.webp" alt="" loading="lazy"></a><figcaption><strong>NECROPOLI</strong> — Sala 3</figcaption></figure>
 
-**MARIO CERVELLI** - Ingresso Torre
-
-<hr class="sez">
-
-![](/img/museo-civico-di-scheggia-e-pascelupo/29.webp)
-
-**CERAMICA SIGILLATA** - Sala 1
-
-<hr class="sez">
-
-![](/img/museo-civico-di-scheggia-e-pascelupo/30.webp)
-
-**CERAMICA A VERNICE NERA** - Sala 2
-
-<hr class="sez">
-
-![](/img/museo-civico-di-scheggia-e-pascelupo/31.webp)
-
-**NECROPOLI** - Sala 3
-
-<hr class="sez">
-
-![](/img/museo-civico-di-scheggia-e-pascelupo/32.webp)
-
-**NECROPOLI** - Sala 3
+</div>
