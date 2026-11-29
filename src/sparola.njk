@@ -1,16 +1,63 @@
 ---
 layout: base.njk
-title: Sparola
-descrizione: "Sparola: indovina in sei tentativi un termine di 5 lettere di informatica, reti e telecomunicazioni. Parola del giorno e gioco libero, senza cookie."
+title: SPAROLA
+descrizione: "SPAROLA, il mio gioco per MS-DOS del 1988, ricostruito fedelmente per il web: batti le parole che cadono prima che colpiscano le tue basi. Si gioca dal browser, anche da telefono."
 permalink: /sparola/
 corpo: pagina-sparola
 ---
-<section class="sez sparola-sez">
+<style>
+.sparole-sez .intro{max-width:900px}
+.sparole{position:relative;max-width:min(960px,calc((100svh - 110px) * 1.6));margin:18px auto 0;scroll-margin-top:84px}
+.sparole-schermo{position:relative;background:#000;border:1px solid var(--linea);border-radius:6px;padding:10px;box-shadow:0 0 0 1px #000,0 10px 40px rgba(0,0,0,.6)}
+.sparole canvas{display:block;width:100%;height:auto;aspect-ratio:8/5;image-rendering:pixelated;image-rendering:crisp-edges;background:#000}
+.sparole-input{position:absolute;inset:0;width:100%;height:100%;opacity:0;border:0;padding:0;margin:0;font-size:16px;color:transparent;background:transparent;caret-color:transparent;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.sparole-focus{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);font:600 15px var(--mono);color:#000;background:#FFFF55;border:0;padding:8px 14px;cursor:pointer;pointer-events:none}
+.sparole.attivo .sparole-focus{display:none}
+.sparole-tasti{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center;margin-top:12px;font:15px var(--mono);color:var(--tenue)}
+.sparole-tasti button{font:600 15px var(--mono);background:#0000AA;color:#FFFF55;border:1px solid #5555FF;padding:8px 14px;min-height:44px;cursor:pointer}
+.sparole-tasti button b{color:#fff}
+.sparole-eco{display:none;font:600 18px var(--mono);color:#FFFF55;background:#000;border:1px solid var(--linea);padding:6px 10px;margin-top:10px;text-align:center;white-space:pre;overflow:hidden}
+.sparole-ruota{display:none;margin:10px 0 0;text-align:center;font-size:15px;color:var(--tenue)}
+@media (pointer:coarse){.sparole-eco{display:block}.sparole-schermo{padding:4px}}
+@media (pointer:coarse){.sparole-ruota{display:block}}
+@media (max-height:500px){.sparole{max-width:min(960px,calc((100svh - 130px) * 1.6))}}
+.sparole-note{max-width:900px;margin:28px auto 0;font-size:17px;color:var(--tenue)}
+.sparole-note h2{font:700 20px var(--mono);color:var(--testo);margin:22px 0 8px}
+.sparole-note ul{margin:6px 0;padding-left:20px}
+</style>
+<section class="sez sparole-sez">
  <div class="in">
-  <h1 class="titolo mono"><span>▸</span> Sparola</h1>
-  <p class="intro">Indovina il termine tecnico di 5 lettere in sei tentativi: informatica, reti e telecomunicazioni. Una parola al giorno, uguale per tutti, oppure gioco libero.</p>
-  <div id="sparola" class="sparola"><noscript><p>Sparola richiede JavaScript attivo.</p></noscript></div>
-  <p class="piccolo">Nessun cookie, nessun tracker: partita e statistiche restano solo nel tuo browser (localStorage). <a href="/#giochi">← torna ai giochi</a></p>
+  <h1 class="titolo mono"><span>▸</span> SPAROLA</h1>
+  <p class="intro">Il mio gioco per MS-DOS del 1988 (sullo schermo si chiama <b>SPAROLE</b>), ricostruito per il web. Le parole cadono dall'alto verso le tue tre basi: scrivile esattamente come le vedi, maiuscole comprese, e il cannone le distrugge. Stesse parole, stessi testi, stessi punteggi, stessi tempi e stessa grafica in modo testo dell'originale.</p>
+  <div id="sparole" class="sparole">
+   <div class="sparole-schermo">
+    <canvas width="640" height="400" role="img" aria-label="Schermo di gioco di SPAROLA in modo testo 80 per 25"></canvas>
+    <input class="sparole-input" type="text" aria-label="Scrivi qui le parole che cadono" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" enterkeyhint="go">
+    <span class="sparole-focus">▶ Clicca o tocca lo schermo per giocare</span>
+   </div>
+   <div class="sparole-eco" aria-live="off"> </div>
+   <div class="sparole-tasti">
+    <button type="button" data-tasto="F2"><b>F2</b>-suono SI/NO</button>
+    <button type="button" data-tasto="F8"><b>F8</b>-esci</button>
+   </div>
+   <p class="sparole-ruota">Tocca lo schermo per aprire la tastiera: quello che scrivi compare nella riga gialla.</p>
+   <noscript><p>SPAROLA richiede JavaScript attivo.</p></noscript>
+  </div>
+
+  <div class="sparole-note">
+   <h2>Come si gioca</h2>
+   <ul>
+    <li>Premi un tasto (la barra spaziatrice) per iniziare. Il gioco ti chiede di togliere il Blocco Maiuscole, se è attivo.</li>
+    <li>Scrivi la parola che vedi cadere: appena le lettere giuste sono state battute, il cannone sotto quella parola spara. Non serve premere Invio e gli errori di battitura non vanno cancellati.</li>
+    <li>Hai tre vite. Se una parola raggiunge una base, perdi una vita e la manche ricomincia.</li>
+    <li>Dopo 15 parole distrutte finisci quelle rimaste sullo schermo e sali di grado: le parole diventano più lunghe e valgono di più.</li>
+    <li><b>F2</b> accende o spegne il suono, <b>F8</b> esce. Da telefono usa i pulsanti sotto lo schermo.</li>
+   </ul>
+   <h2>L'originale</h2>
+   <p>SPAROLE © 1988 by Ultimobyte, per MS-DOS. L'eseguibile originale è conservato su Internet Archive, dove puoi provarlo anche nell'emulatore DOS: <a href="https://archive.org/details/SPAROLA" target="_blank" rel="noopener">archive.org/details/SPAROLA ↗</a></p>
+   <p class="piccolo">Questa versione web non usa cookie né tracker. Font VGA 8×16 da <a href="https://int10h.org/oldschool-pc-fonts/" target="_blank" rel="noopener">The Ultimate Oldschool PC Font Pack di VileR ↗</a>, licenza <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0 ↗</a>. <a href="/#giochi">← torna ai giochi</a></p>
+  </div>
  </div>
 </section>
+<script src="/assets/js/sparola-font-vga.js" defer></script>
 <script src="/assets/js/sparola.js" defer></script>
