@@ -14,8 +14,6 @@
 
 curiosità e storie dal mondo di Steve Jobs e di Apple...
 
-<hr class="sez">
-
 "L’eredità di Steve sopravvive nell’azienda che siamo e nei prodotti e servizi che creiamo. Lo Steve Jobs Archive è stato creato come un luogo per suscitare un senso di possibilità in tutti." Tim Cook
 
 [https://stevejobsarchive.com/](https://stevejobsarchive.com/)
@@ -44,8 +42,6 @@ il sito contiene testi e materiali vari, come questo messaggio che Steve invio a
 
 **Stiamo costruendo programmi, borse di studio, raccolte e partnership che riflettono i valori di Steve e portano avanti il ​​suo senso di possibilità." Steve Jobs Archive**
 
-<hr class="sez">
-
 Apple LISA
 
 LISA era costoso, lento e di breve successo ma 40 anni dopo, i computer provengono dalla sua eredità...
@@ -54,20 +50,12 @@ LISA era costoso, lento e di breve successo ma 40 anni dopo, i computer provengo
 
 [![](/img/applespace/02.webp)](https://www.theverge.com/c/23570610/apple-lisa-computer-legacy)
 
-<hr class="sez">
-
 [![](/img/applespace/03.webp)](https://appleinsider.com/articles/23/01/19/apple-lisa-changed-computing-40-years-ago-but-the-world-didnt-notice)
-
-<hr class="sez">
 
 spazio GEEK per veri NERD INFORMATICI a cura del mitico Andy Hertzfeld
 
 [![](/img/applespace/04.png)](https://www.folklore.org/)
 
-<hr class="sez">
-
 {% esterno "https://www.folklore.org/", "www.folklore.org", 600 %}
-
-<hr class="sez">
 
 {% esterno "https://stevenf.com/beagle/", "stevenf.com/beagle", 600 %}

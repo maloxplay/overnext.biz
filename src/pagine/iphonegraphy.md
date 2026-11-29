@@ -25,31 +25,19 @@ Poter avere sempre in tasca una fotocamera, una cinepresa ed un computer è stat
 
 Grazie Steve Jobs, grazie Apple.
 
-<hr class="sez">
-
 Il 28 giugno 2022 ero con il mio solito team composto da Piero Cesarini e da Nenna (MXPYPR) per provare a catturare la via lattea da uno dei punti più suggestivi e bui del nostro territorio... il Parco Regionale del Monte Cucco (PERUGIA-UMBRIA), ho utilizzato il mio iPhone 13 Pro Max e un cavalletto Manfrotto off-road tripod green, ho scattato in modalità notturna impostando 30 secondi di esposizione utilizzando il formato Apple ProRaw ed elaborato il tutto tramite APP Adobe Lightroom...
-
-<hr class="sez">
 
 deep sky objects with iPhone...
 
-<hr class="sez">
-
 ![](/img/iphonegraphy/02.webp)
 
-<hr class="sez">
-
 ![](/img/iphonegraphy/03.webp)
-
-<hr class="sez">
 
 Dopo l'arrivo di iPhone 11 ed iPhone 11 Pro è stata introdotta la Modalità Notte per poter scattare foto in ambienti bui o poco illuminati, quindi ho iniziato a catturare il cielo stellato...
 
 I primi buoni risultati sono arrivati con la cattura della Cometa NEOWISE C2020 [https://it.wikipedia.org/wiki/C/2020\_F3\_(NEOWISE)](https://it.wikipedia.org/wiki/C/2020_F3_%28NEOWISE%29)
 
 direttamente catturati dal Parco Regionale del Monte Cucco in Umbria [https://www.parcodelmontecucco.it/it/](https://www.parcodelmontecucco.it/it/)
-
-<hr class="sez">
 
 <div class="riga n2">
 
@@ -68,8 +56,6 @@ direttamente catturati dal Parco Regionale del Monte Cucco in Umbria [https://ww
 </div>
 
 </div>
-
-<hr class="sez">
 
 <div class="riga n3">
 

@@ -30,8 +30,6 @@ Grazie Team MACINTOSH
 
 Grazie Steve Jobs
 
-<hr class="sez">
-
 <div class="riga n2">
 
 <div class="col">
@@ -48,8 +46,6 @@ Grazie Steve Jobs
 
 </div>
 
-<hr class="sez">
-
 Nel suggestivo anno 1984, una pubblicità rivoluzionaria sconvolse il panorama televisivo, portando con sé un messaggio epocale: "Il 1984 non sarà come il 1984". Questa affermazione audace non proveniva da una visione apocalittica del futuro, bensì da un'innovativa campagna pubblicitaria per il lancio del Macintosh, il computer che avrebbe cambiato per sempre il modo in cui concepiamo la tecnologia.
 
 In un contesto in cui la società era intrappolata nella monotonia e nella conformità, simboleggiata da un'enorme schermata in bianco e nero in cui masse uniformi seguivano un unico pensiero, la pubblicità del Macintosh rappresentava una ribellione contro l'oppressione dell'omogeneità. L'iconica pubblicità, diretta da Ridley Scott, attingeva liberamente dall'opera di George Orwell, "1984", per dipingere un futuro divergente, un futuro in cui la creatività, l'individualità e la libertà di pensiero avrebbero prevalso.
@@ -62,10 +58,6 @@ Oggi, guardando al presente, possiamo celebrare il coraggio di sfidare il destin
 
 {% youtube "ErwS24cBZPc", "4K Restoration: 1984 Super Bowl APPLE MACINTOSH Ad by Ridley Scott" %}
 
-<hr class="sez">
-
 {% youtube "IMxILllpzEM", "Steve Jobs presenta Macintosh 1984 ITALIANO" %}
-
-<hr class="sez">
 
 {% youtube "AY1-UYnaBm8", "Susan Kare Macintosh Commercial" %}

@@ -15,8 +15,6 @@
 
 Le comete? Dei sassi cosmici, nient’altro che sassi cosmici. (Margherita Hack)
 
-<hr class="sez">
-
 cometa c/2020 F3 NEOWISE
 
 La cometa C/2020 F3 (Neowise) è una cometa scoperta il 27 marzo 2020 dal telescopio spaziale NeoWise (Near-Earth Object Wide-field Infrared Survey Explorer).
@@ -25,13 +23,9 @@ La Neowise si è avvicinata al Sole passando da sotto il piano dell’eclittica 
 
 potete leggere l'articolo completo al seguente link: [https://tinyurl.com/2e4wszcn](https://tinyurl.com/2e4wszcn)
 
-<hr class="sez">
-
 ![](/img/astrophoton/02.webp)
 
 c/2020 F3 neowise . Sony a7s . Canon 50mm MKII f1.8 TA . 4 x 4 sec. ISO 6.400
-
-<hr class="sez">
 
 <div class="riga n2">
 
@@ -53,8 +47,6 @@ c/2020 F3 neowise . Sony a7s . NIKKOR 500mm f/8 . 4 x 2 sec. ISO 80.000 . SIRIL
 
 </div>
 
-<hr class="sez">
-
 <div class="riga n2">
 
 <div class="col">
@@ -71,11 +63,7 @@ c/2020 F3 neowise . Sony a7s . NIKKOR 500mm f/8 . 4 x 2 sec. ISO 80.000 . SIRIL
 
 </div>
 
-<hr class="sez">
-
 Dai calcoli astronomici relativi alla sua orbita si stima che essa ritornerà ad essere visibile dalla Terra tra circa **6.800 anni**! nel suo passaggio precedente circa 5000 a.C. la Neowise potrebbe essere stata osservata dagli uomini dell'età della pietra che potrebbero essere rimasti sgomenti e spaventati, oppure affascinati come lo siamo stati tutti noi che l'hanno potuta ammirare in questo periodo. D'obbligo la domanda quale sarà il grado di civiltà degli esseri umani al prossimo passaggio?
-
-<hr class="sez">
 
 ![](/img/astrophoton/07.webp)
 

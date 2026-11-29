@@ -12,19 +12,13 @@
 
 ## AMiCi Help Desk
 
-<hr class="sez">
-
 link utili per assistenza remota e servizi tecnici informatici
 
 NON ESISTONO DOMANDE STUPIDE!
 
 ESISTONO DOMANDE...  INSIEME CREIAMO LE RISPOSTE!
 
-<hr class="sez">
-
 [![](/img/amici-help-desk/01.webp)](https://www.esygsa.com/informatica/)
-
-<hr class="sez">
 
 <div class="riga n3">
 
@@ -48,10 +42,6 @@ Convertitore software Controllo presenze per sistema Hikvision
 
 </div>
 
-<hr class="sez">
-
 [![](/img/amici-help-desk/03.webp)](https://www.esygsa.com/informatica/)
-
-<hr class="sez">
 
 [![](/img/amici-help-desk/04.webp)](https://www.esygsa.com/informatica/)

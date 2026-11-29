@@ -33,7 +33,7 @@
  <div class="in">
   <p class="chiusura">{{ sito.chiusura }}</p>
   <p class="motto mono">{{ sito.motto }}</p>
-  <p>{{ sito.autore }} | <a href="mailto:{{ sito.email }}">{{ sito.email }}</a> | <a href="tel:{{ sito.telefono }}">{{ sito.telefono_vis }}</a> | {{ sito.qualifica }} | {{ sito.qualifica2 }}</p>
+  <p>{{ sito.autore }} | <a href="mailto:{{ sito.email }}">{{ sito.email }}</a> | {{ sito.qualifica }} | {{ sito.qualifica2 }}</p>
   <p class="social">{% for s in sito.social %}<a href="{{ s.url }}" rel="noopener">{{ s.nome }}</a>{% if not loop.last %} · {% endif %}{% endfor %}</p>
   <p class="piccolo">{{ sito.marchi }}. Questo sito non usa cookie né sistemi di tracciamento. I contenuti esterni (YouTube, stazione meteo, speed test) si caricano solo dopo un clic. L'host (GitHub Pages) può registrare i log tecnici di accesso.</p>
  </div>

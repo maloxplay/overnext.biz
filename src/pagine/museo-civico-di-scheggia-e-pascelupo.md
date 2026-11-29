@@ -16,8 +16,6 @@
 
 Il museo civico è ospitato nell’edificio Comunale, si articola su diversi livelli e dispone di servizi per le persone diversamente abili.
 
-<hr class="sez">
-
 **La Bottega di Albertino**
 
 (Piano Terra)
@@ -119,8 +117,6 @@ Alberto Graziani ci lascia improvvisamente il 21 ottobre 2004 all’età di 90 a
 Conserva principalmente reperti archeologici di epoca romana e longobarda.
 
 La maggior parte dei reperti romani provengono dalla collezione privata di Mario Cervelli, altri reperti sono provenienti da scavi eseguiti dalla soprintendenza negli anni ’70 e 2000.
-
-<hr class="sez">
 
 **Pannelli descrittivi dei reperti e delle storie del Museo Civico**
 

@@ -26,6 +26,4 @@
 
 "Ora, lasciate che Manuele Cesarini vi mostri la strada verso l'innovazione e la sicurezza in un'era digitale. È il momento di andare oltre il prossimo. È il momento di dare forma al domani, insieme."
 
-<hr class="sez">
-
 ![](/img/chi-sono/02.webp)

@@ -125,7 +125,7 @@ permalink: /
   </div>
   <div class="riga n2 giochi">
    <div class="col"><h3 class="mono">PROVA IL MIO GIOCO BREAKOUT</h3><p>nella versione Steve Jobs retro style!</p>{% gioco "breakout-game", "Breakout Game" %}</div>
-   <div class="col"><h3 class="mono">e adesso provate "2025 SPAROLA"</h3><p>&nbsp;</p>{% gioco "2025-sparola", "2025 Sparola" %}</div>
+   <div class="col"><h3 class="mono">e adesso provate "2025 SPAROLA"</h3>{% gioco "2025-sparola", "2025 Sparola" %}</div>
   </div>
   <div class="video">{% youtube "iNLZ5CFjpOk", "La Cascata dei Frati dell’Eremo di Monte Cucco" %}</div>
   <p class="citazione mono">"digitalis custos"</p>
@@ -135,9 +135,8 @@ permalink: /
 <section class="sez contatti">
  <div class="in">
   <h2 class="titolo mono"><span>06</span> Contatti</h2>
-  <div class="griglia g3">
+  <div class="griglia g2">
    <a class="scheda" href="mailto:{{ sito.email }}"><h3>Email</h3><p>{{ sito.email }}</p></a>
-   <a class="scheda" href="tel:{{ sito.telefono }}"><h3>Telefono</h3><p>{{ sito.telefono_vis }}</p></a>
    <div class="scheda"><h3>Social</h3><p>{% for s in sito.social %}<a href="{{ s.url }}" rel="noopener">{{ s.nome }}</a><br>{% endfor %}</p></div>
   </div>
  </div>
