@@ -14,12 +14,16 @@
 <meta property="og:title" content="{{ titoloSocial }}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{{ titoloSocial }}">
+<meta name="twitter:image" content="{{ pubblicazione.url }}{{ hero or '/img/brand/cyberdoc.jpg' }}">
 <meta property="og:description" content="{{ (descrizione or sito.slogan) | truncate(200) }}">
 <meta property="og:url" content="{{ pubblicazione.url }}{{ page.url }}">
 <meta property="og:image" content="{{ pubblicazione.url }}{{ hero or '/img/brand/cyberdoc.jpg' }}">
 <meta name="theme-color" content="#07080d">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<link rel="icon" href="/img/brand/favicon.png">
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" type="image/png" sizes="32x32" href="/img/icone/favicon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/img/icone/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
 <link rel="preload" href="/assets/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/sito.css">
 <script type="application/ld+json">

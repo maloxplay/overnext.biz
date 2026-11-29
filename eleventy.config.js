@@ -11,7 +11,7 @@ const mdi = markdownIt({ html: true, linkify: false });
 export default function (cfg) {
   cfg.addPlugin(HtmlBasePlugin);
   cfg.addGlobalData('pubblicazione', pubblicazione);
-  const copies = { 'src/assets': 'assets', 'src/img': 'img', 'src/giochi': 'giochi', 'src/_data/downloads.json': 'data/downloads.json' };
+  const copies = { 'src/assets': 'assets', 'src/img': 'img', 'src/giochi': 'giochi', 'src/_data/downloads.json': 'data/downloads.json', 'src/favicon.ico': 'favicon.ico', 'src/site.webmanifest': 'site.webmanifest' };
   cfg.addPassthroughCopy(copies);
   if (pubblicazione.cname) cfg.addPassthroughCopy({ 'src/CNAME': 'CNAME' });
   const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));

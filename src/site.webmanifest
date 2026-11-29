@@ -1,0 +1,20 @@
+{
+ "name": "OVERNEXT | iSINAPSi",
+ "short_name": "OVERNEXT",
+ "icons": [
+  {
+   "src": "img/icone/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "img/icone/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  }
+ ],
+ "theme_color": "#07080d",
+ "background_color": "#000000",
+ "display": "browser",
+ "start_url": "./"
+}
