@@ -64,15 +64,18 @@ export default function (cfg) {
       return `url(${q}${pref}${path}${q})`;
     });
   });
-  // Link esterni al blog (overnextblog.blogspot.com): sempre in una nuova scheda con rel="noopener".
-  // Copre ogni template; per gli elementi aggiunti via JS dal feed c'è la stessa regola in sito.js.
-  cfg.addTransform('blog-nuova-scheda', function (content) {
+  // Tutti i link esterni (altro dominio): nuova scheda con rel="noopener noreferrer". mailto:, link interni e ancore restano invariati.
+  // Lo stesso vale per i link aggiunti via JS (sito.js).
+  const baseSito = pubblicazione.url.replace(/\/$/, '') + '/';
+  cfg.addTransform('link-esterni', function (content) {
     if (!this.page?.outputPath?.endsWith('.html')) return content;
-    return String(content).replace(/<a\b([^>]*\bhref="https?:\/\/[^"]*blogspot\.com[^"]*"[^>]*)>/gi, (m, attrs) => {
+    return String(content).replace(/<a\b([^>]*?\bhref="((?:https?:)?\/\/[^"]*)"[^>]*)>/gi, (m, attrs, href) => {
+      const assoluto = href.startsWith('//') ? 'https:' + href : href;
+      if ((assoluto + '/').startsWith(baseSito)) return m;
       let a = attrs.replace(/\s+target="[^"]*"/i, '');
       const rel = /\brel="([^"]*)"/i.exec(a);
-      if (rel) { const v = new Set(rel[1].split(/\s+/).filter(Boolean)); v.add('noopener'); a = a.replace(rel[0], `rel="${[...v].join(' ')}"`); }
-      else a += ' rel="noopener"';
+      const v = new Set(rel ? rel[1].split(/\s+/).filter(Boolean) : []); v.add('noopener'); v.add('noreferrer');
+      a = rel ? a.replace(rel[0], `rel="${[...v].join(' ')}"`) : a + ` rel="${[...v].join(' ')}"`;
       return `<a${a} target="_blank">`;
     });
   });

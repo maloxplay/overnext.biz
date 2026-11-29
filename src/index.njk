@@ -15,7 +15,7 @@ permalink: /
    <h1>Infrastrutture di telecomunicazione e Intelligenza Artificiale, per aziende e industrie</h1>
    <p class="tagline mono">{{ sito.slogan }}</p>
    <p class="eroe-sub">Sono Manuele Cesarini, Solution Architect nerd autodidatta. Aiuto le aziende e le industrie a ottimizzare le infrastrutture di telecomunicazione e a implementare gli strumenti di Intelligenza Artificiale nei processi di lavorazione, controllo e monitoraggio.</p>
-   <p class="azioni"><a class="btn primario" href="mailto:{{ sito.email }}">Scrivimi</a> <a class="btn" href="#offerta">Cosa posso fare per te</a></p>
+   <p class="azioni"><a class="btn primario" href="mailto:{{ sito.email }}">Scrivimi</a> <a class="btn" href="#soluzioni">Cosa posso fare per te</a></p>
   </div>
  </div>
  <p class="didascalia mono">C/2020 F3 NEOWISE · #iPhonegraphy · foto di Manuele overnext</p>
@@ -30,14 +30,16 @@ permalink: /
    <li>{{ sito.qualifica }}</li>
    <li>Partner <a href="{{ sito.vianova.url }}" rel="noopener">VIANOVA</a></li>
    <li>socio <a href="{{ sito.elettrosystem.url }}" rel="noopener">ELECTROSYSTEM</a></li>
+   <li>collaborazione <a href="{{ sito.amsystem.url }}" rel="noopener">A.M. System</a></li>
    <li>software <a href="/software/"><span class="nc">iSINAPSi</span></a></li>
   </ul>
  </div>
 </section>
 
-<section class="sez offerta" id="offerta">
+<section class="sez offerta" id="soluzioni">
+ <span id="offerta" class="ancora-alias" aria-hidden="true"></span><span id="servizi" class="ancora-alias" aria-hidden="true"></span>
  <div class="in">
-  <h2 class="titolo mono"><span>01</span> Offerta</h2>
+  <h2 class="titolo mono"><span>01</span> Soluzioni</h2>
   <p class="intro-offerta">In un’epoca in cui ogni imprenditore è costretto a navigare un oceano di tecnologie in continua accelerazione, la differenza non la fa chi possiede più strumenti, ma chi sa orchestrarli in un sistema coerente, sicuro e intelligente. Opero esattamente in questo spazio: trasformo la complessità tecnologica in un vantaggio competitivo concreto e misurabile.</p>
   <p>Con decenni di esperienza sul campo — dalla progettazione di impianti fotovoltaici di grande scala alla realizzazione di reti ibride terrestri e satellitari, dalla cybersecurity a 360° all’integrazione di intelligenza artificiale nei processi aziendali — unisco visione strategica e capacità di esecuzione. Non mi limito a consigliare: progetto, realizzo e accompagno l’azienda fino al risultato.</p>
 
@@ -81,6 +83,19 @@ permalink: /
     <a href="{{ sito.elettrosystem.sicurezza }}" rel="noopener">Sicurezza su esygsa.com ↗</a>
    </article>
   </div>
+
+  <article class="scheda collabora" id="amsystem">
+   <h3>In collaborazione con A.M. System</h3>
+   <p>Collaboro con <a href="{{ sito.amsystem.url }}" rel="noopener">A.M. System</a>, azienda di Roma che da oltre vent’anni lavora con le imprese sulle telecomunicazioni. Insieme possiamo portare in azienda:</p>
+   <ul>
+    <li>centralini telefonici tradizionali e VoIP, con voce, video, mobile e sistemi informativi integrati;</li>
+    <li>comunicazione unificata in cloud (Vianova UCC): centralino, chat, videoconferenza e condivisione dello schermo in un’unica app;</li>
+    <li>connettività voce e dati Vianova: fibra dedicata, dark fiber, radio punto-punto;</li>
+    <li>videosorveglianza, controllo accessi e rilevazione presenze;</li>
+    <li>gestione e assistenza centralizzata degli endpoint e monitoraggio della sicurezza.</li>
+   </ul>
+   <a href="{{ sito.amsystem.url }}" rel="noopener">amsystem.it ↗</a>
+  </article>
 
   <h3 class="sotto-titolo">Cosa porto alla tua azienda</h3>
   <p>Non propongo cataloghi di prodotti preconfezionati. Costruisco soluzioni su misura che generano risultati tangibili e sostenibili nel tempo:</p>
@@ -207,10 +222,11 @@ permalink: /
   <div class="griglia g2">
    <a class="scheda" href="mailto:{{ sito.email }}"><h3>Email</h3><p>{{ sito.email }}</p></a>
    <div class="scheda">
-    <h3>ELECTROSYSTEM e partner</h3>
+    <h3>ELECTROSYSTEM, partner e collaborazioni</h3>
     <p><a href="{{ sito.elettrosystem.url }}" rel="noopener">esygsa.com</a> — ELECTROSYSTEM: informatica, energia, sicurezza<br>
     <a href="https://overnextblog.blogspot.com/" target="_blank" rel="noopener">overnextblog.blogspot.com</a> — il blog di overnext<br>
-    <a href="{{ sito.vianova.url }}" rel="noopener">vianova.it</a> — partner ISP</p>
+    <a href="{{ sito.vianova.url }}" rel="noopener">vianova.it</a> — partner ISP<br>
+    <a href="{{ sito.amsystem.url }}" rel="noopener">amsystem.it</a> — A.M. System, collaborazione per telecomunicazioni e centralini</p>
    </div>
   </div>
   <p class="social-contatti">{% for s in sito.social %}<a href="{{ s.url }}" rel="noopener">{{ s.nome }}</a>{% if not loop.last %} · {% endif %}{% endfor %}</p>

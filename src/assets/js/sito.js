@@ -67,10 +67,10 @@ document.addEventListener('click', e => {
   d.addEventListener('close', () => { img.removeAttribute('src'); });
 })();
 
-// Link al blog anche quando sono aggiunti dinamicamente (es. articoli dal feed JSON): nuova scheda + rel="noopener".
+// Link esterni anche quando sono aggiunti dinamicamente (es. articoli dal feed JSON del blog): nuova scheda + rel="noopener noreferrer".
 (() => {
-  const blog = a => { try { return /(^|\.)blogspot\.com$/i.test(new URL(a.href, location.href).hostname); } catch { return false; } };
-  const sistema = a => { if (!blog(a)) return; a.target = '_blank'; const r = new Set((a.rel || '').split(/\s+/).filter(Boolean)); r.add('noopener'); a.rel = [...r].join(' '); };
+  const esterno = a => { try { const u = new URL(a.getAttribute('href'), location.href); const base = location.origin + (document.documentElement.dataset.prefisso || '/'); return /^https?:$/.test(u.protocol) && !(u.href + '/').startsWith(base); } catch { return false; } };
+  const sistema = a => { if (!a.getAttribute('href') || !esterno(a)) return; a.target = '_blank'; const r = new Set((a.rel || '').split(/\s+/).filter(Boolean)); r.add('noopener'); r.add('noreferrer'); a.rel = [...r].join(' '); };
   const scan = n => { if (n.nodeType !== 1) return; if (n.matches('a[href]')) sistema(n); n.querySelectorAll('a[href]').forEach(sistema); };
   scan(document.body);
   new MutationObserver(ms => ms.forEach(m => { if (m.type === 'attributes') sistema(m.target); else m.addedNodes.forEach(scan); }))

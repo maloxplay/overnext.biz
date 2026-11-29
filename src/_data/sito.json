@@ -16,6 +16,7 @@
   "energia": "https://www.esygsa.com/energia/",
   "sicurezza": "https://www.esygsa.com/sicurezza/"
  },
+ "amsystem": {"nome": "A.M. System", "url": "https://www.amsystem.it/"},
  "vianova": {
   "nome": "VIANOVA",
   "url": "https://www.vianova.it"
@@ -39,7 +40,7 @@
   }
  ],
  "menu": [
-  {"t": "Offerta", "u": "/#offerta"},
+  {"t": "Soluzioni", "u": "/#soluzioni"},
   {"t": "Chi sono", "u": "/chi-sono/"},
   {"t": "Software", "u": "/software/"},
   {"t": "Blog", "u": "/blog/"},
