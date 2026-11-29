@@ -378,3 +378,5 @@ a.scheda:hover{border-color:var(--c1);transform:translateY(-2px)}
 
 .marchio-nome .marchio-sep{color:var(--verde)}
 @media(max-width:420px){.tema-b2 .marchio{letter-spacing:.1em;font-size:16px}}
+/* Bio giustificata (Chi sono e home), con sillabazione italiana */
+.bio p:not(.bio-hero){text-align:justify;text-align-last:left;hyphens:auto;-webkit-hyphens:auto;overflow-wrap:break-word}

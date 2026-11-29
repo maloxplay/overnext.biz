@@ -11,7 +11,7 @@ layout: base.njk
 </section>
 <article class="testo">
 {% if page.fileSlug == "chi-sono" %}
-<section class="bio">
+<section class="bio" lang="it">
  <p class="bio-hero mono">{{ bio.hero }}</p>
  {% for p in bio.paragrafi %}<p>{{ p | mdInline | safe }}</p>{% endfor %}
 </section>
