@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{% if title and title != "OVERNEXT" %}{{ title }} · {% endif %}OVERNEXT · Manuele Cesarini</title>
-<meta name="description" content="{{ (descrizione or sito.slogan) | truncate(160) }}">
+<meta name="description" content="{{ (descrizione or sito.slogan) | truncate(170) }}">
 <link rel="canonical" href="{{ pubblicazione.url }}{{ page.url }}">
 <meta property="og:type" content="website">
-<meta property="og:title" content="{{ title or 'OVERNEXT' }}">
+<meta property="og:title" content="{{ title or 'OVERNEXT' }} · OVERNEXT · Manuele Cesarini">
 <meta property="og:description" content="{{ (descrizione or sito.slogan) | truncate(200) }}">
 <meta property="og:url" content="{{ pubblicazione.url }}{{ page.url }}">
 <meta property="og:image" content="{{ pubblicazione.url }}{{ hero or '/img/brand/cyberdoc.jpg' }}">
@@ -16,26 +16,91 @@
 <link rel="icon" href="/img/brand/favicon.png">
 <link rel="preload" href="/assets/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/sito.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": "{{ pubblicazione.url }}/#manuele",
+      "name": "Manuele Cesarini",
+      "jobTitle": "Solution Architect",
+      "email": "mailto:{{ sito.email }}",
+      "url": "{{ pubblicazione.url }}/",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Sigillo",
+        "addressRegion": "PG",
+        "addressCountry": "IT"
+      },
+      "hasCredential": [
+        "{{ sito.qualifica }}",
+        "{{ sito.qualifica2 }}"
+      ],
+      "worksFor": [
+        { "@type": "Organization", "name": "overnext", "url": "{{ pubblicazione.url }}/" },
+        { "@type": "Organization", "name": "ELECTROSYSTEM", "url": "{{ sito.elettrosystem.url }}" }
+      ],
+      "sameAs": [{% for s in sito.social %}"{{ s.url }}"{% if not loop.last %}, {% endif %}{% endfor %}]
+    },
+    {
+      "@type": "ProfessionalService",
+      "name": "overnext",
+      "alternateName": "OVERNEXT",
+      "url": "{{ pubblicazione.url }}/",
+      "email": "mailto:{{ sito.email }}",
+      "description": "Solution Architect: infrastrutture di telecomunicazione, integrazione di Intelligenza Artificiale, cybersecurity ed energia per aziende e industrie. Base operativa a Sigillo (PG), interventi su tutto il territorio nazionale.",
+      "areaServed": { "@type": "Country", "name": "Italy" },
+      "founder": { "@id": "{{ pubblicazione.url }}/#manuele" },
+      "sameAs": ["{{ sito.elettrosystem.url }}", "https://overnextblog.blogspot.com/"]
+    }
+  ]
+}
+</script>
 </head>
 <body class="tema-b2 {{ corpo or '' }}">
 <a class="salta" href="#contenuto">Vai al contenuto</a>
 <header class="testata">
  <div class="in">
   <a class="marchio" href="/" aria-label="OVERNEXT, home"><img src="/img/brand/logo-overnext.png" alt="" width="36" height="36"><span>OVERNEXT</span></a>
-  <nav class="nav-desk" aria-label="Principale">{% for m in sito.menu %}<a href="{{ m.u }}"{% if m.u == page.url or (m.u != '/' and m.u != '/#contatti' and page.url.startsWith(m.u)) or (sezione and ('/' + sezione + '/') == m.u) %} aria-current="page"{% endif %}>{{ m.t }}</a>{% endfor %}</nav>
-  <details class="menu"><summary aria-label="Apri il menu">☰</summary><nav aria-label="Menu mobile">{% for m in sito.menu %}<a href="{{ m.u }}"{% if m.u == page.url or (m.u != '/' and m.u != '/#contatti' and page.url.startsWith(m.u)) or (sezione and ('/' + sezione + '/') == m.u) %} aria-current="page"{% endif %}>{{ m.t }}</a>{% endfor %}</nav></details>
+  <nav class="nav-desk" aria-label="Principale">
+  {%- for m in sito.menu -%}
+   {%- set attivo = m.u == page.url or (m.u != '/' and not m.u.startsWith('/#') and page.url.startsWith(m.u)) or (sezione and ('/' + sezione + '/') == m.u) -%}
+   {%- if m.figli -%}
+    {%- for f in m.figli -%}{%- if f.u == page.url -%}{%- set attivo = true -%}{%- endif -%}{%- endfor -%}
+   {%- endif -%}
+   {%- if m.figli -%}
+   <div class="con-sotto">
+    <a href="{{ m.u }}"{% if attivo %} aria-current="page"{% endif %}>{{ m.t }}</a>
+    <div class="sotto">{% for f in m.figli %}<a href="{{ f.u }}"{% if f.u == page.url %} aria-current="page"{% endif %}>{{ f.t }}</a>{% endfor %}</div>
+   </div>
+   {%- else -%}
+   <a href="{{ m.u }}"{% if attivo %} aria-current="page"{% endif %}>{{ m.t }}</a>
+   {%- endif -%}
+  {%- endfor -%}
+  </nav>
+  <details class="menu"><summary aria-label="Apri il menu">☰</summary>
+   <nav aria-label="Menu mobile">
+   {%- for m in sito.menu -%}
+    {%- set attivo = m.u == page.url or (m.u != '/' and not m.u.startsWith('/#') and page.url.startsWith(m.u)) or (sezione and ('/' + sezione + '/') == m.u) -%}
+    {%- if m.figli -%}{%- for f in m.figli -%}{%- if f.u == page.url -%}{%- set attivo = true -%}{%- endif -%}{%- endfor -%}{%- endif -%}
+    <a href="{{ m.u }}"{% if attivo %} aria-current="page"{% endif %}>{{ m.t }}</a>
+    {%- if m.figli -%}{% for f in m.figli %}<a class="voce-figlia" href="{{ f.u }}"{% if f.u == page.url %} aria-current="page"{% endif %}>{{ f.t }}</a>{% endfor %}{%- endif -%}
+   {%- endfor -%}
+   </nav>
+  </details>
  </div>
 </header>
 <main id="contenuto">
 {{ content | safe }}
 </main>
-<footer class="piede" id="contatti">
+<footer class="piede">
  <div class="in">
   <p class="chiusura">{{ sito.chiusura }}</p>
   <p class="motto mono">{{ sito.motto }}</p>
   <p>{{ sito.autore }} | <a href="mailto:{{ sito.email }}">{{ sito.email }}</a> | {{ sito.qualifica }} | {{ sito.qualifica2 }}</p>
   <p class="social">{% for s in sito.social %}<a href="{{ s.url }}" rel="noopener">{{ s.nome }}</a>{% if not loop.last %} · {% endif %}{% endfor %}</p>
-  <p class="piccolo">{{ sito.marchi }}. Questo sito non usa cookie né sistemi di tracciamento. I contenuti esterni (YouTube, stazione meteo, speed test) si caricano solo dopo un clic. L'host (GitHub Pages) può registrare i log tecnici di accesso.</p>
+  <p class="piccolo">{{ sito.marchi }}. Questo sito non usa cookie né sistemi di tracciamento. I contenuti esterni (YouTube, stazione meteo, speed test, giochi) si caricano solo dopo un clic. L'host (GitHub Pages) può registrare i log tecnici di accesso.</p>
  </div>
 </footer>
 <script src="/assets/js/sito.js" defer></script>

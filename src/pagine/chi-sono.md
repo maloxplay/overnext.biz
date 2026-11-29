@@ -1,7 +1,7 @@
 ---
 {
  "title": "chi sono",
- "descrizione": "\"In un mondo che avanza sempre più veloce, la tecnologia è il motore che spinge ogni innovazione, ogni miglioramento, ogni rivoluzione. Oggi, vi presento una mente che non solo segue questa rivoluzione, ma la guida: Manuele Cesarini.\"  \"Non è solo un esperto in tecnologia, non è solo un architetto",
+ "descrizione": "Manuele Cesarini, Solution Architect nerd autodidatta. Aiuto aziende e industrie su telecomunicazioni, Intelligenza Artificiale, cybersecurity ed energia. Socio di ELECTROSYSTEM, Tecnico Certificato Apple ACMT e Tesla. Base operativa a Sigillo (PG).",
  "hero": "/img/chi-sono/01.webp",
  "hero_testo": [
   "chi sono"

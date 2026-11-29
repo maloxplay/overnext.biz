@@ -135,9 +135,9 @@ a.scheda:hover{border-color:var(--c1);transform:translateY(-2px)}
 .tema-b2 .eroe{position:relative;background:linear-gradient(90deg,#000 0%,#000a 38%,#0000 70%),linear-gradient(0deg,#000 0%,#0000 35%),var(--foto) center 60%/cover no-repeat,#000;min-height:100vh;display:flex;align-items:center}
 .tema-b2 .eroe .in{grid-template-columns:1fr;min-height:0;padding-top:110px;padding-bottom:120px;width:100%}
 .tema-b2 .eroe-img{display:none}
-.tema-b2 .eroe h1{background:none;color:#fff;font:600 clamp(44px,7.4vw,104px)/1 var(--sans);letter-spacing:.22em;margin:8px 0 18px;text-shadow:none}
+.tema-b2 .eroe h1{background:none;color:#fff;font:600 clamp(26px,3.8vw,48px)/1.15 var(--sans);letter-spacing:.08em;margin:8px 0 16px;text-shadow:none;max-width:18ch}
 .tema-b2 .occhiello{color:var(--verde);letter-spacing:.3em}
-.tema-b2 .eroe .motto{color:var(--verde);text-transform:lowercase;letter-spacing:.12em}
+.tema-b2 .eroe .motto{color:var(--verde);text-transform:lowercase;letter-spacing:.12em;font-size:13px;margin:6px 0 14px;opacity:.9}
 .tema-b2 .slogan{font:400 clamp(20px,2.2vw,26px)/1.45 var(--sans);max-width:640px;color:#fff}
 .tema-b2 .sottotesto{max-width:560px;color:#c6d3ca}
 .tema-b2 .btn{background:transparent;border:1px solid #fff;color:#fff;border-radius:0;text-transform:uppercase;letter-spacing:.14em;font:600 14px var(--sans);padding:14px 26px;transition:background .25s,color .25s}
@@ -245,7 +245,7 @@ a.scheda:hover{border-color:var(--c1);transform:translateY(-2px)}
 @media(max-width:760px){.tema-b2.b2m .eroe .in{grid-template-columns:1fr}.tema-b2.b2m .eroe-img img{max-width:240px}}
 .nc{text-transform:none!important}
 @media(max-width:760px){
- .tema-b2 .eroe .sottotesto,.tema-b2 .didascalia,.tema-b2 .badge{display:none}
+ .tema-b2 .didascalia,.tema-b2 .badge{display:none}
  .tema-b2 .hud{bottom:16px}.tema-b2 .scendi{display:none}
  .tema-b2 .azioni{gap:8px}.tema-b2 .azioni .btn{padding:12px 16px;font-size:13px}
  .tema-b2 .eroe .in{padding-bottom:70px}
@@ -291,4 +291,46 @@ a.scheda:hover{border-color:var(--c1);transform:translateY(-2px)}
 @media(max-width:760px){
   .lbox-prev,.lbox-next{font-size:28px}
   .lbox-foto{max-height:75vh}
+}
+
+/* Offerta, prove, nav a tendina, mondo personale, chi sono compresso */
+.tema-b2 .tagline{color:var(--verde);font-size:clamp(14px,1.5vw,17px);letter-spacing:.08em;text-transform:none;margin:0 0 16px;max-width:40rem}
+.tema-b2 .eroe-sub{max-width:40rem;color:#d5e0d8;font-size:clamp(17px,1.7vw,20px);line-height:1.55;margin:0 0 22px}
+.tema-b2 .motto-piccolo{font-size:13px!important}
+.prove{padding:18px 0;border-top:1px solid var(--linea);border-bottom:1px solid var(--linea)}
+.prove-lista{display:flex;flex-wrap:wrap;gap:10px 22px;list-style:none;margin:0;padding:0}
+.prove-lista li{font:600 14px/1.35 var(--sans);letter-spacing:.04em;color:#e9f2ec;border:1px solid var(--linea);padding:10px 14px}
+.prove-lista a{color:var(--verde);text-decoration:none}
+.offerta .intro-offerta{font-size:20px;line-height:1.65;max-width:52rem;margin:0 0 1em}
+.offerta p{max-width:52rem}
+.pilastro{margin:28px 0;padding:22px 0;border-top:1px solid var(--linea);border-bottom:1px solid var(--linea)}
+.pilastro h3,.sotto-titolo{text-transform:uppercase;letter-spacing:.12em;color:#fff;font-size:20px;margin:28px 0 14px}
+.nota-socio{color:var(--tenue);max-width:52rem}
+.ambiti .scheda{align-items:stretch}
+.ambito ul{margin:10px 0 16px;padding-left:1.15em}
+.ambito li{margin:0 0 .5em;color:#d5e0d8;font-size:16px}
+.ambito>a{margin-top:auto}
+.porto,.expertise{max-width:52rem;margin:0 0 1.2em;padding-left:1.2em}
+.porto li,.expertise li{margin:0 0 .55em}
+.base-op{color:var(--tenue);margin:18px 0 0}
+.cta-finale{font-size:22px;line-height:1.45;max-width:40rem;margin:0 0 28px;color:#fff}
+.social-contatti{margin:22px 0 0;color:var(--tenue)}
+.mondo .intro{max-width:46rem}
+.mondo-tempo{position:relative;margin:0 0 36px}
+.tema-b2 .hud.hud-mondo{position:static;margin:14px 0 0;justify-content:flex-start}
+.dal-precedente{margin:36px 0 20px;border-top:1px solid var(--linea);padding-top:12px}
+.dal-precedente summary{cursor:pointer;color:var(--tenue);list-style:none;padding:8px 0}
+.dal-precedente summary::-webkit-details-marker{display:none}
+.dal-precedente summary::before{content:"▸ ";color:var(--verde)}
+.dal-precedente[open] summary::before{content:"▾ "}
+.con-sotto{position:relative}
+.con-sotto .sotto{display:none;position:absolute;right:0;top:100%;min-width:16rem;background:#000;border:1px solid var(--linea);padding:8px 0;z-index:30}
+.con-sotto:hover .sotto,.con-sotto:focus-within .sotto{display:block}
+.tema-b2 .nav-desk .sotto a{display:block;padding:8px 16px;letter-spacing:.1em;font-size:13px;border:0;white-space:nowrap}
+.tema-b2 .nav-desk{gap:4px 16px}
+.menu nav .voce-figlia{padding-left:18px;font-size:15px;opacity:.9}
+@media(max-width:760px){
+ .tema-b2 .eroe h1{max-width:none;letter-spacing:.06em}
+ .prove-lista li{font-size:13px;padding:8px 12px}
+ .cta-finale{font-size:19px}
 }

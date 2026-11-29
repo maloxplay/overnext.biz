@@ -2,11 +2,24 @@
  "nome": "OVERNEXT",
  "autore": "Manuele Cesarini overnext",
  "motto": "ab ignorantia ad victoriam | overnext",
- "slogan": "...il vostro personal trainer tecnologico...",
+ "slogan": "Connettività Ovunque • Sicurezza Totale • AI Integrata",
  "chiusura": "...l'arte è l'azione che stupisce...",
  "email": "manuele@overnext.biz",
  "qualifica": "Tecnico Certificato Apple ACMT",
+ "qualifica2": "Tecnico Certificato Tesla",
  "marchi": "tutti i marchi appartengono ai rispettivi proprietari",
+ "base": "Sigillo (PG), Umbria",
+ "elettrosystem": {
+  "nome": "ELECTROSYSTEM",
+  "url": "https://www.esygsa.com",
+  "informatica": "https://www.esygsa.com/informatica/",
+  "energia": "https://www.esygsa.com/energia/",
+  "sicurezza": "https://www.esygsa.com/sicurezza/"
+ },
+ "vianova": {
+  "nome": "VIANOVA",
+  "url": "https://www.vianova.it"
+ },
  "social": [
   {
    "nome": "Facebook overnext",
@@ -26,38 +39,15 @@
   }
  ],
  "menu": [
-  {
-   "t": "Home",
-   "u": "/"
-  },
-  {
-   "t": "Chi sono",
-   "u": "/chi-sono/"
-  },
-  {
-   "t": "Software",
-   "u": "/software/"
-  },
-  {
-   "t": "Blog",
-   "u": "/blog/"
-  },
-  {
-   "t": "Progetti",
-   "u": "/progetti/"
-  },
-  {
-   "t": "Passioni",
-   "u": "/passioni/"
-  },
-  {
-   "t": "Help Desk",
-   "u": "/amici-help-desk/"
-  },
-  {
-   "t": "Contatti",
-   "u": "/#contatti"
-  }
- ],
- "qualifica2": "Tecnico Certificato Tesla"
+  {"t": "Offerta", "u": "/#offerta"},
+  {"t": "Chi sono", "u": "/chi-sono/"},
+  {"t": "Software", "u": "/software/"},
+  {"t": "Blog", "u": "/blog/"},
+  {"t": "Mondo overnext", "u": "/#mondo", "figli": [
+    {"t": "Progetti e territorio", "u": "/progetti/"},
+    {"t": "Passioni", "u": "/passioni/"},
+    {"t": "Help Desk", "u": "/amici-help-desk/"}
+  ]},
+  {"t": "Contatti", "u": "/#contatti"}
+ ]
 }

@@ -25,8 +25,9 @@ export default function (cfg) {
   cfg.addShortcode('esterno', (url, titolo, h) => `
 <div class="clic esterno" data-tipo="iframe" data-src="${esc(url)}" data-h="${Number(h) || 600}" data-titolo="${esc(titolo)}"><button type="button">▶ ${esc(titolo)} <span class="nota">si carica da ${esc(new URL(url).host)} solo dopo il clic</span></button><noscript><a href="${esc(url)}">Apri ${esc(titolo)}</a></noscript></div>
 `);
+  const prefissoPagine = (pubblicazione.pathPrefix || '/').replace(/\/?$/, '/');
   cfg.addShortcode('gioco', (nome, titolo) => `
-<div class="gioco"><iframe src="/giochi/${esc(nome)}.html" title="${esc(titolo)}" loading="lazy"></iframe></div>
+<div class="clic esterno gioco" data-tipo="iframe" data-src="${esc(prefissoPagine + 'giochi/' + nome + '.html')}" data-ratio="16/9" data-titolo="${esc(titolo)}"><button type="button">▶ ${esc(titolo)} <span class="nota">si carica solo dopo il clic</span></button><noscript><a href="${esc(prefissoPagine + 'giochi/' + nome + '.html')}">Apri ${esc(titolo)}</a></noscript></div>
 `);
   cfg.addShortcode('tour360', () => clic360(grotta360.tour.url, 'Grotta di Monte Cucco a 360° — tour VR', '/img/grotta360/tour.webp'));
   cfg.addShortcode('foto360', (id, n) => {

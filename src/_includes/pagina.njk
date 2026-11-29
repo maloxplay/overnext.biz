@@ -10,8 +10,17 @@ layout: base.njk
  </div>
 </section>
 <article class="testo">
-{% if page.fileSlug == "chi-sono" %}<section class="bio"><p class="bio-hero mono">{{ bio.hero }}</p>{% for p in bio.paragrafi %}<p>{{ p | mdInline | safe }}</p>{% endfor %}</section>
-<hr class="sez"><p class="origine mono">dal sito precedente</p>
-{% endif %}{{ content | safe }}
+{% if page.fileSlug == "chi-sono" %}
+<section class="bio">
+ <p class="bio-hero mono">{{ bio.hero }}</p>
+ {% for p in bio.paragrafi %}<p>{{ p | mdInline | safe }}</p>{% endfor %}
+</section>
+<details class="dal-precedente">
+ <summary class="origine mono">dal sito precedente</summary>
+ {{ content | safe }}
+</details>
+{% else %}
+{{ content | safe }}
+{% endif %}
 {% if origine %}<p class="origine mono">pagina importata da Google Sites · <a href="{{ origine }}" rel="nofollow noopener">originale</a></p>{% endif %}
 </article>
