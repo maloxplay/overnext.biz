@@ -1,7 +1,7 @@
 ---
 layout: base.njk
 ---
-<section class="eroe-pagina"{% if hero %} style="--sfondo:url('{{ hero }}')"{% endif %}>
+<section class="eroe-pagina"{% if hero %} style="--sfondo:url('{{ hero | url }}')"{% endif %}>
  <div class="in">
   {% if sezione == 'progetti' or sezione == 'passioni' %}<p class="briciole mono"><a href="/">home</a> / <a href="/{{ sezione }}/">{{ sezione }}</a></p>{% endif %}
   <h1>{{ title }}</h1>

@@ -1,16 +1,16 @@
 <!doctype html>
-<html lang="it">
+<html lang="it" data-prefisso="{{ '/' | url }}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{% if title and title != "OVERNEXT" %}{{ title }} · {% endif %}OVERNEXT · Manuele Cesarini</title>
 <meta name="description" content="{{ (descrizione or sito.slogan) | truncate(160) }}">
-<link rel="canonical" href="{{ sito.url }}{{ page.url }}">
+<link rel="canonical" href="{{ pubblicazione.url }}{{ page.url }}">
 <meta property="og:type" content="website">
 <meta property="og:title" content="{{ title or 'OVERNEXT' }}">
 <meta property="og:description" content="{{ (descrizione or sito.slogan) | truncate(200) }}">
-<meta property="og:url" content="{{ sito.url }}{{ page.url }}">
-<meta property="og:image" content="{{ sito.url }}{{ hero or '/img/brand/cyberdoc.jpg' }}">
+<meta property="og:url" content="{{ pubblicazione.url }}{{ page.url }}">
+<meta property="og:image" content="{{ pubblicazione.url }}{{ hero or '/img/brand/cyberdoc.jpg' }}">
 <meta name="theme-color" content="#07080d">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <link rel="icon" href="/img/brand/favicon.png">

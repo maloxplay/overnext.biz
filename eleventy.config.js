@@ -1,8 +1,16 @@
 import markdownIt from 'markdown-it';
+import { HtmlBasePlugin } from '@11ty/eleventy';
+import { pubblicazione } from './pubblicazione.mjs';
+
 const mdi = markdownIt({ html: true, linkify: false });
 // overnext.biz — Eleventy 3. Build: npx @11ty/eleventy  (output in ../bozza in locale, _site in GitHub Actions)
+// Prefisso e URL canonico: unica variabile in pubblicazione.mjs (usaDominioPersonalizzato).
 export default function (cfg) {
-  cfg.addPassthroughCopy({ 'src/assets': 'assets', 'src/img': 'img', 'src/giochi': 'giochi', 'src/CNAME': 'CNAME', 'src/robots.txt': 'robots.txt', 'src/_data/downloads.json': 'data/downloads.json' });
+  cfg.addPlugin(HtmlBasePlugin);
+  cfg.addGlobalData('pubblicazione', pubblicazione);
+  const copies = { 'src/assets': 'assets', 'src/img': 'img', 'src/giochi': 'giochi', 'src/_data/downloads.json': 'data/downloads.json' };
+  cfg.addPassthroughCopy(copies);
+  if (pubblicazione.cname) cfg.addPassthroughCopy({ 'src/CNAME': 'CNAME' });
   const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   cfg.addShortcode('youtube', (id, titolo) => `
 <div class="clic" data-tipo="yt" data-id="${esc(id)}" data-titolo="${esc(titolo)}"><button type="button" aria-label="Riproduci il video: ${esc(titolo)}"><img src="/img/youtube/${esc(id)}.webp" alt="" loading="lazy"><span class="play">▶</span><span class="nota">${esc(titolo) || 'Video YouTube'} · si carica da YouTube solo dopo il clic</span></button><noscript><a href="https://www.youtube.com/watch?v=${esc(id)}">Guarda su YouTube</a></noscript></div>
@@ -30,5 +38,14 @@ export default function (cfg) {
   cfg.addFilter('numIt', n => Number(n).toLocaleString('it-IT'));
   cfg.addFilter('limita', (a, n) => (a || []).slice(0, n));
   cfg.addCollection('pagine', api => api.getFilteredByGlob('src/pagine/*.md'));
-  return { dir: { input: 'src', includes: '_includes', data: '_data', output: '../bozza' }, markdownTemplateEngine: 'njk', htmlTemplateEngine: 'njk' };
+  // HtmlBasePlugin non riscrive url() negli attributi style: lo facciamo qui, senza raddoppiare il prefisso.
+  const pref = pubblicazione.pathPrefix.replace(/\/$/, '');
+  cfg.addTransform('prefisso-css-url', function (content) {
+    if (!pref || !this.page?.outputPath?.endsWith('.html')) return content;
+    return String(content).replace(/url\(\s*(['"]?)(\/[^)'"]+)\1\s*\)/g, (m, q, path) => {
+      if (path.startsWith('//') || path.startsWith(pref + '/') || path === pref) return m;
+      return `url(${q}${pref}${path}${q})`;
+    });
+  });
+  return { pathPrefix: pubblicazione.pathPrefix, dir: { input: 'src', includes: '_includes', data: '_data', output: '../bozza' }, markdownTemplateEngine: 'njk', htmlTemplateEngine: 'njk' };
 }

@@ -1,9 +1,9 @@
 /* overnext.biz — CSS unico, nessuna dipendenza esterna. Temi: A (predefinito, scuro ciano/magenta), .tema-b (Matrix), .tema-c (chiaro). */
-@font-face{font-family:Inter;src:url(/assets/fonts/inter-latin-300-normal.woff2) format("woff2");font-weight:300;font-display:swap}
-@font-face{font-family:Inter;src:url(/assets/fonts/inter-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
-@font-face{font-family:Inter;src:url(/assets/fonts/inter-latin-600-normal.woff2) format("woff2");font-weight:600;font-display:swap}
-@font-face{font-family:"JetBrains Mono";src:url(/assets/fonts/jetbrains-mono-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
-@font-face{font-family:"JetBrains Mono";src:url(/assets/fonts/jetbrains-mono-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:Inter;src:url(../fonts/inter-latin-300-normal.woff2) format("woff2");font-weight:300;font-display:swap}
+@font-face{font-family:Inter;src:url(../fonts/inter-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Inter;src:url(../fonts/inter-latin-600-normal.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:"JetBrains Mono";src:url(../fonts/jetbrains-mono-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"JetBrains Mono";src:url(../fonts/jetbrains-mono-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
 :root{--bg:#07080d;--bg2:#0e1120;--carta:#121629;--linea:#23284a;--testo:#e7e9f2;--tenue:#9aa1bd;--c1:#00E5FF;--c2:#FF2BD6;--mx:#00FF41;
 --sans:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--mono:"JetBrains Mono",ui-monospace,Consolas,Menlo,monospace;--r:12px;--ombra:0 0 0 1px var(--linea)}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
@@ -115,8 +115,8 @@ a.scheda:hover{border-color:var(--c1);transform:translateY(-2px)}
    titoli maiuscoli spaziati, linee sottili), display a segmenti per date e contatori.
    Tutti gli elementi sono originali; font DSEG (OFL) ospitati nel sito.
    ===================================================================== */
-@font-face{font-family:DSEG7;src:url(/assets/fonts/DSEG7Classic-Bold.woff2) format("woff2");font-weight:700;font-display:swap}
-@font-face{font-family:DSEG14;src:url(/assets/fonts/DSEG14Classic-Bold.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:DSEG7;src:url(../fonts/DSEG7Classic-Bold.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:DSEG14;src:url(../fonts/DSEG14Classic-Bold.woff2) format("woff2");font-weight:700;font-display:swap}
 .tema-b2{--bg:#000;--bg2:#000;--carta:transparent;--linea:rgba(0,255,65,.18);--testo:#e9f2ec;--tenue:#9fb7a6;--c1:#00FF41;--c2:#00FF41;
  --rosso:#ff3b30;--ambra:#ffb000;--verde:#00FF41;--r:0;font-size:17px}
 .tema-b2 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}

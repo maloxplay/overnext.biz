@@ -1,4 +1,4 @@
-// overnext.biz — JS minimo: contenuti esterni solo su clic, contatori iSINAPSi aggiornati dal file locale /data/downloads.json
+// overnext.biz — JS minimo: contenuti esterni solo su clic, contatori iSINAPSi aggiornati dal file locale data/downloads.json
 document.addEventListener('click', e => {
   const b = e.target.closest('.clic button'); if (!b) return;
   const box = b.parentElement, f = document.createElement('iframe');
@@ -9,7 +9,8 @@ document.addEventListener('click', e => {
 });
 (() => {
   const schede = document.querySelectorAll('[data-prodotto]'); if (!schede.length) return;
-  fetch('/data/downloads.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null).then(j => {
+  const pref = (document.documentElement.dataset.prefisso || '/').replace(/\/?$/, '/');
+  fetch(pref + 'data/downloads.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null).then(j => {
     if (!j) return;
     schede.forEach(s => { const p = j.products && j.products[s.dataset.prodotto]; const n = s.querySelector('.n');
       if (p && p.status === 'available' && n) { n.textContent = n.classList.contains('seg7') ? String(p.total).padStart(4, '0') : Number(p.total).toLocaleString('it-IT'); const u = s.querySelector('.ult'); if (u && p.releases[0]) u.textContent = 'ultima: ' + p.releases[0].tag + ' (' + p.releases[0].download_count + ')'; } });

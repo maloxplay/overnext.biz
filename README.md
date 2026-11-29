@@ -15,9 +15,11 @@ Sito statico generato con [Eleventy 3](https://www.11ty.dev/) da file Markdown. 
 ```
 npm ci
 npm run dati     # aggiorna blog.json e downloads.json
-npm run serve    # anteprima locale su http://localhost:8080
+npm run serve    # anteprima locale su http://localhost:8080/overnext.biz/  (o / se usaDominioPersonalizzato è true)
 npm run build    # genera il sito (in locale in ../bozza, in Actions in _site)
 ```
 
 ## Pubblicazione
-GitHub Pages con dominio personalizzato, via `.github/workflows/pubblica.yml` (push su main + ogni mattina). Dettagli in PROPOSTA.md.
+GitHub Pages via `.github/workflows/pubblica.yml` (push su main + ogni mattina).
+
+L'indirizzo pubblico attuale è https://maloxplay.github.io/overnext.biz/ (prefisso `/overnext.biz/`). Per tornare a `www.overnext.biz` come dominio personalizzato, imposta `usaDominioPersonalizzato` a `true` in `pubblicazione.mjs` (unica variabile), poi ripubblica. Dettagli in `PUBBLICAZIONE.md` e in PROPOSTA.md.
