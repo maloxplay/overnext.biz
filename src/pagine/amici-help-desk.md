@@ -20,26 +20,9 @@ ESISTONO DOMANDE...  INSIEME CREIAMO LE RISPOSTE!
 
 [![](/img/amici-help-desk/01.webp)](https://www.esygsa.com/informatica/)
 
-<div class="riga n3">
-
-<div class="col">
-
-Convertitore software Controllo presenze per sistema Hikvision
-
-</div>
-
-<div class="col">
-
-<a class="btn" href="https://bit.ly/3yKPuDp">PRESENZE LIVE</a>
-
-</div>
-
-<div class="col">
-
-[![](/img/amici-help-desk/02.webp)](https://bit.ly/3yKPuDp)
-
-</div>
-
+<div class="manuhelp">
+<a class="btn primario manuhelp-btn" href="https://rustdesk.com/" target="_blank" rel="noopener">ManuHelp</a>
+<p class="manuhelp-testo">Per richiedere assistenza: scarica RustDesk e segui le indicazioni per un collegamento sicuro con me. Ti invierò le indicazioni via email o tramite canale WhatsApp/Telegram.</p>
 </div>
 
 [![](/img/amici-help-desk/03.webp)](https://www.esygsa.com/informatica/)

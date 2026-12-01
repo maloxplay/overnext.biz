@@ -1,7 +1,7 @@
 ---
 {
  "title": "chi sono",
- "descrizione": "Manuele Cesarini, Solution Architect nerd autodidatta. Aiuto aziende e industrie su telecomunicazioni, Intelligenza Artificiale, cybersecurity ed energia. Socio di ELECTROSYSTEM, Tecnico Certificato Apple ACMT e Tesla. Base operativa a Sigillo (PG).",
+ "descrizione": "Manuele Cesarini, Solution Architect. Aiuto aziende e industrie su telecomunicazioni, Intelligenza Artificiale, cybersecurity ed energia. Socio di ELECTROSYSTEM, Tecnico Certificato Apple ACMT e Tesla. Base operativa a Sigillo (PG).",
  "hero": "/img/chi-sono/01.webp",
  "hero_testo": [
   "chi sono"
