@@ -8,6 +8,7 @@ Sito statico generato con [Eleventy 3](https://www.11ty.dev/) da file Markdown. 
 - `src/software.njk`, `src/blog.njk`, `src/sezioni.njk` (Progetti, Passioni) — pagine indice
 - `src/_data/sito.json` — menu, contatti, motto; `bio.json` — testo "chi sono"; `blog.json` e `downloads.json` — generati
 - `src/img/` — immagini locali; `src/giochi/` — Breakout e 2025 Sparola (HTML originali)
+- `strumenti/genera-infografiche.mjs` — genera le infografiche SVG iSINAPSi in `src/assets/infografiche/` e il catalogo `src/_data/infoCatalogo.json` (tag di argomento). Ogni pagina dichiara `argomenti` (front matter o `pagine.11tydata.js`); `senzaInfografiche: true` le esclude
 - `strumenti/aggiorna-dati.mjs` — scarica gli ultimi articoli dal feed di overnextblog.blogspot.com e i contatori iSINAPSi
 - `strumenti/importa_google_sites.py` — reimporta le pagine da Google Sites (solo se serve rifare l'import)
 

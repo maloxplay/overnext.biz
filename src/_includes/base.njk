@@ -104,6 +104,24 @@
 <main id="contenuto">
 {{ content | safe }}
 </main>
+{%- set argInfo = argomenti or (s.argomenti if s else undefined) %}
+{%- if argInfo and not senzaInfografiche and not page.url.startsWith('/software') %}
+{%- set poolInfo = argInfo | infoPool(infoCatalogo, page.url) %}
+{%- if poolInfo.length %}
+<aside class="infografiche" aria-labelledby="info-tit">
+ <div class="in">
+  <h2 id="info-tit" class="mono">› infografiche</h2>
+  <p class="info-sotto mono">Schemi concettuali disegnati da me con i colori dei software iSINAPSi. Cambiano a ogni visita.</p>
+  <ul>
+  {%- for x in poolInfo | limita(4) %}
+   <li><figure><img src="/assets/infografiche/{{ x.i }}.svg" width="360" height="225" alt="{{ x.a }}" loading="lazy" decoding="async"></figure></li>
+  {%- endfor %}
+  </ul>
+ </div>
+ <script type="application/json" id="info-pool">{{ poolInfo | dump | safe }}</script>
+</aside>
+{%- endif %}
+{%- endif %}
 <footer class="piede">
  <div class="in">
   <a class="mascotte" href="/" aria-label="CyberDoc, torna alla Home"><img src="/img/brand/cyberdoc-160.webp" srcset="/img/brand/cyberdoc-160.webp 1x, /img/brand/cyberdoc-320.webp 2x" width="160" height="160" alt="CyberDoc, la mascotte di overnext" loading="lazy"></a>

@@ -51,6 +51,17 @@ export default function (cfg) {
     const g = t => (f.find(x => x.type === t) || {}).value || '';
     return { mese: g('month').replace('.', '').toUpperCase().slice(0, 3), giorno: g('day'), anno: g('year'), ora: g('hour'), min: g('minute'), iso: new Date(d).toISOString() };
   });
+  // Infografiche iSINAPSi: pool pertinente alla pagina (tag in comune con "argomenti"), ordinato per punteggio e,
+  // a parità, in modo deterministico per pagina (seme = URL). Il client (sito.js) ripesca a caso 4-5 elementi dallo stesso pool.
+  cfg.addFilter('infoPool', (argomenti, catalogo, seme = '') => {
+    const arg = new Set(argomenti || []);
+    let h = 2166136261; for (const ch of String(seme)) { h ^= ch.charCodeAt(0); h = Math.imul(h, 16777619) >>> 0; }
+    const rnd = () => { h = (Math.imul(h, 1664525) + 1013904223) >>> 0; return h / 4294967296; };
+    const tutte = (catalogo || []).map(c => ({ i: c.id, a: c.alt, g: c.tag.includes('generale'), s: c.tag.filter(x => arg.has(x)).length, r: rnd() }));
+    const rel = tutte.filter(x => x.s > 0).sort((a, b) => b.s - a.s || a.r - b.r);
+    const gen = tutte.filter(x => x.s === 0 && x.g).sort((a, b) => a.r - b.r).slice(0, 6);
+    return [...rel, ...gen].map(({ i, a, s }) => ({ i, a, s }));
+  });
   cfg.addFilter('pad', (n, l = 4) => String(n ?? '').padStart(l, '0'));
   cfg.addFilter('numIt', n => Number(n).toLocaleString('it-IT'));
   cfg.addFilter('limita', (a, n) => (a || []).slice(0, n));

@@ -1,0 +1,294 @@
+[
+ {
+  "id": "rete-locale",
+  "titolo": "rete locale",
+  "tag": [
+   "reti",
+   "sistemistica"
+  ],
+  "alt": "Schema di una rete locale: Internet, router, switch e i dispositivi collegati (computer, access point, NAS, telefono)."
+ },
+ {
+  "id": "vlan",
+  "titolo": "reti separate (VLAN)",
+  "tag": [
+   "reti",
+   "sicurezza"
+  ],
+  "alt": "Un solo switch con tre reti virtuali separate: ufficio, ospiti e dispositivi IoT, che non si vedono tra loro."
+ },
+ {
+  "id": "bonding",
+  "titolo": "bonding",
+  "tag": [
+   "reti",
+   "bonding",
+   "starlink"
+  ],
+  "alt": "Schema del bonding: due link di rete vengono combinati dal router in un’unica connessione."
+ },
+ {
+  "id": "failover",
+  "titolo": "failover",
+  "tag": [
+   "reti",
+   "bonding",
+   "starlink"
+  ],
+  "alt": "Failover: in condizioni normali lavora il link primario; se si guasta, subentra automaticamente il link di backup."
+ },
+ {
+  "id": "bilanciamento",
+  "titolo": "bilanciamento del carico",
+  "tag": [
+   "reti",
+   "bonding"
+  ],
+  "alt": "Bilanciamento del carico: il traffico di più utenti viene distribuito su più link di uscita."
+ },
+ {
+  "id": "starlink-satellite",
+  "titolo": "rete via satellite",
+  "tag": [
+   "starlink",
+   "reti"
+  ],
+  "alt": "Connessione via satellite: il satellite comunica con un’antenna, che alimenta router e rete locale anche dove le reti tradizionali non arrivano."
+ },
+ {
+  "id": "rete-gestione",
+  "titolo": "rete di gestione out-of-band",
+  "tag": [
+   "starlink",
+   "reti",
+   "sicurezza"
+  ],
+  "alt": "Due reti separate: il traffico dei clienti passa sulla connessione principale, mentre una rete di gestione privata out-of-band consente l’intervento tecnico. Oltre 100 installazioni Starlink in tutta Italia."
+ },
+ {
+  "id": "reti-ibride",
+  "titolo": "reti ibride",
+  "tag": [
+   "reti",
+   "starlink",
+   "bonding"
+  ],
+  "alt": "Reti ibride: rame, fibra, radio, rete mobile e satellite convergono in un unico router al servizio dell’azienda."
+ },
+ {
+  "id": "centralino",
+  "titolo": "telefonia: PBX e VoIP",
+  "tag": [
+   "telefonia",
+   "reti"
+  ],
+  "alt": "Centralino PBX che collega i telefoni dell’azienda sia alle linee tradizionali sia alla telefonia VoIP via Internet."
+ },
+ {
+  "id": "cablaggio",
+  "titolo": "cablaggio strutturato",
+  "tag": [
+   "reti",
+   "telefonia"
+  ],
+  "alt": "Cablaggio strutturato: dalle prese a muro al patch panel e allo switch, dentro un armadio rack."
+ },
+ {
+  "id": "difesa-a-strati",
+  "titolo": "sicurezza a strati",
+  "tag": [
+   "sicurezza",
+   "reti"
+  ],
+  "alt": "Sicurezza a strati: perimetro, rete, dispositivi e dati protetti da livelli concentrici."
+ },
+ {
+  "id": "backup",
+  "titolo": "backup locale e cloud",
+  "tag": [
+   "sicurezza",
+   "sistemistica"
+  ],
+  "alt": "Backup: i dati vengono copiati sia in locale sia nel cloud, così da poter essere ripristinati."
+ },
+ {
+  "id": "videosorveglianza",
+  "titolo": "videosorveglianza con AI",
+  "tag": [
+   "sicurezza",
+   "ai",
+   "automazione"
+  ],
+  "alt": "Videosorveglianza potenziata con intelligenza artificiale: la telecamera invia le immagini a un filtro AI che scarta i falsi allarmi e segnala solo gli eventi reali."
+ },
+ {
+  "id": "fotovoltaico",
+  "titolo": "impianto fotovoltaico",
+  "tag": [
+   "energia",
+   "automazione"
+  ],
+  "alt": "Impianto fotovoltaico: i pannelli producono energia, l’inverter la rende utilizzabile per le utenze, per la rete e per l’accumulo."
+ },
+ {
+  "id": "accumulo",
+  "titolo": "accumulo di energia",
+  "tag": [
+   "energia"
+  ],
+  "alt": "Accumulo: di giorno l’impianto carica la batteria con l’energia in eccesso; la sera la batteria alimenta le utenze."
+ },
+ {
+  "id": "ricarica-ev",
+  "titolo": "ricarica veicoli elettrici",
+  "tag": [
+   "ev",
+   "energia"
+  ],
+  "alt": "Ricarica di veicoli elettrici: dall’impianto elettrico, al quadro, alla colonnina, fino all’auto; potenze da 3 kW a 150 kW e oltre."
+ },
+ {
+  "id": "ai-processi",
+  "titolo": "AI nei processi",
+  "tag": [
+   "ai",
+   "automazione"
+  ],
+  "alt": "Intelligenza artificiale nei processi aziendali: i dati entrano nell’AI, che supporta le persone a decidere meglio e più in fretta. L’AI non sostituisce le persone: le potenzia."
+ },
+ {
+  "id": "ai-anomalie",
+  "titolo": "AI e anomalie",
+  "tag": [
+   "ai",
+   "sicurezza",
+   "reti"
+  ],
+  "alt": "Intelligenza artificiale che sorveglia l’andamento del traffico di una rete e segnala un comportamento anomalo."
+ },
+ {
+  "id": "diagnosi-hardware",
+  "titolo": "diagnosi hardware",
+  "tag": [
+   "apple",
+   "hardware",
+   "sistemistica"
+  ],
+  "alt": "Diagnosi hardware: un computer viene sottoposto a controlli su alimentazione, memoria, disco e schermo, per individuare il componente da verificare."
+ },
+ {
+  "id": "recupero-dati",
+  "titolo": "recupero dati",
+  "tag": [
+   "hardware",
+   "sicurezza",
+   "apple"
+  ],
+  "alt": "Recupero dati da un supporto danneggiato: si crea una copia (immagine) del supporto e si lavora sulla copia, non sull’originale."
+ },
+ {
+  "id": "musexlab-ciclo",
+  "titolo": "MUSEXLAB: dal problema alla soluzione",
+  "tag": [
+   "musexlab",
+   "automazione",
+   "generale"
+  ],
+  "alt": "Nel laboratorio MUSEXLAB si replicano i problemi elettronici, meccatronici e informatici per offrire soluzioni ai clienti."
+ },
+ {
+  "id": "automazione",
+  "titolo": "sensori e automazione",
+  "tag": [
+   "automazione",
+   "energia",
+   "musexlab"
+  ],
+  "alt": "Automazione: un sensore misura, un controllore decide, un attuatore agisce, e il risultato viene misurato di nuovo in un ciclo continuo."
+ },
+ {
+  "id": "assistenza-remota",
+  "titolo": "assistenza a distanza",
+  "tag": [
+   "helpdesk",
+   "sicurezza"
+  ],
+  "alt": "Assistenza remota in tre passi: scarica il programma, segui le indicazioni ricevute, collegamento sicuro con il tecnico."
+ },
+ {
+  "id": "retrocomputing",
+  "titolo": "retrocomputing",
+  "tag": [
+   "retro",
+   "giochi",
+   "apple"
+  ],
+  "alt": "Schermo di un vecchio computer con il prompt di MS-DOS: il gioco SPAROLA, nato nel 1988, ricostruito per il web."
+ },
+ {
+  "id": "morse",
+  "titolo": "codice Morse: overnext",
+  "tag": [
+   "retro",
+   "reti",
+   "generale"
+  ],
+  "alt": "La parola «overnext» scritta in codice Morse, lettera per lettera: O, V, E, R, N, E, X, T."
+ },
+ {
+  "id": "astrofotografia",
+  "titolo": "astrofotografia: somma delle pose",
+  "tag": [
+   "spazio",
+   "musexlab"
+  ],
+  "alt": "Astrofotografia: più pose dello stesso cielo, ciascuna con rumore diverso, vengono sommate in un’unica immagine più pulita."
+ },
+ {
+  "id": "tempo-ntp",
+  "titolo": "tempo di rete (NTP)",
+  "tag": [
+   "reti",
+   "musexlab",
+   "spazio"
+  ],
+  "alt": "Server NTP Stratum-1 con GPS: un ricevitore GPS fornisce l’ora esatta al server, che la distribuisce ai dispositivi della rete."
+ },
+ {
+  "id": "stazione-meteo",
+  "titolo": "stazione meteo",
+  "tag": [
+   "territorio",
+   "automazione"
+  ],
+  "alt": "Stazione meteorologica: i sensori misurano temperatura, vento e pioggia, la stazione raccoglie i dati e li pubblica su una pagina web."
+ },
+ {
+  "id": "foto-360",
+  "titolo": "foto a 360°",
+  "tag": [
+   "territorio",
+   "musexlab"
+  ],
+  "alt": "Fotografia sferica a 360 gradi: una fotocamera al centro cattura tutto l’ambiente circostante, per tour virtuali di luoghi come grotte e musei."
+ },
+ {
+  "id": "metodo",
+  "titolo": "dal problema al risultato",
+  "tag": [
+   "generale"
+  ],
+  "alt": "Il metodo del Solution Architect: analisi, progetto, realizzazione e assistenza, fino al risultato."
+ },
+ {
+  "id": "tre-ambiti",
+  "titolo": "informatica · energia · sicurezza",
+  "tag": [
+   "generale",
+   "energia",
+   "sicurezza",
+   "reti"
+  ],
+  "alt": "I tre ambiti di lavoro, informatica, energia e sicurezza, si sovrappongono e si integrano."
+ }
+]

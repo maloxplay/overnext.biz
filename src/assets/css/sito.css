@@ -411,3 +411,15 @@ main :is(p,li):is(.mono:not(.intro),.centro,.contatore,.nota,.azioni,.didascalia
 .competenze .presenza{margin:8px 0 24px}
 .competenze .cta-finale{margin-top:28px}
 .competenze .citazione{margin:28px 0 0}
+
+/* infografiche iSINAPSi (schemi SVG originali, 4-5 per pagina, scelti a caso in sito.js) */
+.tema-b2 .infografiche{background:#000;border-top:1px solid #0d3a1a;padding:56px 0 64px}
+.tema-b2 .infografiche h2{font:700 16px/1.4 var(--mono);letter-spacing:.12em;text-transform:none;color:var(--verde);margin:0 0 6px}
+.infografiche .info-sotto{font-size:13px;line-height:1.5;color:#8fd9a3;margin:0 0 26px}
+.infografiche ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:20px;justify-content:center}
+.infografiche li{flex:0 1 calc((100% - 40px)/3);min-width:0;margin:0}
+.infografiche figure{margin:0}
+.infografiche img{display:block;width:100%;height:auto;aspect-ratio:360/225;margin:0;border-radius:6px;background:#000}
+@media (min-width:901px){.infografiche ul:has(li:nth-child(4):last-child){max-width:780px;margin-inline:auto}.infografiche ul:has(li:nth-child(4):last-child) li{flex-basis:calc((100% - 20px)/2)}}
+@media (max-width:900px){.infografiche li{flex-basis:calc((100% - 20px)/2)}}
+@media (max-width:620px){.infografiche li{flex-basis:100%}.tema-b2 .infografiche{padding:40px 0 48px}}

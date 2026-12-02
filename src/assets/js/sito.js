@@ -99,3 +99,21 @@ document.addEventListener('click', e => {
     })
     .catch(() => {});
 })();
+
+// infografiche iSINAPSi: dal pool pertinente della pagina (JSON in #info-pool) si ripescano a caso 4 o 5 schemi a ogni visita.
+// Senza JS resta il markup di base (i primi 4 pertinenti). I generici entrano solo se i pertinenti non bastano.
+(() => {
+  const box = document.querySelector('.infografiche'), el = document.getElementById('info-pool'); if (!box || !el) return;
+  let pool; try { pool = JSON.parse(el.textContent); } catch (e) { return; }
+  const ul = box.querySelector('ul'); if (!ul || !Array.isArray(pool) || !pool.length) return;
+  const pref = (document.documentElement.dataset.prefisso || '/').replace(/\/?$/, '/');
+  const n = Math.min(pool.length, Math.random() < 0.5 ? 4 : 5);
+  const chiave = pool.map(x => [x.s > 0 ? Math.min(x.s, 2) + Math.random() * 1.5 : Math.random() - 10, x]);
+  const scelte = chiave.sort((a, b) => b[0] - a[0]).slice(0, n).map(c => c[1]);
+  ul.textContent = '';
+  scelte.forEach(x => {
+    const li = document.createElement('li'), fg = document.createElement('figure'), im = new Image();
+    im.src = pref + 'assets/infografiche/' + encodeURIComponent(x.i) + '.svg'; im.width = 360; im.height = 225; im.alt = x.a; im.loading = 'lazy'; im.decoding = 'async';
+    fg.append(im); li.append(fg); ul.append(li);
+  });
+})();
