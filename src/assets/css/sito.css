@@ -403,3 +403,11 @@ main :is(p,li):is(.mono:not(.intro),.centro,.contatore,.nota,.azioni,.didascalia
 .visite-sito-n{font-weight:700;letter-spacing:.14em;font-variant-numeric:tabular-nums}
 .tema-b2 .visite-sito{border-color:rgba(0,255,65,.35);color:#dbe5de;background:rgba(0,255,65,.04)}
 .tema-b2 .visite-sito-prompt,.tema-b2 .visite-sito-n{color:var(--verde);text-shadow:0 0 10px rgba(0,255,65,.35)}
+
+/* Pagina Competenze */
+.competenze-eroe .tagline{max-width:none}
+.competenze .ambiti p,.competenze .ambiti li,.competenze .porto li,.competenze .expertise li{text-align:left;text-align-last:auto}
+.competenze .connettivita{max-width:52rem;margin:28px 0 8px;font-size:22px;line-height:1.65}
+.competenze .presenza{margin:8px 0 24px}
+.competenze .cta-finale{margin-top:28px}
+.competenze .citazione{margin:28px 0 0}

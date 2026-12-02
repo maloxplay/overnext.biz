@@ -14,6 +14,7 @@ layout: base.njk
 <section class="bio" lang="it">
  <p class="bio-hero mono">{{ bio.hero }}</p>
  {% for p in bio.paragrafi %}<p>{{ p | mdInline | safe }}</p>{% endfor %}
+ <p class="azioni"><a class="btn" href="/competenze/">Le competenze →</a></p>
 </section>
 <details class="dal-precedente">
  <summary class="origine mono">dal sito precedente</summary>

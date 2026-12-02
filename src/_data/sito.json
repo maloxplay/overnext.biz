@@ -42,6 +42,7 @@
  "menu": [
   {"t": "Soluzioni", "u": "/#soluzioni"},
   {"t": "Chi sono", "u": "/chi-sono/"},
+  {"t": "Competenze", "u": "/competenze/"},
   {"t": "Software", "u": "/software/"},
   {"t": "Blog", "u": "/blog/"},
   {"t": "Mondo overnext", "u": "/#mondo", "figli": [
