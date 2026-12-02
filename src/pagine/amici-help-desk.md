@@ -28,3 +28,8 @@ ESISTONO DOMANDE...  INSIEME CREIAMO LE RISPOSTE!
 [![](/img/amici-help-desk/03.webp)](https://www.esygsa.com/informatica/)
 
 [![](/img/amici-help-desk/04.webp)](https://www.esygsa.com/informatica/)
+
+<p class="visite-sito mono" hidden data-gc-visite="TOTAL" aria-live="polite">
+<span class="visite-sito-prompt" aria-hidden="true">›</span>
+Visite al sito: <span class="visite-sito-n"></span>
+</p>

@@ -77,3 +77,24 @@ document.addEventListener('click', e => {
     .observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['href'] });
   document.addEventListener('click', e => { const a = e.target.closest && e.target.closest('a[href]'); if (a) sistema(a); }, true);
 })();
+
+// Contatore visite visibile (GoatCounter JSON, path speciale TOTAL). Niente cookie, nessuna libreria.
+// Il blocco resta hidden se l'endpoint non risponde (impostazione spenta, rete, adblocker).
+(() => {
+  const el = document.querySelector('[data-gc-visite]');
+  if (!el) return;
+  const n = el.querySelector('.visite-sito-n');
+  const path = el.getAttribute('data-gc-visite') || 'TOTAL';
+  const opts = {};
+  if (typeof AbortSignal !== 'undefined' && AbortSignal.timeout) opts.signal = AbortSignal.timeout(8000);
+  fetch('https://overnext.goatcounter.com/counter/' + encodeURIComponent(path) + '.json', opts)
+    .then(r => r.ok ? r.json() : Promise.reject())
+    .then(j => {
+      const raw = j && j.count;
+      if (raw == null || raw === '') return;
+      const digits = String(raw).replace(/[^\d]/g, '');
+      if (n) n.textContent = digits ? Number(digits).toLocaleString('it-IT') : String(raw);
+      el.removeAttribute('hidden');
+    })
+    .catch(() => {});
+})();

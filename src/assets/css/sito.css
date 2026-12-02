@@ -385,7 +385,7 @@ a.scheda:hover{border-color:var(--c1);transform:translateY(-2px)}
 main :is(p,li) a{overflow-wrap:anywhere}
 main :is(p,li){text-align:justify;text-align-last:left;hyphens:manual;-webkit-hyphens:manual;word-break:normal;overflow-wrap:normal}
 main :is(.eroe,.eroe-pagina,.sparola-sez,.prove,.quadrante,.clic,.giochi,.galleria,.lbox,.hud,figure,nav) :is(p,li),
-main :is(p,li):is(.mono:not(.intro),.centro,.contatore,.nota,.azioni,.didascalia,.bio-hero,.citazione,.origine,.foto360-manca,.manuhelp-testo){text-align:inherit;text-align-last:auto;hyphens:manual;-webkit-hyphens:manual}
+main :is(p,li):is(.mono:not(.intro),.centro,.contatore,.nota,.azioni,.didascalia,.bio-hero,.citazione,.origine,.foto360-manca,.manuhelp-testo,.visite-sito){text-align:inherit;text-align-last:auto;hyphens:manual;-webkit-hyphens:manual}
 .nobr{white-space:nowrap}
 
 /* ManuHelp: assistenza remota via RustDesk */
@@ -396,3 +396,10 @@ main :is(p,li):is(.mono:not(.intro),.centro,.contatore,.nota,.azioni,.didascalia
 .tema-b2 .manuhelp-btn{border-color:var(--verde);color:var(--verde);background:transparent}
 .tema-b2 .manuhelp-btn:hover{background:var(--verde);color:#000}
 @media(max-width:760px){.manuhelp{padding:24px 16px}.manuhelp-btn{font-size:22px!important;padding:18px 28px!important}}
+
+/* Contatore visite GoatCounter (helpdesk): visibile solo se l'endpoint risponde */
+.visite-sito:not([hidden]){display:flex;justify-content:center;align-items:baseline;flex-wrap:wrap;gap:.55em;margin:2.2em auto 0;padding:14px 20px;max-width:42rem;border:1px solid var(--linea);letter-spacing:.08em;text-align:center;text-align-last:auto}
+.visite-sito-prompt{font-weight:700}
+.visite-sito-n{font-weight:700;letter-spacing:.14em;font-variant-numeric:tabular-nums}
+.tema-b2 .visite-sito{border-color:rgba(0,255,65,.35);color:#dbe5de;background:rgba(0,255,65,.04)}
+.tema-b2 .visite-sito-prompt,.tema-b2 .visite-sito-n{color:var(--verde);text-shadow:0 0 10px rgba(0,255,65,.35)}
