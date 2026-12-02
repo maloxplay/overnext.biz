@@ -68,8 +68,9 @@
       ctx.fillRect((cur.c - 1) * CW, (cur.r - 1) * CH + 14, CW, 2);
     }
     blinkPrev = key;
-    requestAnimationFrame(render);
+    if (renderAttivo) requestAnimationFrame(render);
   }
+  let renderAttivo = true;
   requestAnimationFrame(render);
 
   /* ---------- tempo: delay(ms), sleep(s), tick BIOS 18,2 Hz ---------- */
@@ -95,7 +96,7 @@
   function nosound() { if (actx) gate.gain.setValueAtTime(0, actx.currentTime); }
 
   /* ---------- tastiera (buffer BIOS da 15 tasti) ---------- */
-  const F2 = 360, F8 = 366, ALT_C = 346; // getch() esteso + 300, come nell'originale
+  const F2 = 360, F4 = 362, F8 = 366, ALT_C = 346; // getch() esteso + 300, come nell'originale
   const keyq = []; let waiter = null, caps = false, stato = 'avvio';
   const eco = root.querySelector('.sparole-eco');
   function pushKey(k) {
@@ -111,6 +112,7 @@
   inp.addEventListener('keydown', e => {
     if (e.getModifierState) caps = e.getModifierState('CapsLock');
     if (e.key === 'F2') { e.preventDefault(); pushKey(F2); }
+    else if (e.key === 'F4') { e.preventDefault(); pushKey(F4); }
     else if (e.key === 'F8') { e.preventDefault(); pushKey(F8); }
     else if (e.altKey && e.code === 'KeyC') { e.preventDefault(); pushKey(ALT_C); }
     else if (e.key === 'Enter') { e.preventDefault(); pushKey('\r'); }
@@ -133,16 +135,22 @@
   inp.addEventListener('pointerdown', () => { audio(); if (stato === 'intro' || stato === 'dos') pushKey(' '); });
   if (avviso) avviso.addEventListener('click', () => inp.focus());
   root.querySelectorAll('[data-tasto]').forEach(b => b.addEventListener('click', () => {
-    pushKey(b.dataset.tasto === 'F2' ? F2 : F8);
+    pushKey(b.dataset.tasto === 'F2' ? F2 : b.dataset.tasto === 'F4' ? F4 : F8);
     inp.focus({ preventScroll: true });
   }));
   if (!matchMedia('(pointer: coarse)').matches) inp.focus({ preventScroll: true });
 
   /* ---------- dati dell'originale ---------- */
   const TITOLO = 'SPAROLE - (c) 1988 by Ultimobyte     ';
-  const INTRO = ["Un network per la diffusione di notizie nell'etere", "ha mancato clamorosamente il bersaglio.  Ora le parole", "si rincorrono come impazzite per il cosmo, rimbalzano ", "su Giove e ricadono sulla Terra. Devi cercare di tenere", "lontani gli invasori il più a lungo possibile battendo ", "le parole sulla tastiera man mano che le vedi apparire:", "il tuo cannone le distruggerà automaticamente. Le ", "parole brevi sono più veloci; la lunghezza cresce con", "il procedere del gioco. Hai tre vite, lascito della tua", "quadrisnonna, che ne aveva sette. Quando una tua base", "viene colpita, tu perdi una vita. -- BUONA FORTUNA!", " ", "(Premi la BARRA per giocare.)"];
+  const INTRO = ["Un network per la diffusione di notizie nell'etere", "ha mancato clamorosamente il bersaglio.  Ora le parole", "si rincorrono come impazzite per il cosmo, rimbalzano ", "su Giove e ricadono sulla Terra. Devi cercare di tenere", "lontani gli invasori il più a lungo possibile battendo ", "le parole sulla tastiera man mano che le vedi apparire:", "il tuo cannone le distruggerà automaticamente. Le ", "parole brevi sono più veloci; la lunghezza cresce con", "il procedere del gioco. Hai tre vite, lascito della tua", "quadrisnonna, che ne aveva sette. Quando una tua base", "viene colpita, tu perdi una vita. -- BUONA FORTUNA!", " ", "(Premi la BARRA per il gioco classico.)", "(F4 per il livello NETWORKING.)"];
   // 10 gradi x 15 parole, nell'ordine in cui sono memorizzate nell'eseguibile
   const PAROLE = ["al", "su", "do", "by", "so", "we", "it", "am", "of", "hi", "be", "ax", "oz", "no", "pi", "per", "tre", "too", "big", "log", "rid", "wag", "dog", "jet", "van", "zen", "Bob", "Pat", "ale", "map", "zero", "cane", "armi", "ogni", "type", "naso", "gene", "esci", "sali", "yawn", "polo", "cola", "slam", "Bill", "Paul", "fogli", "viola", "treno", "quasi", "forza", "succo", "daino", "punto", "relax", "pesca", "Carla", "Xerox", "quark", "Wally", "gioco", "marina", "banana", "qwerty", "crosta", "compie", "risale", "riccio", "melone", "arrivi", "partir", "memory", "raggio", "chiusa", "blocco", "Barney", "misteri", "contesa", "strazio", "macchia", "porpora", "cascata", "frantoi", "perfido", "delirio", "Parioli", "utility", "scoglio", "prurito", "discolo", "sentire", "farfalla", "fasciame", "schianto", "sornione", "scenario", "assenzio", "illustre", "mariuolo", "composta", "toreador", "computer", "spectrum", "keyboard", "$1000000", "periglio", "miscuglio", "carattere", "ritorcere", "meritorio", "subbuglio", "partitura", "conoscere", "quartetto", "magazzino", "fragranza", "Letterato", "emulatore", "strategici", "quoziente", "challenge", "parsimonia", "mescolanza", "consonanti", "privilegio", "scatolette", "misteriosa", "hahahohohehe", "totalmente", "wheeeeeeee", "ingiurioso", "derubricare", "parapioggia", "programmare", "pescatrice", "domestico", "argomentazione", "Pescasseroli", "Fuscagno & F.lli", "Floppy-rivista", "Tic-Tac-Toe", "implicazioni", "CaPiTaLiZzaNdo", "(caspita!)", "all'europea", "1357924680", "3a+4b-c=d", "[(<>)]", "Quicksilver", "Albuquerque", "s p a g n o l a"];
+  // Livello NETWORKING: 10 gradi x 15 termini (stessa struttura dell'originale).
+  // Grafia mista come nell'originale (es. CaPiTaLiZzaNdo): va battuta esattamente.
+  const PAROLE_RETE = ["IP", "AP", "PC", "5G", "IoT", "LAN", "WAN", "VPN", "DNS", "NAT", "TCP", "UDP", "MAC", "SSH", "FTP", "SSL", "TLS", "ARP", "MTU", "ISP", "NIC", "QoS", "SYN", "ACK", "RST", "PSK", "WEP", "WPA", "LTE", "PBX", "PING", "VLAN", "DHCP", "WIFI", "HTTP", "SMTP", "IMAP", "VoIP", "IPv4", "SSID", "WPA2", "ICMP", "SNMP", "PORT", "CAVO", "IPv6", "HOST", "MESH", "SFTP", "POP3", "LACP", "LLDP", "OSPF", "PORTA", "FIBRA", "MODEM", "PROXY", "HTTPS", "TRUNK", "FRAME", "RADIO", "CLOUD", "TOKEN", "EIGRP", "VXLAN", "PPPoE", "IPSEC", "EMAIL", "BRIDGE", "SUBNET", "SERVER", "CLIENT", "SOCKET", "PACKET", "TUNNEL", "ROUTER", "SWITCH", "TELNET", "RADIUS", "SYSLOG", "BACKUP", "REMOTE", "FILTER", "ACCESS", "GATEWAY", "BONDING", "NETMASK", "ROUTING", "SEGMENT", "Manuele", "UNICAST", "ANYCAST", "GIGABIT", "SESSION", "CHANNEL", "PEERING", "FORWARD", "NETFLOW", "FIREWALL", "FAILOVER", "STARLINK", "ETHERNET", "WIRELESS", "INTERNET", "LOOPBACK", "iSINAPSi", "OVERNEXT", "PROTOCOL", "PASSWORD", "PROVIDER", "BACKHAUL", "DOWNLINK", "TERMINAL", "HOSTNAME", "DATAGRAM", "CHECKSUM", "FRAGMENT", "SECURITY", "DECODING", "ENCODING", "BANDWIDTH", "MULTICAST", "BROADCAST", "SWITCHING", "KEEPALIVE", "HANDSHAKE", "STREAMING", "networKING", "TRACEROUTE", "THROUGHPUT", "SUBNETTING", "ENCRYPTION", "MONITORING", "RIDONDANZA", "FORWARDING", "CONNESSIONE", "DIAGNOSTICA", "out-of-band", "PORT-FORWARD", "LOAD-BALANCE", "DEFAULT-GW", "SUBNET-MASK", "FULL-DUPLEX", "ACCESS-POINT", "Spanning-Tree", "SITE-TO-SITE", "SPLIT-TUNNEL", "INSTRADAMENTO", "INTERFACCIA", "COMMUTATORE"];
+  let dizionario = PAROLE, rete = false;
+  const gradiDi = d => (d.length / 15) | 0;
+
   const ESPLOSIONE = [
     ['         ', '  ┼┼┼┼┼  ', '         '],
     ['  .....  ', ' ┼╬╬╬╬╬┼ ', '  ∙∙∙∙∙  '],
@@ -161,8 +169,9 @@
   function svuotaBuf() { for (let i = 0; i < 29; i++) buf[i] = ' '; buf[29] = '\0'; idx = 0; aggiornaEco(); }
 
   function intestazione() {
+    const titolo = rete ? 'SPAROLE - LIVELLO NETWORKING          ' : TITOLO;
     clearWin(1, 1, 25, 80, 7);
-    clearWin(1, 1, 1, 80, BARRA); print(1, centro(TITOLO), TITOLO, BARRA);
+    clearWin(1, 1, 1, 80, BARRA); print(1, centro(titolo), titolo, BARRA);
     clearWin(25, 1, 25, 80, BARRA);
     print(25, 53, 'F2', TASTO); print(cur.r, cur.c, '-suono SI/NO   ', BARRA);
     print(cur.r, cur.c, 'F8', TASTO); print(cur.r, cur.c, '-esci', BARRA);
@@ -170,8 +179,9 @@
   function testoIntro() { INTRO.forEach((s, i) => print(i + 6, centro(s), s, 14)); }
   function base(c, col) { print(23, c * 30 + 8, '╔≡█≡╗', col); print(24, c * 30 + 8, '█████', col); }
   function scegli(c) {
+    const n = dizionario.length, gMax = gradiDi(dizionario) - 1;
     for (;;) {
-      const s = grado >= 9 ? random(150) : random(15) + grado * 15;
+      const s = grado >= gMax ? random(n) : random(15) + grado * 15;
       if (c === 0 && s === parola[2]) continue;
       if (c === 1 && (s === parola[0] || s === parola[2])) continue;
       if (c === 2 && (s === parola[0] || s === parola[1])) continue;
@@ -180,7 +190,7 @@
   }
   function disegnaParole() {
     for (let c = 0; c < 3; c++) if (riga[c]) {
-      const p = PAROLE[parola[c]];
+      const p = dizionario[parola[c]];
       print(riga[c], c * 30 + 10 - Math.trunc(p.length / 2), p, PAROLA_AT);
       if (riga[c] !== 3) print(riga[c] - 1, c * 26 + 1, ' '.repeat(26), 7);
     }
@@ -234,6 +244,7 @@
     if (k === ALT_C) grado++; // tasto nascosto dell'originale: sale di grado
     if (k === F8) { vite = 1; fine = true; }
     else if (k === F2) { snd = !snd; if (!snd) nosound(); }
+    else if (k === F4) { /* solo in intro: avvia il livello NETWORKING */ }
     else {
       buf[idx] = typeof k === 'string' ? k : String.fromCharCode(k % 300);
       idx++;
@@ -243,7 +254,7 @@
     vel = Math.min(20, Math.max(1, vel));
     const testo = bufStr();
     for (let c = 0; c < 3; c++) {
-      if (!riga[c] || !testo.includes(PAROLE[parola[c]])) continue;
+      if (!riga[c] || !testo.includes(dizionario[parola[c]])) continue;
       colpite++;
       await sparo(c);
       punti += (((grado + 1) * (grado + 1) * (20 - vel)) << 16) >> 16;
@@ -254,7 +265,7 @@
         riga[c] = 0;
         if (!riga[0] && !riga[1] && !riga[2]) {
           colpite = 0; grado++;
-          if (grado > 9) vel = Math.max(1, vel - 5);
+          if (grado > gradiDi(dizionario) - 1) vel = Math.max(1, vel - 5);
           await scritta(' MI PORTO AL GRADO ' + (grado + 1), 12, 14);
           await delay(4000);
           clearWin(3, 1, 19, 80, 7);
@@ -274,11 +285,18 @@
   }
 
   async function sessione() {
+    rete = false; dizionario = PAROLE;
     intestazione();
     testoIntro(); cur.on = true; stato = 'intro';
     flush();
-    for (;;) { await getch(); if (caps) { cur.on = false; await attendiMaiuscole(); testoIntro(); cur.on = true; flush(); continue; } break; }
+    for (;;) {
+      const k = await getch();
+      if (caps) { cur.on = false; await attendiMaiuscole(); testoIntro(); cur.on = true; flush(); continue; }
+      if (k === F4) { rete = true; dizionario = PAROLE_RETE; }
+      break;
+    }
     cur.on = false;
+    intestazione();
     let risposta = 'Y';
     while (risposta === 'y' || risposta === 'Y') {
       stato = 'gioco';
@@ -317,5 +335,98 @@
     print(1, 1, 'C:\\>', 7); cur.on = true;
     flush(); await getch(); cur.on = false;
   }
-  (async () => { for (;;) { await sessione(); await dos(); } })();
+  const suLocale = location.hostname === 'localhost' || location.hostname === '127.0.0.1';
+  if (suLocale) {
+    Object.defineProperty(window, '__SPAROLA', {
+      get: () => ({ stato, rete, grado, punti, vite, vel, parole: [0, 1, 2].map(c => riga[c] ? dizionario[parola[c]] : null), riga: riga.slice() })
+    });
+  }
+
+  /* Scena panoramica per lo screenshot hero: solo su localhost con ?debug=rete (non ha effetto sul sito pubblicato). */
+  function scenaDebugRete() {
+    stato = 'debug';
+    renderAttivo = false;
+    dirty.fill(0);
+    rete = true; dizionario = PAROLE_RETE;
+    const DW = 120, DH = 25, SX = 2;
+    canvas.width = DW * CW * SX; canvas.height = DH * CH * SX;
+    const chs = new Uint8Array(DW * DH).fill(32), ats = new Uint8Array(DW * DH).fill(7);
+    const dput = (r, c, code, at) => { if (r >= 1 && r <= DH && c >= 1 && c <= DW) { const i = (r - 1) * DW + (c - 1); chs[i] = code; ats[i] = at; } };
+    const dprint = (r, c, s, at) => { for (const ch of s) { dput(r, c, toCP.has(ch) ? toCP.get(ch) : 63, at); c++; } };
+    const dclear = (r1, c1, r2, c2, at) => { for (let r = r1; r <= r2; r++) for (let c = c1; c <= c2; c++) dput(r, c, 32, at); };
+    const off = document.createElement('canvas'); off.width = DW * CW; off.height = DH * CH;
+    const ox = off.getContext('2d');
+    function fotogramma() {
+      for (let i = 0; i < DW * DH; i++) {
+        const x = (i % DW) * CW, y = ((i / DW) | 0) * CH, at = ats[i];
+        ox.fillStyle = PAL[(at >> 4) & 7]; ox.fillRect(x, y, CW, CH);
+        ox.drawImage(atlas[at & 15], chs[i] * CW, 0, CW, CH, x, y, CW, CH);
+      }
+      ctx.imageSmoothingEnabled = false;
+      ctx.drawImage(off, 0, 0, canvas.width, canvas.height);
+    }
+
+    dclear(1, 1, 25, 120, 7);
+    dclear(1, 1, 1, 120, BARRA);
+    const tit = 'SPAROLE - LIVELLO NETWORKING';
+    dprint(1, 1 + ((DW - tit.length) >> 1), tit, BARRA);
+    dclear(25, 1, 25, 120, BARRA);
+    dprint(25, 3, 'PUNTI=1988', BARRA);
+    dprint(25, 24, 'VITE UTILI=3', BARRA);
+    dprint(25, 88, 'F2', TASTO); dprint(25, 90, '-suono SI/NO   ', BARRA);
+    dprint(25, 107, 'F8', TASTO); dprint(25, 109, '-esci', BARRA);
+
+    const basi = [6, 30, 54, 78, 102];
+    for (const c of basi) { dprint(23, c, '╔≡█≡╗', 2); dprint(24, c, '█████', 2); }
+
+    // Composizione fissa: le quattro firme in evidenza, altre parole in caduta, un colpo e un'esplosione in corso.
+    const caduta = [
+      { s: 'OVERNEXT', r: 5, c: 16 },
+      { s: 'iSINAPSi', r: 8, c: 50 },
+      { s: 'networKING', r: 6, c: 88 },
+      { s: 'Manuele', r: 11, c: 24 },
+      { s: 'SWITCH', r: 4, c: 6 },
+      { s: 'VLAN', r: 3, c: 28 },
+      { s: 'LAN', r: 3, c: 72 },
+      { s: 'WAN', r: 3, c: 108 },
+      { s: 'PING', r: 6, c: 4 },
+      { s: 'TCP', r: 7, c: 32 },
+      { s: 'UDP', r: 9, c: 8 },
+      { s: 'DNS', r: 10, c: 70 },
+      { s: 'DHCP', r: 5, c: 108 },
+      { s: 'FIREWALL', r: 9, c: 92 },
+      { s: 'SUBNET', r: 12, c: 6 },
+      { s: 'BRIDGE', r: 13, c: 80 },
+      { s: 'MODEM', r: 14, c: 6 },
+      { s: 'FIBRA', r: 16, c: 18 },
+      { s: 'WIFI', r: 12, c: 108 },
+      { s: 'BONDING', r: 16, c: 40 },
+      { s: 'FAILOVER', r: 15, c: 86 },
+      { s: 'STARLINK', r: 18, c: 8 },
+      { s: 'PBX', r: 19, c: 40 },
+      { s: 'VoIP', r: 19, c: 70 },
+      { s: 'NAT', r: 17, c: 108 },
+      { s: 'VPN', r: 20, c: 22 },
+      { s: 'ETHERNET', r: 4, c: 86 },
+      { s: 'LOOPBACK', r: 14, c: 28 },
+      { s: 'ROUTER', r: 4, c: 50 },
+      { s: 'GATEWAY', r: 13, c: 53 }
+    ];
+    for (const w of caduta) dprint(w.r, w.c, w.s, PAROLA_AT);
+
+    // raggio del cannone centrale verso GATEWAY (centrato sulla base a col 54, parola a col 53)
+    const bx = 56;
+    dprint(22, bx, '⌂', 14);
+    for (let r = 21; r > 13; r--) dprint(r, bx, '|', 4);
+
+    // esplosione su ROUTER (6 lettere a col 50): il fotogramma da 9 colonne parte a col 49 e lo copre interamente
+    for (let l = 0; l < 3; l++) dprint(4 + l - 1, 49, ESPLOSIONE[2][l], 14);
+
+    const fine = () => { fotogramma(); document.documentElement.dataset.sparolaFoto = 'ok'; };
+    fine();
+    requestAnimationFrame(fine);
+  }
+
+  if (suLocale && new URLSearchParams(location.search).get('debug') === 'rete') scenaDebugRete();
+  else (async () => { for (;;) { await sessione(); await dos(); } })();
 })();

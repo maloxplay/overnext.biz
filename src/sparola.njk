@@ -5,6 +5,7 @@ descrizione: "SPAROLA, il mio gioco per MS-DOS del 1988, ricostruito fedelmente 
 permalink: /sparola/
 argomenti: [retro, giochi]
 corpo: pagina-sparola
+hero: /img/giochi/sparola-hero.png
 ---
 <style>
 .sparole-sez .intro{max-width:900px}
@@ -25,11 +26,22 @@ corpo: pagina-sparola
 .sparole-note{max-width:900px;margin:28px auto 0;font-size:17px;color:var(--tenue)}
 .sparole-note h2{font:700 20px var(--mono);color:var(--testo);margin:22px 0 8px}
 .sparole-note ul{margin:6px 0;padding-left:20px}
+.pagina-sparola .sparole-sez{padding-top:0;border-top:0}
+.sparole-hero{margin:0;background:#000;padding-top:62px;border-bottom:1px solid var(--linea)}
+.sparole-hero picture,.sparole-hero img{display:block;width:100%;height:auto;aspect-ratio:1920/800;object-fit:cover;background:#000;image-rendering:pixelated;image-rendering:crisp-edges}
+.sparole-hero figcaption{margin:0;padding:8px 22px 12px;font:15px var(--mono);color:var(--tenue);text-align:center}
 </style>
 <section class="sez sparole-sez">
+ <figure class="sparole-hero">
+  <picture>
+   <source type="image/webp" srcset="/img/giochi/sparola-hero.webp">
+   <img src="/img/giochi/sparola-hero.png" width="1920" height="800" alt="SPAROLA, livello NETWORKING in azione: le parole OVERNEXT, iSINAPSi, networKING e Manuele cadono verso le basi mentre un cannone colpisce GATEWAY" decoding="async" fetchpriority="high">
+  </picture>
+  <figcaption>SPAROLA · livello NETWORKING</figcaption>
+ </figure>
  <div class="in">
   <h1 class="titolo mono"><span>▸</span> SPAROLA</h1>
-  <p class="intro">Il mio gioco per MS-DOS del 1988 (sullo schermo si chiama <b>SPAROLE</b>), ricostruito per il web. Le parole cadono dall'alto verso le tue tre basi: scrivile esattamente come le vedi, maiuscole comprese, e il cannone le distrugge. Stesse parole, stessi testi, stessi punteggi, stessi tempi e stessa grafica in modo testo dell'originale.</p>
+  <p class="intro">Il mio gioco per MS-DOS del 1988 (sullo schermo si chiama <b>SPAROLE</b>), ricostruito per il web. Le parole cadono dall'alto verso le tue tre basi: scrivile esattamente come le vedi, maiuscole comprese, e il cannone le distrugge. Stesse parole, stessi testi, stessi punteggi, stessi tempi e stessa grafica in modo testo dell'originale. Dalla schermata iniziale, <b>F4</b> apre il livello NETWORKING, con i termini delle reti.</p>
   <div id="sparole" class="sparole">
    <div class="sparole-schermo">
     <canvas width="640" height="400" role="img" aria-label="Schermo di gioco di SPAROLA in modo testo 80 per 25"></canvas>
@@ -39,6 +51,7 @@ corpo: pagina-sparola
    <div class="sparole-eco" aria-live="off"> </div>
    <div class="sparole-tasti">
     <button type="button" data-tasto="F2"><b>F2</b>-suono SI/NO</button>
+    <button type="button" data-tasto="F4"><b>F4</b>-livello NETWORKING</button>
     <button type="button" data-tasto="F8"><b>F8</b>-esci</button>
    </div>
    <p class="sparole-ruota">Tocca lo schermo per aprire la tastiera: quello che scrivi compare nella riga gialla.</p>
@@ -53,6 +66,7 @@ corpo: pagina-sparola
     <li>Hai tre vite. Se una parola raggiunge una base, perdi una vita e la manche ricomincia.</li>
     <li>Dopo 15 parole distrutte finisci quelle rimaste sullo schermo e sali di grado: le parole diventano più lunghe e valgono di più.</li>
     <li><b>F2</b> accende o spegne il suono, <b>F8</b> esce. Da telefono usa i pulsanti sotto lo schermo.</li>
+    <li><b>F4</b>, dalla schermata iniziale, avvia il livello <b>NETWORKING</b>: cadono i termini delle reti (router, switch, firewall, VLAN, Starlink, VoIP…) e qualche firma — iSINAPSi, OVERNEXT, networKING, Manuele — da battere esattamente come le vedi, maiuscole e minuscole comprese. La barra spaziatrice lascia invariato il gioco classico del 1988.</li>
    </ul>
    <h2>L'originale</h2>
    <p>SPAROLE © 1988 by Ultimobyte, per MS-DOS. L'eseguibile originale è conservato su Internet Archive, dove puoi provarlo anche nell'emulatore DOS: <a href="https://archive.org/details/SPAROLA" target="_blank" rel="noopener">archive.org/details/SPAROLA ↗</a></p>
