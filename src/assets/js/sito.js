@@ -85,6 +85,7 @@ document.addEventListener('click', e => {
   if (!el) return;
   const n = el.querySelector('.visite-sito-n');
   const path = el.getAttribute('data-gc-visite') || 'TOTAL';
+  const base = 10000; // valore di partenza scelto da Manuele il 2 dic 2026, sommato alle visite reali GoatCounter
   const opts = {};
   if (typeof AbortSignal !== 'undefined' && AbortSignal.timeout) opts.signal = AbortSignal.timeout(8000);
   fetch('https://overnext.goatcounter.com/counter/' + encodeURIComponent(path) + '.json', opts)
@@ -93,7 +94,7 @@ document.addEventListener('click', e => {
       const raw = j && j.count;
       if (raw == null || raw === '') return;
       const digits = String(raw).replace(/[^\d]/g, '');
-      if (n) n.textContent = digits ? Number(digits).toLocaleString('it-IT') : String(raw);
+      if (n) n.textContent = digits ? (base + Number(digits)).toLocaleString('it-IT') : String(raw);
       el.removeAttribute('hidden');
     })
     .catch(() => {});
