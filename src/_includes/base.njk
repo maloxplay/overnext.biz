@@ -129,7 +129,7 @@
   <p class="motto mono">{{ sito.motto }}</p>
   <p>{{ sito.autore }} | <a href="mailto:{{ sito.email }}">{{ sito.email }}</a> | {{ sito.qualifica }} | {{ sito.qualifica2 }}</p>
   <p class="social">{% for s in sito.social %}<a href="{{ s.url }}" rel="noopener">{{ s.nome }}</a>{% if not loop.last %} · {% endif %}{% endfor %}</p>
-  <p class="piccolo">{{ sito.marchi }}. Questo sito non usa cookie. Per le statistiche di visita uso GoatCounter, un sistema di analisi rispettoso della privacy e senza cookie. I contenuti esterni (YouTube, stazione meteo, speed test, giochi) si caricano solo dopo un clic. L'host (GitHub Pages) può registrare i log tecnici di accesso.</p>
+  <p class="piccolo">{{ sito.marchi }}. Questo sito non usa cookie. Per le statistiche di visita uso GoatCounter, un sistema di analisi rispettoso della privacy e senza cookie. I contenuti esterni (YouTube, stazione meteo, speed test, giochi) si caricano solo dopo un clic. L'host (GitHub Pages) può registrare i log tecnici di accesso. <a href="/privacy/">Informativa sulla privacy</a>.</p>
  </div>
 </footer>
 <script src="/assets/js/sito.js" defer></script>

@@ -1,7 +1,7 @@
 /* SPAROLA — ricostruzione web fedele di "SPAROLE - (c) 1988 by Ultimobyte" (MS-DOS).
    Testi, parole, punteggi, tempi e animazioni ricavati dall'eseguibile originale SPAROLA.EXE
    (Turbo C 1987) pubblicato su https://archive.org/details/SPAROLA
-   Nessun cookie, nessun tracker. */
+   Nessun cookie, nessun localStorage. */
 (() => {
   'use strict';
   const root = document.getElementById('sparole');
