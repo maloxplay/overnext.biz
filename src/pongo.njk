@@ -1,0 +1,55 @@
+---
+layout: base.njk
+title: PONGO
+descrizione: "PONGO, un tennis da tavolo arcade con la mascotte overnext al posto della pallina. Si gioca dal browser: uno contro la CPU o due in locale."
+permalink: /pongo/
+argomenti: [retro, giochi]
+corpo: pagina-pongo
+hero: /img/giochi/pongo-anteprima.png
+---
+<style>
+.pagina-pongo{overflow-x:hidden}
+.pagina-pongo .pongo-sez{padding:70px 0 20px;border-top:0}
+.pagina-pongo .pongo-sez .titolo{margin:0 0 10px;font-size:clamp(22px,3vw,32px);text-align:center}
+.pongo{--chrome:220px;--campo:800 / 450;width:min(100%,920px,calc((100svh - var(--chrome)) * 800 / 450));margin:0 auto}
+.pongo-schermo{position:relative;background:#000;border:2px solid #fff;box-shadow:0 0 0 1px #000,0 10px 40px rgba(0,0,0,.6);overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;max-height:calc(100svh - var(--chrome))}
+.pongo-schermo canvas{display:block;width:100%;height:auto;aspect-ratio:var(--campo);max-height:calc(100svh - var(--chrome) - 4px);background:#000;touch-action:none;cursor:none}
+.pongo-modi{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:0 auto 12px}
+.pongo-modi button{font:600 14px var(--mono);letter-spacing:.06em;text-transform:uppercase;background:#000;color:#d5e0d8;border:1px solid var(--linea);padding:8px 14px;min-height:40px;cursor:pointer}
+.pongo-modi button.attivo{border-color:var(--c1);color:var(--c1)}
+.pongo-tasti,.pongo-stato{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center;margin:10px auto 0;max-width:920px;font:15px var(--mono);color:var(--tenue);text-align:center}
+.pongo-tasti b{color:#fff}
+.pongo-stato{min-height:1.4em;color:#fff;margin-top:6px}
+.pongo-note{max-width:720px;margin:22px auto 0;font-size:16px;color:var(--tenue);text-align:center}
+.pongo-note .intro{margin:0 0 14px;max-width:720px;text-align:center}
+.pongo-note p{margin:0 0 8px}
+@media (max-height:520px){
+  .pagina-pongo .pongo-sez{padding:62px 0 10px}
+  .pagina-pongo .pongo-sez .titolo{font-size:20px;margin:0 0 6px}
+  .pongo{--chrome:170px}
+  .pongo-tasti{margin-top:6px;font-size:13px}
+}
+</style>
+<section class="sez pongo-sez">
+ <div class="in">
+  <h1 class="titolo mono"><span>▸</span> PONGO</h1>
+  <div class="pongo-modi" role="group" aria-label="Modalità di gioco">
+   <button type="button" class="attivo" data-pongo-mode="cpu">1 giocatore</button>
+   <button type="button" data-pongo-mode="due">2 giocatori</button>
+  </div>
+  <div id="pongo" class="pongo">
+   <div class="pongo-schermo">
+    <canvas id="pongo-canvas" width="800" height="450" role="img" aria-label="Schermo di gioco di PONGO: due racchette e la mascotte overnext come pallina"></canvas>
+   </div>
+  </div>
+  <p id="pongo-stato" class="pongo-stato">Spazio o clic per servire</p>
+  <p class="pongo-tasti"><b>W</b>/<b>S</b> racchetta sinistra · frecce racchetta destra (in solitario anche per te) · <b>Spazio</b> per servire e per la pausa · mouse o dito per spostare la racchetta</p>
+  <div class="pongo-note">
+   <p class="intro">Ispirato ai classici giochi di tennis da tavolo arcade. La pallina è la mascotte overnext. Si gioca fino a 11 punti, con due di scarto.</p>
+   <p>PONGO — powered by Manuele Cesarini · <a href="https://www.overnext.biz">www.overnext.biz</a></p>
+   <p class="piccolo"><a href="/#giochi">← torna ai giochi</a></p>
+  </div>
+  <noscript><p>PONGO richiede JavaScript attivo.</p></noscript>
+ </div>
+</section>
+<script src="/assets/js/pongo.js" defer></script>

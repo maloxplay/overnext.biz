@@ -364,6 +364,8 @@ a.scheda:hover{border-color:var(--c1);transform:translateY(-2px)}
 .gioco-link .scheda img{aspect-ratio:16/9;object-fit:cover;width:100%}
 .giochi .anteprima-gioco{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;object-position:center;background:#000;border:1px solid var(--linea);margin:4px 0 10px}
 .giochi .gioco-link .btn{margin-top:2px}
+.giochi .curiosita-card{margin:10px 0 0;font:15px var(--mono);color:var(--tenue)}
+.giochi .curiosita-card a{color:var(--c1)}
 .giochi .links-q3{margin:8px 0 0}
 @media(max-width:400px){.sparola-tastiera-riga{gap:3px}.sparola-tasto{height:50px;font-size:15px}.sparola-tasto.largo{font-size:10px}}
 .sparola [hidden]{display:none!important}
