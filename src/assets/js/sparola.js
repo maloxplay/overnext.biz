@@ -1,6 +1,8 @@
-/* SPAROLA — ricostruzione web fedele di "SPAROLE - (c) 1988 by Ultimobyte" (MS-DOS).
+/* SPAROLA — ricostruzione web non ufficiale e fedele di "SPAROLE - (c) 1988 by Ultimobyte" (MS-DOS).
    Testi, parole, punteggi, tempi e animazioni ricavati dall'eseguibile originale SPAROLA.EXE
    (Turbo C 1987) pubblicato su https://archive.org/details/SPAROLA
+   Versione web riscritta nel 2026 da overnext, a scopo divulgativo e senza fini commerciali.
+   Tutti i diritti sull'opera originale appartengono ai rispettivi titolari.
    Nessun cookie, nessun localStorage. */
 (() => {
   'use strict';
