@@ -1,0 +1,46 @@
+---
+layout: base.njk
+title: BREAKOUT
+descrizione: "BREAKOUT nella versione Steve Jobs retro style: un classico da arcade, giocabile dal browser con mouse, tastiera o touch."
+permalink: /breakout/
+argomenti: [retro, giochi]
+corpo: pagina-breakout
+hero: /img/giochi/breakout-anteprima.png
+---
+<style>
+.pagina-breakout{overflow-x:hidden}
+.pagina-breakout .breakout-sez{padding:70px 0 20px;border-top:0}
+.pagina-breakout .breakout-sez .titolo{margin:0 0 10px;font-size:clamp(22px,3vw,32px);text-align:center}
+.breakout{--chrome:200px;--campo:400 / 352;width:min(100%,880px,calc((100svh - var(--chrome)) * 400 / 352));margin:0 auto}
+.breakout-schermo{position:relative;background:#000;border:2px solid #fff;box-shadow:0 0 0 1px #000,0 10px 40px rgba(0,0,0,.6);overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;max-height:calc(100svh - var(--chrome))}
+.breakout-schermo canvas{display:block;width:100%;height:auto;aspect-ratio:var(--campo);max-height:calc(100svh - var(--chrome) - 4px);background:#000;touch-action:none;cursor:none}
+.breakout-tasti{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center;margin:10px auto 0;max-width:880px;font:15px var(--mono);color:var(--tenue);text-align:center}
+.breakout-tasti b{color:#fff}
+.breakout-note{max-width:720px;margin:22px auto 0;font-size:16px;color:var(--tenue);text-align:center}
+.breakout-note .intro{margin:0 0 14px;max-width:720px;text-align:center}
+.breakout-note p{margin:0 0 8px}
+@media (max-height:520px){
+  .pagina-breakout .breakout-sez{padding:62px 0 10px}
+  .pagina-breakout .breakout-sez .titolo{font-size:20px;margin:0 0 6px}
+  .breakout{--chrome:150px}
+  .breakout-tasti{margin-top:6px;font-size:13px}
+}
+</style>
+<section class="sez breakout-sez">
+ <div class="in">
+  <h1 class="titolo mono"><span>▸</span> BREAKOUT</h1>
+  <div id="breakout" class="breakout">
+   <div class="breakout-schermo">
+    <canvas id="breakout-canvas" width="400" height="352" role="img" aria-label="Schermo di gioco di BREAKOUT: mattoni colorati, racchetta e palla"></canvas>
+   </div>
+  </div>
+  <p class="breakout-tasti">Frecce o <b>A</b>/<b>D</b> per muovere · <b>Spazio</b> per lanciare e per la pausa · mouse o dito per spostare la racchetta</p>
+  <div class="breakout-note">
+   <p class="intro">La mia versione Steve Jobs retro style. Muovi la racchetta, elimina tutti i mattoni e arrivi fino all’ottavo livello.</p>
+   <p>BREAKOUT — Steve Jobs style — powered by Manuele Cesarini · <a href="https://www.overnext.biz">www.overnext.biz</a></p>
+   <p class="piccolo"><a href="/#giochi">← torna ai giochi</a></p>
+  </div>
+  <noscript><p>BREAKOUT richiede JavaScript attivo.</p></noscript>
+ </div>
+</section>
+<script src="/assets/js/breakout.js" defer></script>

@@ -362,6 +362,8 @@ a.scheda:hover{border-color:var(--c1);transform:translateY(-2px)}
 .sparola-stat-numeri{display:flex;flex-wrap:wrap;gap:14px}.sparola-stat-numeri strong{color:var(--verde);font-size:20px}
 .sparola-dist{list-style:none;padding:0;margin:0}.sparola-dist li{display:flex;gap:8px;align-items:center;margin:4px 0}.sparola-dist .bar{background:#0b7a2a;padding:2px 6px;text-align:right;font-size:13px}
 .gioco-link .scheda img{aspect-ratio:16/9;object-fit:cover;width:100%}
+.giochi .anteprima-gioco{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;object-position:center;background:#000;border:1px solid var(--linea);margin:4px 0 10px}
+.giochi .gioco-link .btn{margin-top:2px}
 .giochi .links-q3{margin:8px 0 0}
 @media(max-width:400px){.sparola-tastiera-riga{gap:3px}.sparola-tasto{height:50px;font-size:15px}.sparola-tasto.largo{font-size:10px}}
 .sparola [hidden]{display:none!important}
