@@ -1,10 +1,10 @@
-/* PONGO — tennis da tavolo arcade — overnext */
+/* OVERBALZOLO — tennis da tavolo arcade — overnext */
 (() => {
-  const canvas = document.getElementById('pongo-canvas');
+  const canvas = document.getElementById('overbalzolo-canvas');
   if (!canvas) return;
   const ctx = canvas.getContext('2d');
-  const statoEl = document.getElementById('pongo-stato');
-  const modeBtns = document.querySelectorAll('[data-pongo-mode]');
+  const statoEl = document.getElementById('overbalzolo-stato');
+  const modeBtns = document.querySelectorAll('[data-overbalzolo-mode]');
 
   const W = 800;
   const H = 450;
@@ -44,7 +44,7 @@
   const mascot = new Image();
   let mascotOk = false;
   mascot.onload = () => { mascotOk = true; };
-  mascot.src = (document.documentElement.dataset.prefisso || '/') + 'img/giochi/pongo-mascotte.png';
+  mascot.src = (document.documentElement.dataset.prefisso || '/') + 'img/giochi/overbalzolo-mascotte.png';
 
   function resetPaddles() {
     left.y = (H - PADDLE_H) / 2;
@@ -121,7 +121,7 @@
   function setMode(next) {
     if (mode === next) return;
     mode = next;
-    modeBtns.forEach((b) => b.classList.toggle('attivo', b.dataset.pongoMode === mode));
+    modeBtns.forEach((b) => b.classList.toggle('attivo', b.dataset.overbalzoloMode === mode));
     restart();
   }
 
@@ -478,7 +478,7 @@
   }
 
   modeBtns.forEach((b) => {
-    b.addEventListener('click', () => setMode(b.dataset.pongoMode));
+    b.addEventListener('click', () => setMode(b.dataset.overbalzoloMode));
   });
   canvas.addEventListener('pointerdown', onPointerDown);
   canvas.addEventListener('pointermove', onPointerMove);
