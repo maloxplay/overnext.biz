@@ -1,4 +1,4 @@
-/* OVERBALZOLO — tennis da tavolo arcade — overnext */
+/* OVERBALZOLO — tennis da tavolo arcade in verticale — overnext */
 (() => {
   const canvas = document.getElementById('overbalzolo-canvas');
   if (!canvas) return;
@@ -6,27 +6,27 @@
   const statoEl = document.getElementById('overbalzolo-stato');
   const modeBtns = document.querySelectorAll('[data-overbalzolo-mode]');
 
-  const W = 800;
-  const H = 450;
-  const PADDLE_W = 14;
-  const PADDLE_H = 86;
-  const PADDLE_X = 28;
+  const W = 450;
+  const H = 800;
+  const PADDLE_W = 86;
+  const PADDLE_H = 14;
+  const PADDLE_Y = 28;
   const BALL_R = 24;
   const GOAL = 11;
   const CYAN = '#00E5FF';
   const MAGENTA = '#FF2BD6';
 
-  const left = { x: PADDLE_X, y: (H - PADDLE_H) / 2, dy: 0, color: CYAN };
-  const right = { x: W - PADDLE_X - PADDLE_W, y: (H - PADDLE_H) / 2, dy: 0, color: MAGENTA };
+  const bottom = { x: (W - PADDLE_W) / 2, y: H - PADDLE_Y - PADDLE_H, color: CYAN };
+  const top = { x: (W - PADDLE_W) / 2, y: PADDLE_Y, color: MAGENTA };
   const ball = { x: W / 2, y: H / 2, vx: 0, vy: 0, rot: 0, sx: 1, sy: 1 };
 
-  let scoreL = 0;
-  let scoreR = 0;
+  let scoreBottom = 0;
+  let scoreTop = 0;
   let mode = 'cpu'; // 'cpu' | 'due'
   let launched = false;
   let paused = false;
-  let ended = null; // 'left' | 'right'
-  let serveTo = 1;
+  let ended = null; // 'bottom' | 'top'
+  let serveTo = -1; // -1 dal basso verso l'alto, +1 dall'alto verso il basso
   let keys = Object.create(null);
   let lastTime = 0;
   let audioContext = null;
@@ -38,7 +38,7 @@
   const CPU_SPEED = 280;
   const CPU_REACT = 0.11;
   const CPU_ERR = 18;
-  let cpuTarget = H / 2;
+  let cpuTarget = W / 2;
   let cpuTimer = 0;
 
   const mascot = new Image();
@@ -47,15 +47,16 @@
   mascot.src = (document.documentElement.dataset.prefisso || '/') + 'img/giochi/overbalzolo-mascotte.png';
 
   function resetPaddles() {
-    left.y = (H - PADDLE_H) / 2;
-    right.y = (H - PADDLE_H) / 2;
+    bottom.x = (W - PADDLE_W) / 2;
+    top.x = (W - PADDLE_W) / 2;
   }
 
   function holdBall() {
     launched = false;
-    const side = serveTo;
-    ball.x = side > 0 ? left.x + PADDLE_W + BALL_R + 8 : right.x - BALL_R - 8;
-    ball.y = (side > 0 ? left.y : right.y) + PADDLE_H / 2;
+    const fromBottom = serveTo < 0;
+    const p = fromBottom ? bottom : top;
+    ball.x = p.x + PADDLE_W / 2;
+    ball.y = fromBottom ? p.y - BALL_R - 8 : p.y + PADDLE_H + BALL_R + 8;
     ball.vx = 0;
     ball.vy = 0;
     ball.rot = 0;
@@ -68,20 +69,20 @@
     const speed = SPEED_BALL;
     const dir = serveTo;
     const ang = (Math.random() * 0.6 - 0.3);
-    ball.vx = dir * speed * Math.cos(ang);
-    ball.vy = speed * Math.sin(ang);
-    if (Math.abs(ball.vy) < 80) ball.vy = 80 * Math.sign(ball.vy || (Math.random() < 0.5 ? 1 : -1));
+    ball.vy = dir * speed * Math.cos(ang);
+    ball.vx = speed * Math.sin(ang);
+    if (Math.abs(ball.vx) < 80) ball.vx = 80 * Math.sign(ball.vx || (Math.random() < 0.5 ? 1 : -1));
     launched = true;
     beep(440, 'square', 0.08);
     setStato();
   }
 
   function restart() {
-    scoreL = 0;
-    scoreR = 0;
+    scoreBottom = 0;
+    scoreTop = 0;
     ended = null;
     paused = false;
-    serveTo = Math.random() < 0.5 ? 1 : -1;
+    serveTo = Math.random() < 0.5 ? -1 : 1;
     resetPaddles();
     holdBall();
     setStato();
@@ -101,7 +102,7 @@
   function setStato() {
     if (!statoEl) return;
     if (ended) {
-      const msg = ended === 'left'
+      const msg = ended === 'bottom'
         ? (mode === 'cpu' ? 'HAI VINTO' : 'GIOCATORE 1 VINCE')
         : (mode === 'cpu' ? 'LA CPU VINCE' : 'GIOCATORE 2 VINCE');
       statoEl.textContent = msg + ' — Spazio o tocca per ricominciare';
@@ -172,38 +173,38 @@
   }
 
   function clampPaddle(p) {
-    p.y = Math.max(8, Math.min(H - PADDLE_H - 8, p.y));
+    p.x = Math.max(8, Math.min(W - PADDLE_W - 8, p.x));
   }
 
   function bouncePaddle(p, dir) {
-    if (ball.vx * dir >= 0) return false;
+    if (ball.vy * dir >= 0) return false;
     if (ball.x + BALL_R < p.x || ball.x - BALL_R > p.x + PADDLE_W) return false;
     if (ball.y + BALL_R < p.y || ball.y - BALL_R > p.y + PADDLE_H) return false;
-    const hit = (ball.y - (p.y + PADDLE_H / 2)) / (PADDLE_H / 2);
+    const hit = (ball.x - (p.x + PADDLE_W / 2)) / (PADDLE_W / 2);
     const clamped = Math.max(-0.85, Math.min(0.85, hit));
     const speed = Math.min(SPEED_MAX, Math.hypot(ball.vx, ball.vy) * 1.06 + 12);
     const ang = clamped * 0.85;
-    ball.vx = dir * speed * Math.cos(ang);
-    ball.vy = speed * Math.sin(ang);
-    ball.x = dir > 0 ? p.x + PADDLE_W + BALL_R : p.x - BALL_R;
-    ball.sx = 0.72;
-    ball.sy = 1.28;
-    beep(dir > 0 ? 330 : 280, 'square', 0.05);
+    ball.vy = dir * speed * Math.cos(ang);
+    ball.vx = speed * Math.sin(ang);
+    ball.y = dir < 0 ? p.y - BALL_R : p.y + PADDLE_H + BALL_R;
+    ball.sx = 1.28;
+    ball.sy = 0.72;
+    beep(dir < 0 ? 330 : 280, 'square', 0.05);
     return true;
   }
 
-  function point(toRight) {
-    if (toRight) scoreR++; else scoreL++;
-    const lead = toRight ? scoreR : scoreL;
-    const trail = toRight ? scoreL : scoreR;
+  function point(toTop) {
+    if (toTop) scoreTop++; else scoreBottom++;
+    const lead = toTop ? scoreTop : scoreBottom;
+    const trail = toTop ? scoreBottom : scoreTop;
     if (lead >= GOAL && lead - trail >= 2) {
-      ended = toRight ? 'right' : 'left';
+      ended = toTop ? 'top' : 'bottom';
       launched = false;
-      beep(ended === 'left' ? 523 : 196, 'square', 0.25);
+      beep(ended === 'bottom' ? 523 : 196, 'square', 0.25);
       setStato();
       return;
     }
-    serveTo = toRight ? -1 : 1;
+    serveTo = toTop ? 1 : -1;
     holdBall();
     beep(180, 'square', 0.12);
     setStato();
@@ -214,39 +215,39 @@
     cpuTimer -= dt;
     if (cpuTimer <= 0) {
       cpuTimer = CPU_REACT + Math.random() * 0.05;
-      if (ball.vx > 0 || !launched) {
-        cpuTarget = ball.y + (Math.random() * 2 - 1) * CPU_ERR;
+      if (ball.vy < 0 || !launched) {
+        cpuTarget = ball.x + (Math.random() * 2 - 1) * CPU_ERR;
       } else {
-        cpuTarget = H / 2 + (Math.random() * 2 - 1) * 20;
+        cpuTarget = W / 2 + (Math.random() * 2 - 1) * 20;
       }
     }
-    const center = right.y + PADDLE_H / 2;
+    const center = top.x + PADDLE_W / 2;
     const diff = cpuTarget - center;
     const max = CPU_SPEED * dt;
     if (Math.abs(diff) > 4) {
-      right.y += Math.max(-max, Math.min(max, diff));
-      clampPaddle(right);
+      top.x += Math.max(-max, Math.min(max, diff));
+      clampPaddle(top);
     }
   }
 
   function stepMotion(dt) {
     const pSpeed = SPEED_PADDLE * dt;
-    if (keys.KeyW || keys.KeyS || (mode === 'cpu' && (keys.ArrowUp || keys.ArrowDown))) {
-      if (keys.KeyW || (mode === 'cpu' && keys.ArrowUp)) left.y -= pSpeed;
-      if (keys.KeyS || (mode === 'cpu' && keys.ArrowDown)) left.y += pSpeed;
+    if (keys.ArrowLeft || keys.ArrowRight || (mode === 'cpu' && (keys.KeyA || keys.KeyD))) {
+      if (keys.ArrowLeft || (mode === 'cpu' && keys.KeyA)) bottom.x -= pSpeed;
+      if (keys.ArrowRight || (mode === 'cpu' && keys.KeyD)) bottom.x += pSpeed;
     }
     if (mode === 'due') {
-      if (keys.ArrowUp) right.y -= pSpeed;
-      if (keys.ArrowDown) right.y += pSpeed;
+      if (keys.KeyA) top.x -= pSpeed;
+      if (keys.KeyD) top.x += pSpeed;
     }
-    clampPaddle(left);
-    clampPaddle(right);
+    clampPaddle(bottom);
+    clampPaddle(top);
 
     if (!launched && !ended) {
-      const side = serveTo;
-      const p = side > 0 ? left : right;
-      ball.x = side > 0 ? p.x + PADDLE_W + BALL_R + 8 : p.x - BALL_R - 8;
-      ball.y = p.y + PADDLE_H / 2;
+      const fromBottom = serveTo < 0;
+      const p = fromBottom ? bottom : top;
+      ball.x = p.x + PADDLE_W / 2;
+      ball.y = fromBottom ? p.y - BALL_R - 8 : p.y + PADDLE_H + BALL_R + 8;
       return;
     }
     if (!launched || paused || ended) return;
@@ -260,31 +261,32 @@
       if (!launched || ended) break;
       ball.x += ball.vx * sdt;
       ball.y += ball.vy * sdt;
-      ball.rot += (ball.vx / BALL_R) * sdt * 0.9;
+      const spin = Math.hypot(ball.vx, ball.vy) * Math.sign(ball.vx || ball.vy || 1);
+      ball.rot += (spin / BALL_R) * sdt * 0.9;
 
-      if (ball.y - BALL_R < 0) {
-        ball.y = BALL_R;
-        ball.vy = Math.abs(ball.vy);
-        ball.sx = 1.28;
-        ball.sy = 0.72;
+      if (ball.x - BALL_R < 0) {
+        ball.x = BALL_R;
+        ball.vx = Math.abs(ball.vx);
+        ball.sx = 0.72;
+        ball.sy = 1.28;
         beep(220, 'square', 0.04);
-      } else if (ball.y + BALL_R > H) {
-        ball.y = H - BALL_R;
-        ball.vy = -Math.abs(ball.vy);
-        ball.sx = 1.28;
-        ball.sy = 0.72;
+      } else if (ball.x + BALL_R > W) {
+        ball.x = W - BALL_R;
+        ball.vx = -Math.abs(ball.vx);
+        ball.sx = 0.72;
+        ball.sy = 1.28;
         beep(220, 'square', 0.04);
       }
 
-      bouncePaddle(left, 1);
-      bouncePaddle(right, -1);
+      bouncePaddle(bottom, -1);
+      bouncePaddle(top, 1);
 
-      if (ball.x + BALL_R < 0) {
-        point(true);
+      if (ball.y + BALL_R < 0) {
+        point(false);
         break;
       }
-      if (ball.x - BALL_R > W) {
-        point(false);
+      if (ball.y - BALL_R > H) {
+        point(true);
         break;
       }
     }
@@ -300,32 +302,33 @@
     ctx.lineWidth = 2;
     ctx.setLineDash([10, 14]);
     ctx.beginPath();
-    ctx.moveTo(W / 2, 8);
-    ctx.lineTo(W / 2, H - 8);
+    ctx.moveTo(8, H / 2);
+    ctx.lineTo(W - 8, H / 2);
     ctx.stroke();
     ctx.setLineDash([]);
-    ctx.fillStyle = CYAN;
-    ctx.fillRect(0, 0, 4, H);
     ctx.fillStyle = MAGENTA;
-    ctx.fillRect(W - 4, 0, 4, H);
+    ctx.fillRect(0, 0, W, 4);
+    ctx.fillStyle = CYAN;
+    ctx.fillRect(0, H - 4, W, 4);
   }
 
   function drawScores() {
     ctx.font = '700 48px "Courier New", Courier, monospace';
-    ctx.textBaseline = 'top';
+    ctx.textBaseline = 'middle';
     ctx.fillStyle = CYAN;
-    ctx.textAlign = 'right';
-    ctx.fillText(String(scoreL), W / 2 - 28, 16);
-    ctx.fillStyle = MAGENTA;
     ctx.textAlign = 'left';
-    ctx.fillText(String(scoreR), W / 2 + 28, 16);
+    ctx.fillText(String(scoreBottom), 18, H / 2);
+    ctx.fillStyle = MAGENTA;
+    ctx.textAlign = 'right';
+    ctx.fillText(String(scoreTop), W - 18, H / 2);
   }
 
   function drawPaddle(p) {
     ctx.fillStyle = '#fff';
     ctx.fillRect(p.x, p.y, PADDLE_W, PADDLE_H);
     ctx.fillStyle = p.color;
-    ctx.fillRect(p.x, p.y, 3, PADDLE_H);
+    if (p === bottom) ctx.fillRect(p.x, p.y, PADDLE_W, 3);
+    else ctx.fillRect(p.x, p.y + PADDLE_H - 3, PADDLE_W, 3);
   }
 
   function drawBall() {
@@ -348,10 +351,10 @@
   function drawOverlay() {
     let title = '';
     let sub = '';
-    if (ended === 'left') {
+    if (ended === 'bottom') {
       title = mode === 'cpu' ? 'HAI VINTO' : 'GIOCATORE 1 VINCE';
       sub = 'SPAZIO o tocca per ricominciare';
-    } else if (ended === 'right') {
+    } else if (ended === 'top') {
       title = mode === 'cpu' ? 'LA CPU VINCE' : 'GIOCATORE 2 VINCE';
       sub = 'SPAZIO o tocca per ricominciare';
     } else if (paused) {
@@ -367,9 +370,9 @@
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
     if (title) {
-      ctx.font = 'bold 36px "Courier New", Courier, monospace';
+      ctx.font = 'bold 32px "Courier New", Courier, monospace';
       ctx.fillStyle = '#fff';
-      ctx.shadowColor = ended === 'right' ? MAGENTA : CYAN;
+      ctx.shadowColor = ended === 'top' ? MAGENTA : CYAN;
       ctx.shadowBlur = 12;
       ctx.fillText(title, W / 2, H / 2 - 10);
       ctx.shadowBlur = 0;
@@ -377,7 +380,7 @@
     if (sub) {
       ctx.font = '14px "Courier New", Courier, monospace';
       ctx.fillStyle = '#ddd';
-      ctx.fillText(sub, W / 2, title ? H / 2 + 28 : H - 36);
+      ctx.fillText(sub, W / 2, title ? H / 2 + 28 : H / 2 + 36);
     }
   }
 
@@ -385,8 +388,8 @@
     fitCanvas();
     drawCourt();
     drawScores();
-    drawPaddle(left);
-    drawPaddle(right);
+    drawPaddle(top);
+    drawPaddle(bottom);
     drawBall();
     drawOverlay();
   }
@@ -438,12 +441,12 @@
   }
 
   function pointerPaddle(x, y) {
-    if (mode === 'due' && x >= W / 2) {
-      right.y = y - PADDLE_H / 2;
-      clampPaddle(right);
+    if (mode === 'due' && y < H / 2) {
+      top.x = x - PADDLE_W / 2;
+      clampPaddle(top);
     } else {
-      left.y = y - PADDLE_H / 2;
-      clampPaddle(left);
+      bottom.x = x - PADDLE_W / 2;
+      clampPaddle(bottom);
     }
   }
 

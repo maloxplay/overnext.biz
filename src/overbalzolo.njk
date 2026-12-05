@@ -1,7 +1,7 @@
 ---
 layout: base.njk
 title: OVERBALZOLO
-descrizione: "OVERBALZOLO, un tennis da tavolo arcade con la mascotte overnext al posto della pallina. Si gioca dal browser: uno contro la CPU o due in locale."
+descrizione: "OVERBALZOLO, un tennis da tavolo arcade in verticale con la mascotte overnext al posto della pallina. Si gioca dal browser, anche dallo smartphone: uno contro la CPU o due in locale."
 permalink: /overbalzolo/
 argomenti: [retro, giochi]
 corpo: pagina-overbalzolo
@@ -9,25 +9,37 @@ hero: /img/giochi/overbalzolo-anteprima.png
 ---
 <style>
 .pagina-overbalzolo{overflow-x:hidden}
-.pagina-overbalzolo .overbalzolo-sez{padding:70px 0 20px;border-top:0}
-.pagina-overbalzolo .overbalzolo-sez .titolo{margin:0 0 10px;font-size:clamp(22px,3vw,32px);text-align:center}
-.overbalzolo{--chrome:220px;--campo:800 / 450;width:min(100%,920px,calc((100svh - var(--chrome)) * 800 / 450));margin:0 auto}
+.pagina-overbalzolo .overbalzolo-sez{padding:70px 0 16px;border-top:0}
+.pagina-overbalzolo .overbalzolo-sez .titolo{margin:0 0 8px;font-size:clamp(20px,2.6vw,28px);letter-spacing:.14em;text-align:center}
+.overbalzolo{--chrome:250px;--campo:450 / 800;width:min(100%,520px,calc((100svh - var(--chrome)) * 450 / 800));margin:0 auto}
 .overbalzolo-schermo{position:relative;background:#000;border:2px solid #fff;box-shadow:0 0 0 1px #000,0 10px 40px rgba(0,0,0,.6);overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;max-height:calc(100svh - var(--chrome))}
 .overbalzolo-schermo canvas{display:block;width:100%;height:auto;aspect-ratio:var(--campo);max-height:calc(100svh - var(--chrome) - 4px);background:#000;touch-action:none;cursor:none}
-.overbalzolo-modi{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:0 auto 12px}
+.overbalzolo-modi{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:0 auto 10px}
 .overbalzolo-modi button{font:600 14px var(--mono);letter-spacing:.06em;text-transform:uppercase;background:#000;color:#d5e0d8;border:1px solid var(--linea);padding:8px 14px;min-height:40px;cursor:pointer}
 .overbalzolo-modi button.attivo{border-color:var(--c1);color:var(--c1)}
-.overbalzolo-tasti,.overbalzolo-stato{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center;margin:10px auto 0;max-width:920px;font:15px var(--mono);color:var(--tenue);text-align:center}
+.overbalzolo-tasti,.overbalzolo-stato{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center;margin:8px auto 0;max-width:920px;font:15px var(--mono);color:var(--tenue);text-align:center}
 .overbalzolo-tasti b{color:#fff}
+.overbalzolo-tasti-mobile{display:none}
 .overbalzolo-stato{min-height:1.4em;color:#fff;margin-top:6px}
 .overbalzolo-note{max-width:720px;margin:22px auto 0;font-size:16px;color:var(--tenue);text-align:center}
 .overbalzolo-note .intro{margin:0 0 14px;max-width:720px;text-align:center}
 .overbalzolo-note p{margin:0 0 8px}
-@media (max-height:520px){
-  .pagina-overbalzolo .overbalzolo-sez{padding:62px 0 10px}
-  .pagina-overbalzolo .overbalzolo-sez .titolo{font-size:20px;margin:0 0 6px}
-  .overbalzolo{--chrome:170px}
-  .overbalzolo-tasti{margin-top:6px;font-size:13px}
+@media (max-width:760px){
+  .pagina-overbalzolo .overbalzolo-sez{padding:64px 0 10px}
+  .pagina-overbalzolo .overbalzolo-sez .titolo{font-size:18px;margin:0 0 6px;letter-spacing:.12em}
+  .overbalzolo{--chrome:210px}
+  .overbalzolo-modi{margin:0 auto 8px}
+  .overbalzolo-modi button{min-height:36px;padding:6px 12px;font-size:13px}
+  .overbalzolo-tasti-desk{display:none}
+  .overbalzolo-tasti-mobile{display:flex;margin-top:6px;font-size:13px}
+}
+@media (max-height:850px) and (min-width:761px){
+  .overbalzolo{--chrome:250px}
+}
+@media (max-height:700px){
+  .pagina-overbalzolo .overbalzolo-sez{padding:60px 0 8px}
+  .overbalzolo{--chrome:200px}
+  .overbalzolo-tasti{font-size:12px}
 }
 </style>
 <section class="sez overbalzolo-sez">
@@ -39,13 +51,14 @@ hero: /img/giochi/overbalzolo-anteprima.png
   </div>
   <div id="overbalzolo" class="overbalzolo">
    <div class="overbalzolo-schermo">
-    <canvas id="overbalzolo-canvas" width="800" height="450" role="img" aria-label="Schermo di gioco di OVERBALZOLO: due racchette e la mascotte overnext come pallina"></canvas>
+    <canvas id="overbalzolo-canvas" width="450" height="800" role="img" aria-label="Schermo di gioco di OVERBALZOLO: campo verticale, racchette in alto e in basso, mascotte overnext come pallina"></canvas>
    </div>
   </div>
   <p id="overbalzolo-stato" class="overbalzolo-stato">Spazio o clic per servire</p>
-  <p class="overbalzolo-tasti"><b>W</b>/<b>S</b> racchetta sinistra · frecce racchetta destra (in solitario anche per te) · <b>Spazio</b> per servire e per la pausa · mouse o dito per spostare la racchetta</p>
+  <p class="overbalzolo-tasti overbalzolo-tasti-desk"><b>←</b>/<b>→</b> racchetta in basso (in solitario anche <b>A</b>/<b>D</b>) · <b>A</b>/<b>D</b> racchetta in alto · <b>Spazio</b> serve e pausa · mouse o dito in orizzontale</p>
+  <p class="overbalzolo-tasti overbalzolo-tasti-mobile">Trascina la racchetta in basso · tocca o <b>Spazio</b> per servire</p>
   <div class="overbalzolo-note">
-   <p class="intro">Ispirato ai classici giochi di tennis da tavolo arcade. La pallina è la mascotte overnext. Si gioca fino a 11 punti, con due di scarto.</p>
+   <p class="intro">Campo verticale, pensato anche per lo smartphone. Ispirato ai classici giochi di tennis da tavolo arcade. La pallina è la mascotte overnext. Si gioca fino a 11 punti, con due di scarto. In due, ogni metà del campo controlla la propria racchetta, anche con due dita.</p>
    <p>OVERBALZOLO — powered by Manuele Cesarini · <a href="https://www.overnext.biz">www.overnext.biz</a></p>
    <p class="piccolo"><a href="/#giochi">← torna ai giochi</a></p>
   </div>
