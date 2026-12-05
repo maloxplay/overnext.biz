@@ -1,62 +1,214 @@
-/* OVERBALZOLO — tennis da tavolo arcade in verticale — overnext */
+/* OVERBALZOLO — tennis da tavolo arcade, orizzontale o verticale — overnext */
 (() => {
   const canvas = document.getElementById('overbalzolo-canvas');
   if (!canvas) return;
   const ctx = canvas.getContext('2d');
+  const wrap = document.getElementById('overbalzolo');
   const statoEl = document.getElementById('overbalzolo-stato');
+  const tastiEl = document.getElementById('overbalzolo-tasti');
+  const orientBtn = document.getElementById('overbalzolo-orient');
   const modeBtns = document.querySelectorAll('[data-overbalzolo-mode]');
 
-  const W = 450;
-  const H = 800;
-  const PADDLE_W = 86;
-  const PADDLE_H = 14;
-  const PADDLE_Y = 28;
+  const PADDLE_THICK = 14;
+  const PADDLE_LEN = 86;
+  const PADDLE_MARGIN = 28;
   const BALL_R = 24;
   const GOAL = 11;
   const CYAN = '#00E5FF';
   const MAGENTA = '#FF2BD6';
-
-  const bottom = { x: (W - PADDLE_W) / 2, y: H - PADDLE_Y - PADDLE_H, color: CYAN };
-  const top = { x: (W - PADDLE_W) / 2, y: PADDLE_Y, color: MAGENTA };
-  const ball = { x: W / 2, y: H / 2, vx: 0, vy: 0, rot: 0, sx: 1, sy: 1 };
-
-  let scoreBottom = 0;
-  let scoreTop = 0;
-  let mode = 'cpu'; // 'cpu' | 'due'
-  let launched = false;
-  let paused = false;
-  let ended = null; // 'bottom' | 'top'
-  let serveTo = -1; // -1 dal basso verso l'alto, +1 dall'alto verso il basso
-  let keys = Object.create(null);
-  let lastTime = 0;
-  let audioContext = null;
-  const pointers = new Map();
-
   const SPEED_PADDLE = 420;
   const SPEED_BALL = 340;
   const SPEED_MAX = 560;
   const CPU_SPEED = 280;
   const CPU_REACT = 0.11;
   const CPU_ERR = 18;
-  let cpuTarget = W / 2;
+
+  const TASTI = {
+    horizWide: '<b>W</b>/<b>S</b> racchetta sinistra · frecce racchetta destra (in solitario anche per te) · <b>Spazio</b> serve e pausa · mouse o dito',
+    horizNarrow: 'Trascina la racchetta · tocca o <b>Spazio</b> per servire',
+    vertWide: '<b>←</b>/<b>→</b> racchetta in basso (in solitario anche <b>A</b>/<b>D</b>) · <b>A</b>/<b>D</b> racchetta in alto · <b>Spazio</b> serve e pausa · mouse o dito',
+    vertNarrow: 'Trascina la racchetta in basso · tocca o <b>Spazio</b> per servire',
+  };
+  const ORIENT_LABEL = { auto: 'Campo auto', horiz: 'Campo orizzontale', vert: 'Campo verticale' };
+
+  let W = 800;
+  let H = 450;
+  let vertical = false;
+  let forceLayout = null; // null | 'horiz' | 'vert'
+  let layout = 'horiz';
+
+  const you = { x: 0, y: 0, w: PADDLE_THICK, h: PADDLE_LEN, color: CYAN };
+  const opp = { x: 0, y: 0, w: PADDLE_THICK, h: PADDLE_LEN, color: MAGENTA };
+  const ball = { x: 400, y: 225, vx: 0, vy: 0, rot: 0, sx: 1, sy: 1 };
+
+  let scoreYou = 0;
+  let scoreOpp = 0;
+  let mode = 'cpu';
+  let launched = false;
+  let paused = false;
+  let ended = null; // 'you' | 'opp'
+  let serveDir = 1; // +1 dal giocatore 1 verso l'avversario
+  let keys = Object.create(null);
+  let lastTime = 0;
+  let audioContext = null;
+  const pointers = new Map();
+  let cpuTarget = 0;
   let cpuTimer = 0;
+  let resizeTick = 0;
 
   const mascot = new Image();
   let mascotOk = false;
   mascot.onload = () => { mascotOk = true; };
   mascot.src = (document.documentElement.dataset.prefisso || '/') + 'img/giochi/overbalzolo-mascotte.png';
 
+  function detectLayout() {
+    if (forceLayout === 'vert' || forceLayout === 'horiz') return forceLayout;
+    return window.innerHeight > window.innerWidth ? 'vert' : 'horiz';
+  }
+
+  function compactHelp() {
+    return window.matchMedia('(max-width:760px), (max-height:520px)').matches;
+  }
+
+  function setIstruzioni() {
+    if (!tastiEl) return;
+    const compact = compactHelp();
+    tastiEl.innerHTML = vertical
+      ? (compact ? TASTI.vertNarrow : TASTI.vertWide)
+      : (compact ? TASTI.horizNarrow : TASTI.horizWide);
+  }
+
+  function setOrientLabel() {
+    if (!orientBtn) return;
+    const key = forceLayout || 'auto';
+    orientBtn.textContent = ORIENT_LABEL[key];
+    orientBtn.classList.toggle('attivo', forceLayout !== null);
+    orientBtn.setAttribute('aria-pressed', forceLayout !== null ? 'true' : 'false');
+  }
+
+  function updateAria() {
+    canvas.setAttribute(
+      'aria-label',
+      vertical
+        ? 'Schermo di gioco di OVERBALZOLO: campo verticale, racchette in alto e in basso, mascotte overnext come pallina'
+        : 'Schermo di gioco di OVERBALZOLO: campo orizzontale, racchette a sinistra e a destra, mascotte overnext come pallina'
+    );
+  }
+
+  function applyDims(next) {
+    layout = next;
+    vertical = next === 'vert';
+    W = vertical ? 450 : 800;
+    H = vertical ? 800 : 450;
+    if (wrap) {
+      wrap.classList.toggle('verticale', vertical);
+      wrap.classList.toggle('orizzontale', !vertical);
+      wrap.dataset.layout = layout;
+    }
+  }
+
+  function snapshotState() {
+    return {
+      play: vertical ? (H - ball.y) : ball.x,
+      trans: vertical ? ball.x : ball.y,
+      vPlay: vertical ? -ball.vy : ball.vx,
+      vTrans: vertical ? ball.vx : ball.vy,
+      youT: vertical ? you.x + PADDLE_LEN / 2 : you.y + PADDLE_LEN / 2,
+      oppT: vertical ? opp.x + PADDLE_LEN / 2 : opp.y + PADDLE_LEN / 2,
+      rot: ball.rot,
+      sx: ball.sx,
+      sy: ball.sy,
+    };
+  }
+
+  function restoreState(s) {
+    if (vertical) {
+      ball.x = s.trans;
+      ball.y = H - s.play;
+      ball.vx = s.vTrans;
+      ball.vy = -s.vPlay;
+    } else {
+      ball.x = s.play;
+      ball.y = s.trans;
+      ball.vx = s.vPlay;
+      ball.vy = s.vTrans;
+    }
+    ball.rot = s.rot;
+    ball.sx = s.sx;
+    ball.sy = s.sy;
+    placePaddles(s.youT, s.oppT);
+    clampPaddle(you);
+    clampPaddle(opp);
+    const minX = BALL_R;
+    const maxX = W - BALL_R;
+    const minY = BALL_R;
+    const maxY = H - BALL_R;
+    ball.x = Math.max(minX, Math.min(maxX, ball.x));
+    ball.y = Math.max(minY, Math.min(maxY, ball.y));
+  }
+
+  function placePaddles(youT, oppT) {
+    if (vertical) {
+      you.w = PADDLE_LEN;
+      you.h = PADDLE_THICK;
+      opp.w = PADDLE_LEN;
+      opp.h = PADDLE_THICK;
+      you.y = H - PADDLE_MARGIN - PADDLE_THICK;
+      opp.y = PADDLE_MARGIN;
+      you.x = (youT != null ? youT : W / 2) - PADDLE_LEN / 2;
+      opp.x = (oppT != null ? oppT : W / 2) - PADDLE_LEN / 2;
+    } else {
+      you.w = PADDLE_THICK;
+      you.h = PADDLE_LEN;
+      opp.w = PADDLE_THICK;
+      opp.h = PADDLE_LEN;
+      you.x = PADDLE_MARGIN;
+      opp.x = W - PADDLE_MARGIN - PADDLE_THICK;
+      you.y = (youT != null ? youT : H / 2) - PADDLE_LEN / 2;
+      opp.y = (oppT != null ? oppT : H / 2) - PADDLE_LEN / 2;
+    }
+    clampPaddle(you);
+    clampPaddle(opp);
+  }
+
   function resetPaddles() {
-    bottom.x = (W - PADDLE_W) / 2;
-    top.x = (W - PADDLE_W) / 2;
+    placePaddles(vertical ? W / 2 : H / 2, vertical ? W / 2 : H / 2);
+  }
+
+  function switchLayout(next) {
+    const dest = next || detectLayout();
+    if (dest === layout) {
+      setIstruzioni();
+      fitCanvas();
+      return;
+    }
+    const snap = snapshotState();
+    const wasLive = launched && !ended;
+    applyDims(dest);
+    restoreState(snap);
+    if (wasLive) paused = true;
+    else if (!ended) holdBall();
+    cpuTarget = vertical ? ball.x : ball.y;
+    cpuTimer = 0;
+    lastTime = 0;
+    setIstruzioni();
+    setStato();
+    updateAria();
+    fitCanvas();
+    draw();
   }
 
   function holdBall() {
     launched = false;
-    const fromBottom = serveTo < 0;
-    const p = fromBottom ? bottom : top;
-    ball.x = p.x + PADDLE_W / 2;
-    ball.y = fromBottom ? p.y - BALL_R - 8 : p.y + PADDLE_H + BALL_R + 8;
+    const fromYou = serveDir > 0;
+    const p = fromYou ? you : opp;
+    if (vertical) {
+      ball.x = p.x + p.w / 2;
+      ball.y = fromYou ? p.y - BALL_R - 8 : p.y + p.h + BALL_R + 8;
+    } else {
+      ball.x = fromYou ? p.x + p.w + BALL_R + 8 : p.x - BALL_R - 8;
+      ball.y = p.y + p.h / 2;
+    }
     ball.vx = 0;
     ball.vy = 0;
     ball.rot = 0;
@@ -67,22 +219,28 @@
   function serve() {
     if (ended || paused || launched) return;
     const speed = SPEED_BALL;
-    const dir = serveTo;
     const ang = (Math.random() * 0.6 - 0.3);
-    ball.vy = dir * speed * Math.cos(ang);
-    ball.vx = speed * Math.sin(ang);
-    if (Math.abs(ball.vx) < 80) ball.vx = 80 * Math.sign(ball.vx || (Math.random() < 0.5 ? 1 : -1));
+    const side = Math.sign(Math.sin(ang) || (Math.random() < 0.5 ? 1 : -1)) || 1;
+    if (vertical) {
+      ball.vy = -serveDir * speed * Math.cos(ang);
+      ball.vx = speed * Math.sin(ang);
+      if (Math.abs(ball.vx) < 80) ball.vx = 80 * side;
+    } else {
+      ball.vx = serveDir * speed * Math.cos(ang);
+      ball.vy = speed * Math.sin(ang);
+      if (Math.abs(ball.vy) < 80) ball.vy = 80 * side;
+    }
     launched = true;
     beep(440, 'square', 0.08);
     setStato();
   }
 
   function restart() {
-    scoreBottom = 0;
-    scoreTop = 0;
+    scoreYou = 0;
+    scoreOpp = 0;
     ended = null;
     paused = false;
-    serveTo = Math.random() < 0.5 ? -1 : 1;
+    serveDir = Math.random() < 0.5 ? 1 : -1;
     resetPaddles();
     holdBall();
     setStato();
@@ -102,7 +260,7 @@
   function setStato() {
     if (!statoEl) return;
     if (ended) {
-      const msg = ended === 'bottom'
+      const msg = ended === 'you'
         ? (mode === 'cpu' ? 'HAI VINTO' : 'GIOCATORE 1 VINCE')
         : (mode === 'cpu' ? 'LA CPU VINCE' : 'GIOCATORE 2 VINCE');
       statoEl.textContent = msg + ' — Spazio o tocca per ricominciare';
@@ -124,6 +282,12 @@
     mode = next;
     modeBtns.forEach((b) => b.classList.toggle('attivo', b.dataset.overbalzoloMode === mode));
     restart();
+  }
+
+  function cycleOrient() {
+    forceLayout = forceLayout === null ? 'horiz' : forceLayout === 'horiz' ? 'vert' : null;
+    setOrientLabel();
+    switchLayout(detectLayout());
   }
 
   function initAudio() {
@@ -173,38 +337,53 @@
   }
 
   function clampPaddle(p) {
-    p.x = Math.max(8, Math.min(W - PADDLE_W - 8, p.x));
+    if (vertical) p.x = Math.max(8, Math.min(W - PADDLE_LEN - 8, p.x));
+    else p.y = Math.max(8, Math.min(H - PADDLE_LEN - 8, p.y));
   }
 
-  function bouncePaddle(p, dir) {
-    if (ball.vy * dir >= 0) return false;
-    if (ball.x + BALL_R < p.x || ball.x - BALL_R > p.x + PADDLE_W) return false;
-    if (ball.y + BALL_R < p.y || ball.y - BALL_R > p.y + PADDLE_H) return false;
-    const hit = (ball.x - (p.x + PADDLE_W / 2)) / (PADDLE_W / 2);
-    const clamped = Math.max(-0.85, Math.min(0.85, hit));
+  function bouncePaddle(p, towardOpp) {
+    if (ball.x + BALL_R < p.x || ball.x - BALL_R > p.x + p.w) return false;
+    if (ball.y + BALL_R < p.y || ball.y - BALL_R > p.y + p.h) return false;
     const speed = Math.min(SPEED_MAX, Math.hypot(ball.vx, ball.vy) * 1.06 + 12);
-    const ang = clamped * 0.85;
-    ball.vy = dir * speed * Math.cos(ang);
-    ball.vx = speed * Math.sin(ang);
-    ball.y = dir < 0 ? p.y - BALL_R : p.y + PADDLE_H + BALL_R;
-    ball.sx = 1.28;
-    ball.sy = 0.72;
-    beep(dir < 0 ? 330 : 280, 'square', 0.05);
+    if (vertical) {
+      const movingToward = towardOpp ? ball.vy < 0 : ball.vy > 0;
+      if (!movingToward) return false;
+      const hit = (ball.x - (p.x + p.w / 2)) / (p.w / 2);
+      const clamped = Math.max(-0.85, Math.min(0.85, hit));
+      const ang = clamped * 0.85;
+      ball.vy = (towardOpp ? -1 : 1) * speed * Math.cos(ang);
+      ball.vx = speed * Math.sin(ang);
+      ball.y = towardOpp ? p.y - BALL_R : p.y + p.h + BALL_R;
+      ball.sx = 1.28;
+      ball.sy = 0.72;
+    } else {
+      const movingToward = towardOpp ? ball.vx > 0 : ball.vx < 0;
+      if (!movingToward) return false;
+      const hit = (ball.y - (p.y + p.h / 2)) / (p.h / 2);
+      const clamped = Math.max(-0.85, Math.min(0.85, hit));
+      const ang = clamped * 0.85;
+      ball.vx = (towardOpp ? 1 : -1) * speed * Math.cos(ang);
+      ball.vy = speed * Math.sin(ang);
+      ball.x = towardOpp ? p.x + p.w + BALL_R : p.x - BALL_R;
+      ball.sx = 0.72;
+      ball.sy = 1.28;
+    }
+    beep(towardOpp ? 330 : 280, 'square', 0.05);
     return true;
   }
 
-  function point(toTop) {
-    if (toTop) scoreTop++; else scoreBottom++;
-    const lead = toTop ? scoreTop : scoreBottom;
-    const trail = toTop ? scoreBottom : scoreTop;
+  function point(toOpp) {
+    if (toOpp) scoreOpp++; else scoreYou++;
+    const lead = toOpp ? scoreOpp : scoreYou;
+    const trail = toOpp ? scoreYou : scoreOpp;
     if (lead >= GOAL && lead - trail >= 2) {
-      ended = toTop ? 'top' : 'bottom';
+      ended = toOpp ? 'opp' : 'you';
       launched = false;
-      beep(ended === 'bottom' ? 523 : 196, 'square', 0.25);
+      beep(ended === 'you' ? 523 : 196, 'square', 0.25);
       setStato();
       return;
     }
-    serveTo = toTop ? 1 : -1;
+    serveDir = toOpp ? -1 : 1;
     holdBall();
     beep(180, 'square', 0.12);
     setStato();
@@ -213,41 +392,52 @@
   function stepCpu(dt) {
     if (mode !== 'cpu') return;
     cpuTimer -= dt;
+    const incoming = vertical ? ball.vy < 0 : ball.vx > 0;
     if (cpuTimer <= 0) {
       cpuTimer = CPU_REACT + Math.random() * 0.05;
-      if (ball.vy < 0 || !launched) {
-        cpuTarget = ball.x + (Math.random() * 2 - 1) * CPU_ERR;
-      } else {
-        cpuTarget = W / 2 + (Math.random() * 2 - 1) * 20;
-      }
+      const axis = vertical ? ball.x : ball.y;
+      const mid = vertical ? W / 2 : H / 2;
+      cpuTarget = (incoming || !launched) ? axis + (Math.random() * 2 - 1) * CPU_ERR : mid + (Math.random() * 2 - 1) * 20;
     }
-    const center = top.x + PADDLE_W / 2;
+    const center = vertical ? opp.x + opp.w / 2 : opp.y + opp.h / 2;
     const diff = cpuTarget - center;
     const max = CPU_SPEED * dt;
     if (Math.abs(diff) > 4) {
-      top.x += Math.max(-max, Math.min(max, diff));
-      clampPaddle(top);
+      const delta = Math.max(-max, Math.min(max, diff));
+      if (vertical) opp.x += delta;
+      else opp.y += delta;
+      clampPaddle(opp);
     }
   }
 
+  function movePaddle(p, dir, dt) {
+    const delta = SPEED_PADDLE * dt * dir;
+    if (vertical) p.x += delta;
+    else p.y += delta;
+  }
+
   function stepMotion(dt) {
-    const pSpeed = SPEED_PADDLE * dt;
-    if (keys.ArrowLeft || keys.ArrowRight || (mode === 'cpu' && (keys.KeyA || keys.KeyD))) {
-      if (keys.ArrowLeft || (mode === 'cpu' && keys.KeyA)) bottom.x -= pSpeed;
-      if (keys.ArrowRight || (mode === 'cpu' && keys.KeyD)) bottom.x += pSpeed;
+    if (vertical) {
+      if (keys.ArrowLeft || (mode === 'cpu' && keys.KeyA)) movePaddle(you, -1, dt);
+      if (keys.ArrowRight || (mode === 'cpu' && keys.KeyD)) movePaddle(you, 1, dt);
+      if (mode === 'due') {
+        if (keys.KeyA) movePaddle(opp, -1, dt);
+        if (keys.KeyD) movePaddle(opp, 1, dt);
+      }
+    } else {
+      if (keys.KeyW || (mode === 'cpu' && keys.ArrowUp)) movePaddle(you, -1, dt);
+      if (keys.KeyS || (mode === 'cpu' && keys.ArrowDown)) movePaddle(you, 1, dt);
+      if (mode === 'due') {
+        if (keys.ArrowUp) movePaddle(opp, -1, dt);
+        if (keys.ArrowDown) movePaddle(opp, 1, dt);
+      }
     }
-    if (mode === 'due') {
-      if (keys.KeyA) top.x -= pSpeed;
-      if (keys.KeyD) top.x += pSpeed;
-    }
-    clampPaddle(bottom);
-    clampPaddle(top);
+    clampPaddle(you);
+    clampPaddle(opp);
 
     if (!launched && !ended) {
-      const fromBottom = serveTo < 0;
-      const p = fromBottom ? bottom : top;
-      ball.x = p.x + PADDLE_W / 2;
-      ball.y = fromBottom ? p.y - BALL_R - 8 : p.y + PADDLE_H + BALL_R + 8;
+      holdBall();
+      launched = false;
       return;
     }
     if (!launched || paused || ended) return;
@@ -261,33 +451,57 @@
       if (!launched || ended) break;
       ball.x += ball.vx * sdt;
       ball.y += ball.vy * sdt;
-      const spin = Math.hypot(ball.vx, ball.vy) * Math.sign(ball.vx || ball.vy || 1);
+      const spin = Math.hypot(ball.vx, ball.vy) * Math.sign((vertical ? ball.vy : ball.vx) || (ball.vx || ball.vy) || 1);
       ball.rot += (spin / BALL_R) * sdt * 0.9;
 
-      if (ball.x - BALL_R < 0) {
-        ball.x = BALL_R;
-        ball.vx = Math.abs(ball.vx);
-        ball.sx = 0.72;
-        ball.sy = 1.28;
-        beep(220, 'square', 0.04);
-      } else if (ball.x + BALL_R > W) {
-        ball.x = W - BALL_R;
-        ball.vx = -Math.abs(ball.vx);
-        ball.sx = 0.72;
-        ball.sy = 1.28;
-        beep(220, 'square', 0.04);
-      }
-
-      bouncePaddle(bottom, -1);
-      bouncePaddle(top, 1);
-
-      if (ball.y + BALL_R < 0) {
-        point(false);
-        break;
-      }
-      if (ball.y - BALL_R > H) {
-        point(true);
-        break;
+      if (vertical) {
+        if (ball.x - BALL_R < 0) {
+          ball.x = BALL_R;
+          ball.vx = Math.abs(ball.vx);
+          ball.sx = 0.72;
+          ball.sy = 1.28;
+          beep(220, 'square', 0.04);
+        } else if (ball.x + BALL_R > W) {
+          ball.x = W - BALL_R;
+          ball.vx = -Math.abs(ball.vx);
+          ball.sx = 0.72;
+          ball.sy = 1.28;
+          beep(220, 'square', 0.04);
+        }
+        bouncePaddle(you, true);
+        bouncePaddle(opp, false);
+        if (ball.y + BALL_R < 0) {
+          point(false);
+          break;
+        }
+        if (ball.y - BALL_R > H) {
+          point(true);
+          break;
+        }
+      } else {
+        if (ball.y - BALL_R < 0) {
+          ball.y = BALL_R;
+          ball.vy = Math.abs(ball.vy);
+          ball.sx = 1.28;
+          ball.sy = 0.72;
+          beep(220, 'square', 0.04);
+        } else if (ball.y + BALL_R > H) {
+          ball.y = H - BALL_R;
+          ball.vy = -Math.abs(ball.vy);
+          ball.sx = 1.28;
+          ball.sy = 0.72;
+          beep(220, 'square', 0.04);
+        }
+        bouncePaddle(you, true);
+        bouncePaddle(opp, false);
+        if (ball.x + BALL_R < 0) {
+          point(true);
+          break;
+        }
+        if (ball.x - BALL_R > W) {
+          point(false);
+          break;
+        }
       }
     }
 
@@ -302,33 +516,60 @@
     ctx.lineWidth = 2;
     ctx.setLineDash([10, 14]);
     ctx.beginPath();
-    ctx.moveTo(8, H / 2);
-    ctx.lineTo(W - 8, H / 2);
+    if (vertical) {
+      ctx.moveTo(8, H / 2);
+      ctx.lineTo(W - 8, H / 2);
+    } else {
+      ctx.moveTo(W / 2, 8);
+      ctx.lineTo(W / 2, H - 8);
+    }
     ctx.stroke();
     ctx.setLineDash([]);
-    ctx.fillStyle = MAGENTA;
-    ctx.fillRect(0, 0, W, 4);
-    ctx.fillStyle = CYAN;
-    ctx.fillRect(0, H - 4, W, 4);
+    if (vertical) {
+      ctx.fillStyle = MAGENTA;
+      ctx.fillRect(0, 0, W, 4);
+      ctx.fillStyle = CYAN;
+      ctx.fillRect(0, H - 4, W, 4);
+    } else {
+      ctx.fillStyle = CYAN;
+      ctx.fillRect(0, 0, 4, H);
+      ctx.fillStyle = MAGENTA;
+      ctx.fillRect(W - 4, 0, 4, H);
+    }
   }
 
   function drawScores() {
     ctx.font = '700 48px "Courier New", Courier, monospace';
     ctx.textBaseline = 'middle';
-    ctx.fillStyle = CYAN;
-    ctx.textAlign = 'left';
-    ctx.fillText(String(scoreBottom), 18, H / 2);
-    ctx.fillStyle = MAGENTA;
-    ctx.textAlign = 'right';
-    ctx.fillText(String(scoreTop), W - 18, H / 2);
+    if (vertical) {
+      ctx.fillStyle = CYAN;
+      ctx.textAlign = 'left';
+      ctx.fillText(String(scoreYou), 18, H / 2);
+      ctx.fillStyle = MAGENTA;
+      ctx.textAlign = 'right';
+      ctx.fillText(String(scoreOpp), W - 18, H / 2);
+    } else {
+      ctx.textBaseline = 'top';
+      ctx.fillStyle = CYAN;
+      ctx.textAlign = 'right';
+      ctx.fillText(String(scoreYou), W / 2 - 28, 16);
+      ctx.fillStyle = MAGENTA;
+      ctx.textAlign = 'left';
+      ctx.fillText(String(scoreOpp), W / 2 + 28, 16);
+    }
   }
 
   function drawPaddle(p) {
     ctx.fillStyle = '#fff';
-    ctx.fillRect(p.x, p.y, PADDLE_W, PADDLE_H);
+    ctx.fillRect(p.x, p.y, p.w, p.h);
     ctx.fillStyle = p.color;
-    if (p === bottom) ctx.fillRect(p.x, p.y, PADDLE_W, 3);
-    else ctx.fillRect(p.x, p.y + PADDLE_H - 3, PADDLE_W, 3);
+    if (vertical) {
+      if (p === you) ctx.fillRect(p.x, p.y, p.w, 3);
+      else ctx.fillRect(p.x, p.y + p.h - 3, p.w, 3);
+    } else {
+      if (p === you) ctx.fillRect(p.x + p.w - 3, p.y, 3, p.h);
+      else ctx.fillRect(p.x, p.y, 3, p.h);
+    }
   }
 
   function drawBall() {
@@ -351,10 +592,10 @@
   function drawOverlay() {
     let title = '';
     let sub = '';
-    if (ended === 'bottom') {
+    if (ended === 'you') {
       title = mode === 'cpu' ? 'HAI VINTO' : 'GIOCATORE 1 VINCE';
       sub = 'SPAZIO o tocca per ricominciare';
-    } else if (ended === 'top') {
+    } else if (ended === 'opp') {
       title = mode === 'cpu' ? 'LA CPU VINCE' : 'GIOCATORE 2 VINCE';
       sub = 'SPAZIO o tocca per ricominciare';
     } else if (paused) {
@@ -370,9 +611,9 @@
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
     if (title) {
-      ctx.font = 'bold 32px "Courier New", Courier, monospace';
+      ctx.font = vertical ? 'bold 32px "Courier New", Courier, monospace' : 'bold 36px "Courier New", Courier, monospace';
       ctx.fillStyle = '#fff';
-      ctx.shadowColor = ended === 'top' ? MAGENTA : CYAN;
+      ctx.shadowColor = ended === 'opp' ? MAGENTA : CYAN;
       ctx.shadowBlur = 12;
       ctx.fillText(title, W / 2, H / 2 - 10);
       ctx.shadowBlur = 0;
@@ -380,7 +621,8 @@
     if (sub) {
       ctx.font = '14px "Courier New", Courier, monospace';
       ctx.fillStyle = '#ddd';
-      ctx.fillText(sub, W / 2, title ? H / 2 + 28 : H / 2 + 36);
+      const subY = title ? H / 2 + 28 : (vertical ? H / 2 + 36 : H - 36);
+      ctx.fillText(sub, W / 2, subY);
     }
   }
 
@@ -388,8 +630,8 @@
     fitCanvas();
     drawCourt();
     drawScores();
-    drawPaddle(top);
-    drawPaddle(bottom);
+    drawPaddle(opp);
+    drawPaddle(you);
     drawBall();
     drawOverlay();
   }
@@ -441,12 +683,20 @@
   }
 
   function pointerPaddle(x, y) {
-    if (mode === 'due' && y < H / 2) {
-      top.x = x - PADDLE_W / 2;
-      clampPaddle(top);
+    if (vertical) {
+      if (mode === 'due' && y < H / 2) {
+        opp.x = x - opp.w / 2;
+        clampPaddle(opp);
+      } else {
+        you.x = x - you.w / 2;
+        clampPaddle(you);
+      }
+    } else if (mode === 'due' && x >= W / 2) {
+      opp.y = y - opp.h / 2;
+      clampPaddle(opp);
     } else {
-      bottom.x = x - PADDLE_W / 2;
-      clampPaddle(bottom);
+      you.y = y - you.h / 2;
+      clampPaddle(you);
     }
   }
 
@@ -480,9 +730,20 @@
     keys = Object.create(null);
   }
 
+  function onResize() {
+    if (resizeTick) return;
+    resizeTick = requestAnimationFrame(() => {
+      resizeTick = 0;
+      switchLayout(detectLayout());
+      fitCanvas();
+      draw();
+    });
+  }
+
   modeBtns.forEach((b) => {
     b.addEventListener('click', () => setMode(b.dataset.overbalzoloMode));
   });
+  orientBtn?.addEventListener('click', cycleOrient);
   canvas.addEventListener('pointerdown', onPointerDown);
   canvas.addEventListener('pointermove', onPointerMove);
   canvas.addEventListener('pointerup', onPointerUp);
@@ -492,8 +753,13 @@
   window.addEventListener('keyup', onKeyUp, { passive: false });
   window.addEventListener('blur', onBlur);
   document.addEventListener('visibilitychange', () => { if (document.hidden) onBlur(); });
-  window.addEventListener('resize', () => { fitCanvas(); draw(); });
+  window.addEventListener('resize', onResize);
+  window.addEventListener('orientationchange', onResize);
 
+  applyDims(detectLayout());
+  setOrientLabel();
+  setIstruzioni();
+  updateAria();
   restart();
   fitCanvas();
   draw();
