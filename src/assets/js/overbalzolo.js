@@ -55,6 +55,7 @@
   let cpuTarget = 0;
   let cpuTimer = 0;
   let resizeTick = 0;
+  let testDrive = false;
 
   const mascot = new Image();
   let mascotOk = false;
@@ -341,13 +342,68 @@
     else p.y = Math.max(8, Math.min(H - PADDLE_LEN - 8, p.y));
   }
 
-  function bouncePaddle(p, towardOpp) {
-    if (ball.x + BALL_R < p.x || ball.x - BALL_R > p.x + p.w) return false;
-    if (ball.y + BALL_R < p.y || ball.y - BALL_R > p.y + p.h) return false;
+  /* Intersezione ragggio-AABB in [0, 1]. Espandere il rettangolo di BALL_R. */
+  function rayAabb(ox, oy, dx, dy, minX, minY, maxX, maxY) {
+    let t0 = 0;
+    let t1 = 1;
+    const axes = [[dx, ox, minX, maxX], [dy, oy, minY, maxY]];
+    for (let i = 0; i < axes.length; i++) {
+      const d = axes[i][0];
+      const o = axes[i][1];
+      const mn = axes[i][2];
+      const mx = axes[i][3];
+      if (Math.abs(d) < 1e-12) {
+        if (o < mn || o > mx) return null;
+      } else {
+        let u0 = (mn - o) / d;
+        let u1 = (mx - o) / d;
+        if (u0 > u1) { const tmp = u0; u0 = u1; u1 = tmp; }
+        t0 = Math.max(t0, u0);
+        t1 = Math.min(t1, u1);
+        if (t0 > t1) return null;
+      }
+    }
+    return t0;
+  }
+
+  /* towardOpp = questa è la racchetta del giocatore 1 (rimbalzo verso l'avversario).
+     Ci si avvicina alla racchetta 1 se la palla scende (verticale) o va a sinistra (orizzontale).
+     Il test opposto (invertito) faceva attraversare la racchetta 2/CPU. */
+  function approachingPaddle(p, towardOpp, x0, y0) {
+    if (vertical) {
+      if (towardOpp) return ball.vy > 0 || (ball.y - y0) > 0;
+      return ball.vy < 0 || (ball.y - y0) < 0;
+    }
+    if (towardOpp) return ball.vx < 0 || (ball.x - x0) < 0;
+    return ball.vx > 0 || (ball.x - x0) > 0;
+  }
+
+  function alreadyPastPaddle(p, towardOpp, x0, y0) {
+    if (vertical) {
+      if (towardOpp) return y0 > p.y + p.h + BALL_R;
+      return y0 < p.y - BALL_R;
+    }
+    if (towardOpp) return x0 < p.x - BALL_R;
+    return x0 > p.x + p.w + BALL_R;
+  }
+
+  function hitsPaddleSweep(p, x0, y0, x1, y1) {
+    const minX = p.x - BALL_R;
+    const maxX = p.x + p.w + BALL_R;
+    const minY = p.y - BALL_R;
+    const maxY = p.y + p.h + BALL_R;
+    const inside = (x, y) => x >= minX && x <= maxX && y >= minY && y <= maxY;
+    if (inside(x0, y0) || inside(x1, y1)) return 0;
+    return rayAabb(x0, y0, x1 - x0, y1 - y0, minX, minY, maxX, maxY);
+  }
+
+  function bouncePaddle(p, towardOpp, x0, y0) {
+    if (!approachingPaddle(p, towardOpp, x0, y0)) return false;
+    if (alreadyPastPaddle(p, towardOpp, x0, y0)) return false;
+    const tHit = hitsPaddleSweep(p, x0, y0, ball.x, ball.y);
+    if (tHit == null) return false;
     const speed = Math.min(SPEED_MAX, Math.hypot(ball.vx, ball.vy) * 1.06 + 12);
     if (vertical) {
-      const movingToward = towardOpp ? ball.vy < 0 : ball.vy > 0;
-      if (!movingToward) return false;
       const hit = (ball.x - (p.x + p.w / 2)) / (p.w / 2);
       const clamped = Math.max(-0.85, Math.min(0.85, hit));
       const ang = clamped * 0.85;
@@ -357,8 +413,6 @@
       ball.sx = 1.28;
       ball.sy = 0.72;
     } else {
-      const movingToward = towardOpp ? ball.vx > 0 : ball.vx < 0;
-      if (!movingToward) return false;
       const hit = (ball.y - (p.y + p.h / 2)) / (p.h / 2);
       const clamped = Math.max(-0.85, Math.min(0.85, hit));
       const ang = clamped * 0.85;
@@ -449,6 +503,8 @@
     const sdt = dt / steps;
     for (let i = 0; i < steps; i++) {
       if (!launched || ended) break;
+      const x0 = ball.x;
+      const y0 = ball.y;
       ball.x += ball.vx * sdt;
       ball.y += ball.vy * sdt;
       const spin = Math.hypot(ball.vx, ball.vy) * Math.sign((vertical ? ball.vy : ball.vx) || (ball.vx || ball.vy) || 1);
@@ -468,8 +524,8 @@
           ball.sy = 1.28;
           beep(220, 'square', 0.04);
         }
-        bouncePaddle(you, true);
-        bouncePaddle(opp, false);
+        bouncePaddle(you, true, x0, y0);
+        bouncePaddle(opp, false, x0, y0);
         if (ball.y + BALL_R < 0) {
           point(false);
           break;
@@ -492,8 +548,8 @@
           ball.sy = 0.72;
           beep(220, 'square', 0.04);
         }
-        bouncePaddle(you, true);
-        bouncePaddle(opp, false);
+        bouncePaddle(you, true, x0, y0);
+        bouncePaddle(opp, false, x0, y0);
         if (ball.x + BALL_R < 0) {
           point(true);
           break;
@@ -637,12 +693,12 @@
   }
 
   function frame(now) {
-    const t = now * 0.001;
-    let dt = lastTime ? t - lastTime : 0;
-    lastTime = t;
+    const tnow = now * 0.001;
+    let dt = lastTime ? tnow - lastTime : 0;
+    lastTime = tnow;
     if (dt > 0.05) dt = 0.05;
     if (dt < 0) dt = 0;
-    if (!paused) stepMotion(dt);
+    if (!testDrive && !paused) stepMotion(dt);
     draw();
     requestAnimationFrame(frame);
   }
@@ -764,4 +820,54 @@
   fitCanvas();
   draw();
   requestAnimationFrame(frame);
+
+  window.__OVERBALZOLO_TEST__ = {
+    get() {
+      return {
+        layout, vertical, W, H, mode, launched, paused, ended, serveDir,
+        scoreYou, scoreOpp,
+        ball: { x: ball.x, y: ball.y, vx: ball.vx, vy: ball.vy },
+        you: { x: you.x, y: you.y, w: you.w, h: you.h },
+        opp: { x: opp.x, y: opp.y, w: opp.w, h: opp.h },
+      };
+    },
+    drive(on) {
+      testDrive = !!on;
+      lastTime = 0;
+    },
+    step(dt) {
+      testDrive = true;
+      if (!paused && launched && !ended) stepMotion(dt);
+      else if (!launched && !ended) stepMotion(dt);
+      draw();
+    },
+    setMode,
+    restart,
+    serve,
+    pause(v) { paused = !!v; setStato(); },
+    setLayout(name) {
+      forceLayout = name === 'vert' || name === 'horiz' ? name : null;
+      setOrientLabel();
+      switchLayout(detectLayout());
+    },
+    setBall(x, y, vx, vy) {
+      ball.x = x; ball.y = y; ball.vx = vx; ball.vy = vy;
+      ball.sx = 1; ball.sy = 1;
+      launched = true; paused = false; ended = null;
+    },
+    setPaddleT(who, center) {
+      const p = who === 'opp' ? opp : you;
+      if (vertical) p.x = center - PADDLE_LEN / 2;
+      else p.y = center - PADDLE_LEN / 2;
+      clampPaddle(p);
+    },
+    track(who) {
+      const p = who === 'opp' ? opp : you;
+      if (vertical) p.x = ball.x - PADDLE_LEN / 2;
+      else p.y = ball.y - PADDLE_LEN / 2;
+      clampPaddle(p);
+    },
+    setScores(a, b) { scoreYou = a; scoreOpp = b; setStato(); },
+  };
+
 })();
