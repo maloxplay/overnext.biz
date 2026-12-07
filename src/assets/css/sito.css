@@ -124,7 +124,7 @@ a.scheda:hover{border-color:var(--c1);transform:translateY(-2px)}
 .tema-b2 .testata{background:linear-gradient(#000c,#0000);backdrop-filter:none;border-bottom:0;position:fixed;left:0;right:0}
 .tema-b2 .testata.scorsa{background:#000e;border-bottom:1px solid var(--linea)}
 .tema-b2 .marchio{color:#fff;letter-spacing:.24em;font-weight:700}
-.tema-b2 .nav-desk a{color:#e9f2ec;text-transform:uppercase;letter-spacing:.12em;font-size:15px;border-bottom-width:1px}
+.tema-b2 .nav-desk a{color:#e9f2ec;text-transform:uppercase;letter-spacing:.06em;font-size:15px;border-bottom-width:1px;white-space:nowrap}
 .tema-b2 .nav-desk a:hover,.tema-b2 .nav-desk a[aria-current]{border-color:var(--verde);color:#fff}
 .tema-b2 main{padding-top:0}
 /* titoli in stile aerospaziale */
@@ -324,10 +324,11 @@ a.scheda:hover{border-color:var(--c1);transform:translateY(-2px)}
 .dal-precedente summary::before{content:"▸ ";color:var(--verde)}
 .dal-precedente[open] summary::before{content:"▾ "}
 .con-sotto{position:relative}
-.con-sotto .sotto{display:none;position:absolute;right:0;top:100%;min-width:16rem;background:#000;border:1px solid var(--linea);padding:8px 0;z-index:30}
+.con-sotto .sotto{display:none;position:absolute;left:0;right:auto;top:100%;min-width:16rem;background:#000;border:1px solid var(--linea);padding:8px 0;z-index:30}.nav-desk .con-sotto:last-of-type .sotto{left:auto;right:0}
 .con-sotto:hover .sotto,.con-sotto:focus-within .sotto{display:block}
 .tema-b2 .nav-desk .sotto a{display:block;padding:8px 16px;letter-spacing:.1em;font-size:13px;border:0;white-space:nowrap}
-.tema-b2 .nav-desk{gap:4px 16px}
+.tema-b2 .testata .in{max-width:none}
+.tema-b2 .nav-desk{gap:4px 10px;flex-wrap:nowrap}
 .menu nav .voce-figlia{padding-left:18px;font-size:15px;opacity:.9}
 @media(max-width:760px){
  .tema-b2 .eroe h1{max-width:none;letter-spacing:.06em}
@@ -371,7 +372,7 @@ a.scheda:hover{border-color:var(--c1);transform:translateY(-2px)}
 .sparola [hidden]{display:none!important}
 
 .ancora-alias{display:block;position:relative;top:-80px;height:0;visibility:hidden}
-#soluzioni{scroll-margin-top:80px}
+#soluzioni,.sez,#portfolio,#giochi,#siti-social,#social,#siti-web{scroll-margin-top:80px}
 .collabora{margin-top:28px}.collabora ul{margin:10px 0 16px;padding-left:1.15em}.collabora li{margin:0 0 .5em;color:#d5e0d8}
 .piede .mascotte{display:block;width:160px;margin:0 auto 18px;border-radius:50%;overflow:hidden;transition:transform .2s}
 .piede .mascotte img{display:block;width:160px;height:160px}
@@ -490,3 +491,21 @@ main :is(p,li):is(.mono:not(.intro),.centro,.contatore,.nota,.azioni,.didascalia
 @media(min-width:761px){.tema-b2 .eroe h1{max-width:25ch}.tema-b2 .eroe .in{padding-bottom:96px}}
 .servizi-web p,.servizi-web li{text-align:left;hyphens:manual}
 .prove-lista .conta{display:inline-block;min-width:3ch;text-align:center;font-variant-numeric:tabular-nums}
+
+/* ===== Video Games ===== */
+.teaser-giochi{margin:28px 0 18px;padding:22px 0 8px;border-top:1px solid var(--linea)}
+.teaser-giochi .sotto-titolo{margin-top:0}
+.teaser-giochi p{max-width:44rem}
+.elenco-giochi .scheda.gioco-card{display:flex;flex-direction:column;padding:0;overflow:hidden}
+.elenco-giochi .anteprima-gioco{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;object-position:center;background:#000;border:0;margin:0;display:block}
+.elenco-giochi .scheda.gioco-card h2{margin:16px 20px 8px;font-size:18px}
+.elenco-giochi .scheda.gioco-card p{margin:0 20px 12px}
+.elenco-giochi .scheda.gioco-card .azioni{margin:auto 20px 20px}
+.giochi-eroe{min-height:42vh}
+.portfolio{margin:24px 0 8px}
+.portfolio-lista .scheda.portfolio-card{display:flex;flex-direction:column;padding:0;overflow:hidden;text-decoration:none;color:inherit}
+.portfolio-lista .scheda.portfolio-card img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;object-position:top center;background:#000;display:block}
+.portfolio-lista .scheda.portfolio-card h3{margin:16px 20px 4px}
+.portfolio-lista .url{margin:0 20px 8px;color:var(--verde);font-size:13px}
+.portfolio-lista .scheda.portfolio-card p:last-child{margin:0 20px 18px;color:var(--tenue)}
+.portfolio-lista .scheda.portfolio-card:hover{border-color:var(--verde)}

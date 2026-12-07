@@ -40,7 +40,9 @@
   }
  ],
  "menu": [
-  {"t": "Soluzioni", "u": "/#soluzioni"},
+  {"t": "Soluzioni", "u": "/#soluzioni", "figli": [
+    {"t": "Siti web e social", "u": "/#siti-social"}
+  ]},
   {"t": "Chi sono", "u": "/chi-sono/"},
   {"t": "Competenze", "u": "/competenze/"},
   {"t": "Software", "u": "/software/"},
@@ -50,6 +52,7 @@
     {"t": "Passioni", "u": "/passioni/"},
     {"t": "Help Desk", "u": "/amici-help-desk/"}
   ]},
+  {"t": "Video Games", "u": "/video-games/"},
   {"t": "Contatti", "u": "/#contatti"}
  ]
 }
