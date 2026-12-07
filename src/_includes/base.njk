@@ -25,6 +25,12 @@
 <link rel="apple-touch-icon" sizes="180x180" href="/img/icone/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
 <link rel="preload" href="/assets/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+{%- if corpo == 'home' %}
+<link rel="preload" href="/assets/fonts/inter-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/jetbrains-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="image" href="/img/brand/hero-neowise-800.webp" type="image/webp" media="(max-width:760px)" fetchpriority="high">
+<link rel="preload" as="image" href="/img/brand/hero-neowise.webp" type="image/webp" media="(min-width:761px)" fetchpriority="high">
+{%- endif %}
 <link rel="stylesheet" href="/assets/css/sito.css">
 <script type="application/ld+json">
 {
@@ -72,7 +78,7 @@
 <a class="salta" href="#contenuto">Vai al contenuto</a>
 <header class="testata">
  <div class="in">
-  <a class="marchio" href="/" aria-label="{{ sito.nome }}, home"><img src="/img/brand/logo-overnext.png" alt="" width="36" height="36"><span class="marchio-nome">OVERNEXT <span class="marchio-sep">|</span> <span class="nc">iSINAPSi</span></span></a>
+  <a class="marchio" href="/" aria-label="{{ sito.nome }}, home"><img src="/img/brand/logo-overnext-72.webp" alt="" width="36" height="36"><span class="marchio-nome">OVERNEXT <span class="marchio-sep">|</span> <span class="nc">iSINAPSi</span></span></a>
   <nav class="nav-desk" aria-label="Principale">
   {%- for m in sito.menu -%}
    {%- set attivo = m.u == page.url or (m.u != '/' and not m.u.startsWith('/#') and page.url.startsWith(m.u)) or (sezione and ('/' + sezione + '/') == m.u) -%}

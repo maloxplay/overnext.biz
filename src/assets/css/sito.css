@@ -227,7 +227,7 @@ a.scheda:hover{border-color:var(--c1);transform:translateY(-2px)}
 /* mobile */
 @media(max-width:760px){
  .tema-b2 .testata{background:#000d}
- .tema-b2 .eroe{background:linear-gradient(0deg,#000 15%,#0009 55%,#0004 100%),var(--foto) 60% center/cover no-repeat,#000;min-height:100svh;align-items:flex-end}
+ .tema-b2 .eroe{background:linear-gradient(0deg,#000 15%,#0009 55%,#0004 100%),var(--foto-m,var(--foto)) 60% center/cover no-repeat,#000;min-height:100svh;align-items:flex-end}
  .tema-b2 .eroe .in{padding-top:90px;padding-bottom:90px}
  .tema-b2 .eroe h1{letter-spacing:.14em}
  .tema-b2 .hud{right:14px;bottom:52px}.tema-b2 .didascalia{left:14px;bottom:56px;max-width:55%}
@@ -427,3 +427,66 @@ main :is(p,li):is(.mono:not(.intro),.centro,.contatore,.nota,.azioni,.didascalia
 @media (min-width:901px){.infografiche ul:has(li:nth-child(4):last-child){max-width:780px;margin-inline:auto}.infografiche ul:has(li:nth-child(4):last-child) li{flex-basis:calc((100% - 20px)/2)}}
 @media (max-width:900px){.infografiche li{flex-basis:calc((100% - 20px)/2)}}
 @media (max-width:620px){.infografiche li{flex-basis:100%}.tema-b2 .infografiche{padding:40px 0 48px}}
+
+/* ===== Home dinamica: pioggia Matrix, mascotte che segue, rivelazione allo scroll ===== */
+.eroe .pioggia{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:.55;pointer-events:none}
+.tema-b2 .eroe::after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:linear-gradient(90deg,#000d 0%,#000a 32%,#0000 68%)}
+.tema-b2 .eroe .in{position:relative;z-index:1}
+.tema-b2 .eroe .didascalia,.tema-b2 .eroe .hud,.tema-b2 .eroe .scendi{z-index:2}
+@media(max-width:760px){
+ .eroe .pioggia{opacity:.4}
+ .tema-b2 .eroe::after{background:linear-gradient(0deg,#000c 0%,#0009 50%,#0003 100%)}
+}
+.prove .live{display:flex;flex-wrap:wrap;gap:6px 26px;margin:16px 0 0;font:13px/1.45 var(--mono);color:var(--tenue)}
+.live b{color:#fff;font-weight:600;font-size:11px;letter-spacing:.14em;text-transform:uppercase;margin-right:6px}
+.live a{color:var(--verde);text-decoration:none}.live a:hover{text-decoration:underline}
+.live time{color:var(--ambra);white-space:nowrap}
+.live-agg{color:#7f9487}
+.mascotte-segue{position:fixed;left:0;top:0;z-index:15;width:56px;height:56px;border-radius:50%;overflow:hidden;background:#000;pointer-events:none;opacity:0;transition:opacity .35s;will-change:transform;contain:layout paint size;box-shadow:0 0 0 1px rgba(0,255,65,.35),0 0 18px rgba(0,255,65,.3)}
+.mascotte-segue.visibile{opacity:1}
+.mascotte-segue.riposo{opacity:.85}
+.mascotte-segue img{display:block;width:100%;height:100%}
+.mascotte-segue.riposo:not(.ferma) img{animation:m-idle 3.2s ease-in-out infinite}
+@keyframes m-idle{50%{transform:translateY(-4px) scale(1.05)}}
+@media(max-width:760px){.mascotte-segue{width:44px;height:44px}}
+@media print{.mascotte-segue,.eroe .pioggia{display:none}}
+.js .rv{opacity:0;transform:translate3d(0,18px,0);transition:opacity .6s ease,transform .6s ease}
+.js .rv.rv-on{opacity:1;transform:none}
+
+/* Navigazione: sotto 1240px il menu a tendina (le sette voci non entrano in una riga); in orizzontale su telefono a due colonne */
+@media(max-width:1240px){
+ .nav-desk{display:none}.menu{display:block}
+ .menu[open] nav{display:flex;flex-direction:column;position:absolute;left:0;right:0;top:100%;background:#000;padding:12px 22px;border-bottom:1px solid var(--linea);max-height:calc(100svh - 62px);overflow-y:auto}
+ .tema-b2 .menu nav a{font-size:18px;letter-spacing:.1em}
+}
+@media(max-height:520px) and (orientation:landscape){
+ .menu[open] nav{display:grid;grid-template-columns:1fr 1fr;column-gap:28px;align-content:start}
+ .tema-b2 .menu nav a{font-size:16px;padding:4px 0}
+ .tema-b2 .eroe{min-height:0}
+ .tema-b2 .eroe .in{padding-top:78px;padding-bottom:64px}
+ .tema-b2 .eroe h1{font-size:clamp(22px,3.4vw,30px);margin:4px 0 10px}
+ .tema-b2 .eroe-sub{font-size:16px;margin-bottom:14px}
+ .tema-b2 .scendi,.tema-b2 .didascalia{display:none}
+}
+
+/* ===== Home: siti web e social media marketing ===== */
+.eroe-servizi{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;margin:16px 0 0;font-size:13px;color:var(--tenue)}
+.eroe-servizi a{color:var(--verde);text-decoration:none;border:1px solid rgba(0,255,65,.45);border-radius:999px;padding:5px 12px;background:rgba(0,0,0,.45)}
+.eroe-servizi a:hover,.eroe-servizi a:focus-visible{background:rgba(0,255,65,.14)}
+.servizi-web .scheda.servizio{display:flex;flex-direction:column}
+.servizi-web .scheda.servizio ul{margin:8px 0 16px;padding-left:18px}
+.servizi-web .scheda.servizio li{margin:0 0 8px}
+.servizi-web .scheda.servizio b{color:var(--verde);font-weight:600}
+.servizi-web .scheda.servizio .azioni{margin-top:auto}
+.prova-sito{margin:28px 0 20px}
+.prova-misure{list-style:none;margin:16px 0 8px;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.prova-misure li{border:1px solid var(--linea);padding:14px 16px;background:rgba(0,255,65,.04)}
+.prova-misure b{display:block;font-size:clamp(26px,5vw,38px);line-height:1.1;color:var(--verde);font-weight:700}
+.prova-misure span{display:block;margin-top:4px;font-size:12px;color:var(--tenue)}
+.scheda.segnaposto{border-style:dashed;border-color:var(--ambra);margin:12px 0 20px}
+.scheda.segnaposto h3{color:var(--ambra)}
+.pilastro-web{margin-top:18px}
+@media(max-width:760px){.eroe-servizi span{flex-basis:100%}}
+@media(min-width:761px){.tema-b2 .eroe h1{max-width:25ch}.tema-b2 .eroe .in{padding-bottom:96px}}
+.servizi-web p,.servizi-web li{text-align:left;hyphens:manual}
+.prove-lista .conta{display:inline-block;min-width:3ch;text-align:center;font-variant-numeric:tabular-nums}

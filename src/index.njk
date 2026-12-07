@@ -3,12 +3,13 @@ layout: base.njk
 title: Telecomunicazioni, cybersecurity, energia e AI per aziende e industrie
 corpo: home
 hero: /img/brand/hero-neowise.jpg
-descrizione: "Manuele Cesarini, Solution Architect overnext: aiuto aziende e industrie a ottimizzare le infrastrutture di telecomunicazione e a integrare gli strumenti di Intelligenza Artificiale. Cybersecurity, energia e reti, anche con ELECTROSYSTEM. Base a Sigillo (PG), interventi in tutta Italia."
+descrizione: "Manuele Cesarini, Solution Architect overnext: aiuto aziende e industrie a ottimizzare le infrastrutture di telecomunicazione e a integrare gli strumenti di Intelligenza Artificiale. Siti web veloci per aziende e social media marketing. Cybersecurity, energia e reti, anche con ELECTROSYSTEM. Base a Sigillo (PG), interventi in tutta Italia."
 permalink: /
 argomenti: [generale, reti, bonding, starlink, telefonia, sicurezza, energia, ev, ai, apple, musexlab, automazione, helpdesk, retro, spazio, territorio, sistemistica]
 ---
 {%- set dl = downloads.products -%}
-<section class="eroe" style="--foto:url('{{ '/img/brand/hero-neowise.jpg' | url }}')">
+<section class="eroe" style="--foto:url('/img/brand/hero-neowise.webp');--foto-m:url('/img/brand/hero-neowise-800.webp')">
+ <canvas class="pioggia" aria-hidden="true"></canvas>
  <div class="in">
   <div class="eroe-testo">
    <p class="occhiello mono">Manuele Cesarini · overnext</p>
@@ -16,7 +17,8 @@ argomenti: [generale, reti, bonding, starlink, telefonia, sicurezza, energia, ev
    <h1>Infrastrutture di telecomunicazione e Intelligenza Artificiale, per aziende e industrie</h1>
    <p class="tagline mono">{{ sito.slogan }}</p>
    <p class="eroe-sub">Sono Manuele Cesarini, Solution Architect. Aiuto le aziende e le industrie a ottimizzare le infrastrutture di telecomunicazione e a implementare gli strumenti di Intelligenza Artificiale nei processi di lavorazione, controllo e monitoraggio.</p>
-   <p class="azioni"><a class="btn primario" href="mailto:{{ sito.email }}">Scrivimi</a> <a class="btn" href="#soluzioni">Cosa posso fare per te</a></p>
+   <p class="azioni"><a class="btn primario" href="mailto:{{ sito.email }}?subject=Richiesta%20di%20contatto%20dal%20sito">Scrivimi</a> <a class="btn" href="#soluzioni">Cosa posso fare per te</a></p>
+   <p class="eroe-servizi mono"><span>Anche per la tua presenza online:</span> <a href="#siti-web">Siti web per aziende</a> <a href="#social">Social media marketing</a></p>
   </div>
  </div>
  <p class="didascalia mono">C/2020 F3 NEOWISE · #iPhonegraphy · foto di Manuele overnext</p>
@@ -26,7 +28,7 @@ argomenti: [generale, reti, bonding, starlink, telefonia, sicurezza, energia, ev
 <section class="sez prove" id="prove">
  <div class="in">
   <ul class="prove-lista">
-   <li>oltre 100 antenne Starlink installate e gestite</li>
+   <li>oltre <span class="conta" data-conta="100">100</span> antenne Starlink installate e gestite</li>
    <li>{{ sito.qualifica2 }}</li>
    <li>{{ sito.qualifica }}</li>
    <li>Partner <a href="{{ sito.vianova.url }}" rel="noopener">VIANOVA</a></li>
@@ -34,13 +36,69 @@ argomenti: [generale, reti, bonding, starlink, telefonia, sicurezza, energia, ev
    <li>collaborazione <a href="{{ sito.amsystem.url }}" rel="noopener">A.M. System</a></li>
    <li>software <a href="/software/"><span class="nc">iSINAPSi</span></a></li>
   </ul>
+  {#- Riga "dal vivo": generata in build (Actions ogni mattina alle 06:40), nessun fetch lato client -#}
+  <p class="live mono">
+   {%- set ultimo = blog.post[0] -%}
+   {%- if ultimo %}<span class="live-voce"><b>ultimo articolo</b> <a href="{{ ultimo.url }}">{{ ultimo.titolo or ('Articolo del ' + (ultimo.data | dataIt)) }}</a> <time datetime="{{ ultimo.data }}">{{ ultimo.data | dataIt('short') }}</time></span>{% endif -%}
+   {%- for id, prod in downloads.products %}{% if prod.status == 'available' and prod.releases.length %}
+   <span class="live-voce"><b>ultima release</b> <a href="/software/">{{ prod.name }} {{ prod.releases[0].tag }}</a> <time datetime="{{ prod.releases[0].published_at }}">{{ prod.releases[0].published_at | dataIt('short') }}</time></span>
+   {%- endif %}{% endfor %}
+   <span class="live-voce live-agg"><b>aggiornato</b> in automatico ogni mattina · <time datetime="{{ build.ora }}">{{ build.ora | dataIt('short') }}</time></span>
+  </p>
+ </div>
+</section>
+
+<section class="sez servizi-web" id="siti-social">
+ <div class="in">
+  <h2 class="titolo mono"><span>01</span> Siti web e social media marketing</h2>
+  <p class="intro-offerta">Il tuo sito è il primo commerciale che incontra un cliente, e i social sono dove lo ritrovi ogni giorno. Li progetto e li gestisco insieme, con lo stesso approccio con cui costruisco reti e sistemi: veloce, sicuro, misurabile e senza fronzoli inutili.</p>
+  <div class="griglia g2">
+   <article class="scheda servizio" id="siti-web">
+    <h3>Siti web per aziende</h3>
+    <p>Un sito che si apre subito, si legge bene da telefono e si fa trovare.</p>
+    <ul>
+     <li><b>Progettazione</b>: struttura, testi e grafica pensati sui tuoi obiettivi e sui tuoi clienti, non su un modello preconfezionato.</li>
+     <li><b>Sviluppo veloce e responsive</b>: pagine leggere, ottimizzate per telefono, tablet e computer, con attenzione ad accessibilità e velocità di caricamento.</li>
+     <li><b>Hosting e gestione</b>: dominio, hosting, posta, backup, aggiornamenti e sicurezza: ci penso io, con un unico riferimento.</li>
+     <li><b>SEO</b>: struttura delle pagine, titoli e descrizioni, dati strutturati, sitemap e velocità, per aiutare i motori di ricerca a capire e mostrare il tuo sito.</li>
+    </ul>
+    <p class="azioni"><a class="btn primario" href="mailto:{{ sito.email }}?subject=Richiesta%20sito%20web%20per%20la%20mia%20azienda&amp;body=Buongiorno%20Manuele%2C%20vorrei%20un%20preventivo%20per%20un%20sito%20web.%0A%0AAzienda%3A%0AAttivit%C3%A0%3A%0ASito%20attuale%20(se%20esiste)%3A">Richiedi un preventivo</a></p>
+   </article>
+   <article class="scheda servizio" id="social">
+    <h3>Social media marketing</h3>
+    <p>Presenza costante e coerente sui canali giusti per la tua attività.</p>
+    <ul>
+     <li><b>Gestione dei profili</b>: impostazione e cura dei profili aziendali, risposte e moderazione dei commenti.</li>
+     <li><b>Contenuti</b>: calendario editoriale, testi, immagini e video, nel tono del tuo marchio e con una linea riconoscibile.</li>
+     <li><b>Campagne</b>: promozioni mirate sui social, con obiettivi, budget e pubblico definiti prima di partire.</li>
+     <li><b>Report</b>: una sintesi chiara di cosa ha funzionato e cosa correggere, senza numeri gonfiati.</li>
+    </ul>
+    <p class="azioni"><a class="btn primario" href="mailto:{{ sito.email }}?subject=Richiesta%20social%20media%20marketing&amp;body=Buongiorno%20Manuele%2C%20vorrei%20parlare%20di%20social%20media%20marketing.%0A%0AAzienda%3A%0AProfili%20attuali%3A%0AObiettivo%3A">Parliamone</a></p>
+   </article>
+  </div>
+  <div class="prova-sito">
+   <h3 class="sotto-titolo">La prova è questo sito</h3>
+   <p>Quello che stai guardando è un sito statico fatto da me: pagine leggere, effetti animati a basso consumo (pioggia di caratteri e mascotte), contenuti che si aggiornano da soli ogni mattina, versione per telefono curata. Puoi misurarlo tu stesso con <a href="https://pagespeed.web.dev/analysis?url={{ pubblicazione.url | urlencode }}" rel="noopener">PageSpeed Insights</a>.</p>
+   <ul class="prova-misure mono" data-misure-lighthouse>
+    <li><b>98–100</b><span>Lighthouse mobile · prestazioni</span></li>
+    <li><b>100</b><span>Lighthouse · SEO</span></li>
+    <li><b>~280 KB</b><span>peso iniziale della home su telefono, non compresso</span></li>
+    <li><b>0</b><span>spostamenti di layout (CLS)</span></li>
+   </ul>
+   <p class="nota mono">Misure del 7 dicembre 2026 con Lighthouse in locale; sul sito pubblicato i valori possono variare leggermente.</p>
+  </div>
+  <div class="scheda segnaposto" data-segnaposto="portfolio">
+   <h3>[SEGNAPOSTO] Portfolio e casi reali</h3>
+   <p>Qui andranno 2-3 siti e campagne realizzati per clienti, mostrati solo con il loro consenso: obiettivo, cosa è stato fatto e risultato misurato. Da completare prima della pubblicazione.</p>
+  </div>
+  <p class="azioni"><a class="btn primario" href="mailto:{{ sito.email }}?subject=Sito%20web%20e%20social%20media%20marketing">Scrivimi per un preventivo</a> <a class="btn" href="#contatti">Tutti i contatti</a></p>
  </div>
 </section>
 
 <section class="sez offerta" id="soluzioni">
  <span id="offerta" class="ancora-alias" aria-hidden="true"></span><span id="servizi" class="ancora-alias" aria-hidden="true"></span>
  <div class="in">
-  <h2 class="titolo mono"><span>01</span> Soluzioni</h2>
+  <h2 class="titolo mono"><span>02</span> Soluzioni</h2>
   <p class="intro-offerta">In un’epoca in cui ogni imprenditore è costretto a navigare un oceano di tecnologie in continua accelerazione, la differenza non la fa chi possiede più strumenti, ma chi sa orchestrarli in un sistema coerente, sicuro e intelligente. Opero esattamente in questo spazio: trasformo la complessità tecnologica in un vantaggio competitivo concreto e misurabile.</p>
   <p>Con decenni di esperienza sul campo — dalla progettazione di impianti fotovoltaici di grande scala alla realizzazione di reti ibride terrestri e satellitari, dalla cybersecurity a 360° all’integrazione di intelligenza artificiale nei processi aziendali — unisco visione strategica e capacità di esecuzione. Non mi limito a consigliare: progetto, realizzo e accompagno l’azienda fino al risultato.</p>
 
@@ -48,6 +106,11 @@ argomenti: [generale, reti, bonding, starlink, telefonia, sicurezza, energia, ev
    <h3>La skill che fa la differenza: l’integrazione dell’Intelligenza Artificiale</h3>
    <p>L’intelligenza artificiale non è, per me, un accessorio da aggiungere a un sistema esistente. È il moltiplicatore che trasforma ogni processo lavorativo e ogni aspetto operativo della vita aziendale. Progetto l’integrazione dell’AI fin dall’origine, perché diventi una vera estensione della capacità decisionale, predittiva e creativa dell’organizzazione.</p>
    <p>Questo significa, ad esempio, ottimizzare in tempo reale la produzione energetica di un impianto fotovoltaico, anticipare anomalie di sicurezza su reti e dispositivi, automatizzare flussi decisionali complessi, personalizzare l’esperienza del cliente o ridurre drasticamente i tempi di analisi e intervento. L’AI non sostituisce le persone: le potenzia, rendendo più rapidi, più precisi e più scalabili i processi che già funzionano.</p>
+  </article>
+
+  <article class="pilastro pilastro-web">
+   <h3>Presenza digitale: siti web e social media marketing</h3>
+   <p>Alle infrastrutture affianco la tua vetrina online: <a href="#siti-web">siti web per aziende</a> progettati, sviluppati e gestiti (hosting, aggiornamenti, SEO) e <a href="#social">social media marketing</a> con gestione dei profili, contenuti e campagne. <a href="#siti-social">Vai ai dettagli →</a></p>
   </article>
 
   <h3 class="sotto-titolo">I tre ambiti</h3>
@@ -127,7 +190,7 @@ argomenti: [generale, reti, bonding, starlink, telefonia, sicurezza, energia, ev
 
 <section class="sez bio-home" id="presentazione">
  <div class="in">
-  <h2 class="titolo mono"><span>02</span> Chi sono</h2>
+  <h2 class="titolo mono"><span>03</span> Chi sono</h2>
   <div class="bio" lang="it">{% for p in bio.paragrafi | limita(4) %}<p>{{ p | mdInline | safe }}</p>{% endfor %}</div>
   <p class="azioni"><a class="btn" href="/chi-sono/">Leggi di più →</a> <a class="btn" href="/competenze/">Le competenze →</a></p>
  </div>
@@ -135,7 +198,7 @@ argomenti: [generale, reti, bonding, starlink, telefonia, sicurezza, energia, ev
 
 <section class="sez isx" id="software">
  <div class="in">
-  <h2 class="titolo mono"><span>03</span> Software <span class="nc">iSINAPSi</span></h2>
+  <h2 class="titolo mono"><span>04</span> Software <span class="nc">iSINAPSi</span></h2>
   <p class="intro mono">Programmi per tecnici, nati dal lavoro quotidiano di un sistemista. Niente account, niente telemetria, niente azioni automatiche.</p>
   <div class="griglia g3">
    {%- set prodotti = [
@@ -163,7 +226,7 @@ argomenti: [generale, reti, bonding, starlink, telefonia, sicurezza, energia, ev
 
 <section class="sez" id="blog">
  <div class="in">
-  <h2 class="titolo mono"><span>04</span> Dal blog</h2>
+  <h2 class="titolo mono"><span>05</span> Dal blog</h2>
   <div class="griglia g3">
   {%- for p in blog.post | limita(6) %}
    <a class="scheda articolo" href="{{ p.url }}" target="_blank" rel="noopener">
@@ -179,7 +242,7 @@ argomenti: [generale, reti, bonding, starlink, telefonia, sicurezza, energia, ev
 
 <section class="sez mondo" id="mondo">
  <div class="in">
-  <h2 class="titolo mono"><span>05</span> Mondo overnext</h2>
+  <h2 class="titolo mono"><span>06</span> Mondo overnext</h2>
   <p class="intro">Questo è il mio spazio personale: territorio, passioni, strumenti e qualche esperimento. Non è il portfolio dei progetti per i clienti: è dove scienza, tecnica e curiosità si incontrano.</p>
 
   <div class="mondo-tempo">
@@ -231,8 +294,8 @@ argomenti: [generale, reti, bonding, starlink, telefonia, sicurezza, energia, ev
 
 <section class="sez contatti" id="contatti">
  <div class="in">
-  <h2 class="titolo mono"><span>06</span> Contatti</h2>
-  <p class="cta-finale">Pronto a integrare tecnologia, energia e sicurezza nel futuro della tua azienda? Contattami per una consulenza strategica.</p>
+  <h2 class="titolo mono"><span>07</span> Contatti</h2>
+  <p class="cta-finale">Pronto a integrare tecnologia, energia e sicurezza nel futuro della tua azienda, o a dare una vetrina veloce al tuo sito e ai tuoi social? Scrivimi e ne parliamo.</p>
   <div class="griglia g2">
    <a class="scheda" href="mailto:{{ sito.email }}"><h3>Email</h3><p>{{ sito.email }}</p></a>
    <div class="scheda">
@@ -246,3 +309,4 @@ argomenti: [generale, reti, bonding, starlink, telefonia, sicurezza, energia, ev
   <p class="social-contatti">{% for s in sito.social %}<a href="{{ s.url }}" rel="noopener">{{ s.nome }}</a>{% if not loop.last %} · {% endif %}{% endfor %}</p>
  </div>
 </section>
+<script src="/assets/js/home-dinamica.js" defer></script>
