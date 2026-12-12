@@ -1,0 +1,63 @@
+---
+permalink: /sigillo/astronomia/
+title: "Cielo da Sigillo e dal Monte Cucco: Luna, Geminidi, alba"
+descrizione: "Astronomia pratica da Sigillo (PG), Umbria, 43,3° N: alba e tramonto, Luna, Geminidi e gli altri sciami IMO, comete, eclissi NASA e bersagli Messier sopra i 40° per un telescopio piccolo."
+---
+<section class="sez sigillo-pagina">
+ <div class="in">
+  {% include "sigillo-nav.njk" %}
+  <p class="occhiello mono">Sigillo · Monte Cucco · cielo</p>
+  <h1>Il cielo, da 490 metri</h1>
+  <p class="intro">{% if sigillo.giorno %}{{ sigillo.giorno.aggancio }}{% endif %} Polaris, da questa latitudine, sta a circa 43° di altezza: è il primo strumento, prima di qualsiasi telescopio.</p>
+  <p>Manuele fotografa il cielo profondo con un telescopio smart Dwarf 3 e con uno strumento autocostruito che chiama HACKerscopio. Qui non ci sono lunghezze focali: non le ho verificate su una pagina pubblica. I bersagli si scelgono con la geometria (altezza sopra i 40°) e con la magnitudine del catalogo.</p>
+  <!-- TODO: schede tecniche di Dwarf 3 e HACKerscopio non verificate, non pubblicare numeri. -->
+  {% if sigillo.stasera and sigillo.stasera.finestra %}
+  <h2>Finestra per l'astrofoto, questa notte</h2>
+  <p>Buio astronomico {{ sigillo.stasera.finestra.buio }}.{% if sigillo.stasera.finestra.lunaInvadente %} La Luna resta alta e abbastanza illuminata: non c'è un buco davvero buio.{% elif sigillo.stasera.finestra.utile %} Finestra con la Luna sotto l'orizzonte oppure illuminata meno del 20%: {{ sigillo.stasera.finestra.utile }}.{% endif %} L'orario è quello calcolato alla pubblicazione della pagina. Il browser, se può, ricalcola.</p>
+  {% if sigillo.stasera.bersagli.length %}
+  <div class="tabella-wrap">
+   <table>
+    <caption>Oggetti del catalogo che superano i 40° di altezza nella finestra</caption>
+    <thead><tr><th>Oggetto</th><th>Tipo</th><th>Magnitudine</th><th>Altezza massima</th><th>Ora</th><th>Airmass</th></tr></thead>
+    <tbody>
+    {% for o in sigillo.stasera.bersagli %}
+     <tr><td>{{ o.id }} {{ o.nome }}{% if o.esteso %} (esteso){% endif %}</td><td>{{ o.tipo }}</td><td>{% if o.mag == 0 or o.mag %}{{ o.mag }}{% else %}—{% endif %}</td><td>{{ o.max }}°</td><td>{{ o.quando }}</td><td>{% if o.aria == 0 or o.aria %}{{ o.aria }}{% else %}—{% endif %}</td></tr>
+    {% endfor %}
+    </tbody>
+   </table>
+  </div>
+  <p>Airmass ≈ 1/cos(z): a 40° di altezza è circa 1,6. Gli oggetti «estesi» sono grandi per un telescopio smart, che ne inquadra un pezzo. Coordinate J2000 arrotondate, da <a href="https://www.messier.seds.org/">SEDS</a>, senza precessione: l'errore oggi è una frazione di grado.</p>
+  {% endif %}
+  {% endif %}
+  <div id="finestra"></div>
+  <h2 id="sciami">Sciami, calendario IMO</h2>
+  <p>Lo ZHR è il tasso zenitale: quante meteore vedrebbe un osservatore con il radiante allo zenit e un cielo che mostra stelle fino alla magnitudine 6,5. Dal giardino di Sigillo ne conti di meno. Date di massimo per il 2026. Nel 2027 alcuni massimi slittano di un giorno.</p>
+  <div class="tabella-wrap">
+   <table>
+    <caption>Sciami dell'elenco IMO utili da Sigillo, circa 43° N</caption>
+    <thead><tr><th>Sciame</th><th>Attività</th><th>Massimo 2026</th><th>ZHR</th><th>km/s</th><th>Nota</th></tr></thead>
+    <tbody>
+    {% for s in sigillo.meteore.sciami %}
+     <tr><td>{{ s.nome }}</td><td>{{ s.inizio }} → {{ s.fine }}</td><td>{{ s.massimo }}{% if s.massimo_ora_ut %}, {{ s.massimo_ora_ut }} UTC{% endif %}</td><td>{% if s.zhr == 0 or s.zhr %}{{ s.zhr }}{% else %}variabile{% endif %}</td><td>{{ s.vel_km_s }}</td><td>{{ s.nota or "" }}{% if s.diurno %} Diurno: si ascolta via radio, non si guarda.{% endif %}</td></tr>
+    {% endfor %}
+    </tbody>
+   </table>
+  </div>
+  <p class="fonte"><a href="{{ sigillo.meteore.fonte }}">{{ sigillo.meteore.fonte_nome }}</a>. <a href="{{ sigillo.meteore.fonte_2027 }}">Calendario 2027</a>. {{ sigillo.meteore.nota }}</p>
+  <h2>Comete</h2>
+  <p>Una cometa è ghiaccio e polvere che, vicino al Sole, si fa chioma e coda. La lista di quelle luminose cambia in poche settimane: non ne fisso una in questa pagina, perché diventerebbe falsa. Si guardano <a href="https://cobs.si/">COBS</a>, <a href="https://theskylive.com/comets">TheSkyLive</a> e il <a href="https://www.minorplanetcenter.net/">Minor Planet Center</a>. Le Eta Aquaridi e le Orionidi, nel calendario IMO, hanno la stessa velocità alta, 66 km/s: sono associate alla cometa di Halley, che la Terra incontra due volte l'anno.</p>
+  <h2>Eclissi</h2>
+  <div id="eventi">
+   <ul class="eventi">
+   {% for e in sigillo.eventi.eventi %}
+    <li><time datetime="{{ e.data }}">{{ e.data }}</time> <b>{{ e.titolo }}</b>. {{ e.testo }} <a href="{{ e.fonte }}">{{ e.fonte_nome }}</a></li>
+   {% endfor %}
+   </ul>
+   <p class="nota">{{ sigillo.eventi.nota }}</p>
+  </div>
+  <p id="cielo-adesso"></p>
+  <aside id="curiosita" class="curiosita"></aside>
+ </div>
+</section>
+<script type="application/ld+json">{{ sigillo.place | dump | safe }}</script>
+<script type="module" src="/assets/js/sigillo/cielo.js"></script>

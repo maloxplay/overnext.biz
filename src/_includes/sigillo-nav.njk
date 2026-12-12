@@ -1,0 +1,14 @@
+<nav class="sigillo-nav" aria-label="Osservatorio di Sigillo">
+{%- set voci = [
+  ['/sigillo/', 'Adesso'],
+  ['/sigillo/tendenze/', 'Tendenze'],
+  ['/sigillo/storico/', 'Archivio'],
+  ['/sigillo/astronomia/', 'Cielo'],
+  ['/sigillo/spazio/', 'Spazio'],
+  ['/sigillo/grotte/', 'Grotte']
+] -%}
+{%- for v in voci -%}
+{%- set qui = (page.url == v[0]) or (v[0] != '/sigillo/' and page.url.includes(v[0])) or (v[0] == '/sigillo/storico/' and page.url.includes('/sigillo/archivio/')) -%}
+ <a href="{{ v[0] }}"{% if qui %} aria-current="page"{% endif %}>{{ v[1] }}</a>
+{%- endfor %}
+</nav>

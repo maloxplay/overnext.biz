@@ -1,0 +1,49 @@
+---
+pagination:
+  data: sigilloGiorni
+  size: 1
+  alias: giorno
+permalink: "/sigillo/archivio/{{ giorno.data }}/"
+eleventyComputed:
+  title: "{{ giorno.titolo }}"
+  descrizione: "{{ giorno.descrizione }}"
+---
+<article class="sez sigillo-pagina">
+ <div class="in">
+  {% include "sigillo-nav.njk" %}
+  <p class="occhiello mono"><a href="/sigillo/storico/">Archivio</a> · Sigillo · Umbria · Monte Cucco</p>
+  <h1>{{ giorno.titolo }}</h1>
+  <p class="intro">{{ giorno.aggancio }}</p>
+  {% if giorno.sole %}
+  <p>Alba {{ giorno.sole.alba }}, tramonto {{ giorno.sole.tramonto }}, durata del giorno {{ giorno.sole.durata }}.{% if giorno.sole.buio %} Buio astronomico {{ giorno.sole.buio }}.{% endif %} Luna {{ giorno.fase }}, circa {{ giorno.illuminazione }}% alle 21, ora di Roma.</p>
+  {% endif %}
+  <h2>Cosa si poteva fare quel giorno</h2>
+  <ul class="checklist">{% for c in giorno.cose %}<li>{{ c }}</li>{% endfor %}</ul>
+  <h2>Campioni</h2>
+  <div class="tabella-wrap">
+   <table>
+    <caption>Letture archiviate il {{ giorno.data }} a Sigillo, 43,3456° N, 12,7255° E, 490 m</caption>
+    <thead><tr><th>Ora</th><th>°C</th><th>Rugiada</th><th>UR %</th><th>hPa</th><th>Vento</th><th>Pioggia mm</th></tr></thead>
+    <tbody>
+    {% for l in giorno.letture %}
+     <tr>
+      <td><time datetime="{{ l.t }}">{{ l.t }}</time></td>
+      <td>{% if l.temperatura_c == 0 or l.temperatura_c %}{{ l.temperatura_c | numIt }}{% else %}—{% endif %}</td>
+      <td>{% if l.punto_rugiada_c == 0 or l.punto_rugiada_c %}{{ l.punto_rugiada_c | numIt }}{% else %}—{% endif %}</td>
+      <td>{% if l.umidita_pct == 0 or l.umidita_pct %}{{ l.umidita_pct | numIt }}{% else %}—{% endif %}</td>
+      <td>{% if l.pressione_stazione_hpa == 0 or l.pressione_stazione_hpa %}{{ l.pressione_stazione_hpa | numIt }}{% else %}—{% endif %}</td>
+      <td>{% if l.vento_kmh == 0 or l.vento_kmh %}{{ l.vento_kmh | numIt }}{% else %}—{% endif %}{% if l.vento_direzione %} {{ l.vento_direzione }}{% endif %}</td>
+      <td>{% if l.pioggia_giorno_mm == 0 or l.pioggia_giorno_mm %}{{ l.pioggia_giorno_mm | numIt }}{% else %}—{% endif %}</td>
+     </tr>
+    {% endfor %}
+    </tbody>
+   </table>
+  </div>
+  {% if giorno.riepilogo %}
+  <h2>Riepilogo del giorno</h2>
+  <p>Campioni usati: {{ giorno.riepilogo.n }}.{% if giorno.riepilogo.temperatura_c %} Temperatura min {{ giorno.riepilogo.temperatura_c.min }} °C, media {{ giorno.riepilogo.temperatura_c.media }} °C, max {{ giorno.riepilogo.temperatura_c.max }} °C.{% endif %}{% if giorno.riepilogo.pioggia_mm != null %} Pioggia (massimo del cumulato visto, non una somma): {{ giorno.riepilogo.pioggia_mm }} mm.{% endif %}{% if giorno.riepilogo.pressione_tendenza_hpa != null %} Pressione, ultimo meno primo: {{ giorno.riepilogo.pressione_tendenza_hpa }} hPa.{% endif %} La media non pesa le ore in cui il valore non è cambiato, perché quelle ore non generano una riga nuova.</p>
+  {% endif %}
+  <p><a href="/data/sigillo/{{ giorno.anno }}/{{ giorno.mese }}.csv">Scarica il CSV del mese</a>. Fonte: <a href="https://sigillometeo.it/completi.php">pagina dati della stazione</a>.</p>
+ </div>
+</article>
+<script type="application/ld+json">{{ giorno.schema | dump | safe }}</script>

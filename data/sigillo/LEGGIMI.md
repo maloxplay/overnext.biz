@@ -1,0 +1,29 @@
+# Archivio dell'Osservatorio di Sigillo
+
+File piatti, senza database. Un programma sul ZimaBoard, o qualunque altro raccoglitore, può scrivere gli stessi file: lo schema è in `schema.json`.
+
+## Cosa viene raccolto
+
+1. **Stazione.** Una sola richiesta a `https://sigillometeo.it/completi.php`, con User-Agent `overnext-sigillo-archivio/1.0 (+https://www.overnext.biz; manuele@overnext.biz)`. Si tengono solo i numeri presenti. Se la pagina dice «Sensori esterni non ricevuti», si salva solo la pressione. Se Cloudflare risponde con la pagina di controllo, non si scrive nulla.
+2. **Aeronautica Militare.** Al massimo ogni 3 ore, tre messaggi pubblici (FXIY68, FXIY69, FXIY70) già usati dalla pagina [previsioni testuali](https://www.meteoam.it/it/previsioni-testuali). È un bollettino nazionale. Si estrae il brano del Centro e le frasi che citano l'Umbria. Non esiste una previsione di punto per Sigillo: se il download fallisce, `am.json` resta `disponibile: false` e il sito mostra il link.
+3. **ISS.** Al massimo ogni 2 ore, le due righe TLE da CelesTrak (la loro policy chiede di non chiedere più spesso dell'aggiornamento). Il cielo si calcola nel browser.
+
+Il comando è `node strumenti/sigillo-archivio.mjs`. `--fixture file.html` legge un HTML salvato. `--senza-rete` non chiama AM né CelesTrak. `--forza-rete` ignora le attese di 3 ore e di 2 ore.
+
+## Quando parte il commit
+
+GitHub Actions (`.github/workflows/sigillo-archivio.yml`) ogni 30 minuti. Il commit c'è solo se un numero della stazione è cambiato, se il testo AM è cambiato, o se il TLE è cambiato. Un campione identico al precedente non aggiunge una riga: la media dei riepiloghi non pesa le ore ferme, e la pagina dell'archivio lo dice.
+
+Dopo un commit, il workflow chiede al workflow `pubblica.yml` di rifare il sito. Il token di GitHub non rilancia da solo i workflow su `push`, quindi la richiesta è esplicita. La raccolta non fa il deploy e non modifica quel workflow.
+
+## Prima lettura
+
+Il campione delle 23:37 del 12 dicembre 2026 è stato letto sulla pagina pubblica durante la costruzione del sito (Cloudflare bloccava il client del datacenter) e passato allo stesso parser delle prove. I numeri sono quelli della pagina, non una stima.
+
+## Riepiloghi
+
+- Temperatura, umidità, pressione, vento, radiazione: minimo, massimo, media dei campioni.
+- Pioggia ed evapotraspirazione: massimo del totale di giornata visto nei campioni. Sommarli conterebbe più volte la stessa pioggia.
+- Tendenza della pressione nel giorno: ultimo campione meno il primo.
+
+I CSV hanno le stesse colonne, nell'ordine di `schema.json`.

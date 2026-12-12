@@ -1,0 +1,2 @@
+t,temperatura_c,punto_rugiada_c,umidita_pct,pressione_stazione_hpa,pressione_slm_hpa,pressione_tendenza_3h_hpa,vento_kmh,vento_media_10min_kmh,raffica_max_giorno_kmh,pioggia_giorno_mm,pioggia_intensita_mmh,radiazione_wm2,evapotraspirazione_giorno_mm,wind_chill_c,indice_calore_c,consolle_temperatura_max_c,consolle_temperatura_min_c,vento_direzione,pressione_tendenza
+2026-12-12T23:37:00+01:00,-1.1,-5,75,964.1,1024.9,1.4,0,0,33.8,0,0,0,1.1,-1.1,-1.1,9.8,-1.1,E,in_aumento

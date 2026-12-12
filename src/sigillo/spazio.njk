@@ -1,0 +1,37 @@
+---
+permalink: /sigillo/spazio/
+title: "ISS e satelliti sopra Sigillo, Umbria"
+descrizione: "Passaggi della Stazione spaziale sopra Sigillo (PG), 43,3456° N e 12,7255° E, calcolati dal TLE di CelesTrak. Orario, altezza, direzione. Link a Starlink e a Heavens-Above, senza un elenco inventato."
+---
+<section class="sez sigillo-pagina">
+ <div class="in">
+  {% include "sigillo-nav.njk" %}
+  <p class="occhiello mono">Sigillo · ISS · satelliti</p>
+  <h1>La ISS passa, e passa in fretta</h1>
+  <p class="intro">A circa 400 km di quota un giro dura intorno a 93 minuti. Un passaggio visibile, da Sigillo, è una manciata di minuti: il Sole illumina ancora la stazione e tu sei già all'ombra.</p>
+  {% if sigillo.passaggi and sigillo.passaggi.length %}
+  <h2>Prossimi passaggi calcolati alla pubblicazione</h2>
+  <div class="tabella-wrap">
+   <table>
+    <caption>ISS sopra Sigillo, altezza almeno 10°, Sole sotto i −6°, fuori dall'ombra cilindrica della Terra</caption>
+    <thead><tr><th>Quando inizia</th><th>Guarda verso</th><th>Massimo</th><th>Altezza</th><th>Poi verso</th></tr></thead>
+    <tbody>
+    {% for p in sigillo.passaggi %}
+     <tr><td>{{ p.giorno }} alle {{ p.inizio }}</td><td>{{ p.da }}</td><td>{{ p.maxOra }}</td><td>{{ p.altezza }}°</td><td>{{ p.verso }}</td></tr>
+    {% endfor %}
+    </tbody>
+   </table>
+  </div>
+  <p>Il primo della lista è quello per cui vale la pena uscire cinque minuti prima. Il browser ricalcola con il TLE più fresco, se CelesTrak risponde; se no usa la copia in archivio. La penombra non è nel conto: un passaggio rasente può essere classificato in modo approssimato.</p>
+  {% else %}
+  <p>In questa pubblicazione non c'è un TLE utilizzabile. Il calcolo riparte nel browser, e in ogni caso c'è <a href="https://www.heavens-above.com/PassSummary.aspx?satid=25544&lat=43.3456&lng=12.7255&loc=Sigillo&alt=490&tz=CET">Heavens-Above con le coordinate di Sigillo</a>.</p>
+  {% endif %}
+  <div id="passaggi"></div>
+  <h2>Starlink</h2>
+  <p>Sono migliaia di satelliti in orbita bassa, e il numero cambia. Non scarico l'intero catalogo sul telefono di chi apre la pagina: pesa, e CelesTrak chiede di non interrogare più spesso dell'aggiornamento. Per le scie subito dopo un lancio si usano <a href="https://celestrak.org/NORAD/elements/">CelesTrak</a> e <a href="https://www.heavens-above.com/">Heavens-Above</a>, con latitudine 43,3456, longitudine 12,7255 e quota 490 m.</p>
+  <p class="fonte">TLE: <a href="https://celestrak.org/NORAD/elements/gp.php?CATNR=25544&FORMAT=tle">CelesTrak, NORAD 25544</a>. Propagazione: <a href="https://github.com/shashwatak/satellite-js">satellite.js</a>, licenza MIT. Quota e periodo: <a href="https://www.nasa.gov/international-space-station/">NASA, ISS</a>.</p>
+  <aside id="curiosita" class="curiosita"></aside>
+ </div>
+</section>
+<script type="application/ld+json">{{ sigillo.place | dump | safe }}</script>
+<script type="module" src="/assets/js/sigillo/iss.js"></script>

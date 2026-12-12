@@ -1,0 +1,20 @@
+{# lettura: oggetto campione. I numeri sono testo, non solo grafici. #}
+<dl class="coppie">
+{%- if lettura.temperatura_c != null %}<div><dt>Temperatura</dt><dd>{{ lettura.temperatura_c | numIt }} °C</dd></div>{% endif %}
+{%- if lettura.punto_rugiada_c != null %}<div><dt>Punto di rugiada</dt><dd>{{ lettura.punto_rugiada_c | numIt }} °C</dd></div>{% endif %}
+{%- if lettura.umidita_pct != null %}<div><dt>Umidità</dt><dd>{{ lettura.umidita_pct | numIt }} %</dd></div>{% endif %}
+{%- if lettura.pressione_stazione_hpa != null %}<div><dt>Pressione a 490 m</dt><dd>{{ lettura.pressione_stazione_hpa | numIt }} hPa</dd></div>{% endif %}
+{%- if lettura.pressione_slm_hpa != null %}<div><dt>Pressione ridotta al mare</dt><dd>{{ lettura.pressione_slm_hpa | numIt }} hPa</dd></div>{% endif %}
+{%- if lettura.pressione_tendenza_3h_hpa != null %}<div><dt>Pressione, 3 ore</dt><dd>{{ lettura.pressione_tendenza_3h_hpa | numIt }} hPa{% if lettura.pressione_tendenza == 'in_aumento' %}, in aumento{% elif lettura.pressione_tendenza == 'in_calo' %}, in calo{% elif lettura.pressione_tendenza == 'stabile' %}, stabile{% endif %}</dd></div>{% endif %}
+{%- if lettura.vento_kmh != null %}<div><dt>Vento</dt><dd>{{ lettura.vento_kmh | numIt }} km/h{% if lettura.vento_direzione %} da {{ lettura.vento_direzione }}{% endif %}</dd></div>{% endif %}
+{%- if lettura.vento_media_10min_kmh != null %}<div><dt>Media 10 minuti</dt><dd>{{ lettura.vento_media_10min_kmh | numIt }} km/h</dd></div>{% endif %}
+{%- if lettura.raffica_max_giorno_kmh != null %}<div><dt>Raffica massima di oggi</dt><dd>{{ lettura.raffica_max_giorno_kmh | numIt }} km/h</dd></div>{% endif %}
+{%- if lettura.pioggia_giorno_mm != null %}<div><dt>Pioggia di oggi</dt><dd>{{ lettura.pioggia_giorno_mm | numIt }} mm</dd></div>{% endif %}
+{%- if lettura.pioggia_intensita_mmh != null %}<div><dt>Intensità</dt><dd>{{ lettura.pioggia_intensita_mmh | numIt }} mm/h</dd></div>{% endif %}
+{%- if lettura.radiazione_wm2 != null %}<div><dt>Radiazione solare</dt><dd>{{ lettura.radiazione_wm2 | numIt }} W/m²</dd></div>{% endif %}
+{%- if lettura.evapotraspirazione_giorno_mm != null %}<div><dt>Evapotraspirazione di oggi</dt><dd>{{ lettura.evapotraspirazione_giorno_mm | numIt }} mm</dd></div>{% endif %}
+{%- if lettura.wind_chill_c != null %}<div><dt>Wind chill</dt><dd>{{ lettura.wind_chill_c | numIt }} °C</dd></div>{% endif %}
+{%- if lettura.indice_calore_c != null %}<div><dt>Indice di calore</dt><dd>{{ lettura.indice_calore_c | numIt }} °C</dd></div>{% endif %}
+{%- if lettura.consolle_temperatura_min_c != null %}<div><dt>Minima di oggi, consolle</dt><dd>{{ lettura.consolle_temperatura_min_c | numIt }} °C</dd></div>{% endif %}
+{%- if lettura.consolle_temperatura_max_c != null %}<div><dt>Massima di oggi, consolle</dt><dd>{{ lettura.consolle_temperatura_max_c | numIt }} °C</dd></div>{% endif %}
+</dl>

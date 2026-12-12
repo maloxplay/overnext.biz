@@ -1,0 +1,141 @@
+{
+  "schema": 1,
+  "curiosita": [
+    {
+      "titolo": "Un hectopascal è un millibar",
+      "testo": "Nel 1984 l'Organizzazione meteorologica mondiale ha chiesto di usare l'hectopascal. Il numero non cambia: 1013 hPa sono 1013 mbar. La stazione di Sigillo parla in hPa, le mappe vecchie in millibar, ed è lo stesso righello.",
+      "fonte": "https://weather.metoffice.gov.uk/guides/coast-and-sea/glossary",
+      "fonte_nome": "Met Office, glossario marino (nota: 1 hPa = 1 mb)"
+    },
+    {
+      "titolo": "Quanto deve muoversi il barometro",
+      "testo": "Il Met Office, nei bollettini di stazione, chiama «slowly» un cambio di 0,1–1,5 hPa in tre ore, «falling» o «rising» da 1,6 a 3,5, «quickly» da 3,6 a 6, «very rapidly» oltre 6. La frase da banchina «più di 3 hPa in tre ore» sta vicina alla soglia di «quickly», che però parte da 3,6.",
+      "fonte": "https://weather.metoffice.gov.uk/guides/coast-and-sea/glossary",
+      "fonte_nome": "Met Office, Pressure tendency in station reports"
+    },
+    {
+      "titolo": "NOAA è più brusca",
+      "testo": "Il National Weather Service chiama «pressure falling rapidly» un calo di almeno 0,06 pollici di mercurio all'ora (circa 2 hPa all'ora) che sommi almeno 0,02 pollici. Non è la stessa scala del Met Office: due servizi, due soglie, nessuna delle due è una profezia.",
+      "fonte": "https://forecast.weather.gov/glossary.php?word=pressure+falling+rapidly",
+      "fonte_nome": "NOAA National Weather Service Glossary"
+    },
+    {
+      "titolo": "La rugiada ha una formula",
+      "testo": "La forma di Magnus–Tetens con a = 17,625 e b = 243,04 °C è quella di Alduchov ed Eskridge (1996). Si scrive γ = ln(UR/100) + aT/(b+T) e poi Td = bγ/(a−γ). È un'approssimazione buona per l'aria umida normale, non una legge scritta nella roccia.",
+      "fonte": "https://doi.org/10.1175/1520-0450(1996)035%3C0601:IMFAOS%3E2.0.CO;2",
+      "fonte_nome": "Alduchov e Eskridge, Journal of Applied Meteorology, 1996"
+    },
+    {
+      "titolo": "Il vento si nomina da dove arriva",
+      "testo": "Un vento di est non va verso est: arriva da est. È la convenzione dei bollettini e della consolle Davis di Sigillo. In volo libero la differenza conta, perché la manica a vento guarda la provenienza.",
+      "fonte": "https://weather.metoffice.gov.uk/guides/coast-and-sea/glossary",
+      "fonte_nome": "Met Office, glossario (wind direction)"
+    },
+    {
+      "titolo": "Buys Ballot, 1857",
+      "testo": "Nell'emisfero nord, se ti metti con le spalle al vento, la pressione più bassa sta alla tua sinistra. È la legge di Buys Ballot, un modo per ricordare che il vento gira intorno alle basse pressioni. Vicino alle montagne, come al Monte Cucco, il rilievo comanda più del disegno sul quaderno.",
+      "fonte": "https://en.wikipedia.org/wiki/Buys_Ballot%27s_law",
+      "fonte_nome": "Buys Ballot's law"
+    },
+    {
+      "titolo": "ECMWF, dal 1975",
+      "testo": "Lo European Centre for Medium-Range Weather Forecasts è un centro intergovernativo. Il modello IFS è la sua previsione deterministica. Open-Meteo la ridistribuisce: i grafici di questa pagina sono quella copia, non un accesso diretto ai calcolatori di Reading o Bologna.",
+      "fonte": "https://www.ecmwf.int/en/about",
+      "fonte_nome": "ECMWF, About"
+    },
+    {
+      "titolo": "ICON è del servizio tedesco",
+      "testo": "ICON è il modello del Deutscher Wetterdienst. «Seamless» in Open-Meteo vuol dire che, dove può, usa la versione a maglia più fine (ICON-D2, poi ICON-EU, poi il globale). L'Italia rientra nel dominio europeo.",
+      "fonte": "https://www.dwd.de/EN/research/weatherforecasting/num_modelling/01_num_weather_prediction_modells/icon_description.html",
+      "fonte_nome": "DWD, descrizione di ICON"
+    },
+    {
+      "titolo": "Il buio astronomico è un angolo",
+      "testo": "Il crepuscolo astronomico finisce quando il centro del Sole è 18 gradi sotto l'orizzonte. Non è un'opinione poetica: è la soglia usata dai calcolatori solari, tra cui quello della NOAA. Sotto quella quota il cielo, senza Luna e senza lampioni, è buio quanto può esserlo.",
+      "fonte": "https://gml.noaa.gov/grad/solcalc/calcdetails.html",
+      "fonte_nome": "NOAA Global Monitoring Laboratory, Solar Calculation Details"
+    },
+    {
+      "titolo": "Lo ZHR non è il tuo conteggio",
+      "testo": "Lo zenithal hourly rate è quante meteore vedrebbe un osservatore ideale, con il radiante allo zenit e stelle fino alla magnitudine 6,5. Dal giardino di Sigillo ne vedi meno: il radiante è più basso, il cielo non è perfetto, e tu sbatti le palpebre.",
+      "fonte": "https://www.imo.net/files/meteor-shower/cal2026.pdf",
+      "fonte_nome": "IMO Meteor Shower Calendar 2026"
+    },
+    {
+      "titolo": "Messier faceva una lista di scarti",
+      "testo": "Charles Messier, cacciatore di comete, segnava le macchie che NON erano comete, per non riperderci tempo. Il catalogo M1–M110 è nato come un elenco di distrazioni. Oggi quelle distrazioni sono i bersagli del cielo profondo.",
+      "fonte": "https://www.messier.seds.org/",
+      "fonte_nome": "SEDS, Messier catalog"
+    },
+    {
+      "titolo": "Due sciami, una cometa",
+      "testo": "Nel calendario IMO le Eta Aquaridi (maggio, 66 km/s) e le Orionidi (ottobre, 66 km/s) hanno la stessa velocità alta. Sono associate alla cometa 1P/Halley: la Terra attraversa la sua scia due volte l'anno, in due punti dell'orbita.",
+      "fonte": "https://science.nasa.gov/solar-system/comets/1p-halley/",
+      "fonte_nome": "NASA Science, 1P/Halley"
+    },
+    {
+      "titolo": "L'aria massa non è la massa dell'aria",
+      "testo": "Gli astrofili chiamano airmass il cammino della luce nell'atmosfera, circa 1/cos(z) con z distanza dallo zenit. A 40° di altezza z vale 50° e l'airmass è circa 1,6: la luce attraversa una volta e mezza l'aria dello zenit. Sotto i 20° la formula semplice esagera, perché l'atmosfera è curva.",
+      "fonte": "https://stjarnhimlen.se/comp/ppcomp.html",
+      "fonte_nome": "Paul Schlyter, note di calcolo astronomico (geometria dell'altezza)"
+    },
+    {
+      "titolo": "La ISS non sta ferma nel cielo",
+      "testo": "La Stazione spaziale internazionale orbita a circa 400 km e fa un giro in circa 93 minuti. Per questo un passaggio visibile dura pochi minuti: non è una stella che sorge, è un oggetto che attraversa il cielo mentre è ancora illuminato dal Sole e tu sei già all'ombra.",
+      "fonte": "https://www.nasa.gov/international-space-station/",
+      "fonte_nome": "NASA, International Space Station"
+    }
+  ],
+  "commenti": [
+    {
+      "tag": ["pressione", "generale"],
+      "testo": "Un barometro che sale non è un contratto di bel tempo. È solo la colonna d'aria che pesa di più di tre ore fa. Il Met Office mette la soglia di «quickly» a 3,6 hPa in tre ore, non a un numero tondo da proverbio.",
+      "fonte": "https://weather.metoffice.gov.uk/guides/coast-and-sea/glossary"
+    },
+    {
+      "tag": ["sereno", "nubi"],
+      "testo": "Le nubi alte, quelle dei cirri, lasciano passare la luce della Luna e rovinano il contrasto delle galassie molto prima di far piovere. Per l'astrofoto conta il cloud cover basso, non solo il totale.",
+      "fonte": "https://open-meteo.com/en/docs"
+    },
+    {
+      "tag": ["pioggia"],
+      "testo": "La probabilità di precipitazione non è «pioverà per il 40% del tempo». Nei modelli è la probabilità che, in quel passo orario, cada qualcosa di misurabile. Due modelli al 40% non fanno un 80%.",
+      "fonte": "https://open-meteo.com/en/docs"
+    },
+    {
+      "tag": ["vento"],
+      "testo": "La raffica non è il vento medio più un bonus a caso: è il picco breve. Per un deltaplano la media dice la deriva, la raffica dice lo strattone. Questa pagina non dà il via libera al volo.",
+      "fonte": "https://www.vololiberomontecucco.it/vlmc/index.php/it/info/regolamento-monte-cucco"
+    },
+    {
+      "tag": ["freddo", "generale"],
+      "testo": "Sotto zero, l'umidità relativa alta e un punto di rugiada vicino alla temperatura vogliono dire che l'aria è quasi satura. La brina è rugiada che ha cambiato stato. Il wind chill, invece, è un indice sul corpo umano, non sulla roccia.",
+      "fonte": "https://doi.org/10.1175/1520-0450(1996)035%3C0601:IMFAOS%3E2.0.CO;2"
+    },
+    {
+      "tag": ["sereno", "generale"],
+      "testo": "Richardson, nel 1922, immaginò una fabbrica di 64.000 persone per calcolare il tempo prima che arrivasse. Oggi IFS e ICON lo fanno in un centro di calcolo. Il principio è lo stesso: le equazioni del fluido, a passi.",
+      "fonte": "https://www.ecmwf.int/en/about"
+    },
+    {
+      "tag": ["nubi", "generale"],
+      "testo": "La foto MODIS è di giorno, e spesso è di ieri. Non è il nowcasting. È un'occhiata dall'alto per vedere se la nuvolosità dei modelli ha una forma vera sul Centro Italia.",
+      "fonte": "https://www.earthdata.nasa.gov/eosdis/science-system-description/eosdis-components/gibs"
+    },
+    {
+      "tag": ["generale"],
+      "testo": "Open-Meteo interpola a un'ora anche i modelli che nascono ogni 3 ore. La curva liscia non è una misura ogni 60 minuti: è una lettura resa oraria. Il trucco è scritto nella loro documentazione.",
+      "fonte": "https://open-meteo.com/en/docs/ecmwf-api"
+    },
+    {
+      "tag": ["pressione"],
+      "testo": "Ridurre la pressione al mare è un conto idrostatico, non una seconda misura. Senza quel conto Sigillo, a 490 m, sembrerebbe sempre dentro una tempesta da 960 hPa.",
+      "fonte": "https://sigillometeo.it/"
+    },
+    {
+      "tag": ["vento", "generale"],
+      "testo": "La scala Beaufort nacque per le vele, non per i modelli. Qui restiamo ai km/h della consolle e, fra parentesi, ai metri al secondo (si divide per 3,6). Due unità, un solo vento.",
+      "fonte": "https://weather.metoffice.gov.uk/guides/coast-and-sea/beaufort-scale"
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+---
+permalink: /sigillo/storico/
+title: "Archivio meteo di Sigillo: temperatura, pressione, pioggia, CSV"
+descrizione: "Dati storici della stazione Davis di Sigillo (PG), Umbria, Monte Cucco. Minimo, massimo, media, pioggia e tendenza della pressione, con CSV per studenti. Solo valori davvero letti."
+---
+<section class="sez sigillo-pagina">
+ <div class="in">
+  {% include "sigillo-nav.njk" %}
+  <p class="occhiello mono">Sigillo · Umbria · dati aperti</p>
+  <h1>Archivio, un campione alla volta</h1>
+  <p class="intro">Ogni riga è un numero comparso sulla pagina della stazione. Se il valore non cambia, non si aggiunge una riga: la media, quindi, non pesa le ore ferme. Meglio saperlo che credere a un falso dato orario.</p>
+  <h2>Giorni pubblicati</h2>
+  <ul class="checklist">
+  {% for g in sigilloGiorni %}
+   <li><a href="/sigillo/archivio/{{ g.data }}/">{{ g.titolo }}</a></li>
+  {% else %}
+   <li>Nessun giorno in archivio.</li>
+  {% endfor %}
+  </ul>
+  <h2>Grafici del mese</h2>
+  <p><label for="mese-scelto">Mese</label> <select id="mese-scelto"></select></p>
+  <p id="csv"></p>
+  <div id="grafici-archivio"></div>
+  <div id="giorni"></div>
+  <p id="mese"></p>
+  <h2>Come si legge la pressione</h2>
+  <p>La pressione alla stazione è il peso dell'aria a 490 m. Quella «al livello del mare» è la stessa misura ricalcolata, per confrontarla con le mappe: non è un secondo barometro. In tre ore, il Met Office chiama lento un cambio di 0,1–1,5 hPa, netto da 1,6 a 3,5, rapido da 3,6 a 6, molto rapido oltre 6. La frase da proverbio «più di 3 hPa in tre ore» sta vicina al rapido, che però parte da 3,6.</p>
+  <h2>Punto di rugiada</h2>
+  <p>È la temperatura a cui l'aria, così com'è, diventerebbe satura. Formula di Magnus–Tetens, coefficienti di Alduchov ed Eskridge (1996): γ = ln(UR/100) + aT/(b+T), Td = bγ/(a−γ), con a = 17,625 e b = 243,04 °C. Se Td è vicino a T, l'aria è umida e di notte, con vento debole, può comparire rugiada o brina.</p>
+  <h2>Pioggia</h2>
+  <p>La consolle pubblica il totale da mezzanotte, non l'incremento fra un campione e l'altro. Nel riepilogo si tiene il massimo visto quel giorno. Sommare le righe conterebbe più volte la stessa pioggia.</p>
+  <p class="fonte">Schema dei file: <a href="/data/sigillo/schema.json">schema.json</a>. Stazione: <a href="https://sigillometeo.it/completi.php">dati completi</a>.</p>
+  <aside id="curiosita" class="curiosita"></aside>
+ </div>
+</section>
+<script type="application/ld+json">{{ sigillo.place | dump | safe }}</script>
+<script type="module" src="/assets/js/sigillo/storico.js"></script>

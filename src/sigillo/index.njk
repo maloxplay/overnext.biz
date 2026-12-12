@@ -1,0 +1,44 @@
+---
+permalink: /sigillo/
+eleventyComputed:
+  title: "{{ sigillo.titolo }}"
+  descrizione: "{{ sigillo.descrizione }}"
+---
+<section class="sez sigillo-pagina">
+ <div class="in">
+  {% include "sigillo-nav.njk" %}
+  <p class="occhiello mono">Sigillo (PG) · Umbria · Monte Cucco · 490 m</p>
+  <h1>Meteo adesso a Sigillo</h1>
+  <p class="intro">{% if sigillo.giorno %}{{ sigillo.giorno.aggancio }}{% else %}L'archivio non ha ancora un campione.{% endif %} I numeri qui sotto sono quelli scritti nel file, non un disegno.</p>
+  {% if sigillo.lettura %}
+  {% set lettura = sigillo.lettura %}
+  <p>Campione delle <time datetime="{{ lettura.t }}">{{ sigillo.oraCampione }} del {{ sigillo.dataCampione }}</time>, letto su <a href="https://sigillometeo.it/completi.php">sigillometeo.it</a>. Coordinate usate per il cielo: 43,3456° N, 12,7255° E, la zona di atterraggio dei deltaplani. La pagina della stazione pubblica 43,331° N e 12,741° E, circa due chilometri più a est. Alba e tramonto qui sotto sono calcolati, non copiati dalla consolle.</p>
+  <div id="cruscotto">{% include "sigillo-numeri.njk" %}</div>
+  {% if sigillo.giorno and sigillo.giorno.sole %}
+  <h2>Alba, tramonto e Luna</h2>
+  <p id="cielo-ora">Alba {{ sigillo.giorno.sole.alba }}, tramonto {{ sigillo.giorno.sole.tramonto }}, giorno lungo {{ sigillo.giorno.sole.durata }}.{% if sigillo.giorno.sole.buio %} Buio astronomico {{ sigillo.giorno.sole.buio }}.{% endif %} Luna {{ sigillo.giorno.fase }}, illuminata circa al {{ sigillo.giorno.illuminazione }}% alle 21.</p>
+  {% endif %}
+  {% endif %}
+  <h2>Cosa fare con questi numeri</h2>
+  <ul class="checklist">
+  {% for c in sigillo.cose %}<li>{{ c }}</li>{% endfor %}
+  </ul>
+  <div class="duo">
+   <figure class="pannello webcam stagione-{{ sigillo.stagione }}">
+    <img id="webcam" alt="Webcam intera della zona di atterraggio dei deltaplani a Sigillo, Umbria, ai piedi del Monte Cucco. Cornice {{ sigillo.stagioneTesto }}. L'immagine arriva da vololiberoserrasanta.it e sul loro sito si rinnova circa ogni 15 minuti." width="640" height="480" referrerpolicy="no-referrer">
+    <p id="webcam-manca" hidden>La webcam non è arrivata in questa pagina. Resta il link.</p>
+    <figcaption>Foto intera, senza ritaglio. Cornice {{ sigillo.stagioneTesto }}: il colore segue la stagione meteorologica, non un allarme. Fonte: <a href="https://vololiberoserrasanta.it/sintwind/Sigillofoto/foto.php">vololiberoserrasanta.it</a>. Se l'immagine manca, i numeri della stazione restano validi lo stesso.</figcaption>
+   </figure>
+   <figure class="pannello">
+    <img src="/img/sigillo-meteo-pg/01.webp" width="1200" height="800" alt="Via Lattea in un cielo stellato, foto di overnext con la scritta www.overnext.biz in basso. Non è la webcam di Sigillo: è il cielo che da queste parti, nelle notti terse, si prova a fotografare.">
+    <figcaption>Cielo di overnext, non uno scatto della webcam. Le notti terse si giudicano dalle nubi, nella pagina Tendenze.</figcaption>
+   </figure>
+  </div>
+  <p id="conto-aria"></p>
+  <p id="conto-rugiada"></p>
+  <p class="nota">Il sensore di qualità dell'aria (PM e CO₂) il 12 dicembre 2026 risultava spento, ultimo dato del 14 giugno 2025: non è in questa pagina. Fonte dei numeri: <a href="https://sigillometeo.it/">Osservatorio Meteorologico di Sigillo</a>, Davis Vantage Pro 2, gestita dal Comune di Sigillo e installata da ELECTROSYSTEM il 4 giugno 2024. <a href="https://overnextblog.blogspot.com/2024/06/sigillo-meteo-e-on-line-il-nuovo.html">Nota di quel giorno</a>.</p>
+  <aside id="curiosita" class="curiosita"></aside>
+ </div>
+</section>
+<script type="application/ld+json">{{ sigillo.place | dump | safe }}</script>
+<script type="module" src="/assets/js/sigillo/dashboard.js"></script>

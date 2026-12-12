@@ -8,12 +8,14 @@
 <meta name="apple-mobile-web-app-title" content="{{ sito.nome }}">
 <meta name="description" content="{{ (descrizione or sito.slogan) | truncate(170) }}">
 <link rel="canonical" href="{{ pubblicazione.url }}{{ page.url }}">
-<meta property="og:type" content="website">
+<meta property="og:type" content="{{ ogTipo or 'website' }}">
+<meta property="og:locale" content="it_IT">
 <meta property="og:site_name" content="{{ sito.nome }}">
 {%- set titoloSocial = sito.nome if (page.url == "/" or not title) else (title + " · " + sito.nome) %}
 <meta property="og:title" content="{{ titoloSocial }}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{{ titoloSocial }}">
+<meta name="twitter:description" content="{{ (descrizione or sito.slogan) | truncate(200) }}">
 <meta name="twitter:image" content="{{ pubblicazione.url }}{{ hero or '/img/brand/cyberdoc.jpg' }}">
 <meta property="og:description" content="{{ (descrizione or sito.slogan) | truncate(200) }}">
 <meta property="og:url" content="{{ pubblicazione.url }}{{ page.url }}">
@@ -33,6 +35,10 @@
 <link rel="preload" as="image" href="/img/brand/hero-neowise.webp" type="image/webp" media="(min-width:761px)" fetchpriority="high">
 {%- endif %}
 <link rel="stylesheet" href="/assets/css/sito.css">
+{%- if corpo == 'sigillo' %}
+<link rel="preload" href="/assets/fonts/sigillo/rajdhani/rajdhani-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/sigillo.css">
+{%- endif %}
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -84,7 +90,7 @@
   {%- for m in sito.menu -%}
    {%- set attivo = m.u == page.url or (m.u != '/' and not m.u.startsWith('/#') and page.url.startsWith(m.u)) or (sezione and ('/' + sezione + '/') == m.u) -%}
    {%- if m.figli -%}
-    {%- for f in m.figli -%}{%- if f.u == page.url -%}{%- set attivo = true -%}{%- endif -%}{%- endfor -%}
+    {%- for f in m.figli -%}{%- if f.u == page.url or (f.u != '/' and not f.u.startsWith('/#') and page.url.includes(f.u)) -%}{%- set attivo = true -%}{%- endif -%}{%- endfor -%}
    {%- endif -%}
    {%- if m.figli -%}
    <div class="con-sotto">
@@ -100,7 +106,7 @@
    <nav aria-label="Menu mobile">
    {%- for m in sito.menu -%}
     {%- set attivo = m.u == page.url or (m.u != '/' and not m.u.startsWith('/#') and page.url.startsWith(m.u)) or (sezione and ('/' + sezione + '/') == m.u) -%}
-    {%- if m.figli -%}{%- for f in m.figli -%}{%- if f.u == page.url -%}{%- set attivo = true -%}{%- endif -%}{%- endfor -%}{%- endif -%}
+    {%- if m.figli -%}{%- for f in m.figli -%}{%- if f.u == page.url or (f.u != '/' and not f.u.startsWith('/#') and page.url.includes(f.u)) -%}{%- set attivo = true -%}{%- endif -%}{%- endfor -%}{%- endif -%}
     <a href="{{ m.u }}"{% if attivo %} aria-current="page"{% endif %}>{{ m.t }}</a>
     {%- if m.figli -%}{% for f in m.figli %}<a class="voce-figlia" href="{{ f.u }}"{% if f.u == page.url %} aria-current="page"{% endif %}>{{ f.t }}</a>{% endfor %}{%- endif -%}
    {%- endfor -%}
@@ -131,6 +137,7 @@
 {%- endif %}
 <footer class="piede">
  <div class="in">
+  {% if corpo == 'sigillo' %}<p class="sigillo-url"><a href="https://www.overnext.biz">www.overnext.biz</a></p>{% endif %}
   <a class="mascotte" href="/" aria-label="CyberDoc, torna alla Home"><img src="/img/brand/cyberdoc-160.webp" srcset="/img/brand/cyberdoc-160.webp 1x, /img/brand/cyberdoc-320.webp 2x" width="160" height="160" alt="CyberDoc, la mascotte di overnext" loading="lazy"></a>
   <p class="chiusura">{{ sito.chiusura }}</p>
   <p class="motto mono">{{ sito.motto }}</p>
