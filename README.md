@@ -20,9 +20,9 @@ npm run serve    # anteprima locale su http://localhost:8080/overnext.biz/  (o /
 npm run build    # genera il sito (in locale in ../bozza, in Actions in _site)
 ```
 
-## Osservatorio di Sigillo
+## Sigillo Meteo Space
 
-Mini-sito in `/sigillo/`: cruscotto, tendenze, archivio giornaliero, cielo, ISS e grotta. I testi visibili sono in italiano.
+Mini-sito in `/sigillo/`, dal fondo delle grotte del Monte Cucco fino allo spazio: meteo in diretta, webcam, tendenze, archivio giornaliero, cielo, ISS e grotte. I testi visibili sono in italiano. Il nome in testata, titoli e dati strutturati è «Sigillo Meteo Space».
 
 I dati stanno in `data/sigillo/`, file JSON e CSV descritti in `data/sigillo/LEGGIMI.md` e `data/sigillo/schema.json`. Un altro raccoglitore, per esempio sul ZimaBoard, può scrivere gli stessi file.
 

@@ -7,8 +7,8 @@ eleventyComputed:
 <section class="sez sigillo-pagina">
  <div class="in">
   {% include "sigillo-nav.njk" %}
-  <p class="occhiello mono">Sigillo (PG) · Umbria · Monte Cucco · 490 m</p>
-  <h1>Meteo adesso a Sigillo</h1>
+  <p class="occhiello mono">meteo in diretta · Sigillo (PG) · Monte Cucco · webcam · 490 m</p>
+  <h1>Sigillo Meteo Space</h1>
   <p class="intro">{% if sigillo.giorno %}{{ sigillo.giorno.aggancio }}{% else %}L'archivio non ha ancora un campione.{% endif %} I numeri qui sotto sono quelli scritti nel file, non un disegno.</p>
   {% if sigillo.lettura %}
   {% set lettura = sigillo.lettura %}

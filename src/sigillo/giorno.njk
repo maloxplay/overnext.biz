@@ -5,13 +5,13 @@ pagination:
   alias: giorno
 permalink: "/sigillo/archivio/{{ giorno.data }}/"
 eleventyComputed:
-  title: "{{ giorno.titolo }}"
+  title: "{{ giorno.titoloSeo }}"
   descrizione: "{{ giorno.descrizione }}"
 ---
 <article class="sez sigillo-pagina">
  <div class="in">
   {% include "sigillo-nav.njk" %}
-  <p class="occhiello mono"><a href="/sigillo/storico/">Archivio</a> · Sigillo · Umbria · Monte Cucco</p>
+  <p class="occhiello mono">Sigillo Meteo Space · <a href="/sigillo/storico/">archivio</a> · Monte Cucco · webcam</p>
   <h1>{{ giorno.titolo }}</h1>
   <p class="intro">{{ giorno.aggancio }}</p>
   {% if giorno.sole %}

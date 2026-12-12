@@ -92,8 +92,8 @@ export default async function () {
   const sciami = iso ? sciamiDelGiorno(iso).map((s) => s.nome) : [];
   const temp = numIt(lettura?.temperatura_c);
   const titolo = temp
-    ? `Meteo Sigillo, Monte Cucco: ${temp} °C, alba e ${sciami[0] || 'Luna'}`
-    : 'Meteo a Sigillo, sotto il Monte Cucco';
+    ? `meteo in diretta da Sigillo, Monte Cucco: ${temp} °C, webcam e ${sciami[0] || 'cielo'}`
+    : 'meteo in diretta da Sigillo, Monte Cucco, webcam e cielo';
   const descrizione = `Meteo a Sigillo (PG), Umbria, Monte Cucco. ${temp || 'n.d.'} °C, umidità ${numIt(lettura?.umidita_pct, 0) || 'n.d.'}%, pressione ${numIt(lettura?.pressione_stazione_hpa) || 'n.d.'} hPa. Alba, tramonto, Luna, ${sciami[0] || 'cielo'}.`;
   const stasera = bersagliDi(new Date());
   const meseRoma = Number(new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Rome', month: '2-digit' }).format(new Date()));
@@ -107,8 +107,9 @@ export default async function () {
   const place = {
     '@context': 'https://schema.org',
     '@type': 'Place',
-    name: 'Osservatorio Meteorologico di Sigillo',
-    description: 'Stazione Davis Vantage Pro 2 del Comune di Sigillo, zona di atterraggio dei deltaplani, ai piedi del Monte Cucco.',
+    name: 'Sigillo Meteo Space',
+    alternateName: 'Osservatorio Meteorologico di Sigillo',
+    description: 'Meteo in diretta da Sigillo, webcam, cielo e grotte del Monte Cucco. Stazione Davis Vantage Pro 2 del Comune di Sigillo, zona di atterraggio dei deltaplani.',
     url: 'https://sigillometeo.it/',
     geo: { '@type': 'GeoCoordinates', latitude: 43.3456, longitude: 12.7255, elevation: 490 },
     address: { '@type': 'PostalAddress', addressLocality: 'Sigillo', addressRegion: 'PG', addressCountry: 'IT' },

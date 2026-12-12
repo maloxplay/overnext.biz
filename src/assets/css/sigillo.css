@@ -50,6 +50,7 @@ body.sigillo main :is(p,li){
 body.sigillo .mono,body.sigillo .occhiello,body.sigillo .ql,body.sigillo .dato .valore,body.sigillo .sigillo-nav a,body.sigillo table,body.sigillo .sigillo-url{
   font-family:"Share Tech Mono","JetBrains Mono",ui-monospace,monospace;
 }
+body.sigillo .marchio-nome{font-family:Orbitron,var(--sans);letter-spacing:.08em;font-size:clamp(12px,2.2vw,16px)}
 body.sigillo .testata{background:linear-gradient(#060810f2,#06081000)}
 body.sigillo .nav-desk a[aria-current],body.sigillo .nav-desk a:hover{border-color:var(--fucsia);color:#fff}
 

@@ -3,15 +3,22 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{% if title and title != "OVERNEXT" and title != sito.nome %}{{ title }} · {% endif %}{{ sito.nome }}</title>
-<meta name="application-name" content="{{ sito.nome }}">
-<meta name="apple-mobile-web-app-title" content="{{ sito.nome }}">
+{%- set nomeSito -%}{%- if corpo == 'sigillo' -%}Sigillo Meteo Space{%- else -%}{{ sito.nome }}{%- endif -%}{%- endset -%}
+<title>{% if corpo == 'sigillo' and title %}{{ nomeSito }} — {{ title }}{% elif title and title != "OVERNEXT" and title != sito.nome %}{{ title }} · {{ sito.nome }}{% else %}{{ nomeSito }}{% endif %}</title>
+<meta name="application-name" content="{{ nomeSito }}">
+<meta name="apple-mobile-web-app-title" content="{{ nomeSito }}">
 <meta name="description" content="{{ (descrizione or sito.slogan) | truncate(170) }}">
 <link rel="canonical" href="{{ pubblicazione.url }}{{ page.url }}">
 <meta property="og:type" content="{{ ogTipo or 'website' }}">
 <meta property="og:locale" content="it_IT">
-<meta property="og:site_name" content="{{ sito.nome }}">
-{%- set titoloSocial = sito.nome if (page.url == "/" or not title) else (title + " · " + sito.nome) %}
+<meta property="og:site_name" content="{{ nomeSito }}">
+{%- if corpo == 'sigillo' and title -%}
+{%- set titoloSocial = nomeSito + " — " + title -%}
+{%- elif page.url == "/" or not title -%}
+{%- set titoloSocial = sito.nome -%}
+{%- else -%}
+{%- set titoloSocial = title + " · " + sito.nome -%}
+{%- endif %}
 <meta property="og:title" content="{{ titoloSocial }}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{{ titoloSocial }}">
@@ -85,7 +92,7 @@
 <a class="salta" href="#contenuto">Vai al contenuto</a>
 <header class="testata">
  <div class="in">
-  <a class="marchio" href="/" aria-label="{{ sito.nome }}, home"><img src="/img/brand/logo-overnext-72.webp" alt="" width="36" height="36"><span class="marchio-nome">OVERNEXT <span class="marchio-sep">|</span> <span class="nc">iSINAPSi</span></span></a>
+  <a class="marchio" href="{% if corpo == 'sigillo' %}/sigillo/{% else %}/{% endif %}" aria-label="{% if corpo == 'sigillo' %}Sigillo Meteo Space{% else %}{{ sito.nome }}, home{% endif %}"><img src="/img/brand/logo-overnext-72.webp" alt="" width="36" height="36"><span class="marchio-nome">{% if corpo == 'sigillo' %}SIGILLO METEO SPACE{% else %}OVERNEXT <span class="marchio-sep">|</span> <span class="nc">iSINAPSi</span>{% endif %}</span></a>
   <nav class="nav-desk" aria-label="Principale">
   {%- for m in sito.menu -%}
    {%- set attivo = m.u == page.url or (m.u != '/' and not m.u.startsWith('/#') and page.url.startsWith(m.u)) or (sezione and ('/' + sezione + '/') == m.u) -%}
