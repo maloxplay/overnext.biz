@@ -1,0 +1,42 @@
+# Archivio dell'Osservatorio di Sigillo. Non pubblica il sito da solo:
+# se scrive un commit, chiede al workflow «Pubblica» di rifare le pagine.
+# Un errore di rete non fallisce il job, così la raccolta non blocca GitHub Pages.
+name: Archivio Osservatorio di Sigillo
+on:
+  schedule:
+    - cron: "*/30 * * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: write
+concurrency:
+  group: sigillo-archivio
+  cancel-in-progress: false
+jobs:
+  raccogli:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Una richiesta alla stazione, bollettino e TLE solo se scaduti
+        run: node strumenti/sigillo-archivio.mjs
+      - name: Commit solo se un valore è cambiato
+        id: commit
+        run: |
+          if [ -z "$(git status --porcelain -- data/sigillo)" ]; then
+            echo "cambiato=0" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/sigillo
+          git commit -m "Archivio Sigillo: nuovi dati"
+          git push
+          echo "cambiato=1" >> "$GITHUB_OUTPUT"
+      - name: Chiedi la pubblicazione delle pagine
+        if: steps.commit.outputs.cambiato == '1'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run "pubblica.yml" --ref main

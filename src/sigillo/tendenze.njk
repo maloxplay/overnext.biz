@@ -1,0 +1,58 @@
+---
+permalink: /sigillo/tendenze/
+title: "Tendenze meteo Sigillo: ECMWF, ICON, Aeronautica e NASA"
+descrizione: "Tendenza 24–72 ore per Sigillo (PG), Umbria, ai piedi del Monte Cucco: ECMWF, ICON via Open-Meteo, bollettino dell'Aeronautica Militare, immagine NASA e pressione della Davis. Niente dato inventato."
+---
+<section class="sez sigillo-pagina">
+ <div class="in">
+  {% include "sigillo-nav.njk" %}
+  <p class="occhiello mono">Sigillo · Umbria · Monte Cucco · previsioni</p>
+  <h1>Tendenze, non profezie</h1>
+  <p class="intro">Due modelli, il barometro di Sigillo e il bollettino nazionale dell'Aeronautica. Se non dicono la stessa cosa, la pagina lo scrive: non sceglie un vincitore per fare bella figura.</p>
+  <h2>Previsione combinata</h2>
+  <div id="combinata">
+   <p>Il confronto numerico si calcola nel browser, sui dati Open-Meteo e sull'archivio. Qui sotto, intanto, ci sono i numeri già raccolti al momento della pubblicazione e il testo vero dell'Aeronautica.</p>
+   {% if sigillo.modelli and sigillo.modelli.length %}
+   <div class="tabella-wrap">
+    <table>
+     <caption>Prime ore, ECMWF IFS e ICON, punto 43,3456° N, 12,7255° E. Open-Meteo rende orari anche passi nati ogni tre ore.</caption>
+     <thead><tr><th>Ora</th><th>°C ECMWF</th><th>°C ICON</th><th>Pioggia % ECMWF</th><th>Pioggia % ICON</th><th>Nubi % ECMWF</th><th>Nubi % ICON</th><th>Vento km/h</th></tr></thead>
+     <tbody>
+     {% for r in sigillo.modelli %}
+      <tr><td>{{ r.ora }}</td><td>{{ r.tE }}</td><td>{{ r.tI }}</td><td>{{ r.pE }}</td><td>{{ r.pI }}</td><td>{{ r.nE }}</td><td>{{ r.nI }}</td><td>{{ r.vE }} / {{ r.vI }}</td></tr>
+     {% endfor %}
+     </tbody>
+    </table>
+   </div>
+   <p>Se ECMWF e ICON restano entro un paio di gradi e la probabilità di pioggia non diverge di decine di punti, la tendenza è più robusta. Un modello solo, anche bello, è un'opinione numerica.</p>
+   {% else %}
+   <p>In questa pubblicazione Open-Meteo non ha risposto in fase di build. I grafici provano di nuovo dal browser. Non sostituisco il buco con una previsione scritta a mano.</p>
+   {% endif %}
+   {% if sigillo.am and sigillo.am.disponibile %}
+   <h3>Aeronautica Militare, brani sul Centro</h3>
+   <p>{{ sigillo.am.nota }}</p>
+   {% for m in sigillo.am.messaggi %}
+    <h3>{{ m.titolo }}</h3>
+    {% if m.umbria and m.umbria.length %}
+     {% for f in m.umbria %}<p>{{ f }}</p>{% endfor %}
+    {% elif m.centro and m.centro.length %}
+     {% for f in m.centro %}<p>{{ f }}</p>{% endfor %}
+     <p class="nota">L'Umbria non è nominata in questo messaggio: il brano è quello del Centro e della Sardegna, non un bollettino di Sigillo.</p>
+    {% endif %}
+   {% endfor %}
+   <p><a href="{{ sigillo.am.fonte }}">Testo integrale sul sito dell'Aeronautica</a>. Pagina regionale: <a href="{{ sigillo.am.pagina_umbria }}">Umbria</a>.</p>
+   {% else %}
+   <p>Nessun bollettino dell'Aeronautica in archivio. <a href="https://www.meteoam.it/it/previsioni-testuali">Previsioni testuali</a>.</p>
+   {% endif %}
+  </div>
+  <h2>Grafici, 72 ore</h2>
+  <div id="grafici"><p>I grafici di temperatura, nubi (basse, medie, alte), pressione, vento e raffiche si disegnano qui se Open-Meteo risponde al browser. ECMWF in linea continua, ICON tratteggiata.</p></div>
+  <h2>Notti osservabili</h2>
+  <div id="notti"><p>Una notte è «promettente» su questa pagina solo se, nel buio astronomico, la copertura nuvolosa media dei due modelli sta sotto il 30% e le nubi basse ICON sotto il 25%. Sono soglie nostre, dichiarate, non una norma.</p></div>
+  <div id="commento-modello"></div>
+  <aside id="curiosita" class="curiosita"></aside>
+  <p class="fonte">Modelli via <a href="https://open-meteo.com/en/license">Open-Meteo</a> (CC BY 4.0): <a href="https://www.ecmwf.int/">ECMWF IFS</a> e <a href="https://www.dwd.de/EN/research/weatherforecasting/num_modelling/01_num_weather_prediction_modells/icon_description.html">ICON del DWD</a>. Pressione: <a href="https://weather.metoffice.gov.uk/guides/coast-and-sea/glossary">scala del Met Office</a>. Satellite: NASA GIBS. Condizioni recenti di griglia: <a href="https://power.larc.nasa.gov/">NASA POWER</a>.</p>
+ </div>
+</section>
+<script type="application/ld+json">{{ sigillo.place | dump | safe }}</script>
+<script type="module" src="/assets/js/sigillo/tendenze.js"></script>

@@ -20,6 +20,19 @@ npm run serve    # anteprima locale su http://localhost:8080/overnext.biz/  (o /
 npm run build    # genera il sito (in locale in ../bozza, in Actions in _site)
 ```
 
+## Osservatorio di Sigillo
+
+Mini-sito in `/sigillo/`: cruscotto, tendenze, archivio giornaliero, cielo, ISS e grotta. I testi visibili sono in italiano.
+
+I dati stanno in `data/sigillo/`, file JSON e CSV descritti in `data/sigillo/LEGGIMI.md` e `data/sigillo/schema.json`. Un altro raccoglitore, per esempio sul ZimaBoard, può scrivere gli stessi file.
+
+- `node strumenti/sigillo-archivio.mjs` legge la stazione (una richiesta), e con meno fretta il bollettino dell'Aeronautica e il TLE della ISS.
+- `--fixture strumenti/fixture/completi.html` usa un HTML salvato. `--senza-rete` non chiama gli altri servizi.
+- `.github/workflows/sigillo-archivio.yml` parte ogni 30 minuti. Fa un commit solo se un valore è cambiato, poi chiede al workflow di pubblicazione di rifare le pagine. Non modifica il deploy e, se la rete fallisce, non fa fallire il job.
+- La prima riga dell'archivio (12 dicembre 2026, ore 23:37) è stata letta sulla pagina pubblica durante la costruzione: da questo ambiente Cloudflare bloccava il client automatico. Il parser è lo stesso delle prove.
+
+Le pagine del giorno sono `/sigillo/archivio/AAAA-MM-GG/`. Titolo, descrizione e numeri sono nel HTML, non solo nei grafici.
+
 ## Pubblicazione
 GitHub Pages via `.github/workflows/pubblica.yml` (push su main + ogni mattina).
 

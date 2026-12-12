@@ -1,0 +1,2 @@
+data,n,pioggia_mm,evapotraspirazione_mm,raffica_max_kmh,pressione_tendenza_hpa,temperatura_c_min,temperatura_c_max,temperatura_c_media,umidita_pct_min,umidita_pct_max,umidita_pct_media,pressione_stazione_hpa_min,pressione_stazione_hpa_max,pressione_stazione_hpa_media,punto_rugiada_c_min,punto_rugiada_c_max,punto_rugiada_c_media,vento_kmh_min,vento_kmh_max,vento_kmh_media
+2026-12-12,1,0,1.1,33.8,,-1.1,-1.1,-1.1,75,75,75,964.1,964.1,964.1,-5,-5,-5,0,0,0

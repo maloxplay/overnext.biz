@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "descrizione": "Archivio dell'Osservatorio Meteorologico di Sigillo. Il JSON mensile è il file che fa fede. I CSV sono la stessa cosa, scritti per chi vuole aprirli in un foglio di calcolo.",
+  "file": {
+    "latest.json": "Ultima lettura archiviata.",
+    "indice.json": "Elenco dei mesi presenti, forma AAAA/MM.",
+    "AAAA/MM.json": "Letture del mese e riepiloghi ricalcolati dalle letture.",
+    "AAAA/MM.csv": "Le stesse letture, una riga per campione.",
+    "AAAA/MM-giorni.csv": "Riepilogo per giorno civile, ora di Roma.",
+    "am.json": "Bollettini testuali dell'Aeronautica Militare, se la raccolta è riuscita. disponibile=false vuol dire che non c'è testo: non va inventato.",
+    "iss-tle.json": "Due righe TLE della ISS copiate da CelesTrak, per quando il browser non legge CelesTrak direttamente.",
+    "curiosita.json": "Testi fissi con la fonte. Li ruota la pagina, non il raccoglitore.",
+    "meteore.json": "Calendario IMO copiato a mano. Si aggiorna cambiando il file.",
+    "eventi.json": "Eclissi e altri appuntamenti verificati. Si aggiorna cambiando il file.",
+    "catalogo.json": "Oggetti del cielo profondo usati per la finestra astrofoto."
+  },
+  "lettura": {
+    "t": "Istante della pagina della stazione, ISO 8601 con fuso di Roma.",
+    "temperatura_c": "Temperatura dell'aria, gradi Celsius. Assente se il sensore non c'è.",
+    "punto_rugiada_c": "Punto di rugiada dichiarato dalla stazione, °C.",
+    "umidita_pct": "Umidità relativa, percento.",
+    "pressione_stazione_hpa": "Pressione misurata a 490 m, hectopascal.",
+    "pressione_slm_hpa": "Stessa misura ricalcolata al livello del mare, hPa. Non è un secondo barometro.",
+    "pressione_tendenza_3h_hpa": "Variazione nelle ultime 3 ore, hPa. Positiva se sale.",
+    "pressione_tendenza": "in_aumento, in_calo o stabile, come scritto nella pagina.",
+    "vento_kmh": "Velocità del vento, km/h. La direzione è da dove arriva.",
+    "vento_direzione": "Punto della rosa dei venti in sigla inglese, come la consolle Davis (N, NE, E…).",
+    "vento_media_10min_kmh": "Media dei 10 minuti, km/h.",
+    "raffica_max_giorno_kmh": "Raffica massima del giorno civile secondo la consolle, non la raffica di questo minuto.",
+    "pioggia_giorno_mm": "Pioggia cumulata da mezzanotte, millimetri. Non va sommata fra un campione e l'altro.",
+    "pioggia_intensita_mmh": "Intensità istantanea, mm/h.",
+    "radiazione_wm2": "Radiazione solare, watt su metro quadro.",
+    "evapotraspirazione_giorno_mm": "Evapotraspirazione del giorno, mm. Come la pioggia, è un totale, non un incremento.",
+    "wind_chill_c": "Temperatura percepita dal vento, °C, se la consolle la pubblica.",
+    "indice_calore_c": "Indice di calore, °C, se la consolle lo pubblica.",
+    "consolle_temperatura_max_c": "Massima di oggi letta sulla consolle in quel momento.",
+    "consolle_temperatura_min_c": "Minima di oggi letta sulla consolle in quel momento.",
+    "sensori_esterni": "false solo quando la pagina dice che i sensori esterni non sono stati ricevuti. In quel caso restano solo i campi della pressione."
+  },
+  "riepilogo_giorno": "min, max e media aritmetica dei campioni scritti, non pesati sulle ore. pioggia_mm è il massimo del cumulato visto quel giorno. pressione_tendenza_hpa è ultimo meno primo campione del giorno, se ce ne sono almeno due.",
+  "non_scrivere": "Qualità dell'aria (PM, CO₂, AQI): il 12 dicembre 2026 la pagina segnava il sensore offline, ultimo dato del 14 giugno 2025. Non si archivia."
+}

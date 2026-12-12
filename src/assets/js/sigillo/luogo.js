@@ -1,0 +1,42 @@
+// Punto usato per il cielo e per le previsioni: zona di atterraggio dei deltaplani.
+// La pagina della stazione pubblica 43,331 N e 12,741 E (circa 2 km più a est).
+export const LUOGO = {
+  id: 'sigillo',
+  nome: 'Osservatorio Meteorologico di Sigillo',
+  lat: 43.3456,
+  lon: 12.7255,
+  quota_m: 490,
+  comune: 'Sigillo',
+  provincia: 'PG',
+};
+
+export const FONTI = {
+  stazione: 'https://sigillometeo.it/completi.php',
+  stazioneHome: 'https://sigillometeo.it/',
+  webcam: 'https://vololiberoserrasanta.it/sintwind/Sigillofoto/foto.php',
+  openMeteo: 'https://api.open-meteo.com/v1/forecast',
+  openMeteoLicenza: 'https://open-meteo.com/en/license',
+  ecmwf: 'https://www.ecmwf.int/',
+  icon: 'https://www.dwd.de/EN/research/weatherforecasting/num_modelling/01_num_weather_prediction_modells/icon_description.html',
+  gibs: 'https://www.earthdata.nasa.gov/eosdis/science-system-description/eosdis-components/gibs',
+  power: 'https://power.larc.nasa.gov/',
+  powerDocs: 'https://power.larc.nasa.gov/docs/methodology/meteorology/',
+  am: 'https://www.meteoam.it/it/previsioni-testuali',
+  amUmbria: 'https://www.meteoam.it/it/umbria',
+  celestrak: 'https://celestrak.org/NORAD/elements/gp.php?CATNR=25544&FORMAT=tle',
+  celestrakPolicy: 'https://celestrak.org/NORAD/elements/',
+  heavensIss: 'https://www.heavens-above.com/PassSummary.aspx?satid=25544&lat=43.3456&lng=12.7255&loc=Sigillo&alt=490&tz=CET',
+  heavensHome: 'https://www.heavens-above.com/',
+  cobs: 'https://cobs.si/',
+  skylive: 'https://theskylive.com/comets',
+  mpc: 'https://www.minorplanetcenter.net/',
+  imo: 'https://www.imo.net/resources/calendar/',
+  imoPdf2026: 'https://www.imo.net/files/meteor-shower/cal2026.pdf',
+  imoPdf2027: 'https://www.imo.net/files/data/calendar/cal2027.pdf',
+  noaaSole: 'https://gml.noaa.gov/grad/solcalc/calcdetails.html',
+  schlyter: 'https://stjarnhimlen.se/comp/ppcomp.html',
+  metOfficeTendenza: 'https://weather.metoffice.gov.uk/guides/coast-and-sea/glossary',
+  nasaEclipse: 'https://eclipse.gsfc.nasa.gov/SEdecade/SEdecade2021.html',
+  nasaEclipseLuna: 'https://eclipse.gsfc.nasa.gov/LEdecade/LEdecade2021.html',
+  satelliteJs: 'https://github.com/shashwatak/satellite-js',
+};

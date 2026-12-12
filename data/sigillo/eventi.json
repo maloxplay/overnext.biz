@@ -1,0 +1,73 @@
+{
+  "schema": 1,
+  "nota": "Solo eventi la cui data e il cui tipo sono nella tabella NASA di Fred Espenak. Non c'è la percentuale di Sole coperto a Sigillo: non l'ho misurata e non la invento. Per la Luna non copio l'ora del massimo se non è in questa tabella.",
+  "eventi": [
+    {
+      "data": "2026-02-17",
+      "tipo": "eclissi di Sole",
+      "titolo": "Eclissi anulare di Sole",
+      "testo": "Anulare il 17 febbraio 2026. La regione geografica NASA è il sud di Argentina e Cile, il sud dell'Africa e l'Antartide. L'Italia non è in quell'elenco.",
+      "visibile_da_sigillo": false,
+      "fonte": "https://eclipse.gsfc.nasa.gov/SEdecade/SEdecade2021.html",
+      "fonte_nome": "NASA Eclipse Web Site, eclissi solari 2021-2030"
+    },
+    {
+      "data": "2026-03-03",
+      "tipo": "eclissi di Luna",
+      "titolo": "Eclissi totale di Luna",
+      "testo": "Eclissi totale di Luna il 3 marzo 2026, nel catalogo NASA. Si vede solo se la Luna è sopra l'orizzonte durante l'ombra. L'ora del massimo va letta sulla scheda NASA, non è ricopiata qui.",
+      "fonte": "https://eclipse.gsfc.nasa.gov/LEdecade/LEdecade2021.html",
+      "fonte_nome": "NASA Eclipse Web Site, eclissi di Luna 2021-2030"
+    },
+    {
+      "data": "2026-08-12",
+      "tipo": "eclissi di Sole",
+      "titolo": "Eclissi totale di Sole",
+      "testo": "Totale il 12 agosto 2026. La fascia di totalità tocca l'Artico, la Groenlandia, l'Islanda e la Spagna. Il resto d'Europa, Italia compresa, è nella zona di parzialità. Da Sigillo il Sole sarà basso: serve l'orizzonte ovest libero e gli occhiali da eclisse per tutta la fase parziale. La percentuale locale non è in questo file.",
+      "visibile_da_sigillo": true,
+      "fonte": "https://eclipse.gsfc.nasa.gov/SEdecade/SEdecade2021.html",
+      "fonte_nome": "NASA Eclipse Web Site, eclissi solari 2021-2030"
+    },
+    {
+      "data": "2026-08-28",
+      "tipo": "eclissi di Luna",
+      "titolo": "Eclissi parziale di Luna",
+      "testo": "Eclissi parziale di Luna il 28 agosto 2026, catalogo NASA. Come per le altre eclissi di Luna, la visibilità da Sigillo dipende dall'altezza della Luna in quelle ore.",
+      "fonte": "https://eclipse.gsfc.nasa.gov/LEdecade/LEdecade2021.html",
+      "fonte_nome": "NASA Eclipse Web Site, eclissi di Luna 2021-2030"
+    },
+    {
+      "data": "2027-02-20",
+      "tipo": "eclissi di Luna",
+      "titolo": "Eclissi di Luna in penombra",
+      "testo": "Penombra il 20 febbraio 2027. La Luna si scurisce poco: molte persone non se ne accorgono. È nel catalogo NASA, non è uno spettacolo garantito.",
+      "fonte": "https://eclipse.gsfc.nasa.gov/LEdecade/LEdecade2021.html",
+      "fonte_nome": "NASA Eclipse Web Site, eclissi di Luna 2021-2030"
+    },
+    {
+      "data": "2027-07-18",
+      "tipo": "eclissi di Luna",
+      "titolo": "Eclissi di Luna in penombra",
+      "testo": "Penombra il 18 luglio 2027, catalogo NASA.",
+      "fonte": "https://eclipse.gsfc.nasa.gov/LEdecade/LEdecade2021.html",
+      "fonte_nome": "NASA Eclipse Web Site, eclissi di Luna 2021-2030"
+    },
+    {
+      "data": "2027-08-02",
+      "tipo": "eclissi di Sole",
+      "titolo": "Eclissi totale di Sole",
+      "testo": "Totale il 2 agosto 2027. La NASA mette l'Europa fra le regioni che vedono l'eclisse, e la totalità su un percorso che comprende Spagna, Marocco, Algeria, Libia, Egitto. Dall'Italia è parziale. Anche qui niente percentuale inventata per Sigillo: la mappa è sul sito NASA.",
+      "visibile_da_sigillo": true,
+      "fonte": "https://eclipse.gsfc.nasa.gov/SEdecade/SEdecade2021.html",
+      "fonte_nome": "NASA Eclipse Web Site, eclissi solari 2021-2030"
+    },
+    {
+      "data": "2027-08-17",
+      "tipo": "eclissi di Luna",
+      "titolo": "Eclissi di Luna in penombra",
+      "testo": "Penombra il 17 agosto 2027, catalogo NASA.",
+      "fonte": "https://eclipse.gsfc.nasa.gov/LEdecade/LEdecade2021.html",
+      "fonte_nome": "NASA Eclipse Web Site, eclissi di Luna 2021-2030"
+    }
+  ]
+}

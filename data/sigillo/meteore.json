@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "fonte": "https://www.imo.net/files/meteor-shower/cal2026.pdf",
+  "fonte_nome": "IMO Meteor Shower Calendar 2026, tabella 5 (dati a giugno 2025, massimi validi per il 2026)",
+  "fonte_2027": "https://www.imo.net/files/data/calendar/cal2027.pdf",
+  "nota": "Date di massimo per il 2026. Nel calendario 2027 alcuni massimi slittano di un giorno (Quadrantidi il 4 gennaio, Liridi il 23 aprile, Orionidi il 22 ottobre, Leonidi il 18 novembre). Lo ZHR è il tasso zenitale, non il conteggio da Sigillo. La Luna di quella notte la calcola la pagina.",
+  "sciami": [
+    {"codice": "QUA", "nome": "Quadrantidi", "imo": "010 QUA", "inizio": "12-28", "fine": "01-12", "massimo": "01-03", "zhr": 80, "vel_km_s": 41, "ra_deg": 230, "dec_deg": 49},
+    {"codice": "LYR", "nome": "Liridi di aprile", "imo": "006 LYR", "inizio": "04-14", "fine": "04-30", "massimo": "04-22", "zhr": 18, "vel_km_s": 49, "ra_deg": 271, "dec_deg": 34},
+    {"codice": "ETA", "nome": "Eta Aquaridi", "imo": "031 ETA", "inizio": "04-19", "fine": "05-28", "massimo": "05-06", "zhr": 50, "vel_km_s": 66, "ra_deg": 338, "dec_deg": -1, "nota": "Il radiante è basso dall'Italia: si guardano prima dell'alba."},
+    {"codice": "ARI", "nome": "Arietidi diurne", "imo": "171 ARI", "inizio": "05-14", "fine": "06-24", "massimo": "06-07", "zhr": 30, "vel_km_s": 38, "ra_deg": 43, "dec_deg": 24, "diurno": true, "nota": "Sciame diurno: non si vede a occhio, si osserva via radio."},
+    {"codice": "JBO", "nome": "Bootidi di giugno", "imo": "170 JBO", "inizio": "06-22", "fine": "07-02", "massimo": "06-22", "zhr": null, "vel_km_s": 18, "ra_deg": 221, "dec_deg": 48, "nota": "ZHR variabile: l'IMO non assegna un tasso fisso."},
+    {"codice": "CAP", "nome": "Alfa Capricornidi", "imo": "001 CAP", "inizio": "07-03", "fine": "08-15", "massimo": "07-31", "zhr": 5, "vel_km_s": 23, "ra_deg": 307, "dec_deg": -10},
+    {"codice": "SDA", "nome": "Delta Aquaridi australi", "imo": "005 SDA", "inizio": "07-12", "fine": "08-23", "massimo": "07-31", "zhr": 25, "vel_km_s": 41, "ra_deg": 340, "dec_deg": -16, "nota": "Radiante basso da Sigillo."},
+    {"codice": "PER", "nome": "Perseidi", "imo": "007 PER", "inizio": "07-17", "fine": "08-24", "massimo": "08-13", "zhr": 100, "vel_km_s": 59, "ra_deg": 48, "dec_deg": 58},
+    {"codice": "DRA", "nome": "Draconidi", "imo": "009 DRA", "inizio": "10-06", "fine": "10-10", "massimo": "10-09", "zhr": 5, "vel_km_s": 20, "ra_deg": 262, "dec_deg": 54, "nota": "Tasso tipico basso; in alcuni anni ci sono stati picchi. Il calendario 2026 indica 5."},
+    {"codice": "ORI", "nome": "Orionidi", "imo": "008 ORI", "inizio": "10-02", "fine": "11-07", "massimo": "10-21", "zhr": 20, "vel_km_s": 66, "ra_deg": 95, "dec_deg": 16},
+    {"codice": "STA", "nome": "Tauridi australi", "imo": "002 STA", "inizio": "09-20", "fine": "11-20", "massimo": "11-05", "zhr": 7, "vel_km_s": 27, "ra_deg": 52, "dec_deg": 15},
+    {"codice": "NTA", "nome": "Tauridi boreali", "imo": "017 NTA", "inizio": "10-20", "fine": "12-10", "massimo": "11-12", "zhr": 5, "vel_km_s": 29, "ra_deg": 58, "dec_deg": 22},
+    {"codice": "LEO", "nome": "Leonidi", "imo": "013 LEO", "inizio": "11-06", "fine": "11-30", "massimo": "11-17", "zhr": 15, "vel_km_s": 71, "ra_deg": 152, "dec_deg": 22},
+    {"codice": "GEM", "nome": "Geminidi", "imo": "004 GEM", "inizio": "12-04", "fine": "12-20", "massimo": "12-14", "massimo_ora_ut": "14:00", "zhr": 150, "vel_km_s": 35, "ra_deg": 112, "dec_deg": 33, "nota": "Il massimo 2026 è alle 14 UTC, di pomeriggio in Italia: le notti utili sono quella prima e quella dopo."},
+    {"codice": "URS", "nome": "Ursidi", "imo": "015 URS", "inizio": "12-17", "fine": "12-26", "massimo": "12-22", "zhr": 10, "vel_km_s": 33, "ra_deg": 217, "dec_deg": 76}
+  ]
+}
