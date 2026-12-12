@@ -1,6 +1,6 @@
 import markdownIt from 'markdown-it';
 import { HtmlBasePlugin } from '@11ty/eleventy';
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { pubblicazione } from './pubblicazione.mjs';
 
 const grotta360 = JSON.parse(readFileSync(new URL('./src/_data/grotta360.json', import.meta.url)));
@@ -12,6 +12,7 @@ export default function (cfg) {
   cfg.addPlugin(HtmlBasePlugin);
   cfg.addGlobalData('pubblicazione', pubblicazione);
   const copies = { 'src/assets': 'assets', 'src/img': 'img', 'src/giochi': 'giochi', 'src/_data/downloads.json': 'data/downloads.json', 'data/sigillo': 'data/sigillo', 'src/favicon.ico': 'favicon.ico', 'src/favicon.svg': 'favicon.svg', 'src/site.webmanifest': 'site.webmanifest' };
+  if (existsSync(new URL('./sigillo/dati', import.meta.url))) copies['sigillo/dati'] = 'sigillo/dati';
   cfg.addPassthroughCopy(copies);
   if (pubblicazione.cname) cfg.addPassthroughCopy({ 'src/CNAME': 'CNAME' });
   const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));

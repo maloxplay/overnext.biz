@@ -13,6 +13,6 @@
 }
 ---
 
-I dati vivi, l'archivio e il cielo sono nell'[Osservatorio di Sigillo](/sigillo/). Qui sotto resta la pagina precedente.
+I dati vivi, l'archivio e il cielo sono in [Sigillo Meteo Space](/sigillo/). Qui sotto resta la pagina precedente.
 
 {% esterno "https://www.meteoproject.it/ftp/stazioni/sigillo/index-vuoto.php", "Stazione meteo di Sigillo (PG) – meteoproject.it", 900 %}

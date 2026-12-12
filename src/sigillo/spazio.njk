@@ -1,14 +1,127 @@
 ---
 permalink: /sigillo/spazio/
-title: "ISS e satelliti sopra Sigillo, Umbria"
-descrizione: "Passaggi della Stazione spaziale sopra Sigillo (PG), 43,3456° N e 12,7255° E, calcolati dal TLE di CelesTrak. Orario, altezza, direzione. Link a Starlink e a Heavens-Above, senza un elenco inventato."
+title: "spazio da Sigillo: telescopi NASA, lanci, ISS e Monte Cucco"
+descrizione: "Sigillo Meteo Space, dal Monte Cucco allo spazio: telescopi NASA, lanci, eventi, ASI, NASA e passaggi della ISS sopra Sigillo. Solo ciò che è nel file del giorno."
 ---
 <section class="sez sigillo-pagina">
  <div class="in">
   {% include "sigillo-nav.njk" %}
-  <p class="occhiello mono">Sigillo · ISS · satelliti</p>
-  <h1>La ISS passa, e passa in fretta</h1>
-  <p class="intro">A circa 400 km di quota un giro dura intorno a 93 minuti. Un passaggio visibile, da Sigillo, è una manciata di minuti: il Sole illumina ancora la stazione e tu sei già all'ombra.</p>
+  <p class="occhiello mono">Sigillo Meteo Space · cielo · ISS · Monte Cucco</p>
+  <h1>Dalle grotte del Monte Cucco allo spazio</h1>
+  <p class="intro">Sotto c'è solo quello che sta in <span class="mono">sigillo/dati/spazio.json</span>, scritto nel HTML al momento della pubblicazione. Se il file non c'è, questa parte non compare: non si riempie a mano.</p>
+  {% if sigilloDati.spazio %}
+  {% set s = sigilloDati.spazio %}
+  {% if s.generato %}<p class="mono">File generato: <time datetime="{{ s.generato }}">{{ s.generato }}</time></p>{% endif %}
+  {% if s.errori.length %}
+  <ul class="checklist">
+   {% for e in s.errori %}<li>{{ e }}</li>{% endfor %}
+  </ul>
+  {% endif %}
+
+  <h2>Telescopi NASA</h2>
+  <p>Webb, Hubble, Chandra, Roman, TESS e SPHEREx restano in evidenza. Una scheda compare solo se il file di oggi la nomina.</p>
+  <div class="cruscotto">
+  {% for t in sigilloDati.evidenza %}
+   <article class="dato">
+    <p class="ql">{{ t.nome }}</p>
+    {% if t.schede.length or t.ultimi.length %}
+     {% for u in t.ultimi %}
+      <h3><a href="{{ u.link }}">{{ u.titolo }}</a></h3>
+      <p class="mono">{{ u.data }}</p>
+     {% endfor %}
+     {% for scheda in t.schede %}
+      {% include "sigillo-scheda.njk" %}
+     {% endfor %}
+    {% else %}
+     <p>Nessuna scheda per {{ t.nome }} in questo file.</p>
+    {% endif %}
+   </article>
+  {% endfor %}
+  </div>
+
+  <h2>Prossimi lanci SpaceX</h2>
+  {% if s.spacex.prossimi.length %}
+  <div class="tabella-wrap">
+   <table>
+    <caption>Lanci nel file, orari già in ora di Roma (GG/MM/AAAA HH:MM)</caption>
+    <thead><tr><th>Missione</th><th>Razzo</th><th>Quando</th><th>Stato</th><th>Tipo</th><th>Orbita</th><th>Base</th><th>N. anno</th></tr></thead>
+    <tbody>
+    {% for l in s.spacex.prossimi %}
+     <tr>
+      <td>{{ l.nome }}{% if l.mission_en %} <span class="nota" lang="en">({{ l.mission_en }})</span>{% endif %}</td>
+      <td>{{ l.razzo }}</td>
+      <td><time datetime="{{ l.iso }}">{{ l.quando }}</time></td>
+      <td>{{ l.stato }}</td>
+      <td>{{ l.tipo }}</td>
+      <td>{{ l.orbita }}</td>
+      <td>{{ l.base }}</td>
+      <td>{{ l.n_anno }}</td>
+     </tr>
+    {% endfor %}
+    </tbody>
+   </table>
+  </div>
+  {% else %}
+  <p>Nessun lancio futuro in questo file.</p>
+  {% endif %}
+  {% if s.spacex.ultimo %}
+  <h3>Ultimo nel file</h3>
+  <p><b>{{ s.spacex.ultimo.nome }}</b>, {{ s.spacex.ultimo.razzo }}, <time datetime="{{ s.spacex.ultimo.iso }}">{{ s.spacex.ultimo.quando }}</time>. Esito: {{ s.spacex.ultimo.esito }}.</p>
+  {% endif %}
+  {% if s.spacex.nerd %}<p>{{ s.spacex.nerd }}</p>{% endif %}
+
+  <h2>Eventi spaziali</h2>
+  {% if s.eventi.length %}
+  <ul class="checklist">
+   {% for e in s.eventi %}
+    <li><time datetime="{{ e.sort }}">{{ e.quando }}</time> <b>{{ e.evento }}</b>. {{ e.dettaglio }} {% if e.link %}<a href="{{ e.link }}">{{ e.fonte }}</a>{% else %}{{ e.fonte }}{% endif %}</li>
+   {% endfor %}
+  </ul>
+  {% else %}
+  <p>Nessun evento in questo file.</p>
+  {% endif %}
+
+  <h2>ASI</h2>
+  {% if s.asi.length %}
+  <div class="cruscotto">
+   {% for scheda in s.asi %}{% include "sigillo-scheda.njk" %}{% endfor %}
+  </div>
+  {% else %}<p>Nessuna scheda ASI in questo file.</p>{% endif %}
+
+  <h2>NASA</h2>
+  {% if s.nasa.length %}
+  <div class="cruscotto">
+   {% for scheda in s.nasa %}{% include "sigillo-scheda.njk" %}{% endfor %}
+  </div>
+  {% else %}<p>Nessuna scheda NASA in questo file.</p>{% endif %}
+
+  {% if s.curiosita and s.curiosita.testo %}
+  <aside class="curiosita">
+   <p class="occhiello mono">Curiosità{% if s.curiosita.telescopio %} · {{ s.curiosita.telescopio }}{% endif %}</p>
+   <p>{{ s.curiosita.testo }}</p>
+  </aside>
+  {% endif %}
+
+  <h2>Fonti</h2>
+  {% if s.fonti.length %}
+  <div class="tabella-wrap">
+   <table>
+    <caption>Da dove arrivano le righe di questo file</caption>
+    <thead><tr><th>Fonte</th><th>Cosa</th><th>Ora</th></tr></thead>
+    <tbody>
+    {% for f in s.fonti %}
+     <tr><td>{% if f.url %}<a href="{{ f.url }}">{{ f.nome }}</a>{% else %}{{ f.nome }}{% endif %}</td><td>{{ f.cosa }}</td><td>{{ f.ora }}</td></tr>
+    {% endfor %}
+    </tbody>
+   </table>
+  </div>
+  {% endif %}
+  {% else %}
+  <p>Il file <span class="mono">sigillo/dati/spazio.json</span> non c'è, o non si legge. Nessuna notizia spaziale viene aggiunta al suo posto.</p>
+  {% endif %}
+
+  <h2>La ISS passa, e passa in fretta</h2>
+  <p>A circa 400 km di quota un giro dura intorno a 93 minuti. Un passaggio visibile, da Sigillo, è una manciata di minuti: il Sole illumina ancora la stazione e tu sei già all'ombra.</p>
   {% if sigillo.passaggi and sigillo.passaggi.length %}
   <h2>Prossimi passaggi calcolati alla pubblicazione</h2>
   <div class="tabella-wrap">
@@ -34,4 +147,5 @@ descrizione: "Passaggi della Stazione spaziale sopra Sigillo (PG), 43,3456° N e
  </div>
 </section>
 <script type="application/ld+json">{{ sigillo.place | dump | safe }}</script>
+{% if sigilloDati.schema %}<script type="application/ld+json">{{ sigilloDati.schema | dump | safe }}</script>{% endif %}
 <script type="module" src="/assets/js/sigillo/iss.js"></script>

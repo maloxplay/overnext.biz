@@ -23,12 +23,13 @@ export default function () {
         scheda.schema = {
           '@context': 'https://schema.org',
           '@type': 'Dataset',
-          name: scheda.titolo,
+          name: `Sigillo Meteo Space, ${scheda.titolo}`,
           description: scheda.descrizione,
           temporalCoverage: data,
           spatialCoverage: {
             '@type': 'Place',
-            name: 'Osservatorio Meteorologico di Sigillo',
+            name: 'Sigillo Meteo Space',
+            alternateName: 'Osservatorio Meteorologico di Sigillo',
             geo: { '@type': 'GeoCoordinates', latitude: 43.3456, longitude: 12.7255, elevation: 490 },
           },
           creator: { '@type': 'Person', name: 'Manuele Cesarini' },

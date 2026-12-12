@@ -20,9 +20,9 @@ npm run serve    # anteprima locale su http://localhost:8080/overnext.biz/  (o /
 npm run build    # genera il sito (in locale in ../bozza, in Actions in _site)
 ```
 
-## Osservatorio di Sigillo
+## Sigillo Meteo Space
 
-Mini-sito in `/sigillo/`: cruscotto, tendenze, archivio giornaliero, cielo, ISS e grotta. I testi visibili sono in italiano.
+Mini-sito in `/sigillo/`, dal fondo delle grotte del Monte Cucco fino allo spazio: meteo in diretta, webcam, tendenze, archivio giornaliero, cielo, ISS e grotte. I testi visibili sono in italiano. Il nome in testata, titoli e dati strutturati è «Sigillo Meteo Space».
 
 I dati stanno in `data/sigillo/`, file JSON e CSV descritti in `data/sigillo/LEGGIMI.md` e `data/sigillo/schema.json`. Un altro raccoglitore, per esempio sul ZimaBoard, può scrivere gli stessi file.
 
@@ -32,6 +32,13 @@ I dati stanno in `data/sigillo/`, file JSON e CSV descritti in `data/sigillo/LEG
 - La prima riga dell'archivio (12 dicembre 2026, ore 23:37) è stata letta sulla pagina pubblica durante la costruzione: da questo ambiente Cloudflare bloccava il client automatico. Il parser è lo stesso delle prove.
 
 Le pagine del giorno sono `/sigillo/archivio/AAAA-MM-GG/`. Titolo, descrizione e numeri sono nel HTML, non solo nei grafici.
+
+Ogni mattina, verso le 7:00 ora di Roma, un'altra macchina può sovrascrivere due file e fare push su `main` (commit `dati Sigillo Meteo Space AAAA-MM-GG`):
+
+- `sigillo/dati/locandina.png` — PNG largo 1080 px, altezza libera. Va in cima alla home, intera.
+- `sigillo/dati/spazio.json` — bollettino spazio. Lo schema è in `sigillo/dati/LEGGIMI.md`.
+
+Quel push pubblica il sito, perché `.github/workflows/pubblica.yml` parte a ogni push su `main`. Il push deve arrivare da una credenziale che fa scattare le Actions. Se un file manca, il build continua e il blocco non si vede.
 
 ## Pubblicazione
 GitHub Pages via `.github/workflows/pubblica.yml` (push su main + ogni mattina).

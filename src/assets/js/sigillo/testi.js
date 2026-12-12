@@ -88,6 +88,7 @@ export function schedaGiorno(iso, letture, riepilogo) {
     anno: iso.slice(0, 4),
     mese: iso.slice(5, 7),
     titolo,
+    titoloSeo: `meteo Sigillo e Monte Cucco, ${quando}${brina ? ', brina' : ''}${nomiSciami[0] ? ', ' + nomiSciami[0] : ''}${tempTxt ? ', ' + tempTxt + ' °C' : ''}, webcam e cielo`,
     descrizione,
     aggancio: tempTxt
       ? `Il ${quando}, alle ${oraIt(new Date(ultima.t))}, la Davis di Sigillo segnava ${tempTxt} °C ${brina ? 'sotto zero' : ''}, con la Luna ${fase} e ${nomiSciami[0] ? `le ${nomiSciami[0]} in attività` : 'il cielo di stagione'}.`
