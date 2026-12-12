@@ -1,106 +1,511 @@
 {
-  "generato": "2026-12-13T07:00:00+01:00",
-  "telescopi": [
-    {
-      "titolo": "Esempio di scheda, non è una notizia",
-      "orig": "Example card, not a news item",
-      "sintesi": "Questa scheda serve solo a mostrare i campi del file. Il raccoglitore del mattino la sostituisce. Non descrive un'osservazione vera del James Webb.",
-      "data": "13/12/2026",
-      "iso": "2026-12-13",
-      "fonte": "Sigillo Meteo Space",
-      "link": "https://www.overnext.biz/sigillo/spazio/",
-      "auto": true,
-      "en": "Example card. The morning file replaces it. It is not a real Webb observation.",
-      "tel": ["Webb"]
-    }
-  ],
-  "telescopi_ultimi": [
-    {
-      "telescopio": "Hubble",
-      "titolo": "Esempio di ultimo aggiornamento, non è una notizia",
-      "data": "13/12/2026",
-      "link": "https://www.overnext.biz/sigillo/spazio/"
-    }
-  ],
-  "nasa": [
-    {
-      "titolo": "Esempio NASA, non è un comunicato",
-      "orig": "NASA example, not a release",
-      "sintesi": "Scheda di esempio per la sezione NASA. Non cita una missione di oggi.",
-      "data": "13/12/2026",
-      "iso": "2026-12-13",
-      "fonte": "Sigillo Meteo Space",
-      "link": "https://www.nasa.gov/",
-      "auto": false,
-      "en": ""
-    }
-  ],
-  "asi": [
-    {
-      "titolo": "Esempio ASI, non è un comunicato",
-      "orig": "ASI example, not a release",
-      "sintesi": "Scheda di esempio per la sezione ASI. Non cita un lancio o un satellite reale di questa data.",
-      "data": "13/12/2026",
-      "iso": "2026-12-13",
-      "fonte": "Sigillo Meteo Space",
-      "link": "https://www.asi.it/",
-      "auto": false,
-      "en": ""
-    }
-  ],
-  "spacex": {
-    "prossimi": [
-      {
-        "nome": "Esempio, non è un lancio",
-        "razzo": "—",
-        "quando": "13/12/2026 07:00",
-        "iso": "2026-12-13T07:00:00+01:00",
-        "stato": "scheda di esempio",
-        "tipo": "—",
-        "orbita": "—",
-        "base": "—",
-        "n_anno": "",
-        "mission_en": "Example row, not a launch"
-      }
-    ],
-    "ultimo": {
-      "nome": "Esempio di ultimo lancio, non è un volo",
-      "razzo": "—",
-      "quando": "13/12/2026 07:00",
-      "iso": "2026-12-13T07:00:00+01:00",
-      "stato": "scheda di esempio",
-      "tipo": "—",
-      "orbita": "—",
-      "base": "—",
-      "n_anno": "",
-      "mission_en": "Example row, not a flight",
-      "esito": "nessun esito: è un segnaposto del file"
-    },
-    "nerd": "Esempio di riga nerd: il file del mattino mette qui una curiosità vera, con la fonte già nel testo."
+ "generato": "2026-12-13T00:37+01:00",
+ "telescopi": [
+  {
+   "titolo": "Il telescopio spaziale Roman della NASA completa l'accensione per l'inserimento in orbita e raggiunge il punto L2",
+   "orig": null,
+   "sintesi": "Il telescopio spaziale Nancy Grace Roman della NASA è ufficialmente arrivato sulla sua orbita operativa intorno al secondo punto di Lagrange Sole-Terra (L2).",
+   "data": "11/12/2026",
+   "iso": "2026-12-11T18:19:04+00:00",
+   "fonte": "NASA",
+   "link": "https://science.nasa.gov/blogs/roman/2026/12/11/nasas-roman-completes-orbital-insertion-burn-arrives-at-l2/",
+   "auto": true,
+   "en": false,
+   "tel": [
+    "Roman"
+   ]
   },
-  "eventi": [
-    {
-      "quando": "13/12/2026",
-      "sort": "2026-12-13",
-      "evento": "Esempio di evento, non è in calendario",
-      "dettaglio": "Riga di esempio per la sezione eventi. Non è un'eclissi, un lancio o un passaggio vero.",
-      "fonte": "Sigillo Meteo Space",
-      "link": "https://www.overnext.biz/sigillo/spazio/"
-    }
-  ],
-  "curiosita": {
-    "telescopio": "Webb",
-    "testo": "Esempio: la curiosità del giorno arriva nel file del mattino. Questa frase non va letta come un fatto sul telescopio."
+  {
+   "titolo": "Il telescopio Chandra della NASA conferma l'esistenza di una coppia di buchi neri da record",
+   "orig": null,
+   "sintesi": "Secondo una nuova ricerca pubblicata mercoledì, gli astronomi hanno trovato prove dirette dell'esistenza della coppia di buchi neri supermassicci con l'orbita più stretta nell'universo primordiale utilizzando l'osservatorio a raggi X Chandra della NASA.",
+   "data": "09/12/2026",
+   "iso": "2026-12-09T19:46:11+00:00",
+   "fonte": "NASA",
+   "link": "https://science.nasa.gov/missions/chandra/nasas-chandra-confirms-record-breaking-black-hole-pair/",
+   "auto": true,
+   "en": false,
+   "tel": [
+    "Chandra"
+   ]
   },
-  "fonti": [
-    {
-      "nome": "Sigillo Meteo Space",
-      "cosa": "File di esempio, in attesa del raccoglitore",
-      "ora": "13/12/2026 07:00",
-      "url": "https://www.overnext.biz/sigillo/spazio/"
-    }
+  {
+   "titolo": "Rivelate le prime immagini del telescopio spaziale Roman della NASA",
+   "orig": null,
+   "sintesi": "L'amministratore della NASA Jared Isaacman presenta una delle prime immagini del telescopio spaziale Nancy Grace Roman della NASA al pubblico dell'American Geophysical Union (AGU) in questo mese di dicembre.",
+   "data": "08/12/2026",
+   "iso": "2026-12-07T23:12:16+00:00",
+   "fonte": "NASA",
+   "link": "https://www.nasa.gov/image-article/nasas-roman-space-telescope-first-images-revealed/",
+   "auto": true,
+   "en": false,
+   "tel": [
+    "Roman"
+   ]
+  },
+  {
+   "titolo": "La NASA pubblica le prime immagini del telescopio spaziale Nancy Grace Roman",
+   "orig": null,
+   "sintesi": "Sette nuove immagini del telescopio spaziale Nancy Grace Roman della NASA mostrano la capacità di osservare rapidamente l'universo ad alta risoluzione e dimostrano l'efficacia delle nuove tecnologie che, in ultima analisi, saranno utilizzate per riprendere direttamente pianeti al di fuori del nostro…",
+   "data": "07/12/2026",
+   "iso": "2026-12-07T20:37:09+00:00",
+   "fonte": "NASA",
+   "link": "https://www.nasa.gov/news-release/nasa-releases-first-images-from-nancy-grace-roman-space-telescope/",
+   "auto": true,
+   "en": false,
+   "tel": [
+    "Roman"
+   ]
+  },
+  {
+   "titolo": "L'Hubble della NASA osserva un oceano di stelle nel quadro dei lavori preparatori per il telescopio spaziale Roman",
+   "orig": null,
+   "sintesi": "Queste osservazioni dell'Hubble fanno parte di un'indagine che aiuterà i ricercatori a interpretare meglio le prossime osservazioni del telescopio spaziale Nancy Grace Roman, mentre cercano di caratterizzare le stelle e individuare esopianeti in questa affollata…",
+   "data": "25/11/2026",
+   "iso": "2026-11-25T14:56:54+00:00",
+   "fonte": "NASA",
+   "link": "https://science.nasa.gov/missions/hubble/nasas-hubble-views-ocean-of-stars-in-groundwork-for-roman/",
+   "auto": true,
+   "en": false,
+   "tel": [
+    "Hubble",
+    "Roman"
+   ]
+  },
+  {
+   "titolo": "La nuova immagine dell'NGC 4394 scattata dall'Hubble della NASA alza il livello",
+   "orig": null,
+   "sintesi": "La brillante galassia NGC 4394, con la sua evidente barra galattica, è al centro dell'attenzione in questa immagine del telescopio spaziale Hubble…",
+   "data": "24/11/2026",
+   "iso": "2026-11-24T13:58:28+00:00",
+   "fonte": "NASA",
+   "link": "https://science.nasa.gov/missions/hubble/nasa-hubbles-new-view-of-ngc-4394-raises-the-bar/",
+   "auto": true,
+   "en": false,
+   "tel": [
+    "Hubble"
+   ]
+  },
+  {
+   "titolo": "Il telescopio Webb della NASA mostra come la polvere delle supernove racconti l'evoluzione delle stelle",
+   "orig": null,
+   "sintesi": "Il telescopio spaziale James Webb della NASA ha dipinto un vivace quadro del leggendario resto di supernova Cassiopea A (Cas A).",
+   "data": "23/11/2026",
+   "iso": "2026-11-23T15:00:00+00:00",
+   "fonte": "NASA",
+   "link": "https://science.nasa.gov/missions/webb/nasas-webb-shows-how-supernova-dust-chronicles-star-evolution/",
+   "auto": true,
+   "en": false,
+   "tel": [
+    "Webb"
+   ]
+  },
+  {
+   "titolo": "I dati della NASA confermano la prima fusione stellare del suo genere",
+   "orig": null,
+   "sintesi": "Recentemente, i ricercatori hanno identificato un caso unico nel suo genere: una stella leggermente meno massiccia del Sole è entrata a spirale in una stella supergigante gonfia e vi si è fusa, ai margini della nostra galassia vicina di Andromeda.",
+   "data": "18/11/2026",
+   "iso": "2026-11-18T16:00:00+00:00",
+   "fonte": "NASA",
+   "link": "https://science.nasa.gov/missions/webb/nasa-data-clinches-first-of-its-kind-stellar-merger/",
+   "auto": true,
+   "en": false,
+   "tel": [
+    "Webb"
+   ]
+  }
+ ],
+ "telescopi_ultimi": [
+  {
+   "telescopio": "Webb",
+   "titolo": "Il telescopio Webb della NASA mostra come la polvere delle supernove racconti l'evoluzione delle stelle",
+   "data": "23/11/2026",
+   "link": "https://science.nasa.gov/missions/webb/nasas-webb-shows-how-supernova-dust-chronicles-star-evolution/"
+  },
+  {
+   "telescopio": "Hubble",
+   "titolo": "L'Hubble della NASA osserva un oceano di stelle nel quadro dei lavori preparatori per il telescopio spaziale Roman",
+   "data": "25/11/2026",
+   "link": "https://science.nasa.gov/missions/hubble/nasas-hubble-views-ocean-of-stars-in-groundwork-for-roman/"
+  },
+  {
+   "telescopio": "Chandra",
+   "titolo": "Il telescopio Chandra della NASA conferma l'esistenza di una coppia di buchi neri da record",
+   "data": "09/12/2026",
+   "link": "https://science.nasa.gov/missions/chandra/nasas-chandra-confirms-record-breaking-black-hole-pair/"
+  },
+  {
+   "telescopio": "Roman",
+   "titolo": "Il telescopio spaziale Roman della NASA completa l'accensione per l'inserimento in orbita e raggiunge il punto L2",
+   "data": "11/12/2026",
+   "link": "https://science.nasa.gov/blogs/roman/2026/12/11/nasas-roman-completes-orbital-insertion-burn-arrives-at-l2/"
+  },
+  {
+   "telescopio": "TESS",
+   "titolo": "La missione TESS della NASA scopre un sistema planetario con un nuovo metodo",
+   "data": "01/07/2026",
+   "link": "https://science.nasa.gov/missions/tess/nasas-tess-mission-finds-planetary-system-in-new-way/"
+  },
+  {
+   "telescopio": "SPHEREx",
+   "titolo": "Il telescopio SPHEREx della NASA osserva una moltitudine di nane brune",
+   "data": "08/10/2026",
+   "link": "https://www.nasa.gov/missions/spherex/nasas-spherex-telescope-sees-menagerie-of-brown-dwarfs/"
+  }
+ ],
+ "nasa": [
+  {
+   "titolo": "La NASA e Northrop Grumman lavorano per dare una spinta in più ad Artemis",
+   "orig": null,
+   "sintesi": "Per contribuire a far avanzare il ritorno con equipaggio della NASA sulla superficie lunare nel 2028, l'agenzia ha annunciato a dicembre",
+   "data": "12/12/2026",
+   "iso": "2026-12-12T15:02:31+00:00",
+   "fonte": "NASA",
+   "link": "https://www.nasa.gov/blogs/missions/2026/12/12/nasa-northrop-grumman-work-toward-extra-kick-for-artemis/",
+   "auto": true,
+   "en": false
+  },
+  {
+   "titolo": "Gli studi sulle cellule staminali e muscolari condotti sulla Stazione spaziale internazionale mirano a migliorare la salute umana",
+   "orig": null,
+   "sintesi": "La salute muscolare, le cellule staminali e la biocontaminazione sono stati i principali obiettivi di ricerca a bordo della Stazione Spaziale Internazionale alla fine della settimana.",
+   "data": "11/12/2026",
+   "iso": "2026-12-11T18:47:19+00:00",
+   "fonte": "NASA",
+   "link": "https://www.nasa.gov/blogs/spacestation/2026/12/11/muscle-and-stem-cell-studies-on-station-aim-to-improve-human-health/",
+   "auto": true,
+   "en": false
+  },
+  {
+   "titolo": "Il rover Perseverance della NASA torna alle normali operazioni radio",
+   "orig": null,
+   "sintesi": "Dopo aver ripreso l'uso della sua radio UHF principale, il rover Perseverance della NASA su Marte sta ora pianificando nuove attività scientifiche.",
+   "data": "11/12/2026",
+   "iso": "2026-12-11T18:00:08+00:00",
+   "fonte": "NASA",
+   "link": "https://science.nasa.gov/blogs/mars/2026/12/11/nasas-perseverance-returns-to-normal-radio-operations/",
+   "auto": true,
+   "en": false
+  },
+  {
+   "titolo": "Il Voyager 1 della NASA invia di nuovo dati alla Terra",
+   "orig": null,
+   "sintesi": "L'8 dicembre, la sonda Voyager 1 della NASA ha ripreso a inviare dati tecnici alla Terra.",
+   "data": "11/12/2026",
+   "iso": "2026-12-11T00:44:45+00:00",
+   "fonte": "NASA",
+   "link": "https://science.nasa.gov/blogs/voyager/2026/12/10/nasas-voyager-1-sending-data-to-earth-again/",
+   "auto": true,
+   "en": false
+  },
+  {
+   "titolo": "Gli scienziati della NASA scoprono che i motivi rocciosi sulla Luna rivelano una storia nascosta",
+   "orig": null,
+   "sintesi": "Gli scienziati della NASA hanno studiato come le rocce sono distribuite sulle pianure laviche del lato visibile della Luna per capire cosa potrebbe rivelare questo schema sulla storia geologica di una regione.",
+   "data": "10/12/2026",
+   "iso": "2026-12-10T21:11:31+00:00",
+   "fonte": "NASA",
+   "link": "https://science.nasa.gov/blogs/science-news/2026/12/10/moon-rock-patterns-reveal-hidden-history/",
+   "auto": true,
+   "en": false
+  },
+  {
+   "titolo": "Programma di ricerca dell'equipaggio sulla Stazione per il pacchetto di studi su cuore, respirazione ed esercizio fisico",
+   "orig": null,
+   "sintesi": "La ricerca biomedica volta a garantire che l'equipaggio della Spedizione 75 rimanga in buona salute durante la permanenza in assenza di gravità ha occupato il programma di giovedì a bordo della Stazione Spaziale Internazionale.",
+   "data": "10/12/2026",
+   "iso": "2026-12-10T19:02:24+00:00",
+   "fonte": "NASA",
+   "link": "https://www.nasa.gov/blogs/spacestation/2026/12/10/heart-breath-and-exercise-studies-pack-crew-research-schedule-on-station/",
+   "auto": true,
+   "en": false
+  }
+ ],
+ "asi": [
+  {
+   "titolo": "Workshop ASI “Current and Future Applications Exploiting ESA FORUM Earth Observation Data”",
+   "orig": null,
+   "sintesi": "Risultati e presentazioni dell’evento organizzato dall’Agenzia Spaziale Italiana…",
+   "data": "11/12/2026",
+   "iso": "2026-12-11T10:23:03+00:00",
+   "fonte": "ASI",
+   "link": "https://www.asi.it/2026/12/workshop-asi-current-and-future-applications-exploiting-esa-forum-earth-observation-data/",
+   "auto": false,
+   "en": false
+  },
+  {
+   "titolo": "“Current and Future Applications Exploiting ESA FORUM Earth Observation Data” – Presentazioni/Presentations",
+   "orig": null,
+   "sintesi": "Di seguito si riportano le presentazioni tenute il workshop “Current and Future Applications Exploiting ESA FORUM Earth Observation Data”, svoltosi in ASI il 17 novembre 2026.",
+   "data": "11/12/2026",
+   "iso": "2026-12-11T09:35:44+00:00",
+   "fonte": "ASI",
+   "link": "https://www.asi.it/2026/12/current-and-future-applications-exploiting-esa-forum-earth-observation-data-presentazioni-presentations/",
+   "auto": false,
+   "en": false
+  },
+  {
+   "titolo": "Lo Spazio indossa una nuova veste firmata ASI",
+   "orig": null,
+   "sintesi": "Online la collezione ufficiale con capi e accessori ispirati alle missioni dell’Agenzia e una capsule da collezione dedicata ad Artemis…",
+   "data": "10/12/2026",
+   "iso": "2026-12-10T16:42:39+00:00",
+   "fonte": "ASI",
+   "link": "https://www.asi.it/2026/12/lo-spazio-indossa-una-nuova-veste-firmata-asi/",
+   "auto": false,
+   "en": false
+  },
+  {
+   "titolo": "Save the date: nuovo portale ASI dell’economia spaziale",
+   "orig": null,
+   "sintesi": "Workshop di presentazione, 11 febbraio 2027 – Aperta la registrazione al workshop…",
+   "data": "10/12/2026",
+   "iso": "2026-12-10T14:12:19+00:00",
+   "fonte": "ASI",
+   "link": "https://www.asi.it/2026/12/save-the-date-nuovo-portale-asi-delleconomia-spaziale/",
+   "auto": false,
+   "en": false
+  },
+  {
+   "titolo": "BepiColombo, due sonde in orbita attorno a Mercurio",
+   "orig": null,
+   "sintesi": "La separazione è avvenuta la scorsa notte, a circa 11640 chilometri dalla superficie di Mercurio…",
+   "data": "10/12/2026",
+   "iso": "2026-12-10T10:11:30+00:00",
+   "fonte": "ASI",
+   "link": "https://www.asi.it/2026/12/bepicolombo-due-sonde-in-orbita-attorno-a-mercurio/",
+   "auto": false,
+   "en": false
+  },
+  {
+   "titolo": "Missione VHR: due nuovi satelliti per rafforzare il monitoraggio del territorio e la gestione delle emergenze",
+   "orig": null,
+   "sintesi": "L’Agenzia Spaziale Italiana affida a Thales Alenia Space lo sviluppo dei satelliti VHR…",
+   "data": "09/12/2026",
+   "iso": "2026-12-09T11:23:03+00:00",
+   "fonte": "ASI",
+   "link": "https://www.asi.it/2026/12/missione-vhr-due-nuovi-satelliti-per-rafforzare-il-monitoraggio-del-territorio-e-la-gestione-delle-emergenze/",
+   "auto": false,
+   "en": false
+  }
+ ],
+ "spacex": {
+  "prossimi": [
+   {
+    "nome": "USSF-321",
+    "razzo": "Falcon 9 Block 5",
+    "quando": "14/12/2026 01:11",
+    "iso": "2026-12-14T00:11:00Z",
+    "stato": "Go (confermato)",
+    "tipo": "Governativa / riservata",
+    "orbita": "orbita polare",
+    "base": "Space Launch Complex 4E, Vandenberg SFB",
+    "n_anno": 137,
+    "mission_en": "A classified mission for the United States Space Force, possibly with a batch of Starshield satellites for the SB-AMTI program. The Space Based Airborne Target Indicator Program (SB-AMTI) aims to enhance the Space Force’s capabilities to the Joint Force through the establishment of a persistent, global capability to sense and track airborne targets from space, complementing military airborne platforms that have increasing difficulties to track moving targets as adversaries develop increasingly sophisticated anti-access/area-denial (A2/AD) systems. These Low Earth orbit satellites will satisfy the requirement for a layered, highly resilient tracking architecture."
+   },
+   {
+    "nome": "USSF-491",
+    "razzo": "Falcon 9 Block 5",
+    "quando": "17/12/2026 03:21",
+    "iso": "2026-12-17T02:21:00Z",
+    "stato": "Go (confermato)",
+    "tipo": "Governativa / riservata",
+    "orbita": "LEO (orbita bassa)",
+    "base": "Space Launch Complex 4E, Vandenberg SFB",
+    "n_anno": 138,
+    "mission_en": "A classified mission for the United States Space Force, with a batch of Starshield satellites for the SDN Backbone program. The Space Data Network Backbone (SDN Backbone) is a proliferated LEO satellite constellation which functions as an integrated communication network, providing robust, resilient, high-capacity, and low-latency data transport for the Joint Force. The SDN Backbone works alongside the Space Development Agency’s (SDA) Transport Layer and will be responsible for high throughput, low latency data backhaul. Together, these systems will form a unified and open architecture to provide critical data transport for current and future Department of War missions."
+   },
+   {
+    "nome": "Amazon Leo (LF-04)",
+    "razzo": "Falcon 9 Block 5",
+    "quando": "19/12/2026 09:53",
+    "iso": "2026-12-19T08:53:00Z",
+    "stato": "Go (confermato)",
+    "tipo": "Comunicazioni",
+    "orbita": "LEO (orbita bassa)",
+    "base": "Space Launch Complex 40, Cape Canaveral SFS",
+    "n_anno": 139,
+    "mission_en": "Amazon Leo, formerly known as Project Kuiper, is a mega constellation of satellites in Low Earth Orbit designed to offer broadband internet access managed by Kuiper Systems LLC, a subsidiary of Amazon. This constellation is planned to be composed of 3,276 satellites. The satellites are projected to be placed in 98 orbital planes in three orbital layers, one at 590 km, 610 km and 630 km altitude. This launch will carry 24 satellites to orbit."
+   },
+   {
+    "nome": "Starlink Group 15-21",
+    "razzo": "Falcon 9 Block 5",
+    "quando": "19/12/2026 17:35",
+    "iso": "2026-12-19T16:35:00Z",
+    "stato": "Go (confermato)",
+    "tipo": "Comunicazioni",
+    "orbita": "LEO (orbita bassa)",
+    "base": "Space Launch Complex 4E, Vandenberg SFB",
+    "n_anno": 140,
+    "mission_en": "A batch of 27 satellites for the Starlink mega-constellation - SpaceX's project for space-based Internet communication system."
+   },
+   {
+    "nome": "Starlink Group 15-19",
+    "razzo": "Falcon 9 Block 5",
+    "quando": "22/12/2026 21:16",
+    "iso": "2026-12-22T20:16:00Z",
+    "stato": "Go (confermato)",
+    "tipo": "Comunicazioni",
+    "orbita": "LEO (orbita bassa)",
+    "base": "Space Launch Complex 4E, Vandenberg SFB",
+    "n_anno": 141,
+    "mission_en": "A batch of 27 satellites for the Starlink mega-constellation - SpaceX's project for space-based Internet communication system."
+   },
+   {
+    "nome": "Globalstar 2-R Mission 2 (x 9)",
+    "razzo": "Falcon 9 Block 5",
+    "quando": "dicembre 2026 (data da definire)",
+    "iso": "2026-12-31T00:00:00Z",
+    "stato": "data da definire",
+    "tipo": "Comunicazioni",
+    "orbita": "LEO (orbita bassa)",
+    "base": "Space Launch Complex 40, Cape Canaveral SFS",
+    "n_anno": 149,
+    "mission_en": "The Globalstar global mobile communications network offers global, digital real time voice, data and fax services via its Low Earth Orbit satellite constellation. The constellation operates in a 1410 km orbit inclined at 52 degrees. In early 2022, Globalstar contracted with MDA for the construction of 17 new 2nd generation refresh satellites to replenish the existing constellation. Rocket Lab is sub-contracted to build the satellites' buses and the launch dispensers."
+   }
   ],
-  "errori": [
-    "File di esempio nel repository. I dati veri arrivano con il commit del mattino e sostituiscono questo JSON."
-  ]
+  "ultimo": {
+   "nome": "NROL-53",
+   "razzo": "Falcon 9 Block 5",
+   "quando": "dicembre 2026 (data da definire)",
+   "iso": "2026-12-11T14:00:00Z",
+   "stato": "riuscito",
+   "tipo": "Governativa / riservata",
+   "orbita": "",
+   "base": "Space Launch Complex 4E, Vandenberg SFB",
+   "n_anno": 136,
+   "mission_en": "Classified payload for the National Reconnaissance Office. It is suspected to be a next-generation radar imaging satellite based on the launch azimuth that shows it being launched to a retrograde orbit.",
+   "esito": "riuscito"
+  },
+  "nerd": "Curiosità da nerd: con il lancio n° 137 dell'anno (14/12) SpaceX tiene un ritmo di un lancio ogni 2,5 giorni (calcolo: giorno dell'anno ÷ numero del lancio)."
+ },
+ "eventi": [
+  {
+   "quando": "12/12/2026 17:00",
+   "sort": "2026-12-12T16:00:00+00:00",
+   "evento": "Booster 24 Cape Arrival",
+   "dettaglio": "trasferimento in rampa",
+   "fonte": "Launch Library 2",
+   "link": ""
+  },
+  {
+   "quando": "16/12/2026",
+   "sort": "2026-12-15T23:00:00+00:00",
+   "evento": "Space Arts: Rock Around the Moon",
+   "dettaglio": "Sede ASI di Roma, 16 dicembre 2026…",
+   "fonte": "ASI",
+   "link": "https://www.asi.it/event/space-arts-rock-around-the-moon/"
+  },
+  {
+   "quando": "24/12/2026",
+   "sort": "2026-12-24T00:00:00+00:00",
+   "evento": "Solar Orbiter Venus Flyby",
+   "dettaglio": "sorvolo ravvicinato",
+   "fonte": "Launch Library 2",
+   "link": ""
+  },
+  {
+   "quando": "27/01/2027",
+   "sort": "2027-01-26T23:00:00+00:00",
+   "evento": "Workshop “Space Life Sciences Research and Public Health”",
+   "dettaglio": "Evento ibrido presso l’Agenzia Spaziale Italiana, Roma – 27 gennaio 2027…",
+   "fonte": "ASI",
+   "link": "https://www.asi.it/event/workshop-space-life-sciences-research-and-public-health/"
+  },
+  {
+   "quando": "11/02/2027",
+   "sort": "2027-02-10T23:00:00+00:00",
+   "evento": "Nuovo portale ASI per la mappatura e l’analisi dell’ecosistema spaziale nazionale",
+   "dettaglio": "Save-the-date: workshop di presentazione, 11 febbraio 2027 – Aperta la registrazione al workshop…",
+   "fonte": "ASI",
+   "link": "https://www.asi.it/event/nuovo-portale-asi-per-la-mappatura-e-lanalisi-dellecosistema-spaziale-nazionale/"
+  },
+  {
+   "quando": "01/03/2027",
+   "sort": "2027-03-01T08:00:00+00:00",
+   "evento": "Workshop Sensoristica Quantistica per lo Spazio",
+   "dettaglio": "Dalla ricerca alle applicazioni spaziali: prospettive e roadmap tecnologica – Sede ASI di Roma, 1° e 2 marzo 2027…",
+   "fonte": "ASI",
+   "link": "https://www.asi.it/event/workshop-sensoristica-quantistica-per-lo-spazio/"
+  }
+ ],
+ "curiosita": {
+  "telescopio": "Hubble",
+  "testo": "Hubble è in orbita dal 24 aprile 1990 a circa 540 km di quota e il suo specchio misura 2,4 m: lo stesso diametro di quello di Roman, il suo erede a infrarossi con un campo visivo molto più ampio."
+ },
+ "fonti": [
+  {
+   "nome": "NASA · Webb",
+   "cosa": "feed RSS di missione, notizie del telescopio",
+   "ora": "13/12 00:37",
+   "url": "https://www.nasa.gov/missions/webb/feed/"
+  },
+  {
+   "nome": "NASA · Hubble",
+   "cosa": "feed RSS di missione, notizie del telescopio",
+   "ora": "13/12 00:37",
+   "url": "https://www.nasa.gov/missions/hubble/feed/"
+  },
+  {
+   "nome": "NASA · Chandra",
+   "cosa": "feed RSS di missione, notizie del telescopio",
+   "ora": "13/12 00:37",
+   "url": "https://www.nasa.gov/missions/chandra/feed/"
+  },
+  {
+   "nome": "NASA · Roman",
+   "cosa": "feed RSS di missione, notizie del telescopio",
+   "ora": "13/12 00:37",
+   "url": "https://www.nasa.gov/missions/roman-space-telescope/feed/"
+  },
+  {
+   "nome": "NASA · TESS",
+   "cosa": "feed RSS di missione, notizie del telescopio",
+   "ora": "13/12 00:37",
+   "url": "https://www.nasa.gov/missions/tess/feed/"
+  },
+  {
+   "nome": "NASA · SPHEREx",
+   "cosa": "feed RSS di missione, notizie del telescopio",
+   "ora": "13/12 00:37",
+   "url": "https://www.nasa.gov/missions/spherex/feed/"
+  },
+  {
+   "nome": "NASA · blog missioni",
+   "cosa": "feed RSS nasa.gov",
+   "ora": "13/12 00:37",
+   "url": "https://www.nasa.gov/blogs/feed/"
+  },
+  {
+   "nome": "NASA · umani nello spazio",
+   "cosa": "feed RSS nasa.gov",
+   "ora": "13/12 00:37",
+   "url": "https://www.nasa.gov/humans-in-space/feed/"
+  },
+  {
+   "nome": "ASI · notizie",
+   "cosa": "feed RSS asi.it (Agenzia Spaziale Italiana)",
+   "ora": "13/12 00:37",
+   "url": "https://www.asi.it/feed/"
+  },
+  {
+   "nome": "ASI · eventi",
+   "cosa": "feed RSS eventi asi.it (data = inizio evento)",
+   "ora": "13/12 00:37",
+   "url": "https://www.asi.it/eventi/feed/"
+  },
+  {
+   "nome": "SpaceX · lanci",
+   "cosa": "Launch Library 2 (The Space Devs), API pubblica: prossimi lanci SpaceX",
+   "ora": "13/12 00:34",
+   "url": "https://ll.thespacedevs.com/"
+  },
+  {
+   "nome": "Eventi spaziali",
+   "cosa": "Launch Library 2: eventi (fly-by, attracchi, test) con data precisa",
+   "ora": "13/12 00:34",
+   "url": "https://ll.thespacedevs.com/"
+  }
+ ],
+ "errori": []
 }
