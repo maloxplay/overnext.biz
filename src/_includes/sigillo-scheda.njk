@@ -1,0 +1,9 @@
+<article class="dato scheda-spazio">
+ <p class="ql">{% if scheda.data %}{{ scheda.data }}{% endif %}{% if scheda.fonte %} · {{ scheda.fonte }}{% endif %}{% if scheda.auto and scheda.link %} · <a href="{{ scheda.link }}">trad. auto</a>{% endif %}</p>
+ <h3>{{ scheda.titolo }}</h3>
+ {% if scheda.orig %}<p class="nota" lang="en">{{ scheda.orig }}</p>{% endif %}
+ {% if scheda.sintesi %}<p>{{ scheda.sintesi }}</p>{% endif %}
+ {% if scheda.en %}<p class="nota" lang="en">{{ scheda.en }}</p>{% endif %}
+ {% if scheda.link and not scheda.auto %}<p><a href="{{ scheda.link }}">Fonte</a></p>{% endif %}
+ {% if scheda.tel and scheda.tel.length %}<p class="mono">{% for nome in scheda.tel %}{{ nome }}{% if not loop.last %} · {% endif %}{% endfor %}</p>{% endif %}
+</article>

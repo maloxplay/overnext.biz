@@ -7,6 +7,12 @@ eleventyComputed:
 <section class="sez sigillo-pagina">
  <div class="in">
   {% include "sigillo-nav.njk" %}
+  {% if sigilloDati.locandina %}
+  <figure class="pannello locandina webcam stagione-{{ sigillo.stagione }}">
+   <img src="/sigillo/dati/locandina.png" width="1080" alt="Locandina del giorno di Sigillo Meteo Space: meteo in diretta da Sigillo, ai piedi del Monte Cucco, con webcam, cielo e grotte. Immagine intera, senza ritaglio. Cornice {{ sigillo.stagioneTesto }}.">
+   <figcaption>Locandina del giorno, intera. Cornice {{ sigillo.stagioneTesto }}: il colore segue la stagione meteorologica, non un allarme.</figcaption>
+  </figure>
+  {% endif %}
   <p class="occhiello mono">meteo in diretta · Sigillo (PG) · Monte Cucco · webcam · 490 m</p>
   <h1>Sigillo Meteo Space</h1>
   <p class="intro">{% if sigillo.giorno %}{{ sigillo.giorno.aggancio }}{% else %}L'archivio non ha ancora un campione.{% endif %} I numeri qui sotto sono quelli scritti nel file, non un disegno.</p>

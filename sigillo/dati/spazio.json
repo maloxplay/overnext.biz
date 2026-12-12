@@ -1,0 +1,106 @@
+{
+  "generato": "2026-12-13T07:00:00+01:00",
+  "telescopi": [
+    {
+      "titolo": "Esempio di scheda, non è una notizia",
+      "orig": "Example card, not a news item",
+      "sintesi": "Questa scheda serve solo a mostrare i campi del file. Il raccoglitore del mattino la sostituisce. Non descrive un'osservazione vera del James Webb.",
+      "data": "13/12/2026",
+      "iso": "2026-12-13",
+      "fonte": "Sigillo Meteo Space",
+      "link": "https://www.overnext.biz/sigillo/spazio/",
+      "auto": true,
+      "en": "Example card. The morning file replaces it. It is not a real Webb observation.",
+      "tel": ["Webb"]
+    }
+  ],
+  "telescopi_ultimi": [
+    {
+      "telescopio": "Hubble",
+      "titolo": "Esempio di ultimo aggiornamento, non è una notizia",
+      "data": "13/12/2026",
+      "link": "https://www.overnext.biz/sigillo/spazio/"
+    }
+  ],
+  "nasa": [
+    {
+      "titolo": "Esempio NASA, non è un comunicato",
+      "orig": "NASA example, not a release",
+      "sintesi": "Scheda di esempio per la sezione NASA. Non cita una missione di oggi.",
+      "data": "13/12/2026",
+      "iso": "2026-12-13",
+      "fonte": "Sigillo Meteo Space",
+      "link": "https://www.nasa.gov/",
+      "auto": false,
+      "en": ""
+    }
+  ],
+  "asi": [
+    {
+      "titolo": "Esempio ASI, non è un comunicato",
+      "orig": "ASI example, not a release",
+      "sintesi": "Scheda di esempio per la sezione ASI. Non cita un lancio o un satellite reale di questa data.",
+      "data": "13/12/2026",
+      "iso": "2026-12-13",
+      "fonte": "Sigillo Meteo Space",
+      "link": "https://www.asi.it/",
+      "auto": false,
+      "en": ""
+    }
+  ],
+  "spacex": {
+    "prossimi": [
+      {
+        "nome": "Esempio, non è un lancio",
+        "razzo": "—",
+        "quando": "13/12/2026 07:00",
+        "iso": "2026-12-13T07:00:00+01:00",
+        "stato": "scheda di esempio",
+        "tipo": "—",
+        "orbita": "—",
+        "base": "—",
+        "n_anno": "",
+        "mission_en": "Example row, not a launch"
+      }
+    ],
+    "ultimo": {
+      "nome": "Esempio di ultimo lancio, non è un volo",
+      "razzo": "—",
+      "quando": "13/12/2026 07:00",
+      "iso": "2026-12-13T07:00:00+01:00",
+      "stato": "scheda di esempio",
+      "tipo": "—",
+      "orbita": "—",
+      "base": "—",
+      "n_anno": "",
+      "mission_en": "Example row, not a flight",
+      "esito": "nessun esito: è un segnaposto del file"
+    },
+    "nerd": "Esempio di riga nerd: il file del mattino mette qui una curiosità vera, con la fonte già nel testo."
+  },
+  "eventi": [
+    {
+      "quando": "13/12/2026",
+      "sort": "2026-12-13",
+      "evento": "Esempio di evento, non è in calendario",
+      "dettaglio": "Riga di esempio per la sezione eventi. Non è un'eclissi, un lancio o un passaggio vero.",
+      "fonte": "Sigillo Meteo Space",
+      "link": "https://www.overnext.biz/sigillo/spazio/"
+    }
+  ],
+  "curiosita": {
+    "telescopio": "Webb",
+    "testo": "Esempio: la curiosità del giorno arriva nel file del mattino. Questa frase non va letta come un fatto sul telescopio."
+  },
+  "fonti": [
+    {
+      "nome": "Sigillo Meteo Space",
+      "cosa": "File di esempio, in attesa del raccoglitore",
+      "ora": "13/12/2026 07:00",
+      "url": "https://www.overnext.biz/sigillo/spazio/"
+    }
+  ],
+  "errori": [
+    "File di esempio nel repository. I dati veri arrivano con il commit del mattino e sostituiscono questo JSON."
+  ]
+}

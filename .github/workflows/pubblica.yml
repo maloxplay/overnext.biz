@@ -1,5 +1,5 @@
 # overnext.biz — build Eleventy e pubblicazione su GitHub Pages.
-# Parte a ogni push su main, a mano e ogni mattina alle 06:40 ora di Roma
+# Parte a ogni push su main (anche il commit del mattino in sigillo/dati/), a mano e ogni mattina alle 06:40 ora di Roma
 # (cron GitHub è in UTC: due orari, uno per l'ora solare e uno per la legale; parte solo quello giusto).
 name: Pubblica overnext.biz
 on:
