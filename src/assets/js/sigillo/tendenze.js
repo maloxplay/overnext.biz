@@ -4,6 +4,7 @@ import { grafico, serieOraria } from './grafico.js';
 import { FONTI, LUOGO } from './luogo.js';
 import { avviaCuriosita, commentoPer, dataOraIt, fmt, giornoChiave, leggiJson, oraIt, seme, testoSicuro } from './comune.js';
 import { tendenzaOre } from './archivio-dati.js';
+import { leggiLive, valoriFreschi } from './live.js';
 
 const CAMPI = 'temperature_2m,precipitation_probability,cloud_cover,cloud_cover_low,cloud_cover_mid,cloud_cover_high,pressure_msl,wind_speed_10m,wind_direction_10m,wind_gusts_10m';
 
@@ -150,7 +151,7 @@ try {
 
 const [am, latest, indice, curiosita] = await Promise.all([
   leggiJson('am.json').catch(() => null),
-  leggiJson('latest.json').catch(() => null),
+  leggiLive().then((r) => r.dati).catch(() => null),
   leggiJson('indice.json').catch(() => null),
   leggiJson('curiosita.json').catch(() => null),
 ]);
@@ -181,14 +182,16 @@ if (modelli) {
   nottiNodo.innerHTML = `<ul>${notti(modelli)}</ul><p class="nota">Soglie di questa pagina, non di un ente: promettente sotto il 30% di nubi e sotto il 25% di nubi basse; incerta fino al 60%; oltre, coperta. Il buio è quello astronomico, Sole sotto i −18°.</p>`;
 }
 
-const dp3 = bandaPressione3h(latest?.lettura?.pressione_tendenza_3h_hpa);
+// Solo valori della stazione più giovani di 60 minuti entrano nel confronto con i modelli.
+const stazioneFresca = valoriFreschi(latest);
+const dp3 = bandaPressione3h(stazioneFresca.pressione_tendenza_3h_hpa);
 const dp12 = tendenzaOre(letture, 12, adesso);
 const dp24 = tendenzaOre(letture, 24, adesso);
 const valutazione = valutaCombinata({
   adesso,
   ecmwf: modelli?.ecmwf,
   icon: modelli?.icon,
-  stazione: latest?.lettura,
+  stazione: stazioneFresca,
   amTesto: testoPerAccordo(am),
 });
 
@@ -198,7 +201,7 @@ combinataNodo.innerHTML = `
   <p>Il punteggio è un conteggio di scarti, non una probabilità. Temperatura entro 2 °C, pioggia entro 20 punti, vento entro 15 km/h, stesso segno della pressione. La stazione entra solo se la tendenza su 3 ore è almeno 0,5 hPa.</p>
   <ul>${righeAccordo || '<li>Non c’è ancora un confronto numerico.</li>'}</ul>
   <h3>Pressione della stazione</h3>
-  <p>${dp3 ? `Ultime 3 ore: ${fmt(dp3.delta)} hPa, ${dp3.frase}. Sulla scala del Met Office questa fascia si chiama «${dp3.banda}».` : 'La pagina della stazione non ha una tendenza a 3 ore in archivio.'}</p>
+  <p>${dp3 ? `Ultime 3 ore: ${fmt(dp3.delta)} hPa, ${dp3.frase}. Sulla scala del Met Office questa fascia si chiama «${dp3.banda}».` : 'La stazione non ha una tendenza a 3 ore abbastanza recente (meno di 60 minuti): qui non la uso.'}</p>
   <p>${dp12 ? `Circa 12 ore: ${fmt(dp12.delta_hpa)} hPa in ${fmt(dp12.ore_reali)} ore.` : 'Non c’è ancora un campione abbastanza vecchio per le 12 ore.'} ${dp24 ? `Circa 24 ore: ${fmt(dp24.delta_hpa)} hPa in ${fmt(dp24.ore_reali)} ore.` : 'Nemmeno per le 24 ore, finché l’archivio non cresce.'}</p>
   <p class="fonte">Soglie: <a href="${FONTI.metOfficeTendenza}">Met Office</a>. Modelli: <a href="${FONTI.ecmwf}">ECMWF</a>, <a href="${FONTI.icon}">ICON / DWD</a>, via <a href="${FONTI.openMeteoLicenza}">Open-Meteo</a> (CC BY 4.0).</p>
   <h3>Aeronautica Militare</h3>

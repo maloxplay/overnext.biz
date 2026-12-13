@@ -2,7 +2,8 @@
 // Tiene solo i numeri davvero presenti. Se la pagina dice che i sensori esterni
 // non sono stati ricevuti, restano soltanto le pressioni.
 
-const BUSSOLA = ['NNE', 'ENE', 'ESE', 'SSE', 'SSW', 'WSW', 'WNW', 'NNW', 'NE', 'SE', 'SW', 'NW', 'N', 'E', 'S', 'W'];
+const BUSSOLA = ['N', 'NNE', 'NE', 'ENE', 'E', 'ESE', 'SE', 'SSE', 'S', 'SSO', 'SO', 'OSO', 'O', 'ONO', 'NO', 'NNO'];
+const INGLESE = { SSW: 'SSO', SW: 'SO', WSW: 'OSO', W: 'O', WNW: 'ONO', NW: 'NO', NNW: 'NNO' };
 
 export function numeroIt(s) {
   if (s == null) return null;
@@ -40,7 +41,13 @@ function tabelle(html) {
   let m;
   while ((m = re.exec(pulito))) {
     const body = m[1];
-    const cap = (body.match(/<caption[^>]*>([\s\S]*?)<\/caption>/i) || [])[1] || '';
+    let cap = (body.match(/<caption[^>]*>([\s\S]*?)<\/caption>/i) || [])[1] || '';
+    if (!testoCella(cap)) {
+      // La pagina vera non usa <caption>: il titolo sta in <div class="card-header"> prima della tabella.
+      const prima = pulito.slice(Math.max(0, m.index - 900), m.index);
+      const teste = [...prima.matchAll(/<div[^>]*class="[^"]*card-header[^"]*"[^>]*>([\s\S]*?)<\/div>/gi)];
+      if (teste.length) cap = teste[teste.length - 1][1];
+    }
     const righe = [];
     const rr = /<tr\b[^>]*>([\s\S]*?)<\/tr>/gi;
     let r;
@@ -73,11 +80,10 @@ function colonnaOggi(righe) {
 }
 
 function direzione(s) {
-  const t = String(s || '').toUpperCase();
-  for (const b of BUSSOLA) {
-    if (new RegExp(`(?:^|\\s)${b}(?:\\s|$)`).test(t)) return b;
-  }
-  return null;
+  // La cella dice «NO Prevalente: SSE»: conta solo la prima sigla, quella di adesso.
+  const prima = String(s || '').trim().split(/\s+/)[0].toUpperCase();
+  if (BUSSOLA.includes(prima)) return prima;
+  return INGLESE[prima] || null;
 }
 
 function tendenza(s) {

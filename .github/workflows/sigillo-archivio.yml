@@ -1,10 +1,17 @@
-# Archivio dell'Osservatorio di Sigillo. Non pubblica il sito da solo:
-# se scrive un commit, chiede al workflow «Pubblica» di rifare le pagine.
-# Un errore di rete non fallisce il job, così la raccolta non blocca GitHub Pages.
+# Raccoglitore dell'Osservatorio di Sigillo.
+#
+# Ogni 5 minuti (il minimo che GitHub accetta; l'esecuzione è "best effort" e può slittare di qualche minuto):
+#   1. legge sigillometeo.it, una sola richiesta;
+#   2. scrive il file live (latest.json) sul ramo "dati-live", UN solo commit che si sovrascrive:
+#      niente rumore nella storia di main e nessun nuovo deploy del sito;
+#   3. solo a cavallo dell'ora e della mezz'ora scrive l'archivio su main (come prima: un commit solo se un valore è cambiato)
+#      e chiede la ripubblicazione delle pagine.
+# Il token è quello automatico del job (github.token): nessun segreto nel repository.
+# Un errore di rete non fa fallire il job, così la raccolta non blocca GitHub Pages.
 name: Archivio Osservatorio di Sigillo
 on:
   schedule:
-    - cron: "*/30 * * * *"
+    - cron: "*/5 * * * *"
   workflow_dispatch:
 permissions:
   contents: write
@@ -15,17 +22,44 @@ concurrency:
 jobs:
   raccogli:
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      - name: Riparti dall'ultimo file live (così i valori dei sensori esterni si portano avanti)
+        run: |
+          if git fetch --depth=1 origin dati-live 2>/dev/null; then
+            git show FETCH_HEAD:latest.json > data/sigillo/latest.json || git checkout -- data/sigillo/latest.json
+          fi
       - name: Una richiesta alla stazione, bollettino e TLE solo se scaduti
         run: node strumenti/sigillo-archivio.mjs
-      - name: Commit solo se un valore è cambiato
+      - name: Pubblica il file live sul ramo dati-live
+        env:
+          TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          set -e
+          dir=$(mktemp -d)
+          cp data/sigillo/latest.json "$dir/latest.json"
+          cd "$dir"
+          git init -q -b dati-live
+          git add latest.json
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -qm "Sigillo live $(date -u +%Y-%m-%dT%H:%MZ)"
+          auth=$(printf 'x-access-token:%s' "$TOKEN" | base64 -w0)
+          git -c http.extraheader="AUTHORIZATION: basic $auth" push -q --force "https://github.com/$REPO.git" dati-live
+      - name: Archivio su main, solo allo scoccare dell'ora e della mezz'ora
         id: commit
         run: |
-          if [ -z "$(git status --porcelain -- data/sigillo)" ]; then
+          min=$(date -u +%M)
+          if [ "$min" -ge 10 ] && [ "$min" -lt 30 ] || [ "$min" -ge 40 ]; then
+            echo "Fuori finestra archivio (minuto $min): solo dati-live."
+            echo "cambiato=0" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          # latest.json cambia a ogni giro (campo "raccolto"): conta solo il resto dell'archivio
+          if [ -z "$(git status --porcelain -- data/sigillo ':!data/sigillo/latest.json')" ]; then
             echo "cambiato=0" >> "$GITHUB_OUTPUT"
             exit 0
           fi
@@ -33,6 +67,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/sigillo
           git commit -m "Archivio Sigillo: nuovi dati"
+          git pull --rebase -q origin main
           git push
           echo "cambiato=1" >> "$GITHUB_OUTPUT"
       - name: Chiedi la pubblicazione delle pagine

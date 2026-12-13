@@ -91,10 +91,9 @@ export default async function () {
   }
   const sciami = iso ? sciamiDelGiorno(iso).map((s) => s.nome) : [];
   const temp = numIt(lettura?.temperatura_c);
-  const titolo = temp
-    ? `meteo in diretta da Sigillo, Monte Cucco: ${temp} °C, webcam e ${sciami[0] || 'cielo'}`
-    : 'meteo in diretta da Sigillo, Monte Cucco, webcam e cielo';
-  const descrizione = `Meteo a Sigillo (PG), Umbria, Monte Cucco. ${temp || 'n.d.'} °C, umidità ${numIt(lettura?.umidita_pct, 0) || 'n.d.'}%, pressione ${numIt(lettura?.pressione_stazione_hpa) || 'n.d.'} hPa. Alba, tramonto, Luna, ${sciami[0] || 'cielo'}.`;
+  // Titolo e descrizione non portano numeri: la pagina viene costruita una volta al giorno, un valore scritto qui sarebbe già vecchio.
+  const titolo = `meteo di Sigillo, Monte Cucco: stazione, webcam, cielo e ${sciami[0] || 'grotte'}`;
+  const descrizione = `Meteo a Sigillo (PG), Umbria, Monte Cucco: temperatura, pressione, vento e pioggia dalla stazione Davis, con l'ora di ogni lettura. Webcam, alba, tramonto, Luna, ${sciami[0] || 'cielo'}.`;
   const stasera = bersagliDi(new Date());
   const meseRoma = Number(new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Rome', month: '2-digit' }).format(new Date()));
   const stagione = (meseRoma === 12 || meseRoma <= 2) ? 'lime' : meseRoma <= 5 ? 'fucsia' : meseRoma <= 8 ? 'arancio' : 'blu';
@@ -109,7 +108,7 @@ export default async function () {
     '@type': 'Place',
     name: 'Sigillo Meteo Space',
     alternateName: 'Osservatorio Meteorologico di Sigillo',
-    description: 'Meteo in diretta da Sigillo, webcam, cielo e grotte del Monte Cucco. Stazione Davis Vantage Pro 2 del Comune di Sigillo, zona di atterraggio dei deltaplani.',
+    description: 'Meteo da Sigillo, webcam, cielo e grotte del Monte Cucco. Stazione Davis Vantage Pro 2 del Comune di Sigillo, zona di atterraggio dei deltaplani.',
     url: 'https://sigillometeo.it/',
     geo: { '@type': 'GeoCoordinates', latitude: 43.3456, longitude: 12.7255, elevation: 490 },
     address: { '@type': 'PostalAddress', addressLocality: 'Sigillo', addressRegion: 'PG', addressCountry: 'IT' },

@@ -12,7 +12,7 @@ Il comando è `node strumenti/sigillo-archivio.mjs`. `--fixture file.html` legge
 
 ## Quando parte il commit
 
-GitHub Actions (`.github/workflows/sigillo-archivio.yml`) ogni 30 minuti. Il commit c'è solo se un numero della stazione è cambiato, se il testo AM è cambiato, o se il TLE è cambiato. Un campione identico al precedente non aggiunge una riga: la media dei riepiloghi non pesa le ore ferme, e la pagina dell'archivio lo dice.
+GitHub Actions (`.github/workflows/sigillo-archivio.yml`) ogni 5 minuti legge la stazione e scrive il file live `latest.json` sul ramo `dati-live` (un solo commit che si sovrascrive). La pagina lo legge da lì: ogni gruppo di valori porta la sua ora e dopo 60 minuti è marcato come non aggiornato. L'archivio su main si scrive solo a cavallo dell'ora e della mezz'ora. Il commit su main c'è solo se un numero della stazione è cambiato, se il testo AM è cambiato, o se il TLE è cambiato. Un campione identico al precedente non aggiunge una riga: la media dei riepiloghi non pesa le ore ferme, e la pagina dell'archivio lo dice.
 
 Dopo un commit, il workflow chiede al workflow `pubblica.yml` di rifare il sito. Il token di GitHub non rilancia da solo i workflow su `push`, quindi la richiesta è esplicita. La raccolta non fa il deploy e non modifica quel workflow.
 
