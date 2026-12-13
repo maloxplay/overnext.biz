@@ -46,7 +46,7 @@
       righe = Math.ceil(H / ch);
       canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      verde = atlante('#00FF41'); testa = atlante('#d8ffe3');
+      verde = atlante('#B0FF00'); testa = atlante('#f2ffc9');
       col = Array.from({ length: Math.ceil(W / cw) }, (_, i) => nuovaColonna(i, true));
       ctx.clearRect(0, 0, W, H);
     };

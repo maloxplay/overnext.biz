@@ -1,42 +1,7 @@
-/* Sigillo Meteo Space — stile "iSINAPSi | overmind".
-   Palette, carte, chip, pill e schede copiati dal design system del software overmind (bozze in control-mockups):
-   fondo #07080d, pannelli #0d0f17 / #12151f, linee #262b3c, testo #e6e9f2, tenue #8b92a8, accento lime #B0FF00, viola #6D28D9 / #a78bfa,
-   stati ok #4ade80, attenzione #fbbf24, critico #f43f5e, spento #6b7280. Raggi 12 (carte), 8 (bottoni), 20 (pill), 5-6 (chip).
-   Font, testata e piede sono quelli condivisi del sito (sito.css): qui niente font propri. Testo sempre giustificato, senza sillabazione. */
+/* Sigillo Meteo Space: componenti specifici della sezione. Palette, testata, titoli, chip e pill sono quelli globali del sito (overmind.css). */
 
-body.sigillo{
-  --bg:#07080d; --p1:#0d0f17; --p2:#12151f; --ln:#262b3c; --tx:#e6e9f2; --mu:#8b92a8;
-  --ac:#B0FF00; --pu:#6D28D9; --pl:#a78bfa; --ok:#4ade80; --warn:#fbbf24; --crit:#f43f5e; --off:#6b7280;
-  --az:#7dd3fc; --tl:#5eead4;
-  /* nomi usati dal resto del sito e dai grafici */
-  --lime:var(--ac); --fucsia:#FF00C8; --blu:#1E6BFF; --arancio:#FF4600; --ciano:var(--az);
-  --testo:var(--tx); --tenue:var(--mu); --linea:var(--ln); --carta:var(--p1); --c1:var(--ac); --c2:var(--pl);
-  background:var(--bg);
-  color:var(--tx);
-  font-family:var(--sans);
-  font-size:17px;
-  line-height:1.65;
-}
-body.sigillo main :is(p,li){
-  text-align:justify;
-  text-align-last:left;
-  hyphens:none;
-  -webkit-hyphens:none;
-  overflow-wrap:normal;
-}
 body.sigillo a{color:var(--ac)}
 body.sigillo .sigillo-pagina{padding:88px 0 56px;border-top:0} /* la testata del sito (tema-b2) è fissa e fuori dal flusso: 57 px di barra + 31 di respiro */
-
-/* testata: la barra in alto di overmind (pannello scuro, filo sotto, marchio in grassetto con barra lime) */
-body.sigillo .testata{background:var(--p1);backdrop-filter:none;border-bottom:1px solid var(--ln)}
-body.sigillo .testata .in{min-height:56px}
-body.sigillo .marchio{font:800 19px/1 var(--sans);letter-spacing:.2px;gap:10px}
-body.sigillo .marchio img{border-radius:7px}
-body.sigillo .marchio-nome{font-family:var(--sans);letter-spacing:.2px;font-size:clamp(14px,2.6vw,19px)}
-body.sigillo .marchio-sep{color:var(--ac);font-weight:800}
-body.sigillo .marchio .nc{color:var(--tx)}
-body.sigillo .nav-desk a,body.sigillo .menu nav a{font:600 14px var(--sans);letter-spacing:0;color:var(--mu)}
-body.sigillo .nav-desk a:hover,body.sigillo .nav-desk a[aria-current],body.sigillo .menu nav a:hover,body.sigillo .menu nav a[aria-current]{color:var(--tx);border-color:var(--ac)}
 
 /* titoli: sans grassetto, niente maiuscolo né bagliore; sezioni con barretta lime */
 body.sigillo h1,body.sigillo h2,body.sigillo h3{font-family:var(--sans);text-transform:none;text-shadow:none;color:var(--tx);letter-spacing:0}
@@ -61,23 +26,8 @@ body.sigillo .nota a,body.sigillo .fonte a{color:var(--pl)}
 .sigillo-nav a:hover{border-color:var(--ac)}
 .sigillo-nav a[aria-current="page"]{background:var(--ac);color:#07080d;border-color:var(--ac)}
 
-/* pill di stato: il "VPN Headscale" in alto a destra di overmind */
-.pill{display:inline-flex;align-items:center;gap:8px;max-width:100%;border:1px solid var(--ln);border-radius:20px;padding:6px 14px;background:var(--p2);color:var(--tx);font:600 14px/1.35 var(--sans);margin:4px 0 10px}
-.pill .dot{width:9px;height:9px;border-radius:50%;flex:none;background:var(--off)}
-.pill[data-stato="diretta"]{border-color:#1f6b3a}
-.pill[data-stato="diretta"] .dot{background:var(--ok);box-shadow:0 0 0 0 rgba(74,222,128,.6);animation:batti 2s ease-out infinite}
-.pill[data-stato="vecchio"]{border-color:#7a5c10}
-.pill[data-stato="vecchio"] .dot{background:var(--warn)}
-.pill[data-stato="spento"] .dot{background:var(--crit)}
-@keyframes batti{0%{box-shadow:0 0 0 0 rgba(74,222,128,.55)}70%{box-shadow:0 0 0 8px rgba(74,222,128,0)}100%{box-shadow:0 0 0 0 rgba(74,222,128,0)}}
 body.sigillo .nota-stato{color:var(--mu);font-size:14.5px;max-width:62rem;margin:0 0 18px}
 
-/* chip: ARM / x86 / GC di overmind, qui per l'età del dato */
-.chip{display:inline-block;border-radius:6px;padding:2px 9px;font:600 12px/18px var(--sans);letter-spacing:.2px;border:1px solid var(--ln);background:#161a26;color:#cbd5e1}
-.chip b{font-weight:800;text-transform:uppercase;letter-spacing:.4px}
-.chip-ok{background:#0f2a18;color:var(--ok);border-color:#1f6b3a}
-.chip-vecchio{background:#2b2108;color:var(--warn);border-color:#7a5c10}
-.chip-mancante{background:#161a26;color:#cbd5e1;border-color:#3a4157}
 
 /* carte */
 .cruscotto,.duo{display:grid;gap:14px}
