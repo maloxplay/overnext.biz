@@ -1,13 +1,33 @@
 ---
 layout: base.njk
-title: Software iSINAPSi
-descrizione: "iSINAPSi: software per tecnici di Manuele overnext. PCXX1 per Windows, networKING per le reti, mailx per la posta."
+title: Sistemista, sviluppatore e inventore
+descrizione: "Manuele Cesarini, overnext: sistemista, sviluppatore e inventore. Solution Architect per reti, AI in produzione, siti e laboratorio MUSEXLAB."
 permalink: /software/
 senzaInfografiche: true
 ---
-<section class="eroe-pagina isx-eroe"><div class="in"><h1>Software <span class="nc">iSINAPSi</span></h1><p class="mono">iSINAPSi · powered by Manuele overnext</p></div></section>
-<div class="isx sez" style="border:0">
+<section class="eroe-pagina isx-eroe" id="presentazione">
  <div class="in">
+  <p class="occhiello mono">Software · Manuele Cesarini · overnext</p>
+  <h1 class="ruoli-titolo"><span class="r-sis">SISTEMISTA</span>, <span class="r-svi">SVILUPPATORE</span> e <span class="r-inv">INVENTORE</span></h1>
+  <p class="qualifica-riga">Solution Architect · sviluppatore di software · installatore elettrico</p>
+ </div>
+</section>
+<section class="sez presentazione" id="chi-e" lang="it">
+ <div class="in">
+  <div class="prosa">
+   <p>Mi chiamo Manuele Cesarini. Con il marchio overnext sono sistemista, sviluppatore e inventore: Solution Architect, sviluppatore di software e installatore elettrico.</p>
+   <p>Programmo a basso livello per computer vintage e per sensori e attuatori industriali: posizionamento, temperatura, umidità e movimento. Mi sono formato da autodidatta, sui libri di elettronica e poi su internet.</p>
+   <p>Affianco aziende e industrie nell’ottimizzare le infrastrutture di telecomunicazione e di rete e nel portare l’intelligenza artificiale nei processi di produzione, controllo e monitoraggio. Nel laboratorio MUSEXLAB riproduco problemi elettronici, meccatronici e informatici per trovare soluzioni per i clienti. Sono socio di <a href="https://www.esygsa.com" rel="noopener">ELECTROSYSTEM</a>.</p>
+   <p>Realizzo e gestisco <a href="/#siti-web">siti web</a> e offro <a href="/#social">social media marketing</a>.</p>
+   <p>Come inventore e maker ho costruito il telescopio HACKerscopio per l’astrofotografia dall’area del Monte Cucco, ho installato la stazione meteo di Sigillo e ho costruito il sito <a href="/sigillo/">Sigillo Meteo Space</a>. Ho riscritto per il web <a href="/sparola/">SPAROLA</a>, il gioco di parole per MS-DOS del 1988: non ne sono l’autore originale.</p>
+   <p>Sono Tecnico Certificato Apple ACMT e Tecnico Certificato Tesla.</p>
+   <p class="motto mono">{{ sito.motto }}</p>
+  </div>
+ </div>
+</section>
+<div class="isx sez" id="programmi" style="border:0">
+ <div class="in">
+  <h2 class="titolo">Software iSINAPSi</h2>
   <p class="intro mono">Programmi per tecnici, nati dal lavoro quotidiano di un sistemista. Niente account, niente telemetria, niente azioni automatiche, nessuna chiave di licenza.</p>
   {%- set dl = downloads.products -%}
   <div class="griglia g3">
@@ -29,6 +49,6 @@ senzaInfografiche: true
   {%- endfor %}
   </div>
   <p class="intro mono" style="margin-top:30px;font-size:13px">Avvertenza: il software pubblicato è fornito «così com’è» (AS IS), senza garanzie di alcun tipo, per tecnici qualificati, solo su computer propri o autorizzati. Prima di modificare il sistema va fatto un backup completo e verificato. Testo completo nella licenza d’uso pubblicata su GitHub.</p>
-  <p class="nota mono">Download dalle release GitHub, pre-release incluse · aggiornato il <span class="agg">{{ downloads.updated_at | dataOraIt }}</span></p>
+  <p class="nota mono">Download dalle release GitHub, pre-release incluse · aggiornato il <span class="agg">{{ downloads.updated_at | dataOraIt }}</span> · iSINAPSi · powered by Manuele overnext</p>
  </div>
 </div>
