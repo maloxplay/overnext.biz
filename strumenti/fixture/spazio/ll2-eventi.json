@@ -1,0 +1,25 @@
+{
+  "results": [
+    {
+      "id": 384,
+      "url": "https://ll.thespacedevs.com/2.2.0/event/384/",
+      "name": "Solar Orbiter Venus Flyby",
+      "date": "2026-12-24T00:00:00Z",
+      "date_precision": {"abbrev": "DAY", "name": "Day"},
+      "type": {"name": "Flyby"},
+      "location": "Venus",
+      "description": "Solar Orbiter, partnership ESA e NASA, fa un gravity assist con Venere.",
+      "news_url": "https://www.esa.int/Science_Exploration/Space_Science/Solar_Orbiter",
+      "agencies": [
+        {"id": 27, "name": "European Space Agency", "abbrev": "ESA"},
+        {"id": 44, "name": "NASA", "abbrev": "NASA"}
+      ]
+    },
+    {
+      "id": 9,
+      "name": "Evento privato",
+      "date": "2026-12-20T00:00:00Z",
+      "agencies": [{"id": 1, "name": "Altro", "abbrev": "ALT"}]
+    }
+  ]
+}

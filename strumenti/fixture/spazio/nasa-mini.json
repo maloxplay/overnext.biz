@@ -1,0 +1,14 @@
+[
+  {
+    "date": "2026-12-13T11:59:26",
+    "date_gmt": "2026-12-13T16:59:26",
+    "link": "https://www.nasa.gov/news-release/kazakhstan/",
+    "title": {"rendered": "Kazakhstan&#8217;s Accords&nbsp;"},
+    "excerpt": {"rendered": "<p>Prima frase del comunicato.</p>"}
+  },
+  {
+    "date_gmt": "2026-12-09T16:58:09Z",
+    "link": "javascript:alert(1)",
+    "title": {"rendered": "Da scartare"}
+  }
+]

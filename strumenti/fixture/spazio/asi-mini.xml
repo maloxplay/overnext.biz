@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0"><channel>
+<item>
+<title><![CDATA[BepiColombo, due sonde]]></title>
+<link>https://www.asi.it/2026/12/bepicolombo/</link>
+<pubDate>Thu, 10 Dec 2026 10:11:30 +0000</pubDate>
+<description><![CDATA[Testo con &#8211; trattino e <b>grassetto</b>.]]></description>
+</item>
+<item>
+<title>Senza link</title>
+<pubDate>Thu, 10 Dec 2026 10:11:30 +0000</pubDate>
+<description>non deve entrare</description>
+</item>
+<item>
+<title>Workshop più vecchio</title>
+<link>https://www.asi.it/2026/11/workshop/</link>
+<pubDate>Mon, 02 Nov 2026 09:00:00 +0000</pubDate>
+<description>prima</description>
+</item>
+<item>
+<title><![CDATA[Link script]]></title>
+<link>javascript:alert(1)</link>
+<pubDate>Fri, 11 Dec 2026 09:00:00 +0000</pubDate>
+</item>
+</channel></rss>

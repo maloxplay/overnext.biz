@@ -1,0 +1,27 @@
+{
+  "count": 1,
+  "results": [
+    {
+      "id": "aaa",
+      "url": "https://ll.thespacedevs.com/2.2.0/launch/aaa/",
+      "name": "Falcon 9 Block 5 | Starlink 6-99",
+      "net": "2026-12-14T02:10:58Z",
+      "net_precision": {"abbrev": "SEC", "name": "Second"},
+      "window_start": "2026-12-14T00:11:00Z",
+      "window_end": "2026-12-14T04:11:00Z",
+      "status": {"abbrev": "Go", "name": "Go for Launch"},
+      "launch_service_provider": {"id": 121, "name": "SpaceX"},
+      "rocket": {"configuration": {"full_name": "Falcon 9 Block 5", "family": "Falcon"}},
+      "mission": {
+        "name": "Starlink Group 6-99",
+        "type": "Communications",
+        "orbit": {"name": "Low Earth Orbit"},
+        "agencies": [{"id": 121, "name": "SpaceX", "abbrev": "SPACEX"}]
+      },
+      "pad": {"name": "SLC-40", "location": {"name": "Cape Canaveral, FL, USA"}},
+      "infoURLs": [
+        {"type": {"id": 1, "name": "Official Page"}, "source": "spacex.com", "url": "https://www.spacex.com/launches/starlink-6-99"}
+      ]
+    }
+  ]
+}

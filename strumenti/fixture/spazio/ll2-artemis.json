@@ -1,0 +1,22 @@
+{
+  "results": [
+    {
+      "id": "art3",
+      "url": "https://ll.thespacedevs.com/2.2.0/launch/art3/",
+      "name": "SLS Block 1 | Artemis III",
+      "net": "2027-06-30T00:00:00Z",
+      "net_precision": {"abbrev": "MON", "name": "Month"},
+      "status": {"abbrev": "TBD", "name": "To Be Determined"},
+      "launch_service_provider": {"id": 44, "name": "NASA"},
+      "rocket": {"configuration": {"full_name": "SLS Block 1"}},
+      "mission": {
+        "name": "Artemis III",
+        "type": "Human Exploration",
+        "orbit": {"name": "Lunar Orbit"},
+        "agencies": [{"id": 44, "name": "National Aeronautics and Space Administration", "abbrev": "NASA"}],
+        "info_urls": [{"type": {"id": 1, "name": "Official Page"}, "source": "nasa.gov", "url": "https://www.nasa.gov/mission/artemis-iii/"}]
+      },
+      "pad": {"name": "LC-39B", "location": {"name": "Kennedy Space Center, FL, USA"}}
+    }
+  ]
+}
