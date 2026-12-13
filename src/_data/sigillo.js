@@ -3,6 +3,7 @@ import { join } from 'node:path';
 import { puntoCardinale, daOraRoma } from '../assets/js/sigillo/astro.js';
 import { calcolaPassaggi } from '../assets/js/sigillo/iss.js';
 import { LUOGO } from '../assets/js/sigillo/luogo.js';
+import { TABELLA_BEAUFORT } from '../assets/js/sigillo/meteo-formule.js';
 import { bersagliDi, dataLunga, meteore, numIt, oraIt, schedaGiorno, sciamiDelGiorno } from '../assets/js/sigillo/testi.js';
 
 const radice = new URL('../../data/sigillo/', import.meta.url);
@@ -86,14 +87,17 @@ export default async function () {
   }
   const prossimo = passaggi[0];
   const cose = [...(giorno?.cose || [])];
+  const coseCielo = [...(giorno?.coseCielo || [])];
   if (prossimo) {
-    cose.unshift(`Prossimo passaggio della ISS sopra i 10°, con il Sole sotto i −6°: ${prossimo.giorno} alle ${prossimo.inizio}, guarda verso ${prossimo.da}; al massimo, ${prossimo.altezza}° alle ${prossimo.maxOra}, verso ${prossimo.verso}. Esci cinque minuti prima. È un calcolo SGP4 sul TLE di CelesTrak, non un avviso ufficiale.`);
+    const iss = `Prossimo passaggio della ISS sopra i 10°, con il Sole sotto i −6°: ${prossimo.giorno} alle ${prossimo.inizio}, guarda verso ${prossimo.da}; al massimo, ${prossimo.altezza}° alle ${prossimo.maxOra}, verso ${prossimo.verso}. Esci cinque minuti prima. È un calcolo SGP4 sul TLE di CelesTrak, non un avviso ufficiale.`;
+    cose.unshift(iss);
+    coseCielo.unshift(iss);
   }
   const sciami = iso ? sciamiDelGiorno(iso).map((s) => s.nome) : [];
   const temp = numIt(lettura?.temperatura_c);
   // Titolo e descrizione non portano numeri: la pagina viene costruita una volta al giorno, un valore scritto qui sarebbe già vecchio.
   const titolo = `meteo di Sigillo, Monte Cucco: stazione, webcam, cielo e ${sciami[0] || 'grotte'}`;
-  const descrizione = `Meteo a Sigillo (PG), Umbria, Monte Cucco: temperatura, pressione, vento e pioggia dalla stazione Davis, con l'ora di ogni lettura. Webcam, alba, tramonto, Luna, ${sciami[0] || 'cielo'}.`;
+  const descrizione = `Meteo in diretta a Sigillo (PG), Monte Cucco: mini stazione meteo con temperatura, vento, pressione e pioggia, curiosità per nerd e dati scaricabili in CSV e PDF. Webcam, alba, tramonto, ${sciami[0] || 'cielo'}.`;
   const stasera = bersagliDi(new Date());
   const meseRoma = Number(new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Rome', month: '2-digit' }).format(new Date()));
   const stagione = (meseRoma === 12 || meseRoma <= 2) ? 'lime' : meseRoma <= 5 ? 'fucsia' : meseRoma <= 8 ? 'arancio' : 'blu';
@@ -114,7 +118,7 @@ export default async function () {
     address: { '@type': 'PostalAddress', addressLocality: 'Sigillo', addressRegion: 'PG', addressCountry: 'IT' },
   };
   return {
-    latest, am, eventi, meteore, lettura, giorno, cose, titolo, descrizione, passaggi, stasera,
+    latest, am, eventi, meteore, lettura, giorno, cose, coseCielo, beaufort: TABELLA_BEAUFORT, curiosita: (leggi('curiosita.json')?.curiosita || []), titolo, descrizione, passaggi, stasera,
     stagione, stagioneTesto,
     oraCampione: lettura ? oraIt(new Date(lettura.t)) : '',
     dataCampione: iso ? dataLunga(iso) : '',

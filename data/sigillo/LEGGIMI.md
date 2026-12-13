@@ -12,7 +12,7 @@ Il comando è `node strumenti/sigillo-archivio.mjs`. `--fixture file.html` legge
 
 ## Quando parte il commit
 
-GitHub Actions (`.github/workflows/sigillo-archivio.yml`) ogni 5 minuti legge la stazione e scrive il file live `latest.json` sul ramo `dati-live` (un solo commit che si sovrascrive). La pagina lo legge da lì: ogni gruppo di valori porta la sua ora e dopo 60 minuti è marcato come non aggiornato. L'archivio su main si scrive solo a cavallo dell'ora e della mezz'ora. Il commit su main c'è solo se un numero della stazione è cambiato, se il testo AM è cambiato, o se il TLE è cambiato. Un campione identico al precedente non aggiunge una riga: la media dei riepiloghi non pesa le ore ferme, e la pagina dell'archivio lo dice.
+Il file live `latest.json` sul ramo `dati-live` (un solo commit che si sovrascrive) è scritto ogni 10 minuti dal raccoglitore sul server Zima di overnext (pacchetto `zima-sigillo-live`): i runner di GitHub Actions ricevono HTTP 403 da Cloudflare, quindi `.github/workflows/sigillo-archivio.yml` non basta da solo. La pagina lo legge da lì: ogni gruppo di valori porta la sua ora e dopo 60 minuti è marcato come non aggiornato. L'archivio su main si scrive solo a cavallo dell'ora e della mezz'ora. Il commit su main c'è solo se un numero della stazione è cambiato, se il testo AM è cambiato, o se il TLE è cambiato. Un campione identico al precedente non aggiunge una riga: la media dei riepiloghi non pesa le ore ferme, e la pagina dell'archivio lo dice.
 
 Dopo un commit, il workflow chiede al workflow `pubblica.yml` di rifare il sito. Il token di GitHub non rilancia da solo i workflow su `push`, quindi la richiesta è esplicita. La raccolta non fa il deploy e non modifica quel workflow.
 
@@ -27,3 +27,7 @@ Il campione delle 23:37 del 12 dicembre 2026 è stato letto sulla pagina pubblic
 - Tendenza della pressione nel giorno: ultimo campione meno il primo.
 
 I CSV hanno le stesse colonne, nell'ordine di `schema.json`.
+
+## Esportazione CSV e PDF (pagina /sigillo/)
+
+I pulsanti «Scarica» lavorano nel browser (nessun server). Il file contiene la lettura in corso (`latest.json`, con l'ora di ogni gruppo e lo stato aggiornato/non aggiornato) più tutte le letture dei file mensili elencati in `indice.json` (al massimo gli ultimi 24 mesi). Oggi l'archivio ha pochi campioni, quindi il file è corto: la pagina lo dice. Per aggiungere una fonte più ricca (per esempio una serie scritta dal Zima) basta una funzione in `SORGENTI_ARCHIVIO` di `src/assets/js/sigillo/esporta.js` che restituisca letture piatte `{ t, temperatura_c, … }` con gli stessi campi di `archivio-dati.js`: CSV e PDF le includono senza altre modifiche.

@@ -127,3 +127,139 @@ body.sigillo .sigillo-url a{color:var(--ac);text-shadow:none;text-decoration:non
   .hero{grid-template-columns:minmax(0,1fr) 400px;gap:28px}
   .hero .locandina{margin:0;position:sticky;top:76px}
 }
+
+/* ===== Mini stazione meteo: strumenti in SVG ===== */
+.stazione{display:grid;gap:14px;grid-template-columns:1fr}
+.strumento{background:var(--p1);border:1px solid var(--ln);border-radius:12px;padding:14px 16px 12px;min-width:0}
+.strumento header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 10px;padding-bottom:8px;border-bottom:1px solid var(--ln)}
+body.sigillo main .strumento h3{margin:0;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;color:var(--mu)}
+.strumento-corpo{padding:8px 0 4px}
+.strumento .sv{display:block;width:100%;max-width:340px;height:auto;margin:0 auto}
+.strumento-testo{margin:4px 0 0;color:var(--mu);font-size:13.5px;line-height:1.5;text-align:justify;text-align-last:left;hyphens:none}
+.strumento .nd{margin:34px 0;text-align:center;font:700 34px var(--mono);color:var(--off)}
+.strumento[data-stato="vecchio"]{border-color:#5f4a12}
+.strumento[data-stato="vecchio"] .strumento-corpo{filter:grayscale(1);opacity:.45}
+.strumento[data-stato="mancante"]{border-style:dashed}
+.k::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px;background:var(--mu)}
+.k-rug::before{background:var(--pl)}.k-min::before{background:var(--az)}.k-max::before{background:#FF4600}.k-tend::before{display:none}
+.sv text{font-family:var(--sans);fill:var(--mu)}
+.sv .sv-grande{font-size:32px;font-weight:800;fill:var(--ac);font-variant-numeric:tabular-nums}
+.sv .sv-medio{font-size:20px;font-weight:700;fill:var(--tx);font-variant-numeric:tabular-nums}
+.sv .sv-unita{font-size:13px;font-weight:600;fill:var(--mu)}
+.sv .sv-etichetta{font-size:11px;fill:var(--mu)}
+.sv .sv-num{font-size:9.5px;fill:var(--mu);text-anchor:start;font-variant-numeric:tabular-nums}
+.sv .sv-fine{text-anchor:end}
+.sv .sv-centro{text-anchor:middle}
+.sv .sv-centro-u{text-anchor:middle}
+.sv .sv-cardinale{font-size:11px;font-weight:700;text-anchor:middle;fill:var(--tx)}
+.sv .sv-nord{fill:var(--pl)}
+.sv-tubo{fill:var(--p2);stroke:var(--ln);stroke-width:1.5}
+.sv-tacca{stroke:var(--mu);stroke-width:1;opacity:.8}
+.sv-zero{stroke:#1E6BFF;stroke-width:1.6;opacity:1}
+.sv-liquido{fill:var(--ac)}
+.sv-liquido.sv-freddo{fill:#1E6BFF}.sv-liquido.sv-mite{fill:var(--ac)}.sv-liquido.sv-caldo{fill:#FF4600}
+.sv-marca{stroke-width:3;stroke-linecap:round}.sv-min{stroke:#1E6BFF}.sv-max{stroke:#FF4600}
+.sv-rugiada{fill:#FF00C8}
+.sv-freccia line{stroke:#FF00C8;stroke-width:4;stroke-linecap:round}
+.sv-freccia polygon,.sv-freccia circle{fill:#FF00C8}
+.sv-freccia.sv-calma{opacity:.35}.sv-freccia.sv-calma line{stroke-dasharray:3 6}
+.sv-mozzo{fill:var(--tx)}
+.sv-arco{fill:none;stroke:var(--p2);stroke-width:12;stroke-linecap:round}
+.sv svg .sv-arco{stroke:var(--ln)}
+.strumento .sv-arco{stroke:#262b3c}
+.strumento .sv-arco-val{stroke:var(--ac)}
+.sv-ago{stroke:#FF00C8;stroke-width:3.5;stroke-linecap:round}
+.sv-anello{fill:none;stroke:#262b3c;stroke-width:14}
+.sv-anello-val{stroke:#1E6BFF;stroke-linecap:round}
+.sv-acqua{fill:#1E6BFF}
+.sv-goccia{fill:#1E6BFF}
+.sv-orizzonte{stroke:var(--mu);stroke-width:1.5}
+.sv-sole path{fill:#FF4600}.sv-sole line{stroke:#FF4600;stroke-width:3;stroke-linecap:round}
+.sv-sole.sv-spento path{fill:none;stroke:#FF4600;stroke-width:2;stroke-dasharray:4 4}.sv-sole.sv-spento line{opacity:.25}
+.sv-barra{fill:#262b3c}.sv-barra-val{fill:var(--ac)}
+details.tutti-numeri,details.come-funziona,.formule-lunghe{margin:18px 0;background:var(--p1);border:1px solid var(--ln);border-radius:12px;padding:0 16px}
+details.tutti-numeri>summary,details.come-funziona>summary,.formule-lunghe>summary{cursor:pointer;padding:12px 0;font:700 14.5px var(--sans);color:var(--tx);min-height:24px}
+details[open]>summary{border-bottom:1px solid var(--ln);margin-bottom:12px}
+.come-funziona ul{margin:0 0 12px;padding-left:18px}
+.come-funziona li{margin:0 0 10px;color:var(--mu);font-size:14.5px;line-height:1.6;text-align:justify;hyphens:none}
+.come-funziona li b{color:var(--tx)}
+.formule-lunghe{margin:12px 0;background:var(--p2)}
+.salti{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.salti a{display:inline-block;padding:6px 12px;border:1px solid var(--ln);border-radius:20px;background:var(--p2);font:600 13px var(--sans);text-decoration:none;color:var(--tx)}
+.salti a:hover{border-color:var(--ac);color:var(--ac)}
+.fonte-numeri{margin:22px 0 0;text-align:justify;hyphens:none}
+
+/* ===== Curiosità per nerd ===== */
+.nerd .intro-nerd{max-width:52rem;color:var(--tx);text-align:justify;hyphens:none}
+.nerd-griglia{display:grid;gap:14px;grid-template-columns:1fr}
+.nerd-card{background:var(--p1);border:1px solid var(--ln);border-left:3px solid var(--ac);border-radius:12px;padding:14px 18px;min-width:0}
+.nerd-card:nth-child(4n+2){border-left-color:var(--pl)}.nerd-card:nth-child(4n+3){border-left-color:var(--az)}.nerd-card:nth-child(4n){border-left-color:#FF4600}
+body.sigillo .nerd-card h3{margin:2px 0 8px;font-size:17px}
+body.sigillo .nerd-card h4{margin:2px 0 8px;font-size:15.5px;font-weight:700;font-family:var(--sans);text-transform:none;color:var(--tx)}
+.nerd-card p{margin:0 0 10px;text-align:justify;hyphens:none;line-height:1.6}
+.nerd-card .formula{background:var(--p2);border:1px solid var(--ln);border-radius:8px;padding:10px 12px;font-size:13.5px;line-height:1.7;color:var(--ac);overflow-wrap:anywhere;text-align:left}
+.nerd-card .legenda{font-size:12.5px;color:var(--mu);margin-top:-4px;text-align:left}
+.nerd-card .adesso{background:#0f1a02;border:1px solid #567f00;border-radius:8px;padding:9px 12px;font-size:14px;color:var(--tx)}
+.nerd-card .adesso::before{content:"ADESSO ";font:700 11px var(--sans);letter-spacing:.6px;color:var(--ac)}
+.nerd-card .adesso[hidden]{display:none}
+.nerd-card .fonte{font-size:12.5px;text-align:left}
+.nerd-altre{margin:26px 0 12px}
+.nerd-piccole .nerd-card p{font-size:14px}
+.tab-beaufort{font-size:13.5px}
+.tab-beaufort th,.tab-beaufort td{padding:5px 10px}
+
+/* ===== Esporta ===== */
+.esporta p{max-width:56rem;text-align:justify;hyphens:none}
+.esporta-stato{color:var(--tx);font-weight:600}
+.esporta-azioni{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}
+.btn-es{font:700 14.5px var(--sans);padding:12px 20px;border-radius:8px;border:1px solid var(--ln);background:var(--p2);color:var(--tx);cursor:pointer;min-height:44px}
+.btn-es-csv{border-color:#567f00;color:var(--ac)}
+.btn-es-xl{border-color:#1E6BFF;color:#7db1ff}
+.btn-es-pdf{border-color:#FF4600;color:#ff8a5c}
+.btn-es:hover:not(:disabled){background:#161a26}
+.btn-es:focus-visible,.sh:focus-visible,.zoom-link:focus-visible,.zoom-dialogo button:focus-visible,.zoom-dialogo a:focus-visible,.salti a:focus-visible{outline:3px solid #FF00C8;outline-offset:2px}
+.btn-es:disabled{opacity:.45;cursor:not-allowed}
+
+/* ===== Locandina cliccabile e condivisione ===== */
+.zoom-link{position:relative;display:block;cursor:zoom-in;border-radius:8px}
+.zoom-invito{position:absolute;right:10px;bottom:10px;background:rgba(7,8,13,.85);border:1px solid var(--ac);color:var(--ac);border-radius:20px;padding:5px 12px;font:700 13px var(--sans)}
+.condividi{margin-top:12px;padding:12px 6px 4px;border-top:1px solid var(--ln)}
+.condividi-lista{list-style:none;margin:8px 0 6px;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.sh{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;padding:8px 14px;border-radius:8px;border:1px solid var(--ln);background:var(--p2);color:var(--tx)!important;font:700 14px var(--sans);text-decoration:none;cursor:pointer}
+.sh[hidden]{display:none}
+.sh-x{border-color:#e6e9f2}.sh-fb{border-color:#1E6BFF}.sh-wa{border-color:#A6FF00}.sh-tg{border-color:#7dd3fc}.sh-in{border-color:#FF4600}.sh-copia{border-color:#FF00C8}.sh-nativo{background:#FF00C8;border-color:#FF00C8;color:#07080d!important}
+.sh:hover{background:#161a26}.sh-nativo:hover{background:#ff3fd5}
+.condividi-url{width:100%;margin:4px 0;padding:8px;background:var(--p2);color:var(--tx);border:1px solid var(--ln);border-radius:8px;font:13px var(--mono)}
+.condividi-url[hidden]{display:none}
+.zoom-dialogo{padding:0;border:0;max-width:100vw;max-height:100vh;width:100vw;height:100dvh;background:#07080d;color:var(--tx)}
+.zoom-dialogo::backdrop{background:#000}
+.zoom-dialogo[open]{display:flex;flex-direction:column}
+.zoom-barra{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 14px;padding:8px 12px;background:var(--p1);border-bottom:1px solid var(--ln)}
+.zoom-titolo{font:700 14px var(--sans);color:var(--tx)}
+.zoom-comandi{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.zoom-comandi button,.zoom-apri{min-height:40px;min-width:40px;padding:6px 12px;border-radius:8px;border:1px solid var(--ln);background:var(--p2);color:var(--tx);font:700 14px var(--sans);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+.zoom-comandi .zoom-chiudi{background:#FF00C8;border-color:#FF00C8;color:#07080d}
+.zoom-livello{min-width:52px;text-align:center;color:var(--ac);font:700 14px var(--mono)}
+.zoom-scena{flex:1;min-height:0;overflow:auto;touch-action:none;cursor:grab;background:#05060a;overscroll-behavior:contain}
+.zoom-scena:active{cursor:grabbing}
+.zoom-scena:focus-visible{outline:3px solid #FF00C8;outline-offset:-3px}
+.zoom-tela{display:flex;min-width:100%;min-height:100%}
+.zoom-tela img{margin:auto;max-width:none;flex:none;user-select:none;-webkit-user-drag:none}
+.zoom-aiuto{margin:0;padding:6px 12px;font-size:12.5px;color:var(--mu);background:var(--p1);border-top:1px solid var(--ln)}
+html.zoom-aperto{overflow:hidden}
+@media(max-width:600px){.zoom-aiuto{display:none}.zoom-titolo{display:none}}
+
+@media(min-width:700px){.stazione{grid-template-columns:1fr 1fr}.nerd-griglia{grid-template-columns:1fr 1fr}}
+@media(min-width:1040px){.stazione{grid-template-columns:1fr 1fr 1fr}.nerd-piccole{grid-template-columns:1fr 1fr 1fr}}
+@media print{
+  body.sigillo .testata,body.sigillo .piede,.sigillo-nav,.condividi,.esporta-azioni,.zoom-dialogo,.salti{display:none!important}
+  body.sigillo{background:#fff;color:#000}
+}
+
+@media(max-width:520px){
+  .hero .coppie{grid-template-columns:1fr 1fr;gap:8px}
+  .hero .coppie div{padding:8px 10px}
+  .hero .coppie dt{font-size:12.5px}
+  .hero .coppie dd{font-size:14px}
+  .hero .coppie div:last-child{grid-column:1/-1}
+}

@@ -3,7 +3,13 @@ permalink: /sigillo/
 eleventyComputed:
   title: "{{ sigillo.titolo }}"
   descrizione: "{{ sigillo.descrizione }}"
+  hero: "{% if sigilloDati.locandina %}/sigillo/dati/locandina.png{% endif %}"
+  heroAlt: "{% if sigilloDati.locandina %}Locandina del giorno di Sigillo Meteo Space: meteo di Sigillo (PG), ai piedi del Monte Cucco, con webcam, cielo e grotte, con la cornice del colore della stagione.{% endif %}"
+  heroLarghezza: "{% if sigilloDati.locandina %}1080{% endif %}"
+  heroAltezza: "{% if sigilloDati.locandina %}1734{% endif %}"
 ---
+{% set urlPagina = pubblicazione.url + page.url %}
+{% set testoShare = "Sigillo Meteo Space: il meteo in diretta di Sigillo (PG), ai piedi del Monte Cucco, con stazione, webcam e cielo." %}
 <section class="sez sigillo-pagina">
  <div class="in">
   {% include "sigillo-nav.njk" %}
@@ -13,29 +19,52 @@ eleventyComputed:
   <h1>Sigillo Meteo Space</h1>
   <p id="stato-pill" class="pill" data-stato="verifica" role="status"><span class="dot" aria-hidden="true"></span><span class="pill-testo">Stazione: verifico l’ora dell’ultimo dato…</span></p>
   <p id="stato-stazione" class="nota-stato"></p>
-  <p class="intro">Numeri della stazione Davis di Sigillo, ciascun gruppo con l'ora della sua lettura. Se i sensori esterni tacciono o il dato ha più di 60 minuti lo scrivo, e non lo spaccio per «adesso».</p>
-  <noscript><p class="nota">{% if sigillo.giorno %}{{ sigillo.giorno.aggancio }}{% endif %} Senza JavaScript vedi solo l'ultimo campione in archivio, che può essere vecchio.</p></noscript>
-  {% if sigillo.lettura %}
-  {% set lettura = sigillo.lettura %}
-  <p class="nota">Ultimo campione in archivio quando il sito è stato costruito: <time datetime="{{ lettura.t }}">{{ sigillo.oraCampione }} del {{ sigillo.dataCampione }}</time>. Con JavaScript questi numeri vengono sostituiti da quelli più recenti, ciascun gruppo con la sua ora. Letti su <a href="https://sigillometeo.it/completi.php">sigillometeo.it</a>. Coordinate usate per il cielo: 43,3456° N, 12,7255° E, la zona di atterraggio dei deltaplani. La pagina della stazione pubblica 43,331° N e 12,741° E, circa due chilometri più a est. Alba e tramonto qui sotto sono calcolati, non copiati dalla consolle.</p>
-  <div id="cruscotto" class="cruscotto"><p class="nota">Senza JavaScript restano i numeri dell'ultimo campione in archivio, che può essere vecchio: controlla l'ora scritta sopra.</p>{% include "sigillo-numeri.njk" %}</div>
+  <p class="intro">Che tempo fa adesso a Sigillo, ai piedi del Monte Cucco? Una mini stazione meteo con temperatura, vento, pressione, umidità e pioggia dalla Davis a 490 m, ciascun dato con l'ora della sua lettura, più curiosità per nerd e dati da scaricare in CSV e PDF.</p>
+  <p class="salti"><a href="#stazione-adesso">La stazione adesso</a> <a href="#curiosita-nerd">Curiosità per nerd</a> <a href="#esporta-dati">Scarica i dati</a> <a href="#come-funziona">Come funziona</a></p>
+  <noscript><p class="nota">Senza JavaScript non ci sono gli strumenti: vedi solo l'ultimo campione in archivio, con la sua ora, sotto «Tutti i numeri».</p></noscript>
   {% if sigillo.giorno and sigillo.giorno.sole %}
   <h2>Alba, tramonto e Luna</h2>
   <p id="cielo-ora">Alba {{ sigillo.giorno.sole.alba }}, tramonto {{ sigillo.giorno.sole.tramonto }}, giorno lungo {{ sigillo.giorno.sole.durata }}.{% if sigillo.giorno.sole.buio %} Buio astronomico {{ sigillo.giorno.sole.buio }}.{% endif %} Luna {{ sigillo.giorno.fase }}, illuminata circa al {{ sigillo.giorno.illuminazione }}% alle 21.</p>
   {% endif %}
-  {% endif %}
   </div>
   {% if sigilloDati.locandina %}
   <figure class="pannello locandina webcam stagione-{{ sigillo.stagione }}">
-   <img src="/sigillo/dati/locandina.png" width="1080" alt="Locandina del giorno di Sigillo Meteo Space: meteo di Sigillo, ai piedi del Monte Cucco, con webcam, cielo e grotte. Immagine intera, senza ritaglio. Cornice {{ sigillo.stagioneTesto }}.">
-   <figcaption>Locandina del giorno, intera. I numeri scritti nell'immagine sono quelli dell'ora di generazione, indicata in basso nella locandina: la lettura in corso è nei riquadri accanto. Cornice {{ sigillo.stagioneTesto }}: il colore segue la stagione meteorologica, non un allarme.</figcaption>
+   <a class="zoom-link" data-zoom data-larghezza="1080" data-altezza="1734" href="/sigillo/dati/locandina.png" target="_blank" rel="noopener" aria-label="Apri la locandina a grandezza originale, 1080 per 1734 pixel">
+    <img src="/sigillo/dati/locandina.png" width="1080" height="1734" data-titolo="Locandina del giorno, 1080 × 1734 px" alt="Locandina del giorno di Sigillo Meteo Space: meteo di Sigillo, ai piedi del Monte Cucco, con webcam, cielo e grotte. Immagine intera, senza ritaglio. Cornice {{ sigillo.stagioneTesto }}.">
+    <span class="zoom-invito" aria-hidden="true">⤢ Ingrandisci</span>
+   </a>
+   <figcaption>Clicca o tocca la locandina per vederla a grandezza originale (1080 × 1734 px), con zoom e spostamento. I numeri scritti nell'immagine sono quelli dell'ora di generazione, indicata in basso nella locandina: la lettura in corso è negli strumenti qui sotto. Cornice {{ sigillo.stagioneTesto }}: il colore segue la stagione meteorologica, non un allarme.</figcaption>
+   <div id="condividi" class="condividi" data-url="{{ urlPagina }}" data-titolo="Sigillo Meteo Space" data-testo="{{ testoShare }}" data-immagine="{{ '/sigillo/dati/locandina.png' | url }}">
+    <p class="occhiello">Condividi la locandina</p>
+    <ul class="condividi-lista">
+     <li><a class="sh sh-x" href="https://x.com/intent/post?text={{ testoShare | urlencode }}&amp;url={{ urlPagina | urlencode }}&amp;hashtags=Sigillo,MonteCucco,meteo" target="_blank" rel="noopener noreferrer" aria-label="Condividi su X (si apre in una nuova scheda)">X</a></li>
+     <li><a class="sh sh-fb" href="https://www.facebook.com/sharer/sharer.php?u={{ urlPagina | urlencode }}" target="_blank" rel="noopener noreferrer" aria-label="Condividi su Facebook (si apre in una nuova scheda)">Facebook</a></li>
+     <li><a class="sh sh-wa" href="https://wa.me/?text={{ (testoShare + ' ' + urlPagina) | urlencode }}" target="_blank" rel="noopener noreferrer" aria-label="Condividi su WhatsApp (si apre in una nuova scheda)">WhatsApp</a></li>
+     <li><a class="sh sh-tg" href="https://t.me/share/url?url={{ urlPagina | urlencode }}&amp;text={{ testoShare | urlencode }}" target="_blank" rel="noopener noreferrer" aria-label="Condividi su Telegram (si apre in una nuova scheda)">Telegram</a></li>
+     <li><a class="sh sh-in" href="https://www.linkedin.com/sharing/share-offsite/?url={{ urlPagina | urlencode }}" target="_blank" rel="noopener noreferrer" aria-label="Condividi su LinkedIn (si apre in una nuova scheda)">LinkedIn</a></li>
+     <li><button type="button" class="sh sh-copia" data-share="copia" aria-label="Copia il link della pagina">Copia link</button></li>
+     <li><button type="button" class="sh sh-nativo" data-share="nativo" hidden aria-label="Condividi con le app del tuo dispositivo, con la locandina">Condividi…</button></li>
+    </ul>
+    <input id="condividi-url" class="condividi-url" type="text" readonly value="{{ urlPagina }}" aria-label="Indirizzo della pagina da copiare" hidden>
+    <p id="condividi-stato" class="nota" role="status" aria-live="polite"></p>
+   </div>
   </figure>
   {% endif %}
   </div>
+
+  <h2 id="stazione-adesso">La stazione adesso</h2>
+  <div id="stazione" class="stazione" aria-live="polite"><p class="nota">Carico gli strumenti…</p></div>
+
+  <details class="tutti-numeri">
+   <summary>Tutti i numeri, riga per riga</summary>
+   {% if sigillo.lettura %}{% set lettura = sigillo.lettura %}
+   <div id="cruscotto" class="cruscotto"><p class="nota">Campione in archivio delle <time datetime="{{ lettura.t }}">{{ sigillo.oraCampione }} del {{ sigillo.dataCampione }}</time>. Con JavaScript si aggiorna da solo.</p>{% include "sigillo-numeri.njk" %}</div>
+   {% else %}<div id="cruscotto" class="cruscotto"></div>{% endif %}
+  </details>
+
   <h2>Cosa fare con questi numeri</h2>
-  {% if sigillo.lettura %}<p class="nota">Queste indicazioni sono scritte quando il sito viene costruito, sul campione delle {{ sigillo.oraCampione }} del {{ sigillo.dataCampione }}: possono essere più vecchie dei riquadri qui sopra, che si aggiornano da soli.</p>{% endif %}
-  <ul class="checklist">
-  {% for c in sigillo.cose %}<li>{{ c }}</li>{% endfor %}
+  <ul id="checklist" class="checklist">
+  {% for c in sigillo.coseCielo %}<li>{{ c }}</li>{% endfor %}
   </ul>
   <div class="duo">
    <figure class="pannello webcam stagione-{{ sigillo.stagione }}">
@@ -48,10 +77,36 @@ eleventyComputed:
     <figcaption>Cielo di overnext, non uno scatto della webcam. Le notti terse si giudicano dalle nubi, nella pagina Tendenze.</figcaption>
    </figure>
   </div>
-  <p id="conto-aria"></p>
-  <p id="conto-rugiada"></p>
-  <p class="nota">Il sensore di qualità dell'aria (PM e CO₂) il 12 dicembre 2026 risultava spento, ultimo dato del 14 giugno 2025: non è in questa pagina. Fonte dei numeri: <a href="https://sigillometeo.it/">Osservatorio Meteorologico di Sigillo</a>, Davis Vantage Pro 2, gestita dal Comune di Sigillo e installata da ELECTROSYSTEM il 4 giugno 2024. <a href="https://overnextblog.blogspot.com/2024/06/sigillo-meteo-e-on-line-il-nuovo.html">Nota di quel giorno</a>.</p>
-  <aside id="curiosita" class="curiosita"></aside>
+
+  {% include "sigillo-nerd.njk" %}
+
+  <section id="esporta-dati" class="esporta" aria-labelledby="titolo-esporta">
+   <h2 id="titolo-esporta">Scarica i dati in CSV e PDF</h2>
+   <p>Tutto nasce e resta nel tuo browser: nessun account, nessun invio. Il CSV ha le unità nelle intestazioni e le ore in Europe/Rome; il PDF è una scheda stampabile con la fonte.</p>
+   <p id="esporta-stato" class="esporta-stato" role="status">Per scaricare serve JavaScript.</p>
+   <div class="esporta-azioni">
+    <button type="button" class="btn-es btn-es-csv" data-esporta="csv" disabled>Scarica CSV</button>
+    <button type="button" class="btn-es btn-es-xl" data-esporta="csv-it" disabled>CSV per Excel italiano</button>
+    <button type="button" class="btn-es btn-es-pdf" data-esporta="pdf" disabled>Scarica PDF</button>
+   </div>
+   <p class="nota">Che cosa copre, onestamente: la lettura in corso più le letture dell'archivio pubblicato con il sito. Oggi non è ancora una serie storica continua: il sito pubblica la lettura più recente ogni 10 minuti ma ne conserva in archivio solo alcune, perciò il file è corto. Quando l'archivio crescerà, gli stessi pulsanti includeranno le nuove righe, senza cambiare formato. Il CSV standard usa la virgola come separatore e il punto decimale (UTF-8); quello per Excel italiano usa il punto e virgola e la virgola decimale.</p>
+   <p class="nota">Dati letti dalla consolle, non validati e senza valore ufficiale. Per un lavoro pubblicato cita la fonte: Osservatorio Meteorologico di Sigillo (<a href="https://sigillometeo.it/">sigillometeo.it</a>), via overnext.biz.</p>
+   <details class="formule-lunghe"><summary>Colonne e unità</summary><div class="tabella-wrap"><table id="esporta-colonne"></table></div></details>
+  </section>
+
+  <p class="nota fonte-numeri">Fonte dei numeri: <a href="https://sigillometeo.it/">Osservatorio Meteorologico di Sigillo</a>, Davis Vantage Pro 2, gestita dal Comune di Sigillo e installata da ELECTROSYSTEM il 4 giugno 2024. <a href="https://overnextblog.blogspot.com/2024/06/sigillo-meteo-e-on-line-il-nuovo.html">Nota di quel giorno</a>.</p>
+
+  <details id="come-funziona" class="come-funziona">
+   <summary>Come funziona</summary>
+   <ul>
+    <li><b>Da dove arrivano i numeri.</b> Dalla consolle Davis, letti su <a href="https://sigillometeo.it/completi.php">sigillometeo.it</a>. Un raccoglitore li riscrive ogni 10 minuti e la pagina rilegge il file ogni 2 minuti.</li>
+    <li><b>Ogni gruppo ha la sua ora.</b> Sensori esterni e barometro portano ciascuno l'ora della propria lettura. Se un dato ha più di 60 minuti, o i sensori esterni tacciono, lo strumento si spegne e lo scrivo, invece di spacciarlo per «adesso». Un valore che manca resta «n.d.»: non lo stimo mai.</li>
+    <li><b>Che cosa significano le voci.</b> La direzione del vento è quella di provenienza. La raffica è il massimo di oggi sulla consolle, la pioggia è il totale dalla mezzanotte, minima e massima di oggi sono lette sulla Davis. La pressione ridotta al livello del mare è un ricalcolo (formula nelle curiosità), non un secondo barometro.</li>
+    <li><b>Il cielo è calcolato.</b> Coordinate usate: 43,3456° N, 12,7255° E, la zona di atterraggio dei deltaplani; la pagina della stazione pubblica 43,331° N e 12,741° E, circa due chilometri più a est. Alba e tramonto seguono le formule NOAA, con rifrazione, semidiametro del Sole e depressione dell'orizzonte a 490 m; crepuscolo civile a −6°, nautico a −12°, astronomico a −18°. La Luna è di Paul Schlyter, con parallasse semplificata. Fonti: <a href="https://gml.noaa.gov/grad/solcalc/calcdetails.html">NOAA</a>, <a href="https://stjarnhimlen.se/comp/ppcomp.html">Schlyter</a>.</li>
+    <li><b>Le indicazioni «Cosa fare».</b> Quelle sul meteo sono calcolate sulla lettura in corso e spariscono se i sensori esterni non sono aggiornati; quelle sul cielo sono calcolate quando il sito viene costruito, una volta al giorno.</li>
+    <li><b>Qualità dell'aria.</b> Il sensore (PM e CO₂) il 12 dicembre 2026 risultava spento, ultimo dato del 14 giugno 2025: non è in questa pagina.</li>
+   </ul>
+  </details>
  </div>
 </section>
 <script type="application/ld+json">{{ sigillo.place | dump | safe }}</script>

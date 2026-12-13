@@ -1,7 +1,12 @@
 import { altezzaLunaTopocentrica, nomeFase, puntoCardinale, soleDelGiorno } from './astro.js';
 import { FONTI, LUOGO } from './luogo.js';
-import { avviaCuriosita, fmt, oraIt, rugiadaMagnus, testoSicuro } from './comune.js';
+import { fmt, oraIt, testoSicuro } from './comune.js';
 import { SOGLIA_MIN, leggiLive, stato } from './live.js';
+import { htmlStazione } from './stazione.js';
+import { riempiNerd } from './nerd.js';
+import { aggiornaEsporta, avviaEsporta } from './esporta.js';
+import { avviaZoom } from './lightbox.js';
+import { avviaShare } from './share.js';
 
 // Ogni voce: chiave, titolo, unità, decimali. I gruppi dicono da quale parte del file arrivano i numeri:
 // "esterni" = sensori esterni della stazione (con la loro ora), "pressione" = barometro (con la sua ora).
@@ -38,10 +43,7 @@ function riga(titolo, valore, unita, nota) {
 }
 
 function noteDi(chiave, d) {
-  if (chiave === 'vento_kmh' && d.vento_direzione) return 'da ' + d.vento_direzione + ', cioè il vento arriva da quella direzione. Sono ' + fmt(d.vento_kmh / 3.6, 1) + ' m/s.';
-  if (chiave === 'raffica_max_giorno_kmh') return 'Massimo di oggi sulla consolle, non la raffica di questo minuto.';
-  if (chiave === 'pressione_slm_hpa') return 'Ricalcolo al livello del mare, non un secondo barometro.';
-  if (chiave === 'pioggia_giorno_mm') return 'Totale da mezzanotte, non un incremento.';
+  if (chiave === 'vento_kmh' && d.vento_direzione) return 'da ' + d.vento_direzione;
   return '';
 }
 
@@ -52,7 +54,7 @@ function righeGruppo(g, d) {
     out.push(riga(titolo, fmt(d[k], dec ?? 1), unita, noteDi(k, d)));
   }
   if (g.id === 'aria' && d.consolle_temperatura_max_c != null) {
-    out.push(riga('Estremi di oggi, consolle', fmt(d.consolle_temperatura_min_c) + ' … ' + fmt(d.consolle_temperatura_max_c), '°C', 'Minima e massima lette sulla Davis, non calcolate dal nostro archivio.'));
+    out.push(riga('Estremi di oggi, consolle', fmt(d.consolle_temperatura_min_c) + ' … ' + fmt(d.consolle_temperatura_max_c), '°C'));
   }
   if (g.id === 'pressione' && d.pressione_tendenza_3h_hpa != null) {
     const parole = { in_aumento: 'in aumento', in_calo: 'in calo', stabile: 'stabile' };
@@ -85,6 +87,10 @@ function rendi(dati) {
   if (!dati) {
     if (pill) { pill.dataset.stato = 'spento'; pill.querySelector('.pill-testo').textContent = 'Stazione: nessun dato disponibile'; }
     if (nota) nota.textContent = 'Nessuna lettura valida in archivio. La stazione è sigillometeo.it: il link resta qui sotto.';
+    const vuota = document.querySelector('#stazione');
+    if (vuota) vuota.innerHTML = '<p class="avviso">Nessun dato disponibile: gli strumenti restano spenti invece di mostrare numeri inventati.</p>';
+    rendiChecklist({}, { inDiretta: false, esterni: null });
+    aggiornaEsporta(null);
     return;
   }
   const st = stato(dati);
@@ -102,8 +108,6 @@ function rendi(dati) {
         : 'Nessun dato valido dei sensori esterni in archivio.');
       if (dati.sensori_esterni === false) pezzi.push('La pagina della stazione dice «Sensori esterni non ricevuti».');
       if (st.pressione) pezzi.push(st.pressione.fresco ? 'La pressione invece arriva ancora: alle ' + st.pressione.ora + ' (' + st.pressione.testo + ').' : 'Anche la pressione è vecchia: alle ' + st.pressione.ora + ' del ' + st.pressione.giorno + ' (' + st.pressione.testo + ').');
-    } else {
-      pezzi.push('Dati della consolle Davis letti da sigillometeo.it. Il raccoglitore li riscrive ogni 5 minuti; un dato resta «in diretta» per ' + SOGLIA_MIN + ' minuti.');
     }
     if (dati.errore) pezzi.push('Ultimo tentativo di lettura non riuscito: ' + dati.errore + '.');
     nota.innerHTML = testoSicuro(pezzi.join(' '));
@@ -112,24 +116,44 @@ function rendi(dati) {
     const html = GRUPPI.map((g) => pannelloGruppo(g, dati, st)).join('');
     box.innerHTML = html || '<p class="avviso">Nessun valore valido in archivio.</p>';
   }
-  const extra = document.querySelector('#conto-aria');
-  const p = dati.pressione;
-  if (extra) {
-    if (st.pressione?.fresco && p?.pressione_stazione_hpa != null && p?.pressione_slm_hpa != null) {
-      const diff = p.pressione_slm_hpa - p.pressione_stazione_hpa;
-      extra.textContent = 'Alle ' + st.pressione.ora + ' la riduzione al mare aggiunge ' + fmt(diff) + ' hPa sui 490 m di quota: circa ' + fmt(diff / 4.9) + ' hPa ogni 100 m. È l’ordine di grandezza dell’aria densa vicino al suolo. Più in alto il conto cambia, perché l’aria pesa meno.';
-    } else extra.textContent = '';
+  const stazione = document.querySelector('#stazione');
+  if (stazione) stazione.innerHTML = htmlStazione(dati, st);
+  rendiChecklist(dati, st);
+  riempiNerd(dati, st);
+  aggiornaEsporta(dati);
+}
+
+// Indicazioni sul meteo di adesso: stesse frasi di prima, ma calcolate sulla lettura viva e solo se i sensori esterni sono freschi.
+function coseMeteoLive(dati, st) {
+  if (!st.inDiretta) {
+    return [st.esterni
+      ? 'I sensori esterni non sono aggiornati (ultimo dato valido alle ' + st.esterni.ora + ' del ' + st.esterni.giorno + '): non ti do indicazioni sul meteo di adesso. Restano quelle sul cielo, che sono calcolate.'
+      : 'Non ho una lettura valida dei sensori esterni: non ti do indicazioni sul meteo di adesso. Restano quelle sul cielo, che sono calcolate.'];
   }
-  const rug = document.querySelector('#conto-rugiada');
   const e = dati.esterni;
-  if (rug) {
-    if (st.esterni?.fresco && e?.temperatura_c != null && e?.umidita_pct != null) {
-      const td = rugiadaMagnus(e.temperatura_c, e.umidita_pct);
-      rug.textContent = e.punto_rugiada_c == null
-        ? 'Con Magnus–Tetens (a = 17,625, b = 243,04) il punto di rugiada viene ' + fmt(td) + ' °C.'
-        : 'Magnus–Tetens dà ' + fmt(td) + ' °C. La consolle dice ' + fmt(e.punto_rugiada_c) + ' °C. Lo scarto è ' + fmt(Math.abs(td - e.punto_rugiada_c)) + ' °C: la formula è un’approssimazione, la consolle usa la sua.';
-    } else rug.textContent = '';
+  const out = [];
+  const t = e.temperatura_c;
+  if (typeof t === 'number' && t <= 0) out.push('Sotto zero (' + fmt(t) + ' °C alle ' + st.esterni.ora + '): sulle superfici del campo può formarsi brina. Non è un bollettino stradale, è il termometro della Davis.');
+  if (typeof e.vento_kmh === 'number') {
+    const raffica = e.raffica_max_giorno_kmh;
+    out.push(e.vento_kmh < 5
+      ? 'Vento quasi fermo (' + fmt(e.vento_kmh) + ' km/h). Per il deltaplano non basta: ' + (typeof raffica === 'number' ? 'la raffica massima segnata in giornata è ' + fmt(raffica) + ' km/h. ' : '') + 'Contano la manica a vento e il regolamento del campo, non questa riga.'
+      : 'Vento ' + fmt(e.vento_kmh) + ' km/h da ' + (e.vento_direzione || 'direzione non indicata') + '. È un dato, non un via libera al volo.');
   }
+  if (typeof e.pioggia_giorno_mm === 'number') {
+    out.push(e.pioggia_giorno_mm === 0
+      ? 'Pioggia di giornata: 0 mm. Il cumulato può ancora cambiare se la consolle ne registra dopo.'
+      : 'Pioggia di giornata: ' + fmt(e.pioggia_giorno_mm) + ' mm dalla mezzanotte' + (e.pioggia_intensita_mmh > 0 ? ', e adesso cade a ' + fmt(e.pioggia_intensita_mmh) + ' mm/h' : '') + '.');
+  }
+  return out;
+}
+
+function rendiChecklist(dati, st) {
+  const ul = document.querySelector('#checklist');
+  if (!ul) return;
+  ul.querySelectorAll('li[data-live]').forEach((li) => li.remove());
+  const righe = coseMeteoLive(dati, st);
+  ul.insertAdjacentHTML('afterbegin', righe.map((r) => '<li data-live>' + testoSicuro(r) + '</li>').join(''));
 }
 
 function rendiCielo() {
@@ -154,7 +178,7 @@ function rendiCielo() {
     <div><dt>Durata del giorno</dt><dd>${Math.floor(sole.durataOre)} h ${String(Math.round((sole.durataOre % 1) * 60)).padStart(2, '0')} min</dd></div>
     <div><dt>Luna</dt><dd>${fase}, illuminata al ${fmt(luna.illuminazione * 100, 0)}%, altezza ${fmt(luna.altezza, 0)}° verso ${puntoCardinale(luna.azimut)}</dd></div>
   </dl>
-  <p class="nota">Alba e tramonto: formule NOAA, con rifrazione, semidiametro del Sole e la depressione dell’orizzonte a 490 m (circa 1,76′ × √h). Crepuscolo civile a −6°, nautico a −12°, astronomico a −18°. La Luna è di Paul Schlyter, con una parallasse semplificata. Fonte: <a href="${FONTI.noaaSole}">NOAA</a>, <a href="${FONTI.schlyter}">Schlyter</a>.</p>`;
+  `;
 }
 
 function webcam() {
@@ -175,10 +199,12 @@ async function carica() {
   rendi(ultimiDati);
 }
 
+avviaEsporta();
+avviaZoom();
+avviaShare();
 await carica();
 rendiCielo();
 webcam();
-avviaCuriosita();
 // L'età si ricalcola ogni 30 secondi sull'ora attuale; il file si rilegge ogni 2 minuti.
 setInterval(() => rendi(ultimiDati), 30000);
 setInterval(carica, 120000);

@@ -1,5 +1,5 @@
 // Dati live della stazione di Sigillo: lettura, età e stato, tutto calcolato nel browser.
-// Il file latest.json (schema 2) arriva dal ramo "dati-live", aggiornato dal raccoglitore ogni 5 minuti.
+// Il file latest.json (schema 2) arriva dal ramo "dati-live", aggiornato dal raccoglitore ogni 10 minuti.
 // Se quel ramo non risponde si ripiega sulla copia pubblicata con il sito, che può essere molto più vecchia:
 // l'età si calcola sempre dall'ora scritta nel dato, mai da "quando ho scaricato il file".
 import { leggiJson } from './comune.js';
