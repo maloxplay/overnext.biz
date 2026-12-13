@@ -212,3 +212,35 @@
   .tema-b2 .eroe-pagina{padding:104px 0 36px;min-height:34vh}
 }
 .tema-b2 .clic button{box-sizing:border-box}
+
+/* ===== Ritocchi richiesti da Manuele (13 dic 2026) =====
+   1) Home: titoli in MAIUSCOLO (solo aspetto: il testo sorgente non cambia), con una leggera spaziatura per la leggibilità.
+   2) Menu in alto a destra: voci in MAIUSCOLO, su una riga, separate da "|" (decorativo, generato dal CSS), voci con sottomenu in lime. */
+
+body.tema-b2.home main :is(h1,h2,h3,h4){text-transform:uppercase;letter-spacing:.05em}
+body.tema-b2.home .eroe h1{letter-spacing:.04em}
+body.tema-b2.home .titolo{letter-spacing:.05em}
+body.tema-b2.home .titolo span{letter-spacing:0}
+body.tema-b2.home main h2{letter-spacing:.05em}
+body.tema-b2.home .scheda h3,body.tema-b2.home .scheda.foto h3,body.tema-b2.home .scheda.articolo h3{letter-spacing:.04em}
+@media(max-width:760px){body.tema-b2.home main :is(h1,h2,h3,h4){letter-spacing:.035em}}
+
+/* menu desktop */
+.tema-b2 .nav-desk{align-items:center;gap:4px 0}
+.tema-b2 .nav-desk>a,.tema-b2 .nav-desk>.con-sotto>a{text-transform:uppercase;letter-spacing:.06em;font-size:13.5px;font-weight:700}
+.tema-b2 .nav-desk>a,.tema-b2 .nav-desk>.con-sotto{display:inline-flex;align-items:center}
+.tema-b2 .nav-desk>a{color:var(--testo)}
+.tema-b2 .nav-desk>.con-sotto>a{color:var(--ac)}
+.tema-b2 .nav-desk>a:hover,.tema-b2 .nav-desk>a[aria-current],.tema-b2 .nav-desk>.con-sotto>a:hover,.tema-b2 .nav-desk>.con-sotto>a[aria-current],.tema-b2 .nav-desk>.con-sotto:hover>a,.tema-b2 .nav-desk>.con-sotto:focus-within>a{border-color:var(--ac);color:var(--ac)}
+.tema-b2 .nav-desk>*+*{margin-left:14px}
+.tema-b2 .nav-desk>*+*::before{content:"|";color:#5b6278;font:400 14px/1 var(--sans);margin-right:14px;pointer-events:none;align-self:center}
+.tema-b2 .nav-desk>.con-sotto::before{display:inline-block}
+.tema-b2 .nav-desk .sotto a{text-transform:none;letter-spacing:0;font-size:13.5px}
+.tema-b2 .nav-desk .sotto::before{content:none}
+.tema-b2 .nav-desk a:focus-visible,.tema-b2 .nav-desk .con-sotto>a:focus-visible{outline:2px solid var(--ac);outline-offset:3px;border-radius:3px}
+
+/* menu mobile (a comparsa) */
+.tema-b2 .menu nav a{text-transform:uppercase;letter-spacing:.06em;color:var(--testo)}
+.tema-b2 .menu nav a:has(+ .voce-figlia){color:var(--ac)}
+.tema-b2 .menu nav a.voce-figlia{text-transform:none;letter-spacing:0;color:var(--mu)}
+.tema-b2 .menu nav a:hover,.tema-b2 .menu nav a[aria-current]{color:var(--ac)}
