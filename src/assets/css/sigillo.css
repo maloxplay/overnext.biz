@@ -263,3 +263,23 @@ html.zoom-aperto{overflow:hidden}
   .hero .coppie dd{font-size:14px}
   .hero .coppie div:last-child{grid-column:1/-1}
 }
+
+/* ordine: titolo e descrizione, poi la mini stazione, poi i dettagli */
+body.sigillo main h2#stazione-adesso{margin-top:26px}
+#stazione + #stato-pill{margin-top:16px}
+.testata-sigillo .intro{margin-bottom:0}
+
+/* immagine del giorno della NASA: riempie lo spazio sotto «Alba, tramonto e Luna», accanto alla locandina */
+.nasa{margin:22px 0 0;background:var(--p1);border:1px solid var(--ln);border-left:3px solid #1E6BFF;border-radius:12px;padding:14px 16px}
+.nasa .occhiello{color:var(--az);margin-bottom:10px}
+.nasa img{display:block;width:100%;height:auto;border-radius:8px;background:var(--p2)}
+.nasa a:focus-visible{outline:3px solid #FF00C8;outline-offset:2px}
+body.sigillo .nasa h3{margin:12px 0 6px;font-size:18px}
+.nasa-testo{margin:0 0 8px;text-align:justify;hyphens:none;line-height:1.6}
+.nasa-crediti{margin:0;color:var(--mu);font-size:13px;line-height:1.5}
+@media(min-width:1000px){
+  .hero:has(> .nasa){grid-template-rows:auto 1fr}
+  .hero > .hero-testo{grid-column:1;grid-row:1}
+  .hero > .nasa{grid-column:1;grid-row:2;align-self:start}
+  .hero > .locandina{grid-column:2;grid-row:1 / span 2}
+}
