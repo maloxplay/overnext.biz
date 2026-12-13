@@ -1,0 +1,77 @@
+{# Curiosità per nerd, ricercatori e studenti: formule vere, fonti dichiarate, e una riga "adesso" che applica la formula ai numeri della stazione (compare solo se il dato è fresco). #}
+<section id="curiosita-nerd" class="nerd" aria-labelledby="titolo-nerd">
+ <h2 id="titolo-nerd">Curiosità per nerd, ricercatori e studenti</h2>
+ <p class="intro-nerd">Le formule dietro i numeri della stazione, con le fonti. Sotto ogni formula, quando i dati sono freschi, la applico ai valori di adesso e li confronto con quelli della consolle.</p>
+ <div class="nerd-griglia">
+
+  <article class="nerd-card">
+   <h3>Perché il barometro segna circa 60 hPa in meno delle mappe</h3>
+   <p>Il barometro della stazione sta a 490 m, dove sopra di lui c'è meno aria che al livello del mare. Per confrontarlo con le carte meteo la consolle lo riporta al livello del mare con la formula barometrica standard, che assume un gradiente di 6,5 K per chilometro. Sui due campioni di Sigillo che ho controllato, il risultato coincide con quello della consolle al decimo di hPa.</p>
+   <p class="formula mono">p₀ = p · (1 − 0,0065·h / (T + 0,0065·h + 273,15))<sup>−5,257</sup></p>
+   <p class="legenda">p pressione misurata in hPa · h quota in m · T temperatura in °C</p>
+   <p class="adesso" data-nerd="riduzione" hidden></p>
+   <p class="fonte">Fonte: <a href="https://en.wikipedia.org/wiki/Barometric_formula">Barometric formula</a> (atmosfera standard, 6,5 K/km).</p>
+  </article>
+
+  <article class="nerd-card">
+   <h3>Punto di rugiada, nebbia e brina</h3>
+   <p>Il punto di rugiada è la temperatura alla quale l'aria, raffreddandosi, diventa satura. Lo scarto T − Td dice quanto manca: più è piccolo, più l'aria è vicina alla saturazione. Le guide del National Weather Service ricordano che la nebbia ha bisogno di un po' di rimescolamento dal vento: senza vento compare rugiada. Se la superficie scende sotto 0 °C, la rugiada diventa brina, sottili cristalli di ghiaccio.</p>
+   <p class="formula mono">γ = ln(UR/100) + a·T / (b + T) &nbsp;·&nbsp; Td = b·γ / (a − γ)</p>
+   <p class="legenda">a = 17,625 · b = 243,04 °C · T in °C, UR in % (Alduchov ed Eskridge, 1996)</p>
+   <p class="adesso" data-nerd="rugiada" hidden></p>
+   <p class="fonte">Fonti: <a href="https://doi.org/10.1175/1520-0450(1996)035%3C0601:IMFAOS%3E2.0.CO;2">Alduchov & Eskridge 1996</a> · <a href="https://www.weather.gov/source/zhu/ZHU_Training_Page/fog_stuff/forecasting_fog/FORECASTING_FOG.htm">NWS, previsione della nebbia</a> · <a href="https://forecast.weather.gov/glossary.php?word=frost">NWS, glossario: frost</a>.</p>
+  </article>
+
+  <article class="nerd-card">
+   <h3>Wind chill e indice di calore: due formule, due soglie</h3>
+   <p>Il wind chill è la temperatura «percepita» sulla pelle scoperta con il vento; vale solo con T ≤ 10 °C e vento sopra 4,8 km/h (in unità americane: 50 °F e 3 mph). Questa è la formula NWS riscritta in °C e km/h. L'indice di calore, invece, ha senso solo quando fa caldo: la regressione di Rothfusz (NWS, 1990) non è adatta sotto circa 80 °F, cioè 26,7 °C.</p>
+   <p class="formula mono">Wind chill = 13,12 + 0,6215·T − 11,37·v<sup>0,16</sup> + 0,3965·T·v<sup>0,16</sup></p>
+   <p class="legenda">T in °C, v in km/h</p>
+   <p class="adesso" data-nerd="chill" hidden></p>
+   <details class="formule-lunghe"><summary>La regressione dell'indice di calore</summary>
+    <p class="formula mono">HI = −42,379 + 2,04901523·T + 10,14333127·UR − 0,22475541·T·UR − 0,00683783·T² − 0,05481717·UR² + 0,00122874·T²·UR + 0,00085282·T·UR² − 0,00000199·T²·UR²</p>
+    <p class="legenda">T in °F, UR in %, HI in °F. Con UR &lt; 13% e T tra 80 e 112 °F si sottrae [(13 − UR)/4]·√[(17 − |T − 95|)/17]; con UR &gt; 85% e T tra 80 e 87 °F si aggiunge [(UR − 85)/10]·[(87 − T)/5].</p>
+   </details>
+   <p class="adesso" data-nerd="calore" hidden></p>
+   <p class="fonte">Fonti: <a href="https://www.weather.gov/safety/cold-wind-chill-chart">NWS, wind chill</a> · <a href="https://www.wpc.ncep.noaa.gov/html/heatindex_equation.shtml">NWS, equazione dell'indice di calore</a>.</p>
+  </article>
+
+  <article class="nerd-card">
+   <h3>Quanto è forte, davvero, il vento: la scala Beaufort</h3>
+   <p>La scala fu ideata nel 1805 dall'idrografo irlandese Francis Beaufort, ufficiale della Royal Navy, per descrivere il vento da ciò che si vede sul mare. Oggi a ogni forza corrisponde un intervallo di velocità: la stazione misura i km/h, la scala dà un nome.</p>
+   <p class="adesso" data-nerd="beaufort" hidden></p>
+   <details class="formule-lunghe"><summary>La tabella da 0 a 12</summary>
+    <div class="tabella-wrap"><table class="tab-beaufort"><thead><tr><th>Forza</th><th>Nome</th><th>km/h</th></tr></thead><tbody>
+    {%- for r in sigillo.beaufort %}<tr><td>{{ r[0] }}</td><td>{{ r[1] }}</td><td>{{ r[2] }}</td></tr>{% endfor -%}
+    </tbody></table></div>
+   </details>
+   <p class="fonte">Fonte: <a href="https://www.rmets.org/metmatters/beaufort-wind-scale">Royal Meteorological Society, Beaufort wind scale</a>.</p>
+  </article>
+
+  <article class="nerd-card">
+   <h3>Dentro la Davis Vantage Pro 2</h3>
+   <p>La stazione di Sigillo è una Davis Vantage Pro 2. Dalla scheda tecnica: il pluviometro è una vaschetta basculante che nella versione metrica conta 0,2 mm per basculata, su 214 cm² di raccolta, cioè circa 4,3 mL d'acqua a ogni scatto. La temperatura la misura un diodo al silicio a giunzione PN, l'umidità un elemento capacitivo a film, la direzione del vento una banderuola con potenziometro e la velocità un sensore magnetico a stato solido.</p>
+   <p>La radiazione solare va da 0 a 1800 W/m² con risoluzione di 1 W/m². L'evapotraspirazione non è misurata: la consolle la calcola ogni ora con una equazione di Penman modificata, e per farlo le serve il sensore di radiazione.</p>
+   <p class="fonte">Fonte: <a href="https://www.davisinstruments.com/cdn/shop/files/6152_62_53_63_ss.pdf?v=3839168277857820137">scheda tecnica Davis Vantage Pro2</a>.</p>
+  </article>
+
+  <article class="nerd-card">
+   <h3>Sigillo, il Monte Cucco e un dislivello da 6,5 K/km</h3>
+   <p>Sigillo sta a 490 m s.l.m. e al 31 maggio 2026 contava 2262 abitanti. Il Monte Cucco, sopra, arriva a 1566 m (prominenza 823 m): un dislivello di 1076 m. Dentro la montagna la Grotta di Monte Cucco, nel comune di Costacciaro, si estende per circa 35 km e arriva a 922 m di profondità.</p>
+   <p>Con il gradiente dell'atmosfera standard, 6,5 K per chilometro, 1076 m di dislivello valgono circa 7 °C in meno in vetta. È la media teorica: nelle notti ferme d'inverno le inversioni termiche possono ribaltarla.</p>
+   <p class="adesso" data-nerd="quota" hidden></p>
+   <p class="fonte">Fonti: <a href="https://it.wikipedia.org/wiki/Sigillo_(Italia)">Wikipedia, Sigillo</a> · <a href="https://it.wikipedia.org/wiki/Monte_Cucco_(Umbria)">Wikipedia, Monte Cucco</a> · <a href="https://www.umbriatourism.it/it/w/la-grotta-del-monte-cucco">Umbriatourism, la Grotta di Monte Cucco</a>.</p>
+  </article>
+
+ </div>
+ <h3 class="nerd-altre">Altre curiosità, tutte con fonte</h3>
+ <div class="nerd-griglia nerd-piccole">
+ {%- for c in sigillo.curiosita %}{% if loop.index0 in [0, 1, 2, 4, 5] %}
+  <article class="nerd-card">
+   <h4>{{ c.titolo }}</h4>
+   <p>{{ c.testo }}</p>
+   <p class="fonte"><a href="{{ c.fonte }}">{{ c.fonte_nome or 'fonte' }}</a></p>
+  </article>
+ {%- endif %}{% endfor %}
+ </div>
+</section>

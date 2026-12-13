@@ -27,6 +27,14 @@
 <meta property="og:description" content="{{ (descrizione or sito.slogan) | truncate(200) }}">
 <meta property="og:url" content="{{ pubblicazione.url }}{{ page.url }}">
 <meta property="og:image" content="{{ pubblicazione.url }}{{ hero or '/img/brand/cyberdoc.jpg' }}">
+{%- if heroAlt %}
+<meta property="og:image:alt" content="{{ heroAlt }}">
+<meta name="twitter:image:alt" content="{{ heroAlt }}">
+{%- endif %}
+{%- if heroLarghezza and heroAltezza %}
+<meta property="og:image:width" content="{{ heroLarghezza }}">
+<meta property="og:image:height" content="{{ heroAltezza }}">
+{%- endif %}
 <meta name="theme-color" content="#07080d">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">

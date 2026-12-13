@@ -63,7 +63,8 @@ export function schedaGiorno(iso, letture, riepilogo) {
     ? `${quando} a Sigillo: ${tempTxt} °C${brina ? ', brina' : ''} e ${nomiSciami[0] || 'cielo'}`
     : `Meteo a Sigillo il ${quando}`;
   const descrizione = `Archivio meteo di Sigillo (PG), Umbria, Monte Cucco, ${quando}. ${tempTxt || 'n.d.'} °C, pressione ${numIt(ultima.pressione_stazione_hpa) || 'n.d.'} hPa, Luna ${fase}${nomiSciami[0] ? `, ${nomiSciami[0]}` : ''}.`;
-  const cose = [];
+  const coseMeteo = [];
+  const cose = coseMeteo;
   if (brina) {
     cose.push(`Sotto zero (${tempTxt} °C alle ${oraIt(new Date(ultima.t))}): sulle superfici del campo può formarsi brina. Non è un bollettino stradale, è il termometro della Davis.`);
   }
@@ -76,12 +77,13 @@ export function schedaGiorno(iso, letture, riepilogo) {
   if (typeof ultima.pioggia_giorno_mm === 'number' && ultima.pioggia_giorno_mm === 0) {
     cose.push('Pioggia di giornata: 0 mm nel campione. Il cumulato può ancora cambiare se la consolle ne registra dopo.');
   }
+  const coseCielo = [];
   if (nomiSciami.length) {
     const s = sciami[0];
-    cose.push(`${s.nome}: in attività, massimo IMO il ${giornoMese(s.massimo)}${s.massimo_ora_ut ? ` alle ${s.massimo_ora_ut} UTC` : ''}. ZHR ${s.zhr == null ? 'variabile' : s.zhr}. Si esce se le nubi lo permettono, non per il solo calendario.`);
+    coseCielo.push(`${s.nome}: in attività, massimo IMO il ${giornoMese(s.massimo)}${s.massimo_ora_ut ? ` alle ${s.massimo_ora_ut} UTC` : ''}. ZHR ${s.zhr == null ? 'variabile' : s.zhr}. Si esce se le nubi lo permettono, non per il solo calendario.`);
   }
   if (sole.tipo === 'ok') {
-    cose.push(`Alba ${oraIt(sole.alba)}, tramonto ${oraIt(sole.tramonto)}. Il buio astronomico, Sole sotto i −18°, comincia verso ${sole.buioAstronomicoSera ? oraIt(sole.buioAstronomicoSera) : 'n.d.'}.`);
+    coseCielo.push(`Alba ${oraIt(sole.alba)}, tramonto ${oraIt(sole.tramonto)}. Il buio astronomico, Sole sotto i −18°, comincia verso ${sole.buioAstronomicoSera ? oraIt(sole.buioAstronomicoSera) : 'n.d.'}.`);
   }
   return {
     data: iso,
@@ -105,7 +107,9 @@ export function schedaGiorno(iso, letture, riepilogo) {
       buio: sole.buioAstronomicoSera ? `${oraIt(sole.buioAstronomicoSera)}–${oraIt(sole.buioAstronomicoMattina)}` : null,
     } : null,
     sciami: nomiSciami,
-    cose,
+    cose: [...coseMeteo, ...coseCielo],
+    coseMeteo,
+    coseCielo,
     parole,
   };
 }

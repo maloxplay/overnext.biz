@@ -6,7 +6,7 @@
   "scripts": {
     "dati": "node strumenti/aggiorna-dati.mjs",
     "build": "eleventy",
-    "test": "node --test strumenti/sigillo-archivio.test.mjs strumenti/sigillo-live.test.mjs strumenti/sigillo-dati.test.mjs",
+    "test": "node --test strumenti/sigillo-archivio.test.mjs strumenti/sigillo-live.test.mjs strumenti/sigillo-dati.test.mjs strumenti/sigillo-stazione.test.mjs strumenti/sigillo-esporta.test.mjs",
     "serve": "eleventy --serve",
     "importa": "python3 strumenti/importa_google_sites.py"
   },
