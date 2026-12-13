@@ -13,15 +13,28 @@ eleventyComputed:
 <section class="sez sigillo-pagina">
  <div class="in">
   {% include "sigillo-nav.njk" %}
-  <div class="hero">
-  <div class="hero-testo">
+  <div class="testata-sigillo">
   <p class="occhiello mono">stazione meteo · Sigillo (PG) · Monte Cucco · webcam · 490 m</p>
   <h1>Sigillo Meteo Space</h1>
+  <p class="intro">Che tempo fa adesso a Sigillo, ai piedi del Monte Cucco? Una mini stazione meteo con temperatura, vento, pressione, umidità e pioggia dalla Davis a 490 m, ciascun dato con l'ora della sua lettura, più curiosità per nerd e dati da scaricare in CSV e PDF.</p>
+  </div>
+
+  <h2 id="stazione-adesso">La stazione adesso</h2>
+  <div id="stazione" class="stazione" aria-live="polite"><p class="nota">Carico gli strumenti…</p></div>
+
   <p id="stato-pill" class="pill" data-stato="verifica" role="status"><span class="dot" aria-hidden="true"></span><span class="pill-testo">Stazione: verifico l’ora dell’ultimo dato…</span></p>
   <p id="stato-stazione" class="nota-stato"></p>
-  <p class="intro">Che tempo fa adesso a Sigillo, ai piedi del Monte Cucco? Una mini stazione meteo con temperatura, vento, pressione, umidità e pioggia dalla Davis a 490 m, ciascun dato con l'ora della sua lettura, più curiosità per nerd e dati da scaricare in CSV e PDF.</p>
-  <p class="salti"><a href="#stazione-adesso">La stazione adesso</a> <a href="#curiosita-nerd">Curiosità per nerd</a> <a href="#esporta-dati">Scarica i dati</a> <a href="#come-funziona">Come funziona</a></p>
   <noscript><p class="nota">Senza JavaScript non ci sono gli strumenti: vedi solo l'ultimo campione in archivio, con la sua ora, sotto «Tutti i numeri».</p></noscript>
+
+  <details class="tutti-numeri">
+   <summary>Tutti i numeri, riga per riga</summary>
+   {% if sigillo.lettura %}{% set lettura = sigillo.lettura %}
+   <div id="cruscotto" class="cruscotto"><p class="nota">Campione in archivio delle <time datetime="{{ lettura.t }}">{{ sigillo.oraCampione }} del {{ sigillo.dataCampione }}</time>. Con JavaScript si aggiorna da solo.</p>{% include "sigillo-numeri.njk" %}</div>
+   {% else %}<div id="cruscotto" class="cruscotto"></div>{% endif %}
+  </details>
+
+  <div class="hero">
+  <div class="hero-testo">
   {% if sigillo.giorno and sigillo.giorno.sole %}
   <h2>Alba, tramonto e Luna</h2>
   <p id="cielo-ora">Alba {{ sigillo.giorno.sole.alba }}, tramonto {{ sigillo.giorno.sole.tramonto }}, giorno lungo {{ sigillo.giorno.sole.durata }}.{% if sigillo.giorno.sole.buio %} Buio astronomico {{ sigillo.giorno.sole.buio }}.{% endif %} Luna {{ sigillo.giorno.fase }}, illuminata circa al {{ sigillo.giorno.illuminazione }}% alle 21.</p>
@@ -33,7 +46,7 @@ eleventyComputed:
     <img src="/sigillo/dati/locandina.png" width="1080" height="1734" data-titolo="Locandina del giorno, 1080 × 1734 px" alt="Locandina del giorno di Sigillo Meteo Space: meteo di Sigillo, ai piedi del Monte Cucco, con webcam, cielo e grotte. Immagine intera, senza ritaglio. Cornice {{ sigillo.stagioneTesto }}.">
     <span class="zoom-invito" aria-hidden="true">⤢ Ingrandisci</span>
    </a>
-   <figcaption>Clicca o tocca la locandina per vederla a grandezza originale (1080 × 1734 px), con zoom e spostamento. I numeri scritti nell'immagine sono quelli dell'ora di generazione, indicata in basso nella locandina: la lettura in corso è negli strumenti qui sotto. Cornice {{ sigillo.stagioneTesto }}: il colore segue la stagione meteorologica, non un allarme.</figcaption>
+   <figcaption>Clicca o tocca la locandina per vederla a grandezza originale (1080 × 1734 px), con zoom e spostamento. I numeri scritti nell'immagine sono quelli dell'ora di generazione, indicata in basso nella locandina: la lettura in corso è negli strumenti qui sopra. Cornice {{ sigillo.stagioneTesto }}: il colore segue la stagione meteorologica, non un allarme.</figcaption>
    <div id="condividi" class="condividi" data-url="{{ urlPagina }}" data-titolo="Sigillo Meteo Space" data-testo="{{ testoShare }}" data-immagine="{{ '/sigillo/dati/locandina.png' | url }}">
     <p class="occhiello">Condividi la locandina</p>
     <ul class="condividi-lista">
@@ -52,15 +65,7 @@ eleventyComputed:
   {% endif %}
   </div>
 
-  <h2 id="stazione-adesso">La stazione adesso</h2>
-  <div id="stazione" class="stazione" aria-live="polite"><p class="nota">Carico gli strumenti…</p></div>
-
-  <details class="tutti-numeri">
-   <summary>Tutti i numeri, riga per riga</summary>
-   {% if sigillo.lettura %}{% set lettura = sigillo.lettura %}
-   <div id="cruscotto" class="cruscotto"><p class="nota">Campione in archivio delle <time datetime="{{ lettura.t }}">{{ sigillo.oraCampione }} del {{ sigillo.dataCampione }}</time>. Con JavaScript si aggiorna da solo.</p>{% include "sigillo-numeri.njk" %}</div>
-   {% else %}<div id="cruscotto" class="cruscotto"></div>{% endif %}
-  </details>
+  <p class="salti"><a href="#stazione-adesso">La stazione adesso</a> <a href="#curiosita-nerd">Curiosità per nerd</a> <a href="#esporta-dati">Scarica i dati</a> <a href="#come-funziona">Come funziona</a></p>
 
   <h2>Cosa fare con questi numeri</h2>
   <ul id="checklist" class="checklist">
