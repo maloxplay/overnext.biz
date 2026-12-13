@@ -63,6 +63,17 @@ eleventyComputed:
    </div>
   </figure>
   {% endif %}
+  {% if nasa %}
+  <figure class="nasa" id="nasa-immagine">
+   <p class="occhiello">Immagine del giorno · NASA</p>
+   <a href="{{ nasa.link }}" target="_blank" rel="noopener noreferrer"><img src="{{ nasa.immagine }}"{% if nasa.larghezza %} width="{{ nasa.larghezza }}" height="{{ nasa.altezza }}"{% endif %} loading="lazy" decoding="async" alt="Immagine del giorno della NASA, {{ nasa.data_it }}: {{ nasa.titolo }}. Crediti: {{ nasa.credito }}."></a>
+   <figcaption>
+    <h3>{{ nasa.titolo }}</h3>
+    <p class="nasa-testo">{{ nasa.descrizione }}</p>
+    <p class="nasa-crediti"><time datetime="{{ nasa.data }}">{{ nasa.data_it }}</time> · Crediti: {{ nasa.credito }} · <a href="{{ nasa.link }}" target="_blank" rel="noopener noreferrer">Pagina originale su nasa.gov</a>{% if not nasa.tradotto %} · testo originale in inglese{% endif %}</p>
+   </figcaption>
+  </figure>
+  {% endif %}
   </div>
 
   <p class="salti"><a href="#stazione-adesso">La stazione adesso</a> <a href="#curiosita-nerd">Curiosità per nerd</a> <a href="#esporta-dati">Scarica i dati</a> <a href="#come-funziona">Come funziona</a></p>
