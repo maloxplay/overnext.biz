@@ -1,5 +1,5 @@
 {
- "generato": "2026-12-13T00:37+01:00",
+ "generato": "2026-12-13T07:07+01:00",
  "telescopi": [
   {
    "titolo": "Il telescopio spaziale Roman della NASA completa l'accensione per l'inserimento in orbita e raggiunge il punto L2",
@@ -9,7 +9,7 @@
    "iso": "2026-12-11T18:19:04+00:00",
    "fonte": "NASA",
    "link": "https://science.nasa.gov/blogs/roman/2026/12/11/nasas-roman-completes-orbital-insertion-burn-arrives-at-l2/",
-   "auto": true,
+   "auto": false,
    "en": false,
    "tel": [
     "Roman"
@@ -23,21 +23,21 @@
    "iso": "2026-12-09T19:46:11+00:00",
    "fonte": "NASA",
    "link": "https://science.nasa.gov/missions/chandra/nasas-chandra-confirms-record-breaking-black-hole-pair/",
-   "auto": true,
+   "auto": false,
    "en": false,
    "tel": [
     "Chandra"
    ]
   },
   {
-   "titolo": "Rivelate le prime immagini del telescopio spaziale Roman della NASA",
+   "titolo": "Svelate le prime immagini del telescopio spaziale Roman della NASA",
    "orig": null,
    "sintesi": "L'amministratore della NASA Jared Isaacman presenta una delle prime immagini del telescopio spaziale Nancy Grace Roman della NASA al pubblico dell'American Geophysical Union (AGU) in questo mese di dicembre.",
    "data": "08/12/2026",
    "iso": "2026-12-07T23:12:16+00:00",
    "fonte": "NASA",
    "link": "https://www.nasa.gov/image-article/nasas-roman-space-telescope-first-images-revealed/",
-   "auto": true,
+   "auto": false,
    "en": false,
    "tel": [
     "Roman"
@@ -51,21 +51,21 @@
    "iso": "2026-12-07T20:37:09+00:00",
    "fonte": "NASA",
    "link": "https://www.nasa.gov/news-release/nasa-releases-first-images-from-nancy-grace-roman-space-telescope/",
-   "auto": true,
+   "auto": false,
    "en": false,
    "tel": [
     "Roman"
    ]
   },
   {
-   "titolo": "L'Hubble della NASA osserva un oceano di stelle nel quadro dei lavori preparatori per il telescopio spaziale Roman",
+   "titolo": "Hubble della NASA osserva un oceano di stelle, lavoro preparatorio per il telescopio spaziale Roman",
    "orig": null,
-   "sintesi": "Queste osservazioni dell'Hubble fanno parte di un'indagine che aiuterà i ricercatori a interpretare meglio le prossime osservazioni del telescopio spaziale Nancy Grace Roman, mentre cercano di caratterizzare le stelle e individuare esopianeti in questa affollata…",
+   "sintesi": "Queste osservazioni di Hubble fanno parte di un'indagine che aiuterà i ricercatori a interpretare meglio le prossime osservazioni del telescopio spaziale Nancy Grace Roman, mentre cercano di caratterizzare le stelle e individuare esopianeti in questa affollata…",
    "data": "25/11/2026",
    "iso": "2026-11-25T14:56:54+00:00",
    "fonte": "NASA",
    "link": "https://science.nasa.gov/missions/hubble/nasas-hubble-views-ocean-of-stars-in-groundwork-for-roman/",
-   "auto": true,
+   "auto": false,
    "en": false,
    "tel": [
     "Hubble",
@@ -73,14 +73,14 @@
    ]
   },
   {
-   "titolo": "La nuova immagine dell'NGC 4394 scattata dall'Hubble della NASA alza il livello",
+   "titolo": "La nuova immagine di NGC 4394 ripresa da Hubble della NASA «alza l'asticella» (gioco di parole sulla barra galattica)",
    "orig": null,
-   "sintesi": "La brillante galassia NGC 4394, con la sua evidente barra galattica, è al centro dell'attenzione in questa immagine del telescopio spaziale Hubble…",
+   "sintesi": "La brillante galassia NGC 4394, con la sua evidente barra, è protagonista di questa immagine del telescopio spaziale Hubble…",
    "data": "24/11/2026",
    "iso": "2026-11-24T13:58:28+00:00",
    "fonte": "NASA",
    "link": "https://science.nasa.gov/missions/hubble/nasa-hubbles-new-view-of-ngc-4394-raises-the-bar/",
-   "auto": true,
+   "auto": false,
    "en": false,
    "tel": [
     "Hubble"
@@ -94,7 +94,7 @@
    "iso": "2026-11-23T15:00:00+00:00",
    "fonte": "NASA",
    "link": "https://science.nasa.gov/missions/webb/nasas-webb-shows-how-supernova-dust-chronicles-star-evolution/",
-   "auto": true,
+   "auto": false,
    "en": false,
    "tel": [
     "Webb"
@@ -108,7 +108,7 @@
    "iso": "2026-11-18T16:00:00+00:00",
    "fonte": "NASA",
    "link": "https://science.nasa.gov/missions/webb/nasa-data-clinches-first-of-its-kind-stellar-merger/",
-   "auto": true,
+   "auto": false,
    "en": false,
    "tel": [
     "Webb"
@@ -124,7 +124,7 @@
   },
   {
    "telescopio": "Hubble",
-   "titolo": "L'Hubble della NASA osserva un oceano di stelle nel quadro dei lavori preparatori per il telescopio spaziale Roman",
+   "titolo": "Hubble della NASA osserva un oceano di stelle, lavoro preparatorio per il telescopio spaziale Roman",
    "data": "25/11/2026",
    "link": "https://science.nasa.gov/missions/hubble/nasas-hubble-views-ocean-of-stars-in-groundwork-for-roman/"
   },
@@ -162,7 +162,7 @@
    "iso": "2026-12-12T15:02:31+00:00",
    "fonte": "NASA",
    "link": "https://www.nasa.gov/blogs/missions/2026/12/12/nasa-northrop-grumman-work-toward-extra-kick-for-artemis/",
-   "auto": true,
+   "auto": false,
    "en": false
   },
   {
@@ -173,7 +173,7 @@
    "iso": "2026-12-11T18:47:19+00:00",
    "fonte": "NASA",
    "link": "https://www.nasa.gov/blogs/spacestation/2026/12/11/muscle-and-stem-cell-studies-on-station-aim-to-improve-human-health/",
-   "auto": true,
+   "auto": false,
    "en": false
   },
   {
@@ -184,7 +184,7 @@
    "iso": "2026-12-11T18:00:08+00:00",
    "fonte": "NASA",
    "link": "https://science.nasa.gov/blogs/mars/2026/12/11/nasas-perseverance-returns-to-normal-radio-operations/",
-   "auto": true,
+   "auto": false,
    "en": false
   },
   {
@@ -195,7 +195,7 @@
    "iso": "2026-12-11T00:44:45+00:00",
    "fonte": "NASA",
    "link": "https://science.nasa.gov/blogs/voyager/2026/12/10/nasas-voyager-1-sending-data-to-earth-again/",
-   "auto": true,
+   "auto": false,
    "en": false
   },
   {
@@ -206,18 +206,18 @@
    "iso": "2026-12-10T21:11:31+00:00",
    "fonte": "NASA",
    "link": "https://science.nasa.gov/blogs/science-news/2026/12/10/moon-rock-patterns-reveal-hidden-history/",
-   "auto": true,
+   "auto": false,
    "en": false
   },
   {
-   "titolo": "Programma di ricerca dell'equipaggio sulla Stazione per il pacchetto di studi su cuore, respirazione ed esercizio fisico",
+   "titolo": "Studi su cuore, respiro ed esercizio fisico riempiono l'agenda di ricerca dell'equipaggio sulla Stazione",
    "orig": null,
    "sintesi": "La ricerca biomedica volta a garantire che l'equipaggio della Spedizione 75 rimanga in buona salute durante la permanenza in assenza di gravità ha occupato il programma di giovedì a bordo della Stazione Spaziale Internazionale.",
    "data": "10/12/2026",
    "iso": "2026-12-10T19:02:24+00:00",
    "fonte": "NASA",
    "link": "https://www.nasa.gov/blogs/spacestation/2026/12/10/heart-breath-and-exercise-studies-pack-crew-research-schedule-on-station/",
-   "auto": true,
+   "auto": false,
    "en": false
   }
  ],
@@ -381,14 +381,6 @@
  },
  "eventi": [
   {
-   "quando": "12/12/2026 17:00",
-   "sort": "2026-12-12T16:00:00+00:00",
-   "evento": "Booster 24 Cape Arrival",
-   "dettaglio": "trasferimento in rampa",
-   "fonte": "Launch Library 2",
-   "link": ""
-  },
-  {
    "quando": "16/12/2026",
    "sort": "2026-12-15T23:00:00+00:00",
    "evento": "Space Arts: Rock Around the Moon",
@@ -437,73 +429,73 @@
   {
    "nome": "NASA · Webb",
    "cosa": "feed RSS di missione, notizie del telescopio",
-   "ora": "13/12 00:37",
+   "ora": "13/12 07:07",
    "url": "https://www.nasa.gov/missions/webb/feed/"
   },
   {
    "nome": "NASA · Hubble",
    "cosa": "feed RSS di missione, notizie del telescopio",
-   "ora": "13/12 00:37",
+   "ora": "13/12 07:07",
    "url": "https://www.nasa.gov/missions/hubble/feed/"
   },
   {
    "nome": "NASA · Chandra",
    "cosa": "feed RSS di missione, notizie del telescopio",
-   "ora": "13/12 00:37",
+   "ora": "13/12 07:07",
    "url": "https://www.nasa.gov/missions/chandra/feed/"
   },
   {
    "nome": "NASA · Roman",
    "cosa": "feed RSS di missione, notizie del telescopio",
-   "ora": "13/12 00:37",
+   "ora": "13/12 07:07",
    "url": "https://www.nasa.gov/missions/roman-space-telescope/feed/"
   },
   {
    "nome": "NASA · TESS",
    "cosa": "feed RSS di missione, notizie del telescopio",
-   "ora": "13/12 00:37",
+   "ora": "13/12 07:07",
    "url": "https://www.nasa.gov/missions/tess/feed/"
   },
   {
    "nome": "NASA · SPHEREx",
    "cosa": "feed RSS di missione, notizie del telescopio",
-   "ora": "13/12 00:37",
+   "ora": "13/12 07:07",
    "url": "https://www.nasa.gov/missions/spherex/feed/"
   },
   {
    "nome": "NASA · blog missioni",
    "cosa": "feed RSS nasa.gov",
-   "ora": "13/12 00:37",
+   "ora": "13/12 07:07",
    "url": "https://www.nasa.gov/blogs/feed/"
   },
   {
    "nome": "NASA · umani nello spazio",
    "cosa": "feed RSS nasa.gov",
-   "ora": "13/12 00:37",
+   "ora": "13/12 07:07",
    "url": "https://www.nasa.gov/humans-in-space/feed/"
   },
   {
    "nome": "ASI · notizie",
    "cosa": "feed RSS asi.it (Agenzia Spaziale Italiana)",
-   "ora": "13/12 00:37",
+   "ora": "13/12 07:07",
    "url": "https://www.asi.it/feed/"
   },
   {
    "nome": "ASI · eventi",
    "cosa": "feed RSS eventi asi.it (data = inizio evento)",
-   "ora": "13/12 00:37",
+   "ora": "13/12 07:07",
    "url": "https://www.asi.it/eventi/feed/"
   },
   {
    "nome": "SpaceX · lanci",
    "cosa": "Launch Library 2 (The Space Devs), API pubblica: prossimi lanci SpaceX",
-   "ora": "13/12 00:34",
+   "ora": "13/12 07:07",
    "url": "https://ll.thespacedevs.com/"
   },
   {
    "nome": "Eventi spaziali",
    "cosa": "Launch Library 2: eventi (fly-by, attracchi, test) con data precisa",
-   "ora": "13/12 00:34",
+   "ora": "13/12 07:07",
    "url": "https://ll.thespacedevs.com/"
   }
  ],
