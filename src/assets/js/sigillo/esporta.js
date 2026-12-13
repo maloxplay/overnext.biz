@@ -9,6 +9,11 @@ import { Pdf } from './pdf-mini.js';
 
 export const FONTE_URL = 'https://sigillometeo.it/completi.php';
 export const MAX_RIGHE_PDF = 300;
+export const CREDITO = 'A cura di Manuele Cesarini · overnext · www.overnext.biz';
+export const FIRMA = 'ab ignorantia ad victoriam | overnext';
+export const SLUG_CREDITO = 'a-cura-di-manuele-cesarini-overnext';
+export const AUTORE_PDF = 'Manuele Cesarini · overnext · www.overnext.biz; dati di sigillometeo.it';
+export const CREATORE_PDF = 'Manuele Cesarini · overnext · www.overnext.biz';
 
 // [chiave, nome, unità, gruppo]
 export const COLONNE = [
@@ -110,6 +115,10 @@ export function costruisciRighe(archivio, dati, ora = new Date()) {
 }
 
 // ---- CSV
+// Il credito non entra nel corpo. Excel e il modulo csv di Python leggono una riga
+// finale (anche se inizia con # e anche senza virgole) come un record: il testo
+// finisce nella colonna della data. Intestazione e colonne restano queste; il nome
+// sta nel file scaricato, vedi nomeFile.
 function cella(v, sep) {
   const s = String(v ?? '');
   return s.includes(sep) || s.includes('"') || s.includes('\n') || s.includes('\r') ? '"' + s.replaceAll('"', '""') + '"' : s;
@@ -138,7 +147,7 @@ const GRIGIO = [0.4, 0.4, 0.45];
 const LIME = [0.69, 1, 0];
 const MARGINE = 42;
 export function creaPdf(righe, { generato = new Date(), archivioN = 0 } = {}) {
-  const pdf = new Pdf({ titolo: 'Stazione meteo di Sigillo: dati scaricati', autore: 'overnext.biz, dati di sigillometeo.it', soggetto: 'Letture della stazione Davis di Sigillo (PG)' });
+  const pdf = new Pdf({ titolo: 'Stazione meteo di Sigillo: dati scaricati', autore: AUTORE_PDF, creatore: CREATORE_PDF, soggetto: 'Letture della stazione Davis di Sigillo (PG)' });
   const W = pdf.w; const H = pdf.h; const larg = W - 2 * MARGINE;
   let y = 0;
   const intestazione = () => {
@@ -169,6 +178,7 @@ export function creaPdf(righe, { generato = new Date(), archivioN = 0 } = {}) {
   intestazione();
   pdf.testo(MARGINE, y, 'Stazione meteo di Sigillo (PG): dati scaricati', { dim: 17, grassetto: true }); y -= 20;
   paragrafo(LUOGO.nome + ', Davis Vantage Pro 2 · 43,3456° N, 12,7255° E · ' + LUOGO.quota_m + ' m s.l.m. · fonte dei numeri: sigillometeo.it', { dim: 9, colore: GRIGIO });
+  paragrafo(CREDITO, { dim: 10, colore: [0.1, 0.1, 0.12] });
   paragrafo('Generato il ' + dataOraBreve(generato) + ' (Europe/Rome) da overnext.biz/sigillo/. Tutte le ore sono Europe/Rome.', { dim: 9, colore: GRIGIO });
 
   const live = righe.find((r) => r.origine === 'lettura in corso');
@@ -203,12 +213,22 @@ export function creaPdf(righe, { generato = new Date(), archivioN = 0 } = {}) {
   titolo('Note sui dati');
   paragrafo('Valori letti dalla consolle della stazione, non validati e senza valore ufficiale. Per usarli in un lavoro pubblicato cita la fonte (Osservatorio Meteorologico di Sigillo, sigillometeo.it) e overnext.biz come tramite. Una lettura con più di ' + SOGLIA_MIN + ' minuti è marcata «non aggiornata»; sensori esterni e pressione hanno ciascuno la propria ora. La pressione ridotta al livello del mare è calcolata dalla consolle. Le colonne e le unità sono le stesse del CSV.');
 
-  // piè di pagina con il numero totale
+  // piè di pagina: la fonte resta dov'era; la firma entra sulla stessa riga solo se
+  // resta un vuoto tra la fonte e il numero di pagina (anche con due cifre).
   const tot = pdf.npagine;
+  const fontePie = 'Fonte dei dati: sigillometeo.it · elaborazione: overnext.biz';
+  const gapFirma = 16;
   for (let i = 0; i < tot; i++) {
-    pdf.linea(MARGINE, 40, W - MARGINE, 40, { spessore: 0.4, colore: [0.8, 0.8, 0.84] });
-    pdf.testo(MARGINE, 28, 'Fonte dei dati: sigillometeo.it · elaborazione: overnext.biz', { dim: 8, colore: GRIGIO, pagina: i });
-    pdf.testo(W - MARGINE, 28, 'Pagina ' + (i + 1) + ' di ' + tot, { dim: 8, colore: GRIGIO, allinea: 'dx', pagina: i });
+    const paginaTxt = 'Pagina ' + (i + 1) + ' di ' + tot;
+    pdf.linea(MARGINE, 40, W - MARGINE, 40, { spessore: 0.4, colore: [0.8, 0.8, 0.84], pagina: i });
+    pdf.testo(MARGINE, 28, fontePie, { dim: 8, colore: GRIGIO, pagina: i });
+    pdf.testo(W - MARGINE, 28, paginaTxt, { dim: 8, colore: GRIGIO, allinea: 'dx', pagina: i });
+    const wFonte = pdf.larghezza(fontePie, 8);
+    const spazio = larg - wFonte - pdf.larghezza(paginaTxt, 8);
+    const wFirma = pdf.larghezza(FIRMA, 8);
+    if (wFirma + 2 * gapFirma <= spazio) {
+      pdf.testo(MARGINE + wFonte + (spazio - wFirma) / 2, 28, FIRMA, { dim: 8, colore: GRIGIO, pagina: i });
+    }
   }
   return pdf.costruisci();
 }
@@ -221,9 +241,9 @@ function scarica(nome, blob) {
   document.body.appendChild(a); a.click(); a.remove();
   setTimeout(() => URL.revokeObjectURL(url), 10000);
 }
-function nomeFile(estensione, t = new Date()) {
+export function nomeFile(estensione, t = new Date()) {
   const p = Object.fromEntries(new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Rome', hourCycle: 'h23', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' }).formatToParts(t).map((x) => [x.type, x.value]));
-  return 'sigillo-meteo-' + p.year + p.month + p.day + '-' + p.hour + p.minute + '.' + estensione;
+  return 'sigillo-meteo-' + p.year + p.month + p.day + '-' + p.hour + p.minute + '-' + SLUG_CREDITO + '.' + estensione;
 }
 
 let archivio = null;
