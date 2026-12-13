@@ -26,8 +26,8 @@ const esadecimale = (s) => [...s].map((ch) => byteDi(ch).toString(16).padStart(2
 const n2 = (n) => (Math.round(n * 100) / 100).toString();
 
 export class Pdf {
-  constructor({ titolo = '', autore = '', soggetto = '', larghezza = 595.28, altezza = 841.89 } = {}) {
-    this.meta = { titolo, autore, soggetto };
+  constructor({ titolo = '', autore = '', soggetto = '', creatore = 'overnext.biz', larghezza = 595.28, altezza = 841.89 } = {}) {
+    this.meta = { titolo, autore, soggetto, creatore };
     this.w = larghezza;
     this.h = altezza;
     this.pagine = [];
@@ -47,8 +47,8 @@ export class Pdf {
     if (allinea === 'dx') px = x - lw; else if (allinea === 'centro') px = x - lw / 2;
     this._op(n2(colore[0]) + ' ' + n2(colore[1]) + ' ' + n2(colore[2]) + ' rg BT /' + (grassetto ? 'F2' : 'F1') + ' ' + n2(dim) + ' Tf ' + n2(px) + ' ' + n2(y) + ' Td <' + esadecimale(s) + '> Tj ET', pagina);
   }
-  linea(x1, y1, x2, y2, { spessore = 0.5, colore = [0.6, 0.6, 0.6] } = {}) {
-    this._op(n2(spessore) + ' w ' + n2(colore[0]) + ' ' + n2(colore[1]) + ' ' + n2(colore[2]) + ' RG ' + n2(x1) + ' ' + n2(y1) + ' m ' + n2(x2) + ' ' + n2(y2) + ' l S');
+  linea(x1, y1, x2, y2, { spessore = 0.5, colore = [0.6, 0.6, 0.6], pagina } = {}) {
+    this._op(n2(spessore) + ' w ' + n2(colore[0]) + ' ' + n2(colore[1]) + ' ' + n2(colore[2]) + ' RG ' + n2(x1) + ' ' + n2(y1) + ' m ' + n2(x2) + ' ' + n2(y2) + ' l S', pagina);
   }
   rettangolo(x, y, w, h, { riempi = null, bordo = null } = {}) {
     let op = '';
@@ -81,7 +81,7 @@ export class Pdf {
     const utf16 = (s) => '<FEFF' + [...s].map((ch) => ch.codePointAt(0).toString(16).padStart(4, '0')).join('') + '>';
     const d = new Date();
     const data = 'D:' + d.getUTCFullYear() + String(d.getUTCMonth() + 1).padStart(2, '0') + String(d.getUTCDate()).padStart(2, '0') + String(d.getUTCHours()).padStart(2, '0') + String(d.getUTCMinutes()).padStart(2, '0') + String(d.getUTCSeconds()).padStart(2, '0') + 'Z';
-    aggiungi('<< /Title ' + utf16(this.meta.titolo) + ' /Author ' + utf16(this.meta.autore) + ' /Subject ' + utf16(this.meta.soggetto) + ' /Creator ' + utf16('overnext.biz') + ' /Producer ' + utf16('overnext.biz, scrittore PDF minimo') + ' /CreationDate (' + data + ') >>');
+    aggiungi('<< /Title ' + utf16(this.meta.titolo) + ' /Author ' + utf16(this.meta.autore) + ' /Subject ' + utf16(this.meta.soggetto) + ' /Creator ' + utf16(this.meta.creatore) + ' /Producer ' + utf16('overnext.biz, scrittore PDF minimo') + ' /CreationDate (' + data + ') >>');
     this.pagine.forEach((ops, i) => {
       const flusso = ops.join('\n');
       aggiungi('<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ' + n2(this.w) + ' ' + n2(this.h) + '] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents ' + (7 + i * 2) + ' 0 R >>');
