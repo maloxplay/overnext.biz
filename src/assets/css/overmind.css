@@ -245,13 +245,13 @@ body.tema-b2.home .scheda h3,body.tema-b2.home .scheda.foto h3,body.tema-b2.home
 .tema-b2 .menu nav a.voce-figlia{text-transform:none;letter-spacing:0;color:var(--mu)}
 .tema-b2 .menu nav a:hover,.tema-b2 .menu nav a[aria-current]{color:var(--ac)}
 
-/* Pagina Software: presentazione (sistemista, sviluppatore, inventore).
+/* Pagina Software: presentazione (Solution Architect, sviluppatore, sistemista).
    Accenti di marca: fucsia #FF00C8, lime #A6FF00, blu #1E6BFF, arancio #FF4600. */
 .tema-b2 .isx-eroe.eroe-pagina{min-height:0;padding:112px 0 36px}
-.tema-b2 .eroe-pagina h1.ruoli-titolo{letter-spacing:.04em;line-height:1.15;max-width:16em}
-.tema-b2 .eroe-pagina h1.ruoli-titolo .r-sis{color:var(--fucsia)}
+.tema-b2 .eroe-pagina h1.ruoli-titolo{letter-spacing:.04em;line-height:1.15;max-width:18em}
+.tema-b2 .eroe-pagina h1.ruoli-titolo .r-sa{color:var(--fucsia);white-space:nowrap}
 .tema-b2 .eroe-pagina h1.ruoli-titolo .r-svi{color:var(--lime)}
-.tema-b2 .eroe-pagina h1.ruoli-titolo .r-inv{color:var(--blu)}
+.tema-b2 .eroe-pagina h1.ruoli-titolo .r-sis{color:var(--blu)}
 .tema-b2 .qualifica-riga{margin:14px 0 0;max-width:40rem;color:var(--arancio);font-weight:600;text-align:left;text-align-last:auto}
 .tema-b2 .presentazione .prosa{max-width:46rem}
 .tema-b2 .presentazione .prosa p{color:#d6dae8;text-align:justify;text-align-last:left;hyphens:none}
