@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dati completi — Osservatorio Meteorologico di Sigillo</title>
+  <meta name="description" content="Dati in tempo reale, grafici e archivio della stazione meteorologica di Sigillo (PG), 490 m s.l.m. Gestore: Comune di Sigillo.">
+  <link rel="stylesheet" href="assets/vendor/bootstrap/bootstrap.min.css">
+  <link rel="stylesheet" href="assets/vendor/bootstrap-icons/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="assets/css/sito.css">
+</head>
+<body>
+
+<header class="testata">
+  <div class="container d-flex flex-wrap align-items-center justify-content-between gap-2 py-3">
+    <a href="index.php" class="d-flex align-items-center gap-3 text-decoration-none text-white">
+      <i class="bi bi-cloud-haze2 fs-1" aria-hidden="true"></i>
+      <div>
+        <div class="testata-titolo">Osservatorio Meteorologico di Sigillo</div>
+        <div class="testata-sotto">Sigillo (PG), Umbria · 490 m s.l.m. · 43.331N 12.741E</div>
+      </div>
+    </a>
+          <div class="d-flex align-items-center gap-3 small">
+        <span class="badge-stato badge-stato-success"><span class="pallino"></span>Centralina online</span>
+                  <span class="text-white-50">Aggiornato 13/12/26 · 11:16</span>
+              </div>
+      </div>
+  <nav class="menu">
+    <div class="container">
+      <ul class="nav">
+                  <li class="nav-item">
+                          <a class="nav-link" href="index.php">Dashboard</a>
+                      </li>
+                  <li class="nav-item">
+                          <a class="nav-link active" href="completi.php">Dati completi</a>
+                      </li>
+                  <li class="nav-item">
+                          <a class="nav-link" href="grafici.php">Grafici</a>
+                      </li>
+                  <li class="nav-item">
+                          <a class="nav-link" href="archivio.php">Archivio storico</a>
+                      </li>
+                  <li class="nav-item">
+                          <a class="nav-link" href="archivio.php?tipo=aria">Qualità dell&#039;aria</a>
+                      </li>
+                  <li class="nav-item">
+                          <a class="nav-link" href="report.php">Report</a>
+                      </li>
+                  <li class="nav-item">
+                          <a class="nav-link" href="webcam.php">Webcam</a>
+                      </li>
+                  <li class="nav-item">
+                          <a class="nav-link" href="meteosat.php">Meteosat</a>
+                      </li>
+              </ul>
+    </div>
+  </nav>
+</header>
+
+<main class="container py-4">
+
+<div class="d-flex flex-wrap justify-content-between align-items-baseline gap-2 mb-3">
+  <h1 class="h4 mb-0">Dati completi</h1>
+  <span class="etichetta">Dati della stazione delle 11:16 del 13/12/2026</span>
+</div>
+
+<div class="row g-3">
+      <div class="col-12 col-xl-6">
+      <div class="card card-meteo">
+        <div class="card-header"><span><i class="bi bi-thermometer-half me-1"></i>Temperatura</span></div>
+        <div class="table-responsive">
+          <table class="table table-sm mb-0 tabella-completi">
+            <thead>
+              <tr><th></th><th>Oggi</th><th>Ieri</th><th>Dicembre</th><th>2026</th></tr>
+            </thead>
+            <tbody>
+                              <tr><th scope="row">Attuale</th><td>6,0 °C</td><td></td><td></td><td></td></tr>
+                              <tr><th scope="row">Massima</th><td>6,0 °C<div class="etichetta">ore 11:15</div></td><td>9,8 °C<div class="etichetta">ore 14:30</div></td><td>14,1 °C<div class="etichetta">04/12</div></td><td>36,3 °C<div class="etichetta">03/08</div></td></tr>
+                              <tr><th scope="row">Minima</th><td>-3,1 °C<div class="etichetta">ore 08:10</div></td><td>-1,3 °C<div class="etichetta">ore 00:00</div></td><td>-3,8 °C<div class="etichetta">03/12</div></td><td>-7,1 °C<div class="etichetta">08/01</div></td></tr>
+                              <tr><th scope="row">Media</th><td>0,3 °C</td><td>5,6 °C</td><td>5,2 °C</td><td>16,1 °C</td></tr>
+                              <tr><th scope="row">Punto di rugiada</th><td>-1,7 °C</td><td></td><td></td><td></td></tr>
+                              <tr><th scope="row">Indice di calore</th><td>5,6 °C</td><td></td><td></td><td></td></tr>
+                              <tr><th scope="row">Wind chill</th><td>5,6 °C</td><td></td><td></td><td></td></tr>
+                          </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+      <div class="col-12 col-xl-6">
+      <div class="card card-meteo">
+        <div class="card-header"><span><i class="bi bi-droplet-half me-1"></i>Umidità e pressione</span></div>
+        <div class="table-responsive">
+          <table class="table table-sm mb-0 tabella-completi">
+            <thead>
+              <tr><th></th><th>Oggi</th><th>Ieri</th><th>Dicembre</th><th>2026</th></tr>
+            </thead>
+            <tbody>
+                              <tr><th scope="row">Umidità attuale</th><td>58 %</td><td></td><td></td><td></td></tr>
+                              <tr><th scope="row">Umidità massima</th><td>83 %</td><td></td><td></td><td></td></tr>
+                              <tr><th scope="row">Umidità minima</th><td>58 %</td><td></td><td></td><td></td></tr>
+                              <tr><th scope="row">Umidità media</th><td>80 %</td><td>58 %</td><td>59 %</td><td>49 %</td></tr>
+                              <tr><th scope="row">Pressione alla stazione</th><td>965,3 hPa</td><td></td><td></td><td></td></tr>
+                              <tr><th scope="row">Pressione al livello del mare</th><td>1.024,6 hPa</td><td></td><td></td><td></td></tr>
+                              <tr><th scope="row">Pressione massima</th><td>965,8 hPa</td><td></td><td></td><td></td></tr>
+                              <tr><th scope="row">Pressione minima</th><td>963,9 hPa</td><td></td><td></td><td></td></tr>
+                          </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+      <div class="col-12 col-xl-6">
+      <div class="card card-meteo">
+        <div class="card-header"><span><i class="bi bi-wind me-1"></i>Vento</span></div>
+        <div class="table-responsive">
+          <table class="table table-sm mb-0 tabella-completi">
+            <thead>
+              <tr><th></th><th>Oggi</th><th>Ieri</th><th>Dicembre</th><th>2026</th></tr>
+            </thead>
+            <tbody>
+                              <tr><th scope="row">Velocità attuale</th><td>4,8 km/h</td><td></td><td></td><td></td></tr>
+                              <tr><th scope="row">Direzione</th><td>NNO</td><td>Prevalente: SSE</td><td></td><td></td></tr>
+                              <tr><th scope="row">Media 10 minuti</th><td>2,6 km/h</td><td></td><td></td><td></td></tr>
+                              <tr><th scope="row">Velocità media</th><td>0,9 km/h</td><td>4,5 km/h</td><td>2,9 km/h</td><td>4,6 km/h</td></tr>
+                              <tr><th scope="row">Raffica massima</th><td>9,7 km/h<div class="etichetta">ore 09:11</div></td><td>33,8 km/h</td><td>75,6 km/h<div class="etichetta">06/12</div></td><td>78,9 km/h<div class="etichetta">28/11</div></td></tr>
+                          </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+      <div class="col-12 col-xl-6">
+      <div class="card card-meteo">
+        <div class="card-header"><span><i class="bi bi-cloud-rain me-1"></i>Pioggia</span></div>
+        <div class="table-responsive">
+          <table class="table table-sm mb-0 tabella-completi">
+            <thead>
+              <tr><th></th><th>Oggi</th><th>Ieri</th><th>Dicembre</th><th>2026</th></tr>
+            </thead>
+            <tbody>
+                              <tr><th scope="row">Intensità attuale</th><td>0,0 mm/h</td><td></td><td></td><td></td></tr>
+                              <tr><th scope="row">Intensità massima</th><td>0,0 mm/h</td><td></td><td></td><td></td></tr>
+                              <tr><th scope="row">Totale</th><td>0,0 mm</td><td>0,0 mm</td><td>0,0 mm</td><td>1.253,5 mm</td></tr>
+                              <tr><th scope="row">Giorno più piovoso</th><td></td><td></td><td>—</td><td>85,6 mm<div class="etichetta">01/11</div></td></tr>
+                              <tr><th scope="row">Giorni piovosi (≥ 1 mm)</th><td></td><td></td><td>0</td><td>82</td></tr>
+                          </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+      <div class="col-12 col-xl-6">
+      <div class="card card-meteo">
+        <div class="card-header"><span><i class="bi bi-sun me-1"></i>Sole ed evaporazione</span></div>
+        <div class="table-responsive">
+          <table class="table table-sm mb-0 tabella-completi">
+            <thead>
+              <tr><th></th><th>Oggi</th><th>Ieri</th><th>Dicembre</th><th>2026</th></tr>
+            </thead>
+            <tbody>
+                              <tr><th scope="row">Radiazione attuale</th><td>355 W/m²</td><td></td><td></td><td></td></tr>
+                              <tr><th scope="row">Radiazione massima</th><td>355 W/m²<div class="etichetta">ore 11:09</div></td><td></td><td></td><td></td></tr>
+                              <tr><th scope="row">Radiazione media</th><td>165 W/m²</td><td>116 W/m²</td><td>84 W/m²</td><td>154 W/m²</td></tr>
+                              <tr><th scope="row">Evapotraspirazione</th><td>0,2 mm</td><td>1,1 mm</td><td>9,1 mm</td><td>997,2 mm</td></tr>
+                          </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  
+  <!-- Tendenza della pressione e dati astronomici -->
+  <div class="col-12 col-xl-6">
+    <div class="card card-meteo">
+      <div class="card-header"><span><i class="bi bi-compass me-1"></i>Tendenza e astronomia</span></div>
+      <div class="card-body">
+        <table class="w-100 tabellina">
+          <tr><td>Pressione nelle ultime 3 ore</td><td>+0,1 hPa, in aumento</td></tr>
+          <tr><td>Alba</td><td>07:32</td></tr>
+          <tr><td>Tramonto</td><td>16:33</td></tr>
+          <tr><td>Durata del giorno</td><td>9 h 00 min</td></tr>
+          <tr><td>Mezzogiorno solare</td><td>12:03</td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<p class="etichetta mt-3">
+  "Oggi" mostra i valori della stazione aggiornati ogni 5 minuti; ieri, mese e anno sono calcolati dai riepiloghi giornalieri
+  (sotto agli estremi c'è il giorno in cui si sono verificati). La pressione "alla stazione" è quella misurata a 490 m;
+  quella "al livello del mare" è ricalcolata. Nei giorni in cui la console non ha ricevuto i sensori esterni le medie possono essere meno precise.
+</p>
+
+</main>
+
+<footer class="piede">
+  <div class="container d-flex flex-wrap justify-content-between gap-2 py-3 small">
+    <span>© 2026 Comune di Sigillo – Osservatorio Meteorologico</span>
+    <span>
+      Previsioni: <a href="https://open-meteo.com/" rel="noopener">Open-Meteo.com</a> (CC BY 4.0) ·
+      Satellite: © 2026 <a href="https://www.eumetsat.int/" rel="noopener">EUMETSAT</a>
+    </span>
+  </div>
+</footer>
+
+<script src="assets/vendor/bootstrap/bootstrap.bundle.min.js"></script>
+<script>
+  // Sul cellulare il menu scorre in orizzontale: porta in vista la voce della pagina attuale
+  document.querySelector(".menu .nav-link.active")?.scrollIntoView({ inline: "center", block: "nearest" });
+</script>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a69436aa984ac5fb',t:'MTc5NzE1Njk4OA=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a69436aa984ac5fb',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>

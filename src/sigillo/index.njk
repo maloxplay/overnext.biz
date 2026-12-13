@@ -7,25 +7,33 @@ eleventyComputed:
 <section class="sez sigillo-pagina">
  <div class="in">
   {% include "sigillo-nav.njk" %}
-  {% if sigilloDati.locandina %}
-  <figure class="pannello locandina webcam stagione-{{ sigillo.stagione }}">
-   <img src="/sigillo/dati/locandina.png" width="1080" alt="Locandina del giorno di Sigillo Meteo Space: meteo in diretta da Sigillo, ai piedi del Monte Cucco, con webcam, cielo e grotte. Immagine intera, senza ritaglio. Cornice {{ sigillo.stagioneTesto }}.">
-   <figcaption>Locandina del giorno, intera. Cornice {{ sigillo.stagioneTesto }}: il colore segue la stagione meteorologica, non un allarme.</figcaption>
-  </figure>
-  {% endif %}
-  <p class="occhiello mono">meteo in diretta · Sigillo (PG) · Monte Cucco · webcam · 490 m</p>
+  <div class="hero">
+  <div class="hero-testo">
+  <p class="occhiello mono">stazione meteo · Sigillo (PG) · Monte Cucco · webcam · 490 m</p>
   <h1>Sigillo Meteo Space</h1>
-  <p class="intro">{% if sigillo.giorno %}{{ sigillo.giorno.aggancio }}{% else %}L'archivio non ha ancora un campione.{% endif %} I numeri qui sotto sono quelli scritti nel file, non un disegno.</p>
+  <p id="stato-pill" class="pill" data-stato="verifica" role="status"><span class="dot" aria-hidden="true"></span><span class="pill-testo">Stazione: verifico l’ora dell’ultimo dato…</span></p>
+  <p id="stato-stazione" class="nota-stato"></p>
+  <p class="intro">Numeri della stazione Davis di Sigillo, ciascun gruppo con l'ora della sua lettura. Se i sensori esterni tacciono o il dato ha più di 60 minuti lo scrivo, e non lo spaccio per «adesso».</p>
+  <noscript><p class="nota">{% if sigillo.giorno %}{{ sigillo.giorno.aggancio }}{% endif %} Senza JavaScript vedi solo l'ultimo campione in archivio, che può essere vecchio.</p></noscript>
   {% if sigillo.lettura %}
   {% set lettura = sigillo.lettura %}
-  <p>Campione delle <time datetime="{{ lettura.t }}">{{ sigillo.oraCampione }} del {{ sigillo.dataCampione }}</time>, letto su <a href="https://sigillometeo.it/completi.php">sigillometeo.it</a>. Coordinate usate per il cielo: 43,3456° N, 12,7255° E, la zona di atterraggio dei deltaplani. La pagina della stazione pubblica 43,331° N e 12,741° E, circa due chilometri più a est. Alba e tramonto qui sotto sono calcolati, non copiati dalla consolle.</p>
-  <div id="cruscotto">{% include "sigillo-numeri.njk" %}</div>
+  <p class="nota">Ultimo campione in archivio quando il sito è stato costruito: <time datetime="{{ lettura.t }}">{{ sigillo.oraCampione }} del {{ sigillo.dataCampione }}</time>. Con JavaScript questi numeri vengono sostituiti da quelli più recenti, ciascun gruppo con la sua ora. Letti su <a href="https://sigillometeo.it/completi.php">sigillometeo.it</a>. Coordinate usate per il cielo: 43,3456° N, 12,7255° E, la zona di atterraggio dei deltaplani. La pagina della stazione pubblica 43,331° N e 12,741° E, circa due chilometri più a est. Alba e tramonto qui sotto sono calcolati, non copiati dalla consolle.</p>
+  <div id="cruscotto" class="cruscotto"><p class="nota">Senza JavaScript restano i numeri dell'ultimo campione in archivio, che può essere vecchio: controlla l'ora scritta sopra.</p>{% include "sigillo-numeri.njk" %}</div>
   {% if sigillo.giorno and sigillo.giorno.sole %}
   <h2>Alba, tramonto e Luna</h2>
   <p id="cielo-ora">Alba {{ sigillo.giorno.sole.alba }}, tramonto {{ sigillo.giorno.sole.tramonto }}, giorno lungo {{ sigillo.giorno.sole.durata }}.{% if sigillo.giorno.sole.buio %} Buio astronomico {{ sigillo.giorno.sole.buio }}.{% endif %} Luna {{ sigillo.giorno.fase }}, illuminata circa al {{ sigillo.giorno.illuminazione }}% alle 21.</p>
   {% endif %}
   {% endif %}
+  </div>
+  {% if sigilloDati.locandina %}
+  <figure class="pannello locandina webcam stagione-{{ sigillo.stagione }}">
+   <img src="/sigillo/dati/locandina.png" width="1080" alt="Locandina del giorno di Sigillo Meteo Space: meteo di Sigillo, ai piedi del Monte Cucco, con webcam, cielo e grotte. Immagine intera, senza ritaglio. Cornice {{ sigillo.stagioneTesto }}.">
+   <figcaption>Locandina del giorno, intera. I numeri scritti nell'immagine sono quelli dell'ora di generazione, indicata in basso nella locandina: la lettura in corso è nei riquadri accanto. Cornice {{ sigillo.stagioneTesto }}: il colore segue la stagione meteorologica, non un allarme.</figcaption>
+  </figure>
+  {% endif %}
+  </div>
   <h2>Cosa fare con questi numeri</h2>
+  {% if sigillo.lettura %}<p class="nota">Queste indicazioni sono scritte quando il sito viene costruito, sul campione delle {{ sigillo.oraCampione }} del {{ sigillo.dataCampione }}: possono essere più vecchie dei riquadri qui sopra, che si aggiornano da soli.</p>{% endif %}
   <ul class="checklist">
   {% for c in sigillo.cose %}<li>{{ c }}</li>{% endfor %}
   </ul>

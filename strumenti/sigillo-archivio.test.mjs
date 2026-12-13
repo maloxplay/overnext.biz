@@ -157,3 +157,24 @@ test('tendenza di pressione sull\'archivio', () => {
   assert.ok(t);
   assert.equal(t.delta_hpa, 4);
 });
+
+test('pagina vera di sigillometeo.it (13 dicembre 2026, 11:16): titoli nelle card-header, sigle italiane', () => {
+  const r = analizzaPagina(fx('completi-reale-2026-12-13.html'));
+  assert.equal(r.ok, true);
+  assert.equal(r.sensori_esterni, true);
+  assert.equal(isoRoma(r.orologio), '2026-12-13T11:16:00+01:00');
+  assert.equal(r.lettura.temperatura_c, 6);
+  assert.equal(r.lettura.punto_rugiada_c, -1.7);
+  assert.equal(r.lettura.umidita_pct, 58);
+  assert.equal(r.lettura.pressione_stazione_hpa, 965.3);
+  assert.equal(r.lettura.pressione_slm_hpa, 1024.6);
+  assert.equal(r.lettura.pressione_tendenza_3h_hpa, 0.1);
+  assert.equal(r.lettura.vento_kmh, 4.8);
+  // la cella dice «NNO Prevalente: SSE»: conta la direzione di adesso, non la prevalente
+  assert.equal(r.lettura.vento_direzione, 'NNO');
+  assert.equal(r.lettura.raffica_max_giorno_kmh, 9.7);
+  assert.equal(r.lettura.pioggia_giorno_mm, 0);
+  assert.equal(r.lettura.radiazione_wm2, 355);
+  assert.equal(r.lettura.consolle_temperatura_min_c, -3.1);
+  assert.equal(r.lettura.consolle_temperatura_max_c, 6);
+});

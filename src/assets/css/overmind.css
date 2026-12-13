@@ -1,0 +1,246 @@
+/* overnext.biz — design system "iSINAPSi | overmind", valido per tutto il sito.
+   Preso dalle bozze grafiche del software overmind (control-mockups): fondo #07080d, pannelli #0d0f17 / #12151f, linee #262b3c,
+   testo #e6e9f2, tenue #8b92a8, accento lime #B0FF00, viola #a78bfa, stati ok #4ade80 / attenzione #fbbf24 / critico #f43f5e.
+   Raggi: 12 carte, 8 bottoni, 20 pill, 6 chip. Tab pieni lime quando attivi, barre colorate a sinistra per avvisi ed elenchi.
+   Si carica DOPO sito.css e ne ridefinisce i token: ciò che usa var(--c1), var(--verde), var(--linea)... cambia da solo.
+   Palette di marca per accenti: fucsia #FF00C8, lime #A6FF00, blu #1E6BFF, arancio VIANOVA #FF4600.
+   Testi sempre giustificati, senza sillabazione (regola già in sito.css, qui non si tocca). */
+
+.tema-b2{
+  --bg:#07080d; --bg2:#0d0f17; --carta:#0d0f17; --p1:#0d0f17; --p2:#12151f;
+  --linea:#262b3c; --ln:#262b3c; --testo:#e6e9f2; --tx:#e6e9f2; --tenue:#8b92a8; --mu:#8b92a8;
+  --ac:#B0FF00; --c1:#B0FF00; --c2:#a78bfa; --verde:#B0FF00; --mx:#B0FF00;
+  --pu:#6D28D9; --pl:#a78bfa; --ok:#4ade80; --warn:#fbbf24; --crit:#f43f5e; --off:#6b7280; --az:#7dd3fc; --tl:#5eead4;
+  --ambra:#fbbf24; --rosso:#f43f5e;
+  --fucsia:#FF00C8; --lime:#A6FF00; --blu:#1E6BFF; --arancio:#FF4600; --ciano:var(--az);
+  --r:12px;
+  font-size:18px; line-height:1.65; background:var(--bg); color:var(--testo);
+}
+.tema-b2 a{color:var(--ac)}
+.tema-b2 ::selection{background:var(--ac);color:#07080d}
+
+/* etichette, chip, pill: i pezzi piccoli di overmind */
+.tema-b2 .h,.tema-b2 .ql,.tema-b2 .occhiello{font:700 12px/1.4 var(--sans);text-transform:uppercase;letter-spacing:.6px;color:var(--mu)}
+.chip{display:inline-block;border-radius:6px;padding:2px 9px;font:600 12px/18px var(--sans);letter-spacing:.2px;border:1px solid var(--ln);background:#161a26;color:#cbd5e1}
+.chip b{font-weight:800;text-transform:uppercase;letter-spacing:.4px}
+.chip-ok{background:#0f2a18;color:var(--ok);border-color:#1f6b3a}
+.chip-vecchio{background:#2b2108;color:var(--warn);border-color:#7a5c10}
+.chip-mancante{background:#161a26;color:#cbd5e1;border-color:#3a4157}
+.chip-lime{background:#1d2c05;color:var(--ac);border-color:#567f00}
+.chip-viola{background:#2a1a55;color:#c4b5fd;border-color:#5b3bb5}
+.pill{display:inline-flex;align-items:center;gap:8px;max-width:100%;border:1px solid var(--ln);border-radius:20px;padding:6px 14px;background:var(--p2);color:var(--testo);font:600 14px/1.35 var(--sans);margin:4px 0 10px}
+.pill .dot{width:9px;height:9px;border-radius:50%;flex:none;background:var(--off)}
+.pill[data-stato="diretta"]{border-color:#1f6b3a}
+.pill[data-stato="diretta"] .dot{background:var(--ok);animation:batti 2s ease-out infinite}
+.pill[data-stato="vecchio"]{border-color:#7a5c10}
+.pill[data-stato="vecchio"] .dot{background:var(--warn)}
+.pill[data-stato="spento"] .dot{background:var(--crit)}
+@keyframes batti{0%{box-shadow:0 0 0 0 rgba(74,222,128,.55)}70%{box-shadow:0 0 0 8px rgba(74,222,128,0)}100%{box-shadow:0 0 0 0 rgba(74,222,128,0)}}
+
+/* testata: la barra in alto di overmind (pannello scuro, filo sotto, marchio in grassetto con barra lime) */
+.tema-b2 .testata,.tema-b2 .testata.scorsa{background:var(--p1);backdrop-filter:none;border-bottom:1px solid var(--ln)}
+.tema-b2 .marchio{font:800 19px/1 var(--sans);letter-spacing:.2px;color:var(--testo);gap:10px}
+.tema-b2 .marchio img{border-radius:7px}
+.tema-b2 .marchio-nome{font-size:clamp(14px,2.6vw,19px)}
+.tema-b2 .marchio-sep,.tema-b2 .marchio-nome .marchio-sep{color:var(--ac);font-weight:800}
+.tema-b2 .nav-desk a,.tema-b2 .menu nav a{font:600 14px var(--sans);letter-spacing:0;text-transform:none;color:var(--mu);border-bottom:2px solid transparent}
+.tema-b2 .nav-desk a:hover,.tema-b2 .nav-desk a[aria-current],.tema-b2 .menu nav a:hover,.tema-b2 .menu nav a[aria-current]{color:var(--testo);border-color:var(--ac)}
+.tema-b2 .nav-desk .sotto{background:var(--p1);border:1px solid var(--ln);border-radius:10px;padding:6px 0}
+.tema-b2 .nav-desk .sotto a{font:600 13px var(--sans);letter-spacing:0;text-transform:none}
+.tema-b2 .menu summary{color:var(--testo)}
+.menu[open] nav{background:var(--p1)!important;border-bottom:1px solid var(--ln)}
+.tema-b2 .menu nav a{font-size:17px;letter-spacing:0;padding:9px 0}
+
+/* titoli: sans grassetto, normali (non più maiuscoli spaziati) */
+.tema-b2 h1,.tema-b2 h2,.tema-b2 h3{text-transform:none;letter-spacing:0;font-family:var(--sans);font-weight:700;color:var(--testo)}
+.tema-b2 .titolo{font:800 clamp(24px,3.2vw,34px)/1.2 var(--sans);letter-spacing:-.01em;color:var(--testo);margin:0 0 26px}
+.tema-b2 .titolo span{display:inline-block;background:#1d2c05;color:var(--ac);border:1px solid #567f00;border-radius:6px;padding:1px 9px;font:700 13px/20px var(--mono);letter-spacing:0;margin-right:12px;vertical-align:middle}
+.tema-b2 .intro{color:var(--mu)}
+.tema-b2 .sez{padding:72px 0;border-top:1px solid var(--ln)}
+
+/* eroe della home: la foto resta (è contenuto), ma dentro la palette overmind */
+.tema-b2 .eroe{background:linear-gradient(90deg,var(--bg) 0%,rgba(7,8,13,.82) 40%,rgba(7,8,13,0) 74%),linear-gradient(0deg,var(--bg) 0%,rgba(7,8,13,0) 38%),var(--foto) center 60%/cover no-repeat,var(--bg)}
+.tema-b2 .eroe::after{background:linear-gradient(90deg,rgba(7,8,13,.86) 0%,rgba(7,8,13,.66) 32%,rgba(7,8,13,0) 68%)}
+.tema-b2 .eroe h1{font:800 clamp(28px,4.2vw,52px)/1.1 var(--sans);letter-spacing:-.015em;color:var(--testo);max-width:22ch}
+.tema-b2 .eroe .occhiello{display:inline-block;background:#1d2c05;color:var(--ac);border:1px solid #567f00;border-radius:6px;padding:2px 10px;letter-spacing:.4px}
+.tema-b2 .eroe .motto{color:var(--mu);text-transform:none;letter-spacing:0;font-size:14px;opacity:1}
+.tema-b2 .tagline{color:var(--ac);letter-spacing:0;font:600 clamp(16px,1.6vw,19px)/1.4 var(--sans)}
+.tema-b2 .eroe-sub{color:#cfd4e4}
+.tema-b2 .slogan{color:var(--testo)}
+.tema-b2 .sottotesto{color:#cfd4e4}
+.tema-b2 .scendi{color:var(--mu)}
+.tema-b2 .didascalia{color:var(--mu);letter-spacing:.04em}
+.tema-b2 .eroe .pioggia{opacity:.38}
+
+/* bottoni: tab di overmind (grigi con filo; il principale è lime pieno) */
+.tema-b2 .btn{background:var(--p2);color:var(--testo);border:1px solid var(--ln);border-radius:8px;text-transform:none;letter-spacing:0;font:600 14.5px/1.2 var(--sans);padding:11px 18px}
+.tema-b2 .btn:hover{background:var(--p2);color:var(--testo);border-color:var(--ac)}
+.tema-b2 .btn.primario,.tema-b2 .btn.pri{background:var(--ac);color:#07080d;border-color:var(--ac)}
+.tema-b2 .btn.primario:hover,.tema-b2 .btn.pri:hover{background:var(--ac);color:#07080d;filter:brightness(1.08)}
+.tema-b2 .btn.mx{background:var(--p2);color:var(--ac);border:1px solid #567f00}
+.tema-b2 .btn.mx:hover{background:#1d2c05;color:var(--ac);border-color:var(--ac)}
+.tema-b2 .badge{background:var(--p2);border:1px solid var(--ln);border-radius:20px;color:var(--mu);letter-spacing:0;font-weight:600}
+.tema-b2 .eroe-servizi{color:var(--mu)}
+.tema-b2 .eroe-servizi a{color:var(--ac);border:1px solid #567f00;background:#1d2c05;border-radius:6px;padding:3px 11px;font-weight:600}
+.tema-b2 .eroe-servizi a:hover{background:#26380a}
+
+/* carte */
+.tema-b2 .scheda{background:var(--p1);border:1px solid var(--ln);border-top:1px solid var(--ln);border-radius:12px;padding:20px;gap:8px}
+.tema-b2 a.scheda:hover,.tema-b2 .scheda:hover{border-color:var(--ac);transform:none}
+.tema-b2 .scheda h3{font-size:19px;letter-spacing:0;color:var(--testo);text-transform:none}
+.tema-b2 .scheda p{color:var(--mu);font-size:16.5px}
+.tema-b2 .scheda>a{color:var(--ac);text-transform:none;letter-spacing:0;font:600 15px var(--sans)}
+.tema-b2 .griglia{gap:16px}
+.tema-b2 #progetti .griglia,.tema-b2 #passioni .griglia,.tema-b2 #blog .griglia{gap:16px}
+.tema-b2 .scheda.foto,.tema-b2 .scheda.articolo{padding:0;border:1px solid var(--ln);border-radius:12px;min-height:300px}
+.tema-b2 .scheda.foto::after,.tema-b2 .scheda.articolo::after{background:linear-gradient(0deg,rgba(7,8,13,.96) 6%,rgba(7,8,13,0) 62%)}
+.tema-b2 .scheda.foto h3,.tema-b2 .scheda.articolo h3{font-size:17.5px;line-height:1.35;padding:0 18px}
+.tema-b2 .scheda.foto p{padding:0 18px 20px;color:#cfd4e4}
+.tema-b2 .scheda.articolo h3{padding-bottom:20px;letter-spacing:0}
+.tema-b2 .scheda.articolo .data{color:var(--ac);font:700 12px var(--sans);letter-spacing:.6px;padding:0 18px}
+.tema-b2 .scheda.segnaposto{border-style:dashed;border-color:#7a5c10}
+.tema-b2 .scheda.segnaposto h3{color:var(--warn)}
+.tema-b2 .servizi-web .scheda.servizio b,.tema-b2 .live a,.tema-b2 .prova-misure b,.tema-b2 .portfolio-lista .url{color:var(--ac)}
+.tema-b2 .prove{background:var(--bg);border-top:1px solid var(--ln);border-bottom:1px solid var(--ln)}
+.tema-b2 .prove-lista li{font:600 14px/1.4 var(--sans);letter-spacing:0;color:var(--testo);background:var(--p1);border:1px solid var(--ln);border-left:3px solid var(--ac);border-radius:10px;padding:9px 14px}
+.tema-b2 .prove-lista li:nth-child(4n+2){border-left-color:var(--fucsia)}
+.tema-b2 .prove-lista li:nth-child(4n+3){border-left-color:var(--blu)}
+.tema-b2 .prove-lista li:nth-child(4n){border-left-color:var(--arancio)}
+.tema-b2 .prove-lista a{color:var(--ac)}
+.tema-b2 .live b{color:var(--mu)}
+.tema-b2 .live time{color:var(--testo)}
+.tema-b2 .live-agg{color:var(--off)}
+.tema-b2 .prova-misure li{background:var(--p1);border:1px solid var(--ln);border-radius:10px}
+.tema-b2 .pilastro,.tema-b2 .teaser-giochi,.tema-b2 .dal-precedente{border-color:var(--ln)}
+.tema-b2 .pilastro h3,.tema-b2 .sotto-titolo{text-transform:none;letter-spacing:0;color:var(--testo);font-size:21px}
+.tema-b2 .collab-lista a{background:var(--p1);color:var(--ac);border:1px solid var(--ln);border-radius:8px;letter-spacing:0}
+.tema-b2 .collab-lista a:hover{border-color:var(--ac);background:#1d2c05}
+.tema-b2 .portfolio-lista .scheda.portfolio-card:hover{border-color:var(--ac)}
+.tema-b2 .ambito li,.tema-b2 .collabora li,.tema-b2 .ambito li{color:#cfd4e4}
+.tema-b2 .ambito li{font-size:17px}
+
+/* iSINAPSi: stessa carta overmind, non più il terminale verde */
+.tema-b2 .isx{background:var(--bg);--carta:var(--p1);--linea:var(--ln);--c1:var(--ac);--c2:var(--ac);--tenue:var(--mu);--testo:#e6e9f2;border-top:1px solid var(--ln)}
+.tema-b2 .isx .scheda{border:1px solid var(--ln);border-top:1px solid var(--ln)}
+.tema-b2 .isx .titolo,.tema-b2 .isx h3{color:var(--testo)}
+.tema-b2 .isx h3{font-family:var(--sans);letter-spacing:0;text-transform:none;font-size:20px}
+.tema-b2 .isx .intro{color:var(--mu)}
+.tema-b2 .nota,.tema-b2 .isx .nota{color:var(--mu)}
+.tema-b2 .contatore{background:var(--p2);border:1px solid var(--ln);border-radius:8px}
+.tema-b2 .contatore .seg7{color:var(--ac);text-shadow:none}
+.tema-b2 .contatore.attesa .seg7{color:var(--off)}
+.tema-b2 .contatore .ult{color:var(--mu)}
+.tema-b2 .hud .seg7{text-shadow:none}
+.prodotto img{border-radius:12px}
+
+/* quadrante temporale e display a segmenti */
+.tema-b2 .tempo{background:var(--bg)}
+.tema-b2 .qriga{background:var(--p1);border:1px solid var(--ln);border-radius:12px;box-shadow:none}
+.tema-b2 .qc .seg7,.tema-b2 .qc .seg14{background:var(--p2);border:1px solid var(--ln);border-radius:8px}
+.tema-b2 .qetich{background:var(--p2);color:var(--mu);border:1px solid var(--ln);border-radius:6px;font-size:12px;letter-spacing:.6px}
+.tema-b2 .qetich a{color:var(--ac)}
+.tema-b2 .r1 .seg7,.tema-b2 .r1 .seg14{color:var(--crit);text-shadow:none}
+.tema-b2 .r2 .seg7,.tema-b2 .r2 .seg14{color:var(--ac);text-shadow:none}
+.tema-b2 .r3 .seg7,.tema-b2 .r3 .seg14{color:var(--warn);text-shadow:none}
+.tema-b2 .flusso i{background:linear-gradient(transparent,var(--ac))}
+.tema-b2 .flusso::after{background:var(--ac);box-shadow:0 0 14px 2px rgba(176,255,0,.5)}
+
+/* pagine interne e articoli */
+.tema-b2 .eroe-pagina{min-height:40vh;padding:120px 0 48px;background:linear-gradient(0deg,var(--bg) 0%,rgba(7,8,13,.78) 50%,rgba(7,8,13,.5) 100%),var(--sfondo,none) center/cover,var(--bg)}
+.tema-b2 .eroe-pagina h1{font:800 clamp(28px,4.6vw,50px)/1.1 var(--sans);letter-spacing:-.01em;text-transform:none;text-shadow:none;color:var(--testo)}
+.tema-b2 .briciole a{color:var(--ac)}
+.tema-b2 .testo{font-size:18px;line-height:1.7;color:#d6dae8}
+.tema-b2 .testo h2,.tema-b2 .testo h3,.tema-b2 .testo h4{font-family:var(--sans);text-transform:none;letter-spacing:0;color:var(--testo);font-weight:700}
+.tema-b2 .testo h2{font-size:clamp(21px,3vw,26px);padding-left:12px;border-left:3px solid var(--ac);margin:1.8em 0 .6em}
+.tema-b2 .testo h3{font-size:20px}
+.tema-b2 .testo h4{font-size:17px}
+.tema-b2 .testo a{color:var(--ac)}
+.tema-b2 .testo img{border-radius:12px}
+.tema-b2 .testo hr.sez{border-top:1px solid var(--ln)}
+.tema-b2 .bio,.bio{font-size:18.5px}
+.tema-b2 .bio-hero{color:var(--ac)!important;font:600 clamp(18px,2.2vw,22px)/1.45 var(--sans)!important}
+.tema-b2 .bio-home .bio{color:#d6dae8}
+.tema-b2 .bio a{color:var(--ac)}
+.tema-b2 .offerta .intro-offerta,.tema-b2 .competenze .connettivita{font-size:19px}
+.tema-b2 .cta-finale{color:var(--testo);font-size:22px}
+.tema-b2 .citazione{color:var(--pl);letter-spacing:.04em;text-transform:none;font-size:18px}
+.tema-b2 .origine{color:var(--mu)}
+.tema-b2 .elenco-blog li{border-bottom:1px solid var(--ln)}
+.tema-b2 .elenco-blog .data{color:var(--ac)}
+.tema-b2 .foto360,.tema-b2 .clic button,.tema-b2 .clic.esterno,.tema-b2 .clic iframe,.tema-b2 .gioco iframe{border-radius:12px;border-color:var(--ln)}
+.tema-b2 .clic.esterno{background:var(--p1)}
+.tema-b2 .clic.sferica .play{border-radius:8px}
+.museo .galleria img{border-radius:8px}
+.museo .galleria figcaption,.lbox-didascalia{font:600 14px/1.4 var(--sans);letter-spacing:0;text-transform:none;color:var(--testo)}
+.lbox{border:1px solid var(--ac);border-radius:12px;background:var(--p1)}
+.tema-b2 .manuhelp{background:rgba(176,255,0,.05);border-color:var(--ac);border-radius:12px}
+.tema-b2 .manuhelp-btn{background:var(--ac);border:1px solid var(--ac);color:#07080d;border-radius:8px;font:800 24px/1.2 var(--sans)!important;letter-spacing:0;padding:18px 36px!important;max-width:100%;white-space:normal}
+.tema-b2 .manuhelp-btn:hover{background:var(--ac);color:#07080d;filter:brightness(1.08)}
+@media(max-width:760px){.tema-b2 .manuhelp-btn{font-size:19px!important;padding:15px 20px!important}}
+.tema-b2 .visite-sito{border-radius:12px;border-color:var(--ln);background:var(--p1);color:var(--testo)}
+.tema-b2 .visite-sito-prompt,.tema-b2 .visite-sito-n{text-shadow:none;color:var(--ac)}
+
+/* giochi (sono pagine-contenitore: l'interno di SPAROLA e dei giochi non si tocca) */
+.tema-b2 .giochi h3{color:var(--testo);letter-spacing:0;font-size:18px}
+.tema-b2 .sparola-modo,.tema-b2 .sparola-icona{border-radius:8px}
+.tema-b2 .sparola-pannello{border-radius:12px;background:var(--p1)}
+.tema-b2 .sparola-def{border-left-color:var(--ac)}
+.tema-b2 .sparola-def .parola{color:var(--ac)}
+.tema-b2 .sparole-note,.tema-b2 .sparole-note h2{color:var(--testo)}
+.tema-b2 .sparole-note h2{font:700 21px var(--sans);padding-left:12px;border-left:3px solid var(--ac);margin:26px 0 10px}
+.tema-b2 .sparole-hero figcaption{color:var(--mu)}
+
+/* infografiche */
+.tema-b2 .infografiche{background:var(--p1);border-top:1px solid var(--ln)}
+.tema-b2 .infografiche h2{font:700 12px/1.4 var(--sans);letter-spacing:.6px;text-transform:uppercase;color:var(--mu)}
+.infografiche .info-sotto{color:var(--mu)}
+.infografiche img{border-radius:12px;border:1px solid var(--ln)}
+
+/* piede */
+.tema-b2 .piede{background:var(--p1);border-top:1px solid var(--ln);color:var(--mu)}
+.tema-b2 .piede a{color:var(--testo)}
+.tema-b2 .piede .chiusura{color:var(--testo);letter-spacing:0}
+.tema-b2 .piede .motto{color:var(--ac);letter-spacing:.12em}
+
+@media(max-width:760px){
+  .tema-b2{font-size:17px}
+  .tema-b2 .sez{padding:56px 0}
+  .tema-b2 .eroe{background:linear-gradient(0deg,var(--bg) 12%,rgba(7,8,13,.6) 55%,rgba(7,8,13,.25) 100%),var(--foto-m,var(--foto)) 60% center/cover no-repeat,var(--bg)}
+  .tema-b2 .eroe::after{background:linear-gradient(0deg,rgba(7,8,13,.92) 0%,rgba(7,8,13,.6) 50%,rgba(7,8,13,.2) 100%)}
+  .tema-b2 .eroe h1{letter-spacing:-.01em}
+  .tema-b2 .testo{font-size:17px}
+  .tema-b2 .eroe-pagina{padding:104px 0 36px;min-height:34vh}
+}
+.tema-b2 .clic button{box-sizing:border-box}
+
+/* ===== Ritocchi richiesti da Manuele (13 dic 2026) =====
+   1) Home: titoli in MAIUSCOLO (solo aspetto: il testo sorgente non cambia), con una leggera spaziatura per la leggibilità.
+   2) Menu in alto a destra: voci in MAIUSCOLO, su una riga, separate da "|" (decorativo, generato dal CSS), voci con sottomenu in lime. */
+
+body.tema-b2.home main :is(h1,h2,h3,h4){text-transform:uppercase;letter-spacing:.05em}
+body.tema-b2.home .eroe h1{letter-spacing:.04em}
+body.tema-b2.home .titolo{letter-spacing:.05em}
+body.tema-b2.home .titolo span{letter-spacing:0}
+body.tema-b2.home main h2{letter-spacing:.05em}
+body.tema-b2.home .scheda h3,body.tema-b2.home .scheda.foto h3,body.tema-b2.home .scheda.articolo h3{letter-spacing:.04em}
+@media(max-width:760px){body.tema-b2.home main :is(h1,h2,h3,h4){letter-spacing:.035em}}
+
+/* menu desktop */
+.tema-b2 .nav-desk{align-items:center;gap:4px 0}
+.tema-b2 .nav-desk>a,.tema-b2 .nav-desk>.con-sotto>a{text-transform:uppercase;letter-spacing:.06em;font-size:13.5px;font-weight:700}
+.tema-b2 .nav-desk>a,.tema-b2 .nav-desk>.con-sotto{display:inline-flex;align-items:center}
+.tema-b2 .nav-desk>a{color:var(--testo)}
+.tema-b2 .nav-desk>.con-sotto>a{color:var(--ac)}
+.tema-b2 .nav-desk>a:hover,.tema-b2 .nav-desk>a[aria-current],.tema-b2 .nav-desk>.con-sotto>a:hover,.tema-b2 .nav-desk>.con-sotto>a[aria-current],.tema-b2 .nav-desk>.con-sotto:hover>a,.tema-b2 .nav-desk>.con-sotto:focus-within>a{border-color:var(--ac);color:var(--ac)}
+.tema-b2 .nav-desk>*+*{margin-left:14px}
+.tema-b2 .nav-desk>*+*::before{content:"|";color:#5b6278;font:400 14px/1 var(--sans);margin-right:14px;pointer-events:none;align-self:center}
+.tema-b2 .nav-desk>.con-sotto::before{display:inline-block}
+.tema-b2 .nav-desk .sotto a{text-transform:none;letter-spacing:0;font-size:13.5px}
+.tema-b2 .nav-desk .sotto::before{content:none}
+.tema-b2 .nav-desk a:focus-visible,.tema-b2 .nav-desk .con-sotto>a:focus-visible{outline:2px solid var(--ac);outline-offset:3px;border-radius:3px}
+
+/* menu mobile (a comparsa) */
+.tema-b2 .menu nav a{text-transform:uppercase;letter-spacing:.06em;color:var(--testo)}
+.tema-b2 .menu nav a:has(+ .voce-figlia){color:var(--ac)}
+.tema-b2 .menu nav a.voce-figlia{text-transform:none;letter-spacing:0;color:var(--mu)}
+.tema-b2 .menu nav a:hover,.tema-b2 .menu nav a[aria-current]{color:var(--ac)}

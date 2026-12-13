@@ -95,6 +95,59 @@ async function aggiornaAm() {
   return scriviJson(percorso, bollettino);
 }
 
+// latest.json, schema 2. Tre cose distinte, ognuna con la sua ora:
+// - esterni: ultimo campione con i sensori esterni davvero ricevuti (si porta avanti se ora mancano)
+// - pressione: la pressione dell'ultima lettura della pagina, anche se i sensori esterni tacciono
+// - lettura: ultimo campione archiviato (compatibilita' con le pagine che leggono il file da build)
+// Il browser calcola l'eta' di ciascun gruppo contro l'ora attuale: qui non c'e' nessun "in diretta" scritto a mano.
+function chiaviEsterne(l) {
+  return Object.keys(l || {}).filter((k) => k !== 't' && k !== 'sensori_esterni' && !k.startsWith('pressione'));
+}
+function chiaviPressione(l) {
+  return Object.keys(l || {}).filter((k) => k.startsWith('pressione'));
+}
+function scegli(l, chiavi) {
+  const o = {};
+  for (const k of chiavi) if (l[k] != null) o[k] = l[k];
+  return o;
+}
+function scriviLive(ultima, analisi, iso) {
+  const percorso = join(dirDati, 'latest.json');
+  const previo = leggiJson(percorso, null);
+  const lettura = { ...analisi.lettura, t: iso };
+  const ext = chiaviEsterne(lettura);
+  let esterni = null;
+  if (analisi.sensori_esterni !== false && ext.length) {
+    esterni = { t: iso, ...scegli(lettura, ext) };
+  } else if (previo?.esterni?.t) {
+    esterni = previo.esterni;
+  } else if (previo?.lettura?.t && previo.lettura.temperatura_c != null) {
+    // file schema 1: l'ultimo campione con temperatura e' l'ultimo con sensori esterni
+    esterni = { t: previo.lettura.t, ...scegli(previo.lettura, chiaviEsterne(previo.lettura)) };
+  }
+  const pres = chiaviPressione(lettura);
+  const pressione = pres.length ? { t: iso, ...scegli(lettura, pres) } : previo?.pressione || null;
+  scriviJson(percorso, {
+    schema: 2,
+    stazione: stazione(),
+    fonte: URL_STAZIONE,
+    raccolto: new Date().toISOString(),
+    pagina_t: iso,
+    sensori_esterni: analisi.sensori_esterni !== false,
+    esterni,
+    pressione,
+    lettura: ultima,
+  });
+}
+
+// Se la stazione non si legge, il file resta com'e ma dice quando e perche' l'ultimo tentativo e' fallito.
+function segnaFallimento(motivo) {
+  const percorso = join(dirDati, 'latest.json');
+  const previo = leggiJson(percorso, null);
+  if (!previo) return;
+  scriviJson(percorso, { ...previo, ultimo_tentativo: new Date().toISOString(), errore: motivo });
+}
+
 async function main() {
   mkdirSync(dirDati, { recursive: true });
   let cambiato = false;
@@ -105,6 +158,7 @@ async function main() {
     const analisi = analizzaPagina(html);
     if (!analisi.ok) {
       console.log(`stazione non archiviata: ${analisi.errore}`);
+      segnaFallimento(analisi.errore);
     } else {
       const iso = isoRoma(analisi.orologio) || new Date().toISOString();
       const lettura = { ...analisi.lettura, t: iso };
@@ -122,13 +176,6 @@ async function main() {
         writeFileSync(join(cartella, `${String(mese).padStart(2, '0')}.csv`), csvLetture(esito.archivio));
         writeFileSync(join(cartella, `${String(mese).padStart(2, '0')}-giorni.csv`), csvGiorni(esito.archivio));
         const ultima = esito.archivio.letture[esito.archivio.letture.length - 1];
-        scriviJson(join(dirDati, 'latest.json'), {
-          schema: 1,
-          stazione: stazione(),
-          fonte: 'https://sigillometeo.it/completi.php',
-          lettura: ultima,
-          raccolto: new Date().toISOString(),
-        });
         const idx = leggiJson(join(dirDati, 'indice.json'), { schema: 1, mesi: [] });
         if (!idx.mesi.includes(meseNome)) idx.mesi.push(meseNome);
         idx.mesi.sort();
@@ -139,9 +186,11 @@ async function main() {
       } else {
         console.log('stazione invariata, nessun nuovo campione');
       }
+      scriviLive(esito.archivio.letture[esito.archivio.letture.length - 1], analisi, iso);
     }
   } catch (err) {
     console.log(`stazione non raggiungibile: ${err.message}`);
+    segnaFallimento(err.message);
   }
 
   if (rete) {

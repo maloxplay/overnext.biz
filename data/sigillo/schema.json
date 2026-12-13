@@ -2,7 +2,7 @@
   "schema": 1,
   "descrizione": "Archivio dell'Osservatorio Meteorologico di Sigillo. Il JSON mensile è il file che fa fede. I CSV sono la stessa cosa, scritti per chi vuole aprirli in un foglio di calcolo.",
   "file": {
-    "latest.json": "Ultima lettura archiviata.",
+    "latest.json": "File live (schema 2): esterni = ultimo campione con i sensori esterni ricevuti, pressione = ultima pressione letta, ciascuno con la propria ora t; pagina_t, raccolto, sensori_esterni; lettura = ultimo campione archiviato. Nel ramo dati-live si riscrive ogni 5 minuti.",
     "indice.json": "Elenco dei mesi presenti, forma AAAA/MM.",
     "AAAA/MM.json": "Letture del mese e riepiloghi ricalcolati dalle letture.",
     "AAAA/MM.csv": "Le stesse letture, una riga per campione.",

@@ -4,7 +4,7 @@
 @font-face{font-family:Inter;src:url(../fonts/inter-latin-600-normal.woff2) format("woff2");font-weight:600;font-display:swap}
 @font-face{font-family:"JetBrains Mono";src:url(../fonts/jetbrains-mono-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:"JetBrains Mono";src:url(../fonts/jetbrains-mono-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
-:root{--bg:#07080d;--bg2:#0e1120;--carta:#121629;--linea:#23284a;--testo:#e7e9f2;--tenue:#9aa1bd;--c1:#00E5FF;--c2:#FF2BD6;--mx:#00FF41;
+:root{--bg:#07080d;--bg2:#0e1120;--carta:#121629;--linea:#23284a;--testo:#e7e9f2;--tenue:#9aa1bd;--c1:#00E5FF;--c2:#FF2BD6;--mx:#B0FF00;
 --sans:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--mono:"JetBrains Mono",ui-monospace,Consolas,Menlo,monospace;--r:12px;--ombra:0 0 0 1px var(--linea)}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--testo);font:21px/1.7 var(--sans)}
@@ -89,12 +89,12 @@ a.scheda:hover{border-color:var(--c1);transform:translateY(-2px)}
  .menu[open] nav{display:flex;flex-direction:column;position:absolute;left:0;right:0;top:62px;background:var(--bg);padding:12px 22px;border-bottom:1px solid var(--linea)}
  .sez{padding:50px 0}.gioco iframe{height:480px}}
 /* ===== Variante B: Matrix terminale ===== */
-.tema-b{--bg:#000;--bg2:#000;--carta:#010801;--linea:#0d4a1d;--testo:#b9ffcb;--tenue:#4fd472;--c1:#00FF41;--c2:#00FF41;--sans:var(--mono)}
-.tema-b .eroe{background:repeating-linear-gradient(0deg,rgba(0,255,65,.04) 0 1px,transparent 1px 3px),#000}
-.tema-b .eroe h1{background:none;color:#00FF41;text-shadow:0 0 18px rgba(0,255,65,.6)}
+.tema-b{--bg:#000;--bg2:#000;--carta:#010801;--linea:#0d4a1d;--testo:#b9ffcb;--tenue:#4fd472;--c1:#B0FF00;--c2:#B0FF00;--sans:var(--mono)}
+.tema-b .eroe{background:repeating-linear-gradient(0deg,rgba(176,255,0,.04) 0 1px,transparent 1px 3px),#000}
+.tema-b .eroe h1{background:none;color:#B0FF00;text-shadow:0 0 18px rgba(176,255,0,.6)}
 .tema-b .eroe h1::after{content:"_";animation:cur 1s steps(1) infinite}@keyframes cur{50%{opacity:0}}
 .tema-b .eroe-img img{filter:grayscale(1) sepia(1) hue-rotate(70deg) saturate(4) brightness(.9);border:1px solid #0d4a1d}
-.tema-b .btn.primario{background:#00FF41;color:#000}.tema-b .titolo span::before{content:"$ "}
+.tema-b .btn.primario{background:#B0FF00;color:#000}.tema-b .titolo span::before{content:"$ "}
 .tema-b .scheda{border-radius:2px}.tema-b .scheda.foto img,.tema-b .scheda.articolo img{filter:grayscale(.6) sepia(.4) hue-rotate(60deg)}
 /* ===== Variante C: chiaro professionale ===== */
 .tema-c{--bg:#ffffff;--bg2:#f4f6f9;--carta:#ffffff;--linea:#e3e7ee;--testo:#141824;--tenue:#5a6275;--c1:#0098b8;--c2:#0098b8}
@@ -111,14 +111,14 @@ a.scheda:hover{border-color:var(--c1);transform:translateY(-2px)}
 
 /* =====================================================================
    TEMA B2 · "Matrix × razzi × macchina del tempo" (design principale)
-   Base Matrix #00FF41 su nero, minimalismo da sito aerospaziale (foto a tutto schermo,
+   Base Matrix #B0FF00 su nero, minimalismo da sito aerospaziale (foto a tutto schermo,
    titoli maiuscoli spaziati, linee sottili), display a segmenti per date e contatori.
    Tutti gli elementi sono originali; font DSEG (OFL) ospitati nel sito.
    ===================================================================== */
 @font-face{font-family:DSEG7;src:url(../fonts/DSEG7Classic-Bold.woff2) format("woff2");font-weight:700;font-display:swap}
 @font-face{font-family:DSEG14;src:url(../fonts/DSEG14Classic-Bold.woff2) format("woff2");font-weight:700;font-display:swap}
-.tema-b2{--bg:#000;--bg2:#000;--carta:transparent;--linea:rgba(0,255,65,.18);--testo:#e9f2ec;--tenue:#9fb7a6;--c1:#00FF41;--c2:#00FF41;
- --rosso:#ff3b30;--ambra:#ffb000;--verde:#00FF41;--r:0;font-size:21px}
+.tema-b2{--bg:#000;--bg2:#000;--carta:transparent;--linea:rgba(176,255,0,.18);--testo:#e9f2ec;--tenue:#9fb7a6;--c1:#B0FF00;--c2:#B0FF00;
+ --rosso:#ff3b30;--ambra:#ffb000;--verde:#B0FF00;--r:0;font-size:21px}
 .tema-b2 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 /* testata: trasparente sopra l'eroe, linea sottile */
 .tema-b2 .testata{background:linear-gradient(#000c,#0000);backdrop-filter:none;border-bottom:0;position:fixed;left:0;right:0}
@@ -157,7 +157,7 @@ a.scheda:hover{border-color:var(--c1);transform:translateY(-2px)}
 .tema-b2 .ql{font:700 11px var(--mono);letter-spacing:.18em;color:#d9e6dd;opacity:.85}
 .tema-b2 .hud .seg7{font-size:22px;text-shadow:0 0 10px rgba(255,176,0,.6)}
 /* quadrante temporale */
-.tema-b2 .tempo{background:radial-gradient(900px 300px at 50% 0,rgba(0,255,65,.06),transparent 70%),#000}
+.tema-b2 .tempo{background:radial-gradient(900px 300px at 50% 0,rgba(176,255,0,.06),transparent 70%),#000}
 .quadrante{display:grid;gap:14px;max-width:980px}
 .qriga{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:20px;border:1px solid #262626;background:linear-gradient(#0b0b0b,#050505);padding:14px 18px;box-shadow:inset 0 0 0 1px #000,inset 0 1px 0 #1b1b1b}
 .qcampi{display:flex;gap:14px;flex-wrap:wrap}
@@ -166,13 +166,13 @@ a.scheda:hover{border-color:var(--c1);transform:translateY(-2px)}
 .qetich{margin:0;font-size:14px;letter-spacing:.16em;text-transform:uppercase;justify-self:end;text-align:right;color:#000;background:#d7d2c4;padding:6px 10px;font-weight:700}
 .qetich a{color:#000;text-decoration:none}.qetich a:hover{text-decoration:underline}
 .r1 .seg7,.r1 .seg14{color:var(--rosso);text-shadow:0 0 12px rgba(255,59,48,.55)}
-.r2 .seg7,.r2 .seg14{color:var(--verde);text-shadow:0 0 12px rgba(0,255,65,.5)}
+.r2 .seg7,.r2 .seg14{color:var(--verde);text-shadow:0 0 12px rgba(176,255,0,.5)}
 .r3 .seg7,.r3 .seg14{color:var(--ambra);text-shadow:0 0 12px rgba(255,176,0,.55)}
 /* accento "flusso": tre linee che convergono, impulso lento */
 .flusso{position:relative;width:120px;height:110px;margin:40px auto 0}
 .flusso i{position:absolute;left:50%;top:50%;width:2px;height:56px;background:linear-gradient(transparent,var(--verde));transform-origin:50% 0}
 .flusso i:nth-child(1){transform:rotate(180deg)}.flusso i:nth-child(2){transform:rotate(60deg)}.flusso i:nth-child(3){transform:rotate(-60deg)}
-.flusso::after{content:"";position:absolute;left:50%;top:50%;width:10px;height:10px;margin:-5px;border-radius:50%;background:var(--verde);box-shadow:0 0 18px 4px rgba(0,255,65,.7);animation:pulsa 2.8s ease-in-out infinite}
+.flusso::after{content:"";position:absolute;left:50%;top:50%;width:10px;height:10px;margin:-5px;border-radius:50%;background:var(--verde);box-shadow:0 0 18px 4px rgba(176,255,0,.7);animation:pulsa 2.8s ease-in-out infinite}
 @keyframes pulsa{50%{opacity:.35;transform:scale(.7)}}
 /* sezioni: molto nero, linee sottili, schede senza box */
 .tema-b2 .sez{padding:110px 0;border-top:1px solid #111}
@@ -238,9 +238,9 @@ a.scheda:hover{border-color:var(--c1);transform:translateY(-2px)}
 }
 @media(prefers-reduced-motion:reduce){.tema-b2 *,.tema-b2 *::after{animation:none!important;transition:none!important}}
 /* sotto-variante B2·M: eroe con mascotte su gradiente al posto della foto */
-.tema-b2.b2m .eroe{background:radial-gradient(700px 500px at 72% 50%,rgba(0,255,65,.12),transparent 65%),radial-gradient(500px 300px at 72% 85%,rgba(255,176,0,.08),transparent 70%),#000}
+.tema-b2.b2m .eroe{background:radial-gradient(700px 500px at 72% 50%,rgba(176,255,0,.12),transparent 65%),radial-gradient(500px 300px at 72% 85%,rgba(255,176,0,.08),transparent 70%),#000}
 .tema-b2.b2m .eroe .in{grid-template-columns:1.1fr .9fr}
-.tema-b2.b2m .eroe-img{display:block}.tema-b2.b2m .eroe-img img{filter:drop-shadow(0 0 50px rgba(0,255,65,.25));border-radius:0;max-width:540px}
+.tema-b2.b2m .eroe-img{display:block}.tema-b2.b2m .eroe-img img{filter:drop-shadow(0 0 50px rgba(176,255,0,.25));border-radius:0;max-width:540px}
 .tema-b2.b2m .didascalia{display:none}
 @media(max-width:760px){.tema-b2.b2m .eroe .in{grid-template-columns:1fr}.tema-b2.b2m .eroe-img img{max-width:240px}}
 .nc{text-transform:none!important}
@@ -279,11 +279,11 @@ a.scheda:hover{border-color:var(--c1);transform:translateY(-2px)}
 }
 
 /* Lightbox locale, senza tracker né librerie esterne */
-.lbox{position:relative;border:1px solid #00FF41;background:#000;padding:0;max-width:min(96vw,1400px);max-height:92vh;color:#fff}
+.lbox{position:relative;border:1px solid #B0FF00;background:#000;padding:0;max-width:min(96vw,1400px);max-height:92vh;color:#fff}
 .lbox::backdrop{background:rgba(0,0,0,.88)}
 .lbox-foto{display:block;max-width:96vw;max-height:82vh;margin:0 auto;object-fit:contain}
 .lbox-didascalia{margin:0;padding:10px 16px 14px;text-align:center;font:600 15px var(--sans);letter-spacing:.08em;text-transform:uppercase}
-.lbox-chiudi,.lbox-prev,.lbox-next{position:absolute;background:transparent;border:0;color:#00FF41;cursor:pointer;font:700 32px/1 var(--mono);padding:8px 12px}
+.lbox-chiudi,.lbox-prev,.lbox-next{position:absolute;background:transparent;border:0;color:#B0FF00;cursor:pointer;font:700 32px/1 var(--mono);padding:8px 12px}
 .lbox-chiudi{top:4px;right:4px;font-size:36px}
 .lbox-prev,.lbox-next{top:50%;transform:translateY(-50%)}
 .lbox-prev{left:4px}.lbox-next{right:4px}
@@ -402,7 +402,7 @@ main :is(figcaption,.lbox-didascalia){text-align:inherit;text-align-last:auto;hy
 .manuhelp{display:flex;flex-direction:column;align-items:center;gap:18px;margin:2.2em auto;padding:32px 24px;border:1px solid var(--c1);text-align:center;max-width:42rem}
 .manuhelp-btn{font-size:28px!important;padding:22px 48px!important;letter-spacing:.18em}
 .manuhelp-testo{margin:0;max-width:38em;font-size:1.05em;line-height:1.55;color:var(--testo);text-align:center;text-align-last:auto}
-.tema-b2 .manuhelp{border-color:var(--verde);background:rgba(0,255,65,.05)}
+.tema-b2 .manuhelp{border-color:var(--verde);background:rgba(176,255,0,.05)}
 .tema-b2 .manuhelp-btn{border-color:var(--verde);color:var(--verde);background:transparent}
 .tema-b2 .manuhelp-btn:hover{background:var(--verde);color:#000}
 @media(max-width:760px){.manuhelp{padding:24px 16px}.manuhelp-btn{font-size:22px!important;padding:18px 28px!important}}
@@ -411,8 +411,8 @@ main :is(figcaption,.lbox-didascalia){text-align:inherit;text-align-last:auto;hy
 .visite-sito:not([hidden]){display:flex;justify-content:center;align-items:baseline;flex-wrap:wrap;gap:.55em;margin:2.2em auto 0;padding:14px 20px;max-width:42rem;border:1px solid var(--linea);letter-spacing:.08em;text-align:center;text-align-last:auto}
 .visite-sito-prompt{font-weight:700}
 .visite-sito-n{font-weight:700;letter-spacing:.14em;font-variant-numeric:tabular-nums}
-.tema-b2 .visite-sito{border-color:rgba(0,255,65,.35);color:#dbe5de;background:rgba(0,255,65,.04)}
-.tema-b2 .visite-sito-prompt,.tema-b2 .visite-sito-n{color:var(--verde);text-shadow:0 0 10px rgba(0,255,65,.35)}
+.tema-b2 .visite-sito{border-color:rgba(176,255,0,.35);color:#dbe5de;background:rgba(176,255,0,.04)}
+.tema-b2 .visite-sito-prompt,.tema-b2 .visite-sito-n{color:var(--verde);text-shadow:0 0 10px rgba(176,255,0,.35)}
 
 /* Pagina Competenze */
 .competenze-eroe .tagline{max-width:none}
@@ -447,7 +447,7 @@ main :is(figcaption,.lbox-didascalia){text-align:inherit;text-align-last:auto;hy
 .live a{color:var(--verde);text-decoration:none}.live a:hover{text-decoration:underline}
 .live time{color:var(--ambra);white-space:nowrap}
 .live-agg{color:#7f9487}
-.mascotte-segue{position:fixed;left:0;top:0;z-index:15;width:56px;height:56px;border-radius:50%;overflow:hidden;background:#000;pointer-events:none;opacity:0;transition:opacity .35s;will-change:transform;contain:layout paint size;box-shadow:0 0 0 1px rgba(0,255,65,.35),0 0 18px rgba(0,255,65,.3)}
+.mascotte-segue{position:fixed;left:0;top:0;z-index:15;width:56px;height:56px;border-radius:50%;overflow:hidden;background:#000;pointer-events:none;opacity:0;transition:opacity .35s;will-change:transform;contain:layout paint size;box-shadow:0 0 0 1px rgba(176,255,0,.35),0 0 18px rgba(176,255,0,.3)}
 .mascotte-segue.visibile{opacity:1}
 .mascotte-segue.riposo{opacity:.85}
 .mascotte-segue img{display:block;width:100%;height:100%}
@@ -476,8 +476,8 @@ main :is(figcaption,.lbox-didascalia){text-align:inherit;text-align-last:auto;hy
 
 /* ===== Home: siti web e social media marketing ===== */
 .eroe-servizi{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;margin:16px 0 0;font-size:13px;color:var(--tenue)}
-.eroe-servizi a{color:var(--verde);text-decoration:none;border:1px solid rgba(0,255,65,.45);border-radius:999px;padding:5px 12px;background:rgba(0,0,0,.45)}
-.eroe-servizi a:hover,.eroe-servizi a:focus-visible{background:rgba(0,255,65,.14)}
+.eroe-servizi a{color:var(--verde);text-decoration:none;border:1px solid rgba(176,255,0,.45);border-radius:999px;padding:5px 12px;background:rgba(0,0,0,.45)}
+.eroe-servizi a:hover,.eroe-servizi a:focus-visible{background:rgba(176,255,0,.14)}
 .servizi-web .scheda.servizio{display:flex;flex-direction:column}
 .servizi-web .scheda.servizio ul{margin:8px 0 16px;padding-left:18px}
 .servizi-web .scheda.servizio li{margin:0 0 8px}
@@ -485,7 +485,7 @@ main :is(figcaption,.lbox-didascalia){text-align:inherit;text-align-last:auto;hy
 .servizi-web .scheda.servizio .azioni{margin-top:auto}
 .prova-sito{margin:28px 0 20px}
 .prova-misure{list-style:none;margin:16px 0 8px;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
-.prova-misure li{border:1px solid var(--linea);padding:14px 16px;background:rgba(0,255,65,.04)}
+.prova-misure li{border:1px solid var(--linea);padding:14px 16px;background:rgba(176,255,0,.04)}
 .prova-misure b{display:block;font-size:clamp(26px,5vw,38px);line-height:1.1;color:var(--verde);font-weight:700}
 .prova-misure span{display:block;margin-top:4px;font-size:12px;color:var(--tenue)}
 .scheda.segnaposto{border-style:dashed;border-color:var(--ambra);margin:12px 0 20px}
@@ -518,4 +518,4 @@ main :is(figcaption,.lbox-didascalia){text-align:inherit;text-align-last:auto;hy
 .collab-nota{max-width:44rem;color:var(--tenue)}
 .collab-lista{list-style:none;display:flex;flex-wrap:wrap;gap:8px 10px;margin:16px 0 0;padding:0}
 .collab-lista a{display:inline-block;color:var(--verde);text-decoration:none;border:1px solid var(--linea);padding:8px 14px;font:600 14px/1.3 var(--sans);letter-spacing:.04em}
-.collab-lista a:hover,.collab-lista a:focus-visible{border-color:var(--verde);background:rgba(0,255,65,.08)}
+.collab-lista a:hover,.collab-lista a:focus-visible{border-color:var(--verde);background:rgba(176,255,0,.08)}

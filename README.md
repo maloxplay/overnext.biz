@@ -28,7 +28,7 @@ I dati stanno in `data/sigillo/`, file JSON e CSV descritti in `data/sigillo/LEG
 
 - `node strumenti/sigillo-archivio.mjs` legge la stazione (una richiesta), e con meno fretta il bollettino dell'Aeronautica e il TLE della ISS.
 - `--fixture strumenti/fixture/completi.html` usa un HTML salvato. `--senza-rete` non chiama gli altri servizi.
-- `.github/workflows/sigillo-archivio.yml` parte ogni 30 minuti. Fa un commit solo se un valore è cambiato, poi chiede al workflow di pubblicazione di rifare le pagine. Non modifica il deploy e, se la rete fallisce, non fa fallire il job.
+- `.github/workflows/sigillo-archivio.yml` parte ogni 5 minuti: scrive il file live sul ramo `dati-live` (letto dal browser, età calcolata sull'ora attuale, soglia 60 minuti) e, a cavallo dell'ora e della mezz'ora, fa un commit su main solo se un valore è cambiato, poi chiede al workflow di pubblicazione di rifare le pagine. Non modifica il deploy e, se la rete fallisce, non fa fallire il job.
 - La prima riga dell'archivio (12 dicembre 2026, ore 23:37) è stata letta sulla pagina pubblica durante la costruzione: da questo ambiente Cloudflare bloccava il client automatico. Il parser è lo stesso delle prove.
 
 Le pagine del giorno sono `/sigillo/archivio/AAAA-MM-GG/`. Titolo, descrizione e numeri sono nel HTML, non solo nei grafici.
