@@ -519,3 +519,6 @@ main :is(figcaption,.lbox-didascalia){text-align:inherit;text-align-last:auto;hy
 .collab-lista{list-style:none;display:flex;flex-wrap:wrap;gap:8px 10px;margin:16px 0 0;padding:0}
 .collab-lista a{display:inline-block;color:var(--verde);text-decoration:none;border:1px solid var(--linea);padding:8px 14px;font:600 14px/1.3 var(--sans);letter-spacing:.04em}
 .collab-lista a:hover,.collab-lista a:focus-visible{border-color:var(--verde);background:rgba(176,255,0,.08)}
+
+/* link discreto (Help Desk -> strumenti) */
+.piede a.link-muto,.piede a.link-muto:hover{color:inherit;text-decoration:none;cursor:text}
