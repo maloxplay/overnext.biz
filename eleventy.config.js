@@ -14,6 +14,8 @@ export default function (cfg) {
   const copies = { 'src/assets': 'assets', 'src/img': 'img', 'src/giochi': 'giochi', 'src/_data/downloads.json': 'data/downloads.json', 'data/sigillo': 'data/sigillo', 'src/favicon.ico': 'favicon.ico', 'src/favicon.svg': 'favicon.svg', 'src/site.webmanifest': 'site.webmanifest' };
   if (existsSync(new URL('./sigillo/dati', import.meta.url))) copies['sigillo/dati'] = 'sigillo/dati';
   cfg.addPassthroughCopy(copies);
+  // Strumento privato (bozza locale): copia identica, senza layout né trasformazioni.
+  cfg.addPassthroughCopy({ 'src/strumenti/amazon-post/index.html': 'strumenti/amazon-post/index.html' });
   if (pubblicazione.cname) cfg.addPassthroughCopy({ 'src/CNAME': 'CNAME' });
   const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   cfg.addShortcode('youtube', (id, titolo) => `

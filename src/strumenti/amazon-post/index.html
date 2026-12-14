@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="dark">
+<title>Generatore di post affiliati Amazon · iSINAPSi</title>
+<style>
+:root{--g:#00FF41;--gd:#00B32E;--gs:#7CFFA0;--y:#FFD400;--o:#FF9F1C;--r:#FF5C5C;--bd:#0F4D1F;--pn:#050A05}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:#000;color:var(--g)}
+body{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;padding:20px 14px 40px;overflow-x:hidden;min-height:100vh}
+.wrap{max-width:1100px;margin:0 auto;min-width:0}
+.kicker{color:var(--gd);font-size:13px}
+h1{color:var(--g);font-size:24px;margin:6px 0;line-height:1.25;overflow-wrap:anywhere}
+.sub{color:var(--gs);font-size:14px;margin:0 0 18px;line-height:1.5}
+h2{color:var(--g);font-size:17px;margin:0 0 12px;font-weight:600;letter-spacing:.5px}
+.grid{display:grid;grid-template-columns:1fr;gap:16px}
+@media (min-width:900px){.grid{grid-template-columns:1fr 1fr}}
+.panel{background:var(--pn);border:1px solid var(--bd);border-radius:10px;padding:16px;min-width:0}
+.mt{margin-top:16px}
+.mt12{margin-top:12px}
+label{display:block;color:var(--gs);font-size:13px;margin-bottom:6px;letter-spacing:.3px}
+input{width:100%;background:#000;color:var(--g);border:1px solid var(--bd);border-radius:6px;padding:10px 12px;font:15px/1.4 inherit;outline-color:var(--g);min-width:0}
+input::placeholder{color:#1E7A33;opacity:1}
+.out{background:#000;border:1px dashed var(--bd);border-radius:6px;padding:10px 12px;white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word;font-size:14px;line-height:1.5;min-width:0}
+.note{margin-top:10px}
+.small{font-size:13px}
+.xs{font-size:12px}
+.dim{color:var(--gd)}
+.soft{color:var(--gs)}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
+button{font:14px inherit;padding:8px 14px;border-radius:6px;cursor:pointer;border:1px solid var(--bd);background:#001400;color:var(--g);font-weight:500;max-width:100%}
+button.primary{border-color:var(--g);background:var(--g);color:#000;font-weight:700}
+button:disabled{cursor:not-allowed;opacity:.45}
+button.toggle[aria-pressed="true"]{border-color:var(--g);background:var(--g);color:#000;font-weight:700}
+ul.check{margin:0;padding:0;list-style:none;line-height:1.7;font-size:14px;color:var(--gs)}
+ul.hist{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+ul.hist li{font-size:13px}
+.hidden{display:none!important}
+footer{color:var(--gd);font-size:12px;margin-top:20px;text-align:center}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="kicker">&gt; iSINAPSi · powered by Manuele overnext</div>
+    <h1>Generatore di post affiliati Amazon</h1>
+    <p class="sub">Incolla un indirizzo amazon.it, un link breve Amazon o un ASIN e premi «Genera link»: ottieni il post pronto per le pagine Facebook, con il link e l'avviso #adv. Il risultato si aggiorna anche da solo mentre scrivi o incolli. Tutto avviene nel browser: nessuna chiamata ad Amazon.</p>
+  </header>
+
+  <div class="grid">
+    <section class="panel">
+      <h2>1 · Link Amazon</h2>
+      <label for="url">Indirizzo amazon.it del prodotto, link breve Amazon oppure ASIN</label>
+      <input id="url" type="text" placeholder="https://www.amazon.it/dp/XXXXXXXXXX  oppure  B0XXXXXXXX" spellcheck="false" autocapitalize="off" autocorrect="off">
+
+      <div class="mt12">
+        <label for="tag">Tracking ID</label>
+        <input id="tag" type="text" value="isinapsi-21" spellcheck="false" autocapitalize="off">
+        <div id="tagwarn" class="xs hidden" style="color:var(--o);margin-top:4px"></div>
+      </div>
+
+      <div class="row">
+        <button id="gen" class="primary" type="button">Genera link</button>
+        <button id="clean-toggle" class="toggle" type="button" aria-pressed="false">☐ Usa link pulito</button>
+        <span id="gen-at" class="soft small"></span>
+      </div>
+      <div id="note-empty" class="out note hidden" role="status" style="border-color:var(--y);color:var(--y)">⚠ Il campo è vuoto: incolla un indirizzo amazon.it o un ASIN e premi di nuovo «Genera link».</div>
+
+      <div id="note-noproduct" class="out note hidden" role="status" style="border-color:var(--r);color:var(--r)">✖ Questo indirizzo Amazon non è una pagina prodotto: non contiene un ASIN. Apri la scheda del prodotto e copia il suo indirizzo (…/dp/XXXXXXXXXX).</div>
+      <div id="note-notamazon" class="out note hidden" role="status" style="border-color:var(--r);color:var(--r)">✖ L'indirizzo non è di Amazon. Incolla un indirizzo amazon.it di un prodotto, un link breve Amazon oppure l'ASIN di 10 caratteri.</div>
+      <div id="note-invalid" class="out note hidden" role="status" style="border-color:var(--r);color:var(--r)">✖ Testo non riconosciuto. Incolla un indirizzo amazon.it, un link breve Amazon oppure un ASIN di 10 caratteri.</div>
+
+      <div class="mt">
+        <div id="link-label" class="soft small" style="margin-bottom:6px">Link usato nel post</div>
+        <div id="link" class="out dim">In attesa di un indirizzo prodotto, di un link breve o di un ASIN valido…</div>
+        <div id="asin" class="soft small hidden" style="margin-top:6px"></div>
+        <div id="note-why" class="out note hidden" role="status"></div>
+        <div id="clean-alt" class="dim xs hidden" style="margin-top:8px;overflow-wrap:anywhere"></div>
+        <div class="row">
+          <button id="copy-link" type="button" disabled>Copia link</button>
+          <button id="save-hist" type="button" disabled>Salva nello storico</button>
+          <span id="copied-link" class="soft small"></span>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>2 · Riga di parere (facoltativa)</h2>
+      <label for="line">La tua riga di parere</label>
+      <input id="line" type="text" placeholder="es. Il WD Red nasce per lavorare acceso 24 ore su 24 in un NAS.">
+      <div class="soft xs" style="margin-top:6px">Consigliata: Amazon in revisione vuole contenuti originali</div>
+      <div class="dim xs" style="margin-top:10px">Non scrivere prezzi: cambiano e Amazon non consente prezzi inseriti a mano.</div>
+    </section>
+  </div>
+
+  <section class="panel mt">
+    <h2>3 · Anteprima del post</h2>
+    <div id="post" class="out"></div>
+    <div id="nolink" class="small" style="color:var(--y);margin-top:6px">⚠ Manca il link: genera prima il link al punto 1.</div>
+    <div class="row">
+      <button id="copy-post" class="primary" type="button" disabled>Copia post</button>
+      <span id="copied-post" class="soft small"></span>
+    </div>
+  </section>
+
+  <div class="grid mt">
+    <section class="panel">
+      <h2>Prima di pubblicare</h2>
+      <ul class="check">
+        <li>☐ Venditore della scheda = Amazon (o un venditore affidabile)</li>
+        <li>☐ Pagina dichiarata nell'elenco siti dell'account Associates</li>
+        <li>☐ Post pubblico, su una pagina Facebook pubblica</li>
+        <li>☐ Nessun prezzo scritto a mano nel testo</li>
+        <li>☐ Avviso #adv con la frase ufficiale presente</li>
+      </ul>
+    </section>
+
+    <section class="panel">
+      <h2>Storico (solo su questo dispositivo)</h2>
+      <div id="hist-empty" class="dim small">Nessun link salvato. Usa «Salva nello storico» dopo aver generato un link.</div>
+      <div id="hist-wrap" class="hidden">
+        <ul id="hist" class="hist"></ul>
+        <div class="row"><button id="clear-hist" type="button">Svuota storico</button></div>
+      </div>
+    </section>
+  </div>
+
+  <footer>iSINAPSi · powered by Manuele overnext</footer>
+</div>
+
+<script>
+(function () {
+  "use strict";
+  var SHORT_HOSTS = ["link.amazon", "amzn.to", "amzn.eu", "amzn.asia", "a.co"];
+  var HISTORY_KEY = "isinapsi-amazon-link-history-v1";
+
+  function normalizeInput(raw) {
+    var s = (raw || "").replace(/[\u200B-\u200D\uFEFF]/g, "").trim().replace(/&amp;/gi, "&").replace(/^<|>$/g, "");
+    if (!s) return "";
+    var embedded = s.match(/https?:\/\/\S+/i) || s.match(/(?:www\.|m\.)?(?:amazon\.[a-z.]+|link\.amazon|amzn\.to|amzn\.eu|a\.co)\/\S+/i);
+    if (embedded && embedded[0] !== s) s = embedded[0];
+    return s;
+  }
+
+  function parseInput(raw) {
+    var s = normalizeInput(raw);
+    if (!s) return { kind: "empty" };
+    if (/^[A-Z0-9]{10}$/i.test(s) && /\d/.test(s)) return { kind: "ok", asin: s.toUpperCase(), tags: [], foreign: null, bare: true, pasted: s };
+    var url;
+    try { url = new URL(/^https?:\/\//i.test(s) ? s : "https://" + s); } catch (e) {
+      var m0 = s.match(/\/(?:dp|gp\/product|gp\/aw\/d|product)\/([A-Z0-9]{10})/i);
+      if (m0 && /amazon\./i.test(s)) return { kind: "ok", asin: m0[1].toUpperCase(), tags: [], foreign: null, bare: false, pasted: s };
+      return { kind: "invalid" };
+    }
+    var host = url.hostname.toLowerCase().replace(/^(www\.|m\.)/, "");
+    if (SHORT_HOSTS.some(function (h) { return host === h || host.slice(-(h.length + 1)) === "." + h; })) return { kind: "short", pasted: /^https?:\/\//i.test(s) ? s : "https://" + s };
+    if (!/(^|\.)amazon\.[a-z.]+$/.test(host)) return { kind: "notamazon" };
+    var tags = url.searchParams.getAll("tag").concat(url.searchParams.getAll("Tag")).filter(function (t) { return t.length > 0; });
+    var qp = url.searchParams.get("asin") || url.searchParams.get("ASIN") || "";
+    var m = url.pathname.match(/\/(?:dp|gp\/product|gp\/aw\/d|product|exec\/obidos\/asin|d)\/([A-Z0-9]{10})(?=[\/?#]|$)/i) || qp.match(/^([A-Z0-9]{10})$/i) || s.match(/\/(?:dp|gp\/product|gp\/aw\/d|product)\/([A-Z0-9]{10})/i);
+    if (!m) return { kind: "noproduct" };
+    var foreign = /(^|\.)amazon\.it$/.test(host) ? null : host;
+    return { kind: "ok", asin: m[1].toUpperCase(), tags: tags, foreign: foreign, bare: false, pasted: s };
+  }
+  window.isinapsiParseInput = parseInput;
+
+  function cleanTag(t) { return (t || "").trim().replace(/[^A-Za-z0-9._-]/g, ""); }
+
+  function chooseLink(p, trackingId, forceClean) {
+    if (p.kind === "short") {
+      return { link: p.pasted, form: "short", why: "Link breve di Amazon usato così com'è: da questa pagina non si può verificare che contenga il tag «" + trackingId + "». Il link pulito non si può costruire senza aprire il link breve." };
+    }
+    if (p.kind !== "ok") return { link: "", form: "none", why: "" };
+    var clean = "https://www.amazon.it/dp/" + p.asin + "?tag=" + encodeURIComponent(trackingId);
+    if (p.bare) return { link: clean, form: "clean", why: "Hai inserito solo l'ASIN: uso il link pulito con il tag «" + trackingId + "»." };
+    if (forceClean) return { link: clean, form: "clean", why: "«Usa link pulito» attivo: uso il link pulito con il tag «" + trackingId + "»." };
+    if (p.foreign) return { link: clean, form: "clean", why: "L'indirizzo viene da " + p.foreign + ", non da amazon.it: uso il link pulito amazon.it con il tag «" + trackingId + "»." };
+    var same = p.tags.filter(function (t) { return t.toLowerCase() === trackingId.toLowerCase(); });
+    var others = p.tags.filter(function (t) { return t.toLowerCase() !== trackingId.toLowerCase(); }).filter(function (t, i, a) { return a.indexOf(t) === i; });
+    if (p.tags.length === 0) return { link: clean, form: "clean", why: "L'indirizzo incollato non contiene nessun tag: uso il link pulito con il tag «" + trackingId + "»." };
+    if (others.length > 0) return { link: clean, form: "clean", why: "L'indirizzo incollato contiene un tag diverso (" + others.join(", ") + "): uso il link pulito con il tag «" + trackingId + "»." };
+    if (same.length > 0) return { link: p.pasted, form: "full", why: "L'indirizzo incollato è una pagina prodotto amazon.it con il tag «" + trackingId + "»: lo uso completo, così com'è." };
+    return { link: clean, form: "clean", why: "" };
+  }
+  window.isinapsiChooseLink = chooseLink;
+
+  function $(id) { return document.getElementById(id); }
+  function show(el, on) { el.classList.toggle("hidden", !on); }
+
+  var state = { postLink: "", asin: "", opinion: "", history: loadHistory(), forcedEmpty: false, forceClean: false };
+
+  function loadHistory() {
+    try {
+      var raw = window.localStorage.getItem(HISTORY_KEY);
+      if (!raw) return [];
+      var arr = JSON.parse(raw);
+      if (!Array.isArray(arr)) return [];
+      return arr.filter(function (x) { return x && typeof x === "object" && typeof x.link === "string" && typeof x.asin === "string"; });
+    } catch (e) { return []; }
+  }
+  function saveHistory(items) { try { window.localStorage.setItem(HISTORY_KEY, JSON.stringify(items)); } catch (e) {} }
+
+  function copyText(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText && window.isSecureContext) {
+      return navigator.clipboard.writeText(text).then(function () { return true; }, function () { return fallbackCopy(text); });
+    }
+    return Promise.resolve(fallbackCopy(text));
+  }
+  function fallbackCopy(text) {
+    try {
+      var ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      ta.setSelectionRange(0, text.length);
+      var ok = document.execCommand("copy");
+      document.body.removeChild(ta);
+      return ok;
+    } catch (e) { return false; }
+  }
+  function flash(id, msg) {
+    var el = $(id);
+    el.textContent = msg;
+    window.setTimeout(function () { el.textContent = ""; }, 2500);
+  }
+
+  function buildPost(link, opinion) {
+    var lines = [];
+    lines.push("🔧 Il consiglio tecnico di iSINAPSi");
+    lines.push("");
+    if (opinion) { lines.push(opinion); lines.push(""); }
+    lines.push("👉 " + (link || "[LINK]"));
+    lines.push("");
+    lines.push("#adv · link affiliato Amazon: in qualità di Affiliato Amazon ricevo un guadagno dagli acquisti idonei. Per te il prezzo non cambia.");
+    lines.push("");
+    lines.push("iSINAPSi · powered by Manuele overnext");
+    lines.push("#iSINAPSi #overnext #tecnologia");
+    return lines.join("\n");
+  }
+
+  function render() {
+    var p = parseInput($("url").value);
+    var rawTag = $("tag").value;
+    var trackingId = cleanTag(rawTag) || "isinapsi-21";
+    var tw = $("tagwarn");
+    tw.textContent = "⚠ Caratteri non validi rimossi dal tracking ID: uso «" + trackingId + "».";
+    show(tw, cleanTag(rawTag) !== rawTag.trim());
+
+    ["noproduct", "notamazon", "invalid"].forEach(function (k) { show($("note-" + k), p.kind === k); });
+
+    var asin = p.kind === "ok" ? p.asin : "";
+    var cleanLink = asin ? "https://www.amazon.it/dp/" + asin + "?tag=" + encodeURIComponent(trackingId) : "";
+    var choice = chooseLink(p, trackingId, state.forceClean);
+    var postLink = choice.link;
+    state.postLink = postLink;
+    state.asin = asin || (p.kind === "short" ? "link breve" : "");
+    state.opinion = $("line").value.trim().replace(/\s*\n\s*/g, " ");
+
+    var formLabel = choice.form === "full" ? "link completo incollato" : choice.form === "short" ? "link breve Amazon" : choice.form === "clean" ? "link pulito" : "";
+    $("link-label").textContent = "Link usato nel post" + (formLabel ? " (" + formLabel + ")" : "");
+    var lb = $("link");
+    if (postLink) { lb.textContent = postLink; lb.classList.remove("dim"); }
+    else { lb.textContent = "In attesa di un indirizzo prodotto, di un link breve o di un ASIN valido…"; lb.classList.add("dim"); }
+    $("asin").textContent = asin ? "ASIN riconosciuto: " + asin : "";
+    show($("asin"), !!asin);
+
+    var nw = $("note-why");
+    nw.textContent = (choice.form === "full" ? "✓ " : "⚠ ") + choice.why;
+    nw.style.color = choice.form === "full" ? "var(--gs)" : "var(--y)";
+    nw.style.borderColor = choice.form === "full" ? "var(--bd)" : "var(--y)";
+    show(nw, !!choice.why);
+
+    $("clean-alt").textContent = cleanLink && choice.form !== "clean" ? "Link pulito corrispondente: " + cleanLink : "";
+    show($("clean-alt"), !!(cleanLink && choice.form !== "clean"));
+
+    $("copy-link").disabled = !postLink;
+    $("save-hist").disabled = !postLink;
+    $("copy-post").disabled = !postLink;
+    show($("nolink"), !postLink);
+    show($("note-empty"), state.forcedEmpty && p.kind === "empty");
+    $("post").textContent = buildPost(postLink, state.opinion);
+  }
+
+  function renderHistory() {
+    var h = state.history;
+    show($("hist-empty"), h.length === 0);
+    show($("hist-wrap"), h.length > 0);
+    var ul = $("hist");
+    ul.textContent = "";
+    h.forEach(function (it) {
+      var li = document.createElement("li");
+      li.className = "out";
+      var meta = document.createElement("div");
+      meta.className = "soft";
+      meta.textContent = (it.name ? it.name + " · " : "") + it.asin + " · " + (it.at || "");
+      var lk = document.createElement("div");
+      lk.textContent = it.link;
+      var row = document.createElement("div");
+      row.style.marginTop = "6px";
+      var b = document.createElement("button");
+      b.type = "button";
+      b.textContent = "Copia";
+      var st = document.createElement("span");
+      st.className = "soft xs";
+      st.style.marginLeft = "8px";
+      b.addEventListener("click", function () {
+        copyText(it.link).then(function (ok) {
+          st.textContent = ok ? "✓ copiato" : "Copia non riuscita";
+          window.setTimeout(function () { st.textContent = ""; }, 2500);
+        });
+      });
+      row.appendChild(b);
+      row.appendChild(st);
+      li.appendChild(meta);
+      li.appendChild(lk);
+      li.appendChild(row);
+      ul.appendChild(li);
+    });
+  }
+
+  ["url", "tag", "line"].forEach(function (id) {
+    $(id).addEventListener("input", function () { state.forcedEmpty = false; render(); });
+    $(id).addEventListener("change", render);
+    $(id).addEventListener("paste", function () { window.setTimeout(render, 0); window.setTimeout(render, 150); });
+  });
+
+  $("gen").addEventListener("click", function () {
+    state.forcedEmpty = $("url").value.trim() === "";
+    render();
+    $("gen-at").textContent = "Generato alle " + new Date().toLocaleTimeString("it-IT", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+  });
+  $("url").addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); $("gen").click(); } });
+  $("clean-toggle").addEventListener("click", function () {
+    state.forceClean = !state.forceClean;
+    var b = $("clean-toggle");
+    b.setAttribute("aria-pressed", state.forceClean ? "true" : "false");
+    b.textContent = (state.forceClean ? "☑" : "☐") + " Usa link pulito";
+    render();
+  });
+  $("copy-link").addEventListener("click", function () {
+    if (!state.postLink) return;
+    copyText(state.postLink).then(function (ok) {
+      var el = $("copied-link");
+      el.style.color = ok ? "" : "var(--o)";
+      flash("copied-link", ok ? "✓ Link copiato" : "Copia non riuscita: seleziona il testo e copialo a mano.");
+    });
+  });
+  $("copy-post").addEventListener("click", function () {
+    if (!state.postLink) return;
+    copyText($("post").textContent).then(function (ok) {
+      var el = $("copied-post");
+      el.style.color = ok ? "" : "var(--o)";
+      flash("copied-post", ok ? "✓ Post copiato" : "Copia non riuscita: seleziona il testo e copialo a mano.");
+    });
+  });
+  $("save-hist").addEventListener("click", function () {
+    if (!state.postLink) return;
+    var item = {
+      link: state.postLink,
+      asin: state.asin,
+      name: state.opinion,
+      at: new Date().toLocaleString("it-IT", { day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit" })
+    };
+    state.history = [item].concat(state.history.filter(function (h) { return h.link !== item.link; })).slice(0, 30);
+    saveHistory(state.history);
+    renderHistory();
+  });
+  $("clear-hist").addEventListener("click", function () {
+    state.history = [];
+    saveHistory([]);
+    renderHistory();
+  });
+
+  render();
+  renderHistory();
+})();
+</script>
+</body>
+</html>
