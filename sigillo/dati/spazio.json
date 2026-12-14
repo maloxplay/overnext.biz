@@ -1,5 +1,5 @@
 {
- "generato": "2026-12-13T07:07+01:00",
+ "generato": "2026-12-14T07:52+01:00",
  "telescopi": [
   {
    "titolo": "Il telescopio spaziale Roman della NASA completa l'accensione per l'inserimento in orbita e raggiunge il punto L2",
@@ -155,6 +155,17 @@
  ],
  "nasa": [
   {
+   "titolo": "La base di Wallops della NASA fornirà supporto per il lancio del razzo di dicembre",
+   "orig": null,
+   "sintesi": "Il Wallops Flight Facility della NASA in Virginia è previsto per supportare il lancio di un veicolo suborbitale durante la finestra temporale compresa tra il 13 e il 22 dicembre 2026.",
+   "data": "13/12/2026",
+   "iso": "2026-12-13T19:30:00+00:00",
+   "fonte": "NASA",
+   "link": "https://www.nasa.gov/blogs/wallops/2026/12/13/nasa-wallops-to-support-december-rocket-launch/",
+   "auto": true,
+   "en": false
+  },
+  {
    "titolo": "La NASA e Northrop Grumman lavorano per dare una spinta in più ad Artemis",
    "orig": null,
    "sintesi": "Per contribuire a far avanzare il ritorno con equipaggio della NASA sulla superficie lunare nel 2028, l'agenzia ha annunciato a dicembre",
@@ -206,17 +217,6 @@
    "iso": "2026-12-10T21:11:31+00:00",
    "fonte": "NASA",
    "link": "https://science.nasa.gov/blogs/science-news/2026/12/10/moon-rock-patterns-reveal-hidden-history/",
-   "auto": false,
-   "en": false
-  },
-  {
-   "titolo": "Studi su cuore, respiro ed esercizio fisico riempiono l'agenda di ricerca dell'equipaggio sulla Stazione",
-   "orig": null,
-   "sintesi": "La ricerca biomedica volta a garantire che l'equipaggio della Spedizione 75 rimanga in buona salute durante la permanenza in assenza di gravità ha occupato il programma di giovedì a bordo della Stazione Spaziale Internazionale.",
-   "data": "10/12/2026",
-   "iso": "2026-12-10T19:02:24+00:00",
-   "fonte": "NASA",
-   "link": "https://www.nasa.gov/blogs/spacestation/2026/12/10/heart-breath-and-exercise-studies-pack-crew-research-schedule-on-station/",
    "auto": false,
    "en": false
   }
@@ -292,18 +292,6 @@
  "spacex": {
   "prossimi": [
    {
-    "nome": "USSF-321",
-    "razzo": "Falcon 9 Block 5",
-    "quando": "14/12/2026 01:11",
-    "iso": "2026-12-14T00:11:00Z",
-    "stato": "Go (confermato)",
-    "tipo": "Governativa / riservata",
-    "orbita": "orbita polare",
-    "base": "Space Launch Complex 4E, Vandenberg SFB",
-    "n_anno": 137,
-    "mission_en": "A classified mission for the United States Space Force, possibly with a batch of Starshield satellites for the SB-AMTI program. The Space Based Airborne Target Indicator Program (SB-AMTI) aims to enhance the Space Force’s capabilities to the Joint Force through the establishment of a persistent, global capability to sense and track airborne targets from space, complementing military airborne platforms that have increasing difficulties to track moving targets as adversaries develop increasingly sophisticated anti-access/area-denial (A2/AD) systems. These Low Earth orbit satellites will satisfy the requirement for a layered, highly resilient tracking architecture."
-   },
-   {
     "nome": "USSF-491",
     "razzo": "Falcon 9 Block 5",
     "quando": "17/12/2026 03:21",
@@ -362,22 +350,34 @@
     "base": "Space Launch Complex 40, Cape Canaveral SFS",
     "n_anno": 149,
     "mission_en": "The Globalstar global mobile communications network offers global, digital real time voice, data and fax services via its Low Earth Orbit satellite constellation. The constellation operates in a 1410 km orbit inclined at 52 degrees. In early 2022, Globalstar contracted with MDA for the construction of 17 new 2nd generation refresh satellites to replenish the existing constellation. Rocket Lab is sub-contracted to build the satellites' buses and the launch dispensers."
+   },
+   {
+    "nome": "Starlink Group 31-3 (Starship Flight 16)",
+    "razzo": "Starship V3",
+    "quando": "dicembre 2026 (data da definire)",
+    "iso": "2026-12-31T00:00:00Z",
+    "stato": "data da definire",
+    "tipo": "Comunicazioni",
+    "orbita": "LEO (orbita bassa)",
+    "base": "Orbital Launch Pad 2, SpaceX Starbase",
+    "n_anno": 149,
+    "mission_en": "16th test flight of the two-stage Starship launch vehicle and 5th flight of Starship V3. 3rd Starship flight to deploy Starlink satellites (Starlink Group 31-3) into Low Earth Orbit."
    }
   ],
   "ultimo": {
-   "nome": "NROL-53",
+   "nome": "USSF-321",
    "razzo": "Falcon 9 Block 5",
    "quando": "dicembre 2026 (data da definire)",
-   "iso": "2026-12-11T14:00:00Z",
+   "iso": "2026-12-14T02:10:58Z",
    "stato": "riuscito",
    "tipo": "Governativa / riservata",
-   "orbita": "",
+   "orbita": "orbita polare",
    "base": "Space Launch Complex 4E, Vandenberg SFB",
-   "n_anno": 136,
-   "mission_en": "Classified payload for the National Reconnaissance Office. It is suspected to be a next-generation radar imaging satellite based on the launch azimuth that shows it being launched to a retrograde orbit.",
+   "n_anno": 137,
+   "mission_en": "A classified mission for the United States Space Force, possibly with a batch of Starshield satellites for the SB-AMTI program. The Space Based Airborne Target Indicator Program (SB-AMTI) aims to enhance the Space Force’s capabilities to the Joint Force through the establishment of a persistent, global capability to sense and track airborne targets from space, complementing military airborne platforms that have increasing difficulties to track moving targets as adversaries develop increasingly sophisticated anti-access/area-denial (A2/AD) systems. These Low Earth orbit satellites will satisfy the requirement for a layered, highly resilient tracking architecture.",
    "esito": "riuscito"
   },
-  "nerd": "Curiosità da nerd: con il lancio n° 137 dell'anno (14/12) SpaceX tiene un ritmo di un lancio ogni 2,5 giorni (calcolo: giorno dell'anno ÷ numero del lancio)."
+  "nerd": "Curiosità da nerd: con il lancio n° 138 dell'anno (17/12) SpaceX tiene un ritmo di un lancio ogni 2,5 giorni (calcolo: giorno dell'anno ÷ numero del lancio)."
  },
  "eventi": [
   {
@@ -422,80 +422,80 @@
   }
  ],
  "curiosita": {
-  "telescopio": "Hubble",
-  "testo": "Hubble è in orbita dal 24 aprile 1990 a circa 540 km di quota e il suo specchio misura 2,4 m: lo stesso diametro di quello di Roman, il suo erede a infrarossi con un campo visivo molto più ampio."
+  "telescopio": "Chandra",
+  "testo": "Chandra, lanciato il 23 luglio 1999 dallo Space Shuttle Columbia (STS-93), osserva i raggi X, che l'atmosfera blocca: la sua orbita ellittica lo porta fino a circa un terzo della distanza Terra–Luna."
  },
  "fonti": [
   {
    "nome": "NASA · Webb",
    "cosa": "feed RSS di missione, notizie del telescopio",
-   "ora": "13/12 07:07",
+   "ora": "14/12 07:52",
    "url": "https://www.nasa.gov/missions/webb/feed/"
   },
   {
    "nome": "NASA · Hubble",
    "cosa": "feed RSS di missione, notizie del telescopio",
-   "ora": "13/12 07:07",
+   "ora": "14/12 07:52",
    "url": "https://www.nasa.gov/missions/hubble/feed/"
   },
   {
    "nome": "NASA · Chandra",
    "cosa": "feed RSS di missione, notizie del telescopio",
-   "ora": "13/12 07:07",
+   "ora": "14/12 07:52",
    "url": "https://www.nasa.gov/missions/chandra/feed/"
   },
   {
    "nome": "NASA · Roman",
    "cosa": "feed RSS di missione, notizie del telescopio",
-   "ora": "13/12 07:07",
+   "ora": "14/12 07:52",
    "url": "https://www.nasa.gov/missions/roman-space-telescope/feed/"
   },
   {
    "nome": "NASA · TESS",
    "cosa": "feed RSS di missione, notizie del telescopio",
-   "ora": "13/12 07:07",
+   "ora": "14/12 07:52",
    "url": "https://www.nasa.gov/missions/tess/feed/"
   },
   {
    "nome": "NASA · SPHEREx",
    "cosa": "feed RSS di missione, notizie del telescopio",
-   "ora": "13/12 07:07",
+   "ora": "14/12 07:52",
    "url": "https://www.nasa.gov/missions/spherex/feed/"
   },
   {
    "nome": "NASA · blog missioni",
    "cosa": "feed RSS nasa.gov",
-   "ora": "13/12 07:07",
+   "ora": "14/12 07:52",
    "url": "https://www.nasa.gov/blogs/feed/"
   },
   {
    "nome": "NASA · umani nello spazio",
    "cosa": "feed RSS nasa.gov",
-   "ora": "13/12 07:07",
+   "ora": "14/12 07:52",
    "url": "https://www.nasa.gov/humans-in-space/feed/"
   },
   {
    "nome": "ASI · notizie",
    "cosa": "feed RSS asi.it (Agenzia Spaziale Italiana)",
-   "ora": "13/12 07:07",
+   "ora": "14/12 07:52",
    "url": "https://www.asi.it/feed/"
   },
   {
    "nome": "ASI · eventi",
    "cosa": "feed RSS eventi asi.it (data = inizio evento)",
-   "ora": "13/12 07:07",
+   "ora": "14/12 07:52",
    "url": "https://www.asi.it/eventi/feed/"
   },
   {
    "nome": "SpaceX · lanci",
    "cosa": "Launch Library 2 (The Space Devs), API pubblica: prossimi lanci SpaceX",
-   "ora": "13/12 07:07",
+   "ora": "14/12 07:52",
    "url": "https://ll.thespacedevs.com/"
   },
   {
    "nome": "Eventi spaziali",
    "cosa": "Launch Library 2: eventi (fly-by, attracchi, test) con data precisa",
-   "ora": "13/12 07:07",
+   "ora": "14/12 07:52",
    "url": "https://ll.thespacedevs.com/"
   }
  ],
