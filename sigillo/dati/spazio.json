@@ -1,5 +1,5 @@
 {
- "generato": "2026-12-14T07:52+01:00",
+ "generato": "2026-12-14T18:42+01:00",
  "telescopi": [
   {
    "titolo": "Il telescopio spaziale Roman della NASA completa l'accensione per l'inserimento in orbita e raggiunge il punto L2",
@@ -155,6 +155,17 @@
  ],
  "nasa": [
   {
+   "titolo": "La missione della NASA per lo studio delle nubi di ghiaccio entra nella fase di integrazione",
+   "orig": null,
+   "sintesi": "Sono piccoli ma potenti. Due satelliti delle dimensioni di un forno a microonde si stanno preparando a osservare le nuvole ad alta quota formate da cristalli di ghiaccio nell'atmosfera terrestre.",
+   "data": "14/12/2026",
+   "iso": "2026-12-14T16:00:00+00:00",
+   "fonte": "NASA",
+   "link": "https://science.nasa.gov/blogs/polsir/2026/12/14/nasas-mission-to-study-ice-clouds-undergoes-integration/",
+   "auto": true,
+   "en": false
+  },
+  {
    "titolo": "La base di Wallops della NASA fornirà supporto per il lancio del razzo di dicembre",
    "orig": null,
    "sintesi": "Il Wallops Flight Facility della NASA in Virginia è previsto per supportare il lancio di un veicolo suborbitale durante la finestra temporale compresa tra il 13 e il 22 dicembre 2026.",
@@ -208,20 +219,20 @@
    "link": "https://science.nasa.gov/blogs/voyager/2026/12/10/nasas-voyager-1-sending-data-to-earth-again/",
    "auto": false,
    "en": false
-  },
-  {
-   "titolo": "Gli scienziati della NASA scoprono che i motivi rocciosi sulla Luna rivelano una storia nascosta",
-   "orig": null,
-   "sintesi": "Gli scienziati della NASA hanno studiato come le rocce sono distribuite sulle pianure laviche del lato visibile della Luna per capire cosa potrebbe rivelare questo schema sulla storia geologica di una regione.",
-   "data": "10/12/2026",
-   "iso": "2026-12-10T21:11:31+00:00",
-   "fonte": "NASA",
-   "link": "https://science.nasa.gov/blogs/science-news/2026/12/10/moon-rock-patterns-reveal-hidden-history/",
-   "auto": false,
-   "en": false
   }
  ],
  "asi": [
+  {
+   "titolo": "Spazio: inaugurata al Mimit la mostra “Space Habitat. La via italiana”",
+   "orig": null,
+   "sintesi": "L’esposizione, organizzata in collaborazione con l’Agenzia Spaziale Italiana, sarà visitabile fino al 22 gennaio 2027…",
+   "data": "14/12/2026",
+   "iso": "2026-12-14T13:55:15+00:00",
+   "fonte": "ASI",
+   "link": "https://www.asi.it/2026/12/spazio-inaugurata-al-mimit-la-mostra-space-habitat-la-via-italiana-urso-italia-protagonista-della-nuova-frontiera/",
+   "auto": false,
+   "en": false
+  },
   {
    "titolo": "Workshop ASI “Current and Future Applications Exploiting ESA FORUM Earth Observation Data”",
    "orig": null,
@@ -274,17 +285,6 @@
    "iso": "2026-12-10T10:11:30+00:00",
    "fonte": "ASI",
    "link": "https://www.asi.it/2026/12/bepicolombo-due-sonde-in-orbita-attorno-a-mercurio/",
-   "auto": false,
-   "en": false
-  },
-  {
-   "titolo": "Missione VHR: due nuovi satelliti per rafforzare il monitoraggio del territorio e la gestione delle emergenze",
-   "orig": null,
-   "sintesi": "L’Agenzia Spaziale Italiana affida a Thales Alenia Space lo sviluppo dei satelliti VHR…",
-   "data": "09/12/2026",
-   "iso": "2026-12-09T11:23:03+00:00",
-   "fonte": "ASI",
-   "link": "https://www.asi.it/2026/12/missione-vhr-due-nuovi-satelliti-per-rafforzare-il-monitoraggio-del-territorio-e-la-gestione-delle-emergenze/",
    "auto": false,
    "en": false
   }
@@ -429,73 +429,73 @@
   {
    "nome": "NASA · Webb",
    "cosa": "feed RSS di missione, notizie del telescopio",
-   "ora": "14/12 07:52",
+   "ora": "14/12 18:42",
    "url": "https://www.nasa.gov/missions/webb/feed/"
   },
   {
    "nome": "NASA · Hubble",
    "cosa": "feed RSS di missione, notizie del telescopio",
-   "ora": "14/12 07:52",
+   "ora": "14/12 18:42",
    "url": "https://www.nasa.gov/missions/hubble/feed/"
   },
   {
    "nome": "NASA · Chandra",
    "cosa": "feed RSS di missione, notizie del telescopio",
-   "ora": "14/12 07:52",
+   "ora": "14/12 18:42",
    "url": "https://www.nasa.gov/missions/chandra/feed/"
   },
   {
    "nome": "NASA · Roman",
    "cosa": "feed RSS di missione, notizie del telescopio",
-   "ora": "14/12 07:52",
+   "ora": "14/12 18:42",
    "url": "https://www.nasa.gov/missions/roman-space-telescope/feed/"
   },
   {
    "nome": "NASA · TESS",
    "cosa": "feed RSS di missione, notizie del telescopio",
-   "ora": "14/12 07:52",
+   "ora": "14/12 18:42",
    "url": "https://www.nasa.gov/missions/tess/feed/"
   },
   {
    "nome": "NASA · SPHEREx",
    "cosa": "feed RSS di missione, notizie del telescopio",
-   "ora": "14/12 07:52",
+   "ora": "14/12 18:42",
    "url": "https://www.nasa.gov/missions/spherex/feed/"
   },
   {
    "nome": "NASA · blog missioni",
    "cosa": "feed RSS nasa.gov",
-   "ora": "14/12 07:52",
+   "ora": "14/12 18:42",
    "url": "https://www.nasa.gov/blogs/feed/"
   },
   {
    "nome": "NASA · umani nello spazio",
    "cosa": "feed RSS nasa.gov",
-   "ora": "14/12 07:52",
+   "ora": "14/12 18:42",
    "url": "https://www.nasa.gov/humans-in-space/feed/"
   },
   {
    "nome": "ASI · notizie",
    "cosa": "feed RSS asi.it (Agenzia Spaziale Italiana)",
-   "ora": "14/12 07:52",
+   "ora": "14/12 18:42",
    "url": "https://www.asi.it/feed/"
   },
   {
    "nome": "ASI · eventi",
    "cosa": "feed RSS eventi asi.it (data = inizio evento)",
-   "ora": "14/12 07:52",
+   "ora": "14/12 18:42",
    "url": "https://www.asi.it/eventi/feed/"
   },
   {
    "nome": "SpaceX · lanci",
    "cosa": "Launch Library 2 (The Space Devs), API pubblica: prossimi lanci SpaceX",
-   "ora": "14/12 07:52",
+   "ora": "14/12 18:17",
    "url": "https://ll.thespacedevs.com/"
   },
   {
    "nome": "Eventi spaziali",
    "cosa": "Launch Library 2: eventi (fly-by, attracchi, test) con data precisa",
-   "ora": "14/12 07:52",
+   "ora": "14/12 18:17",
    "url": "https://ll.thespacedevs.com/"
   }
  ],
