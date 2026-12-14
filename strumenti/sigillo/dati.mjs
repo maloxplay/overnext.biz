@@ -30,7 +30,11 @@ export function leggiSigilloDati(dir) {
   const base = cartella(dir);
   const png = path.join(base, 'locandina.png');
   const json = path.join(base, 'spazio.json');
-  const out = { locandina: existsSync(png), spazio: null, evidenza: [] };
+  const out = { locandina: existsSync(png), larghezza: 1080, altezza: 1734, spazio: null, evidenza: [] };
+  if (out.locandina) {
+    // dimensioni vere del PNG (intestazione IHDR): l'altezza della locandina cambia con foto e righe
+    try { const b = readFileSync(png); if (b.length > 24 && b.toString('ascii', 1, 4) === 'PNG') { out.larghezza = b.readUInt32BE(16); out.altezza = b.readUInt32BE(20); } } catch {}
+  }
   if (!existsSync(json)) return out;
   let grezzo;
   try {

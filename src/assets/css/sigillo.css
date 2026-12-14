@@ -125,7 +125,11 @@ body.sigillo .sigillo-url a{color:var(--ac);text-shadow:none;text-decoration:non
 @media(min-width:720px){.hero .cruscotto{grid-template-columns:1fr 1fr}}
 @media(min-width:1000px){
   .hero{grid-template-columns:minmax(0,1fr) 400px;gap:28px}
-  .hero .locandina{margin:0;position:sticky;top:76px}
+  .hero .locandina{margin:0}
+}
+/* la locandina (ora alta ~780 px nella colonna da 400) resta fissa solo se sta nello schermo */
+@media(min-width:1000px) and (min-height:880px){
+  .hero .locandina{position:sticky;top:76px}
 }
 
 /* ===== Mini stazione meteo: strumenti in SVG ===== */

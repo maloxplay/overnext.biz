@@ -5,8 +5,8 @@ eleventyComputed:
   descrizione: "{{ sigillo.descrizione }}"
   hero: "{% if sigilloDati.locandina %}/sigillo/dati/locandina.png{% endif %}"
   heroAlt: "{% if sigilloDati.locandina %}Locandina del giorno di Sigillo Meteo Space: meteo di Sigillo (PG), ai piedi del Monte Cucco, con webcam, cielo e grotte, con la cornice del colore della stagione.{% endif %}"
-  heroLarghezza: "{% if sigilloDati.locandina %}1080{% endif %}"
-  heroAltezza: "{% if sigilloDati.locandina %}1734{% endif %}"
+  heroLarghezza: "{% if sigilloDati.locandina %}{{ sigilloDati.larghezza }}{% endif %}"
+  heroAltezza: "{% if sigilloDati.locandina %}{{ sigilloDati.altezza }}{% endif %}"
 ---
 {% set urlPagina = pubblicazione.url + page.url %}
 {% set testoShare = "Sigillo Meteo Space: il meteo in diretta di Sigillo (PG), ai piedi del Monte Cucco, con stazione, webcam e cielo." %}
@@ -42,11 +42,11 @@ eleventyComputed:
   </div>
   {% if sigilloDati.locandina %}
   <figure class="pannello locandina webcam stagione-{{ sigillo.stagione }}">
-   <a class="zoom-link" data-zoom data-larghezza="1080" data-altezza="1734" href="/sigillo/dati/locandina.png" target="_blank" rel="noopener" aria-label="Apri la locandina a grandezza originale, 1080 per 1734 pixel">
-    <img src="/sigillo/dati/locandina.png" width="1080" height="1734" data-titolo="Locandina del giorno, 1080 × 1734 px" alt="Locandina del giorno di Sigillo Meteo Space: meteo di Sigillo, ai piedi del Monte Cucco, con webcam, cielo e grotte. Immagine intera, senza ritaglio. Cornice {{ sigillo.stagioneTesto }}.">
+   <a class="zoom-link" data-zoom data-larghezza="{{ sigilloDati.larghezza }}" data-altezza="{{ sigilloDati.altezza }}" href="/sigillo/dati/locandina.png" target="_blank" rel="noopener" aria-label="Apri la locandina a grandezza originale, {{ sigilloDati.larghezza }} per {{ sigilloDati.altezza }} pixel">
+    <img src="/sigillo/dati/locandina.png" width="{{ sigilloDati.larghezza }}" height="{{ sigilloDati.altezza }}" data-titolo="Locandina del giorno, {{ sigilloDati.larghezza }} × {{ sigilloDati.altezza }} px" alt="Locandina del giorno di Sigillo Meteo Space: meteo di Sigillo, ai piedi del Monte Cucco, con webcam, cielo e grotte. Immagine intera, senza ritaglio. Cornice {{ sigillo.stagioneTesto }}.">
     <span class="zoom-invito" aria-hidden="true">⤢ Ingrandisci</span>
    </a>
-   <figcaption>Clicca o tocca la locandina per vederla a grandezza originale (1080 × 1734 px), con zoom e spostamento. I numeri scritti nell'immagine sono quelli dell'ora di generazione, indicata in basso nella locandina: la lettura in corso è negli strumenti qui sopra. Cornice {{ sigillo.stagioneTesto }}: il colore segue la stagione meteorologica, non un allarme.</figcaption>
+   <figcaption>Clicca o tocca la locandina per vederla a grandezza originale ({{ sigilloDati.larghezza }} × {{ sigilloDati.altezza }} px), con zoom e spostamento. I numeri scritti nell'immagine sono quelli dell'ora di generazione, indicata in basso nella locandina: la lettura in corso è negli strumenti qui sopra. Cornice {{ sigillo.stagioneTesto }}: il colore segue la stagione meteorologica, non un allarme.</figcaption>
    <div id="condividi" class="condividi" data-url="{{ urlPagina }}" data-titolo="Sigillo Meteo Space" data-testo="{{ testoShare }}" data-immagine="{{ '/sigillo/dati/locandina.png' | url }}">
     <p class="occhiello">Condividi la locandina</p>
     <ul class="condividi-lista">
