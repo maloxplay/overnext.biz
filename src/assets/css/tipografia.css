@@ -1,0 +1,92 @@
+/* overnext.biz — tipografia uniforme (proposta del 14/12/2026, NON pubblicata).
+   Caricato dopo sito.css e overmind.css. Le pagine Sigillo Meteo Space (body.sigillo) e la locandina
+   non vengono toccate: tutte le regole valgono solo per body.tema-b2:not(.sigillo).
+   Menu, piè di pagina, note piccole, didascalie, briciole e interfaccia dei giochi restano come prima. */
+
+:root{
+  --t-corpo: 20px;          /* paragrafi e liste (prima 17–19 px) */
+  --t-corpo-lh: 1.65;
+  --t-intro: 22px;          /* paragrafi di apertura: intro, eroe-sub, bio-hero, cta (prima 18–22 px) */
+  --t-scheda: 18px;         /* testo dentro le schede (prima 16,5 px) */
+  --t-h1: clamp(36px, 5.2vw, 60px);        /* titolo di pagina (prima clamp(28px,4.6vw,50px)) */
+  --t-h1-home: clamp(30px, 4.6vw, 58px);   /* titolo grande della home (prima clamp(28px,4.2vw,52px)) */
+  --t-h1-lh: 1.1;
+  --t-h2: clamp(28px, 3.4vw, 40px);        /* titoli di sezione .titolo (prima fino a 34 px) */
+  --t-h2-lh: 1.2;
+  --t-h3: 24px;             /* sottotitoli (prima 21 px) */
+  --t-h3-lh: 1.3;
+  --t-h2-articolo: clamp(24px, 3vw, 30px); /* h2 dentro gli articoli .testo (prima clamp(21px,3vw,26px)) */
+  --t-carta-titolo: 21px;   /* titoli delle schede (prima 17,5–20 px) */
+}
+@media(max-width:760px){
+  :root{ --t-corpo: 19px; --t-intro: 22px; --t-scheda: 17.5px; --t-h3: 22px; --t-carta-titolo: 20px; }
+}
+
+/* ---- corpo del testo: stessa misura e interlinea ovunque ---- */
+body.tema-b2:not(.sigillo) main :is(p, li):not(:is(
+    .mono:not(.intro), .nota, .nota-socio, .didascalia, .briciole, .origine, .foto360-manca, .live,
+    .eroe-servizi, .curiosita-card, .azioni, .btn, .citazione, .tagline, .occhiello, .motto, .visite-sito,
+    .intro-offerta, .connettivita, .bio-hero, .eroe-sub, .cta-finale,
+    [class*="-tasti"], [class*="-stato"], [class*="-msg"], .sparole-ruota, .sparole-eco, .contatore, .hud
+  )):not(:is(nav, .menu, .hud, .quadrante, .clic, .lbox, .prove-lista, .collab-lista, .overbalzolo-tasti, .breakout-tasti, .sparola-tastiera) *),
+
+/* la nota "socio ELECTROSYSTEM" è testo normale */
+body.tema-b2:not(.sigillo) main p.nota-socio{ font-size: var(--t-corpo); line-height: var(--t-corpo-lh); }
+
+/* paragrafi di apertura */
+body.tema-b2:not(.sigillo) main :is(.intro-offerta, .connettivita, .eroe-sub, .cta-finale),
+body.tema-b2:not(.sigillo) main .bio-hero{
+  font-size: var(--t-intro) !important; line-height: var(--t-corpo-lh) !important;
+}
+body.tema-b2:not(.sigillo) main p.intro{ font-size: var(--t-intro) !important; line-height: var(--t-corpo-lh) !important; }
+body.tema-b2:not(.sigillo) main p.intro.mono[style]{ font-size: 14px !important; } /* Avvertenza: piccola come prima (13 px) */
+
+/* intro "Software iSINAPSi" (home e pagina Software): stesso carattere e colore del testo
+   (prima grigio monospazio 18 px). L'"Avvertenza" piccola resta piccola. */
+body.tema-b2:not(.sigillo) main p.intro.mono:not([style]){
+  font-family: var(--sans); color: var(--testo);
+}
+
+/* schede */
+body.tema-b2:not(.sigillo) .scheda :is(p, li),
+body.tema-b2:not(.sigillo) .ambito li{ font-size: var(--t-scheda); line-height: 1.6; }
+body.tema-b2:not(.sigillo) .scheda h3,
+body.tema-b2:not(.sigillo) .scheda.foto h3,
+body.tema-b2:not(.sigillo) .scheda.articolo h3,
+body.tema-b2:not(.sigillo) .isx h3,
+body.tema-b2:not(.sigillo) .giochi h3{ font-size: var(--t-carta-titolo); line-height: 1.3; }
+
+/* titoli */
+body.tema-b2:not(.sigillo) .eroe-pagina h1,
+body.tema-b2:not(.sigillo) .eroe-pagina h1.ruoli-titolo{ font-size: var(--t-h1); line-height: var(--t-h1-lh); }
+body.tema-b2:not(.sigillo) .eroe h1{ font-size: var(--t-h1-home); }
+body.tema-b2:not(.sigillo) .titolo{ font-size: var(--t-h2); line-height: var(--t-h2-lh); }
+body.tema-b2:not(.sigillo) .pilastro h3,
+body.tema-b2:not(.sigillo) .sotto-titolo{ font-size: var(--t-h3); line-height: var(--t-h3-lh); }
+body.tema-b2:not(.sigillo) .testo h2{ font-size: var(--t-h2-articolo); line-height: 1.25; }
+body.tema-b2:not(.sigillo) .testo h3{ font-size: var(--t-h3); line-height: var(--t-h3-lh); }
+body.tema-b2:not(.sigillo) .testo h4{ font-size: calc(var(--t-h3) - 2px); line-height: var(--t-h3-lh); }
+
+/* ---- larghezza: il testo usa tutta la colonna del contenuto, come le schede ---- */
+body.tema-b2:not(.sigillo) .testo{ max-width: 1200px; }
+body.tema-b2:not(.sigillo) :is(
+  .presentazione .prosa, .intro, .mondo .intro, .offerta .intro-offerta, .offerta p,
+  .porto, .expertise, .nota-socio, .competenze .connettivita, .collab-nota, .teaser-giochi p,
+  .tagline, .eroe-sub, .sottotesto, .cta-finale, .qualifica-riga
+){ max-width: none; }
+/* pagine dei giochi: note e curiosità dentro contenitori stretti (720/900 px) */
+body.tema-b2:not(.sigillo) :is(.breakout-note, .overbalzolo-note, .sparole-note, .curiosita, .sparole-sez .intro){ max-width: none; }
+/* "Chi sono" in home: una colonna sola a tutta larghezza (prima due colonne da ~560 px) */
+body.tema-b2:not(.sigillo) .bio-home .bio{ columns: auto; }
+body.tema-b2:not(.sigillo) .bio{ max-width: none; }
+
+/* ---- pagina Software: titolo tutto bianco come le altre pagine ---- */
+body.tema-b2 .eroe-pagina h1.ruoli-titolo,
+body.tema-b2 .eroe-pagina h1.ruoli-titolo .r-sa,
+body.tema-b2 .eroe-pagina h1.ruoli-titolo .r-svi,
+body.tema-b2 .eroe-pagina h1.ruoli-titolo .r-sis{ color: #fff; }
+
+/* Software, mobile: "SOLUTION ARCHITECT," era white-space:nowrap e a 36 px usciva dallo schermo */
+@media(max-width:760px){
+  body.tema-b2 .eroe-pagina h1.ruoli-titolo .r-sa{ white-space: normal; }
+}
