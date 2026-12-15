@@ -1,5 +1,5 @@
 {
- "generato": "2026-12-14T18:42+01:00",
+ "generato": "2026-12-15T07:35+01:00",
  "telescopi": [
   {
    "titolo": "Il telescopio spaziale Roman della NASA completa l'accensione per l'inserimento in orbita e raggiunge il punto L2",
@@ -155,6 +155,28 @@
  ],
  "nasa": [
   {
+   "titolo": "La settimana della missione Expedition 75 inizia con la biotecnologia e l'equipaggiamento per le passeggiate spaziali",
+   "orig": null,
+   "sintesi": "La settimana della missione Expedition 75 è iniziata con il proseguimento di un fitto programma di ricerche nel campo della biotecnologia e con la configurazione di una serie di attrezzature per le attività extraveicolari della NASA e di Roscosmos.",
+   "data": "15/12/2026",
+   "iso": "2026-12-14T23:09:06+00:00",
+   "fonte": "NASA",
+   "link": "https://www.nasa.gov/blogs/spacestation/2026/12/14/biotechnology-spacewalk-gear-start-the-week-for-expedition-75/",
+   "auto": true,
+   "en": false
+  },
+  {
+   "titolo": "Il team ULA inizia i primi preparativi per l'Atlas V del Boeing Starliner-1 della NASA",
+   "orig": null,
+   "sintesi": "Il razzo Atlas V della United Launch Alliance, che lancerà la missione Boeing Starliner-1 della NASA, ha iniziato le operazioni di assemblaggio sabato all'interno della Vertical Integration Facility presso lo Space Launch Complex 41 di Cape Canaveral Space…",
+   "data": "14/12/2026",
+   "iso": "2026-12-14T20:16:19+00:00",
+   "fonte": "NASA",
+   "link": "https://www.nasa.gov/blogs/commercialcrew/2026/12/14/ula-team-begins-early-atlas-v-preps-for-nasas-boeing-starliner-1/",
+   "auto": true,
+   "en": false
+  },
+  {
    "titolo": "La missione della NASA per lo studio delle nubi di ghiaccio entra nella fase di integrazione",
    "orig": null,
    "sintesi": "Sono piccoli ma potenti. Due satelliti delle dimensioni di un forno a microonde si stanno preparando a osservare le nuvole ad alta quota formate da cristalli di ghiaccio nell'atmosfera terrestre.",
@@ -195,28 +217,6 @@
    "iso": "2026-12-11T18:47:19+00:00",
    "fonte": "NASA",
    "link": "https://www.nasa.gov/blogs/spacestation/2026/12/11/muscle-and-stem-cell-studies-on-station-aim-to-improve-human-health/",
-   "auto": false,
-   "en": false
-  },
-  {
-   "titolo": "Il rover Perseverance della NASA torna alle normali operazioni radio",
-   "orig": null,
-   "sintesi": "Dopo aver ripreso l'uso della sua radio UHF principale, il rover Perseverance della NASA su Marte sta ora pianificando nuove attività scientifiche.",
-   "data": "11/12/2026",
-   "iso": "2026-12-11T18:00:08+00:00",
-   "fonte": "NASA",
-   "link": "https://science.nasa.gov/blogs/mars/2026/12/11/nasas-perseverance-returns-to-normal-radio-operations/",
-   "auto": false,
-   "en": false
-  },
-  {
-   "titolo": "Il Voyager 1 della NASA invia di nuovo dati alla Terra",
-   "orig": null,
-   "sintesi": "L'8 dicembre, la sonda Voyager 1 della NASA ha ripreso a inviare dati tecnici alla Terra.",
-   "data": "11/12/2026",
-   "iso": "2026-12-11T00:44:45+00:00",
-   "fonte": "NASA",
-   "link": "https://science.nasa.gov/blogs/voyager/2026/12/10/nasas-voyager-1-sending-data-to-earth-again/",
    "auto": false,
    "en": false
   }
@@ -328,6 +328,18 @@
     "mission_en": "A batch of 27 satellites for the Starlink mega-constellation - SpaceX's project for space-based Internet communication system."
    },
    {
+    "nome": "Starlink Group 31-3 (Starship Flight 16)",
+    "razzo": "Starship V3",
+    "quando": "20/12/2026 22:00",
+    "iso": "2026-12-20T21:00:00Z",
+    "stato": "da confermare",
+    "tipo": "Comunicazioni",
+    "orbita": "LEO (orbita bassa)",
+    "base": "Orbital Launch Pad 2, SpaceX Starbase",
+    "n_anno": 141,
+    "mission_en": "16th test flight of the two-stage Starship launch vehicle and 5th flight of Starship V3. 3rd Starship flight to deploy Starlink satellites (Starlink Group 31-3) into Low Earth Orbit. Both the booster and the ship are planned to be returned to their launch site at Pad 2 of Starbase by catching. The ship is expected to fly at an altitude approximately 275 km above Earth and complete approximately 14 orbits around the planet for more than 22 hours, with the ship expected to attempt returning back to Starbase, Texas on its launch pad by pad arms catching. The booster’s primary objective on Flight 16 will be executing a successful launch, ascent, stage separation, boostback burn, and return to the launch site for catch. This will potentially become the 1st ever orbital launch vehicle to fully recover all hardware stages. Starship will deliver 24 Starlink V3 satellites to orbit, which aim to greatly expand the network's capacity and user speeds. Each Starlink V3 satellite will add 1 Tbps of capacity to the constellation. 3 of the satellites have been modified with a suite of cameras to scan Starship’s heatshield and transmit imagery down to operators."
+   },
+   {
     "nome": "Starlink Group 15-19",
     "razzo": "Falcon 9 Block 5",
     "quando": "22/12/2026 21:16",
@@ -350,18 +362,6 @@
     "base": "Space Launch Complex 40, Cape Canaveral SFS",
     "n_anno": 149,
     "mission_en": "The Globalstar global mobile communications network offers global, digital real time voice, data and fax services via its Low Earth Orbit satellite constellation. The constellation operates in a 1410 km orbit inclined at 52 degrees. In early 2022, Globalstar contracted with MDA for the construction of 17 new 2nd generation refresh satellites to replenish the existing constellation. Rocket Lab is sub-contracted to build the satellites' buses and the launch dispensers."
-   },
-   {
-    "nome": "Starlink Group 31-3 (Starship Flight 16)",
-    "razzo": "Starship V3",
-    "quando": "dicembre 2026 (data da definire)",
-    "iso": "2026-12-31T00:00:00Z",
-    "stato": "data da definire",
-    "tipo": "Comunicazioni",
-    "orbita": "LEO (orbita bassa)",
-    "base": "Orbital Launch Pad 2, SpaceX Starbase",
-    "n_anno": 149,
-    "mission_en": "16th test flight of the two-stage Starship launch vehicle and 5th flight of Starship V3. 3rd Starship flight to deploy Starlink satellites (Starlink Group 31-3) into Low Earth Orbit."
    }
   ],
   "ultimo": {
@@ -422,82 +422,84 @@
   }
  ],
  "curiosita": {
-  "telescopio": "Chandra",
-  "testo": "Chandra, lanciato il 23 luglio 1999 dallo Space Shuttle Columbia (STS-93), osserva i raggi X, che l'atmosfera blocca: la sua orbita ellittica lo porta fino a circa un terzo della distanza Terra–Luna."
+  "telescopio": "TESS",
+  "testo": "TESS, lanciato il 18 aprile 2018 con un Falcon 9, ha un'orbita ellittica in risonanza 2:1 con la Luna (due giri per ogni giro lunare): un trucco di meccanica celeste per restare stabile quasi senza propellente."
  },
  "fonti": [
   {
    "nome": "NASA · Webb",
    "cosa": "feed RSS di missione, notizie del telescopio",
-   "ora": "14/12 18:42",
+   "ora": "15/12 07:35",
    "url": "https://www.nasa.gov/missions/webb/feed/"
   },
   {
    "nome": "NASA · Hubble",
    "cosa": "feed RSS di missione, notizie del telescopio",
-   "ora": "14/12 18:42",
+   "ora": "15/12 07:35",
    "url": "https://www.nasa.gov/missions/hubble/feed/"
   },
   {
    "nome": "NASA · Chandra",
    "cosa": "feed RSS di missione, notizie del telescopio",
-   "ora": "14/12 18:42",
+   "ora": "15/12 07:35",
    "url": "https://www.nasa.gov/missions/chandra/feed/"
   },
   {
    "nome": "NASA · Roman",
    "cosa": "feed RSS di missione, notizie del telescopio",
-   "ora": "14/12 18:42",
+   "ora": "15/12 07:35",
    "url": "https://www.nasa.gov/missions/roman-space-telescope/feed/"
   },
   {
    "nome": "NASA · TESS",
    "cosa": "feed RSS di missione, notizie del telescopio",
-   "ora": "14/12 18:42",
+   "ora": "15/12 07:35",
    "url": "https://www.nasa.gov/missions/tess/feed/"
   },
   {
    "nome": "NASA · SPHEREx",
    "cosa": "feed RSS di missione, notizie del telescopio",
-   "ora": "14/12 18:42",
+   "ora": "15/12 07:35",
    "url": "https://www.nasa.gov/missions/spherex/feed/"
   },
   {
    "nome": "NASA · blog missioni",
    "cosa": "feed RSS nasa.gov",
-   "ora": "14/12 18:42",
+   "ora": "15/12 07:35",
    "url": "https://www.nasa.gov/blogs/feed/"
   },
   {
    "nome": "NASA · umani nello spazio",
    "cosa": "feed RSS nasa.gov",
-   "ora": "14/12 18:42",
+   "ora": "15/12 07:35",
    "url": "https://www.nasa.gov/humans-in-space/feed/"
   },
   {
    "nome": "ASI · notizie",
    "cosa": "feed RSS asi.it (Agenzia Spaziale Italiana)",
-   "ora": "14/12 18:42",
+   "ora": "15/12 07:35",
    "url": "https://www.asi.it/feed/"
   },
   {
    "nome": "ASI · eventi",
    "cosa": "feed RSS eventi asi.it (data = inizio evento)",
-   "ora": "14/12 18:42",
+   "ora": "15/12 07:35",
    "url": "https://www.asi.it/eventi/feed/"
   },
   {
    "nome": "SpaceX · lanci",
    "cosa": "Launch Library 2 (The Space Devs), API pubblica: prossimi lanci SpaceX",
-   "ora": "14/12 18:17",
+   "ora": "15/12 07:35",
    "url": "https://ll.thespacedevs.com/"
   },
   {
    "nome": "Eventi spaziali",
    "cosa": "Launch Library 2: eventi (fly-by, attracchi, test) con data precisa",
-   "ora": "14/12 18:17",
+   "ora": "15/12 07:35",
    "url": "https://ll.thespacedevs.com/"
   }
  ],
- "errori": []
+ "errori": [
+  "ll:previous: HTTPError HTTP Error 521: <none>"
+ ]
 }
