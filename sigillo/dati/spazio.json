@@ -1,6 +1,20 @@
 {
- "generato": "2026-12-15T16:35+01:00",
+ "generato": "2026-12-16T07:36+01:00",
  "telescopi": [
+  {
+   "titolo": "L'Hubble rivela il lato oscuro della formazione stellare",
+   "orig": null,
+   "sintesi": "Questa immagine dell'Hubble mostra un sito di formazione stellare raramente osservato, la Nebulosa Sacco di Carbone.",
+   "data": "15/12/2026",
+   "iso": "2026-12-15T13:25:33+00:00",
+   "fonte": "NASA",
+   "link": "https://science.nasa.gov/missions/hubble/hubble-reveals-the-darker-side-of-star-formation/",
+   "auto": true,
+   "en": false,
+   "tel": [
+    "Hubble"
+   ]
+  },
   {
    "titolo": "Il telescopio spaziale Roman della NASA completa l'accensione per l'inserimento in orbita e raggiunge il punto L2",
    "orig": null,
@@ -99,20 +113,6 @@
    "tel": [
     "Webb"
    ]
-  },
-  {
-   "titolo": "I dati della NASA confermano la prima fusione stellare del suo genere",
-   "orig": null,
-   "sintesi": "Recentemente, i ricercatori hanno identificato un caso unico nel suo genere: una stella leggermente meno massiccia del Sole è entrata a spirale in una stella supergigante gonfia e vi si è fusa, ai margini della nostra galassia vicina di Andromeda.",
-   "data": "18/11/2026",
-   "iso": "2026-11-18T16:00:00+00:00",
-   "fonte": "NASA",
-   "link": "https://science.nasa.gov/missions/webb/nasa-data-clinches-first-of-its-kind-stellar-merger/",
-   "auto": false,
-   "en": false,
-   "tel": [
-    "Webb"
-   ]
   }
  ],
  "telescopi_ultimi": [
@@ -124,9 +124,9 @@
   },
   {
    "telescopio": "Hubble",
-   "titolo": "Hubble della NASA osserva un oceano di stelle, lavoro preparatorio per il telescopio spaziale Roman",
-   "data": "25/11/2026",
-   "link": "https://science.nasa.gov/missions/hubble/nasas-hubble-views-ocean-of-stars-in-groundwork-for-roman/"
+   "titolo": "L'Hubble rivela il lato oscuro della formazione stellare",
+   "data": "15/12/2026",
+   "link": "https://science.nasa.gov/missions/hubble/hubble-reveals-the-darker-side-of-star-formation/"
   },
   {
    "telescopio": "Chandra",
@@ -154,6 +154,39 @@
   }
  ],
  "nasa": [
+  {
+   "titolo": "Rilevatore di particelle cosmiche e tute spaziali mantengono l'equipaggio della stazione concentrato",
+   "orig": null,
+   "sintesi": "Martedì l'equipaggio della missione Expedition 75 si è concentrato sul rilevatore di particelle cosmiche installato sulla Stazione Spaziale Internazionale e sulla manutenzione delle tute spaziali.",
+   "data": "15/12/2026",
+   "iso": "2026-12-15T20:53:43+00:00",
+   "fonte": "NASA",
+   "link": "https://www.nasa.gov/blogs/spacestation/2026/12/15/cosmic-particle-detector-spacesuits-keep-station-crew-focused/",
+   "auto": true,
+   "en": false
+  },
+  {
+   "titolo": "La NASA punta al lancio di MUSE entro la fine del 2027 e assembla gli strumenti chiave",
+   "orig": null,
+   "sintesi": "La NASA prevede di lanciare la missione MUSE (Multi-slit Solar Explorer) dell'agenzia non prima della fine del 2027.",
+   "data": "15/12/2026",
+   "iso": "2026-12-15T18:43:15+00:00",
+   "fonte": "NASA",
+   "link": "https://science.nasa.gov/blogs/muse/2026/12/15/nasas-muse-targets-late-2027-launch-assembles-key-instruments/",
+   "auto": true,
+   "en": false
+  },
+  {
+   "titolo": "La NASA organizza la copertura mediatica per il trasferimento della Crew-13 Dragon alla Stazione Spaziale",
+   "orig": null,
+   "sintesi": "Nota del redattore: questo avviso è stato aggiornato il",
+   "data": "15/12/2026",
+   "iso": "2026-12-15T18:21:41+00:00",
+   "fonte": "NASA",
+   "link": "https://www.nasa.gov/news-release/nasa-sets-coverage-for-crew-13-dragon-space-station-relocation/",
+   "auto": true,
+   "en": false
+  },
   {
    "titolo": "La settimana della missione Expedition 75 inizia con la biotecnologia e l'equipaggiamento per le passeggiate spaziali",
    "orig": null,
@@ -186,42 +219,20 @@
    "link": "https://science.nasa.gov/blogs/polsir/2026/12/14/nasas-mission-to-study-ice-clouds-undergoes-integration/",
    "auto": true,
    "en": false
-  },
-  {
-   "titolo": "La base di Wallops della NASA fornirà supporto per il lancio del razzo di dicembre",
-   "orig": null,
-   "sintesi": "Il Wallops Flight Facility della NASA in Virginia è previsto per supportare il lancio di un veicolo suborbitale durante la finestra temporale compresa tra il 13 e il 22 dicembre 2026.",
-   "data": "13/12/2026",
-   "iso": "2026-12-13T19:30:00+00:00",
-   "fonte": "NASA",
-   "link": "https://www.nasa.gov/blogs/wallops/2026/12/13/nasa-wallops-to-support-december-rocket-launch/",
-   "auto": true,
-   "en": false
-  },
-  {
-   "titolo": "La NASA e Northrop Grumman lavorano per dare una spinta in più ad Artemis",
-   "orig": null,
-   "sintesi": "Per contribuire a far avanzare il ritorno con equipaggio della NASA sulla superficie lunare nel 2028, l'agenzia ha annunciato a dicembre",
-   "data": "12/12/2026",
-   "iso": "2026-12-12T15:02:31+00:00",
-   "fonte": "NASA",
-   "link": "https://www.nasa.gov/blogs/missions/2026/12/12/nasa-northrop-grumman-work-toward-extra-kick-for-artemis/",
-   "auto": false,
-   "en": false
-  },
-  {
-   "titolo": "Gli studi sulle cellule staminali e muscolari condotti sulla Stazione spaziale internazionale mirano a migliorare la salute umana",
-   "orig": null,
-   "sintesi": "La salute muscolare, le cellule staminali e la biocontaminazione sono stati i principali obiettivi di ricerca a bordo della Stazione Spaziale Internazionale alla fine della settimana.",
-   "data": "11/12/2026",
-   "iso": "2026-12-11T18:47:19+00:00",
-   "fonte": "NASA",
-   "link": "https://www.nasa.gov/blogs/spacestation/2026/12/11/muscle-and-stem-cell-studies-on-station-aim-to-improve-human-health/",
-   "auto": false,
-   "en": false
   }
  ],
  "asi": [
+  {
+   "titolo": "IMM26 ESA, l’Italia al centro delle strategie europee per l’esplorazione spaziale",
+   "orig": null,
+   "sintesi": "Gli Stati membri hanno definito le priorità per il trasporto di equipaggi in orbita bassa, l’accesso alla Luna e le future missioni verso Marte.",
+   "data": "15/12/2026",
+   "iso": "2026-12-15T16:42:45+00:00",
+   "fonte": "ASI",
+   "link": "https://www.asi.it/2026/12/imm26-esa-litalia-al-centro-delle-strategie-europee-per-lesplorazione-spaziale/",
+   "auto": false,
+   "en": false
+  },
   {
    "titolo": "Spazio: inaugurata al Mimit la mostra “Space Habitat. La via italiana”",
    "orig": null,
@@ -276,17 +287,6 @@
    "link": "https://www.asi.it/2026/12/save-the-date-nuovo-portale-asi-delleconomia-spaziale/",
    "auto": false,
    "en": false
-  },
-  {
-   "titolo": "BepiColombo, due sonde in orbita attorno a Mercurio",
-   "orig": null,
-   "sintesi": "La separazione è avvenuta la scorsa notte, a circa 11640 chilometri dalla superficie di Mercurio…",
-   "data": "10/12/2026",
-   "iso": "2026-12-10T10:11:30+00:00",
-   "fonte": "ASI",
-   "link": "https://www.asi.it/2026/12/bepicolombo-due-sonde-in-orbita-attorno-a-mercurio/",
-   "auto": false,
-   "en": false
   }
  ],
  "spacex": {
@@ -332,7 +332,7 @@
     "razzo": "Starship V3",
     "quando": "20/12/2026 22:00",
     "iso": "2026-12-20T21:00:00Z",
-    "stato": "da confermare",
+    "stato": "Go (confermato)",
     "tipo": "Comunicazioni",
     "orbita": "LEO (orbita bassa)",
     "base": "Orbital Launch Pad 2, SpaceX Starbase",
@@ -389,6 +389,14 @@
    "link": "https://www.asi.it/event/space-arts-rock-around-the-moon/"
   },
   {
+   "quando": "21/12/2026 12:20",
+   "sort": "2026-12-21T11:20:00+00:00",
+   "evento": "Crew-13 Crew Dragon Relocation",
+   "dettaglio": "Spacecraft Relocation",
+   "fonte": "Launch Library 2",
+   "link": ""
+  },
+  {
    "quando": "24/12/2026",
    "sort": "2026-12-24T00:00:00+00:00",
    "evento": "Solar Orbiter Venus Flyby",
@@ -422,80 +430,80 @@
   }
  ],
  "curiosita": {
-  "telescopio": "TESS",
-  "testo": "TESS, lanciato il 18 aprile 2018 con un Falcon 9, ha un'orbita ellittica in risonanza 2:1 con la Luna (due giri per ogni giro lunare): un trucco di meccanica celeste per restare stabile quasi senza propellente."
+  "telescopio": "SPHEREx",
+  "testo": "SPHEREx, lanciato l'11 marzo 2025 con un Falcon 9, mappa tutto il cielo in 102 colori infrarossi: ogni punto del cielo è un piccolo spettro, e il dato più ricercato è il ghiaccio d'acqua nelle nubi interstellari."
  },
  "fonti": [
   {
    "nome": "NASA · Webb",
    "cosa": "feed RSS di missione, notizie del telescopio",
-   "ora": "15/12 16:35",
+   "ora": "16/12 07:36",
    "url": "https://www.nasa.gov/missions/webb/feed/"
   },
   {
    "nome": "NASA · Hubble",
    "cosa": "feed RSS di missione, notizie del telescopio",
-   "ora": "15/12 16:35",
+   "ora": "16/12 07:36",
    "url": "https://www.nasa.gov/missions/hubble/feed/"
   },
   {
    "nome": "NASA · Chandra",
    "cosa": "feed RSS di missione, notizie del telescopio",
-   "ora": "15/12 16:35",
+   "ora": "16/12 07:36",
    "url": "https://www.nasa.gov/missions/chandra/feed/"
   },
   {
    "nome": "NASA · Roman",
    "cosa": "feed RSS di missione, notizie del telescopio",
-   "ora": "15/12 16:35",
+   "ora": "16/12 07:36",
    "url": "https://www.nasa.gov/missions/roman-space-telescope/feed/"
   },
   {
    "nome": "NASA · TESS",
    "cosa": "feed RSS di missione, notizie del telescopio",
-   "ora": "15/12 16:35",
+   "ora": "16/12 07:36",
    "url": "https://www.nasa.gov/missions/tess/feed/"
   },
   {
    "nome": "NASA · SPHEREx",
    "cosa": "feed RSS di missione, notizie del telescopio",
-   "ora": "15/12 16:35",
+   "ora": "16/12 07:36",
    "url": "https://www.nasa.gov/missions/spherex/feed/"
   },
   {
    "nome": "NASA · blog missioni",
    "cosa": "feed RSS nasa.gov",
-   "ora": "15/12 16:35",
+   "ora": "16/12 07:36",
    "url": "https://www.nasa.gov/blogs/feed/"
   },
   {
    "nome": "NASA · umani nello spazio",
    "cosa": "feed RSS nasa.gov",
-   "ora": "15/12 16:35",
+   "ora": "16/12 07:36",
    "url": "https://www.nasa.gov/humans-in-space/feed/"
   },
   {
    "nome": "ASI · notizie",
    "cosa": "feed RSS asi.it (Agenzia Spaziale Italiana)",
-   "ora": "15/12 16:35",
+   "ora": "16/12 07:36",
    "url": "https://www.asi.it/feed/"
   },
   {
    "nome": "ASI · eventi",
    "cosa": "feed RSS eventi asi.it (data = inizio evento)",
-   "ora": "15/12 16:35",
+   "ora": "16/12 07:36",
    "url": "https://www.asi.it/eventi/feed/"
   },
   {
    "nome": "SpaceX · lanci",
    "cosa": "Launch Library 2 (The Space Devs), API pubblica: prossimi lanci SpaceX",
-   "ora": "15/12 16:35",
+   "ora": "16/12 07:36",
    "url": "https://ll.thespacedevs.com/"
   },
   {
    "nome": "Eventi spaziali",
    "cosa": "Launch Library 2: eventi (fly-by, attracchi, test) con data precisa",
-   "ora": "15/12 16:35",
+   "ora": "16/12 07:36",
    "url": "https://ll.thespacedevs.com/"
   }
  ],
