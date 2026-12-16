@@ -1,5 +1,5 @@
 {
- "generato": "2026-12-16T07:36+01:00",
+ "generato": "2026-12-16T16:35+01:00",
  "telescopi": [
   {
    "titolo": "L'Hubble rivela il lato oscuro della formazione stellare",
@@ -223,6 +223,17 @@
  ],
  "asi": [
   {
+   "titolo": "Tecnologie spaziali sulla Terra",
+   "orig": null,
+   "sintesi": "Al via la call per testare payload e tecnologie sull’Etna nell’estate 2027…",
+   "data": "16/12/2026",
+   "iso": "2026-12-16T09:15:10+00:00",
+   "fonte": "ASI",
+   "link": "https://www.asi.it/2026/12/tecnologie-spaziali-sulla-terra/",
+   "auto": false,
+   "en": false
+  },
+  {
    "titolo": "IMM26 ESA, l’Italia al centro delle strategie europee per l’esplorazione spaziale",
    "orig": null,
    "sintesi": "Gli Stati membri hanno definito le priorità per il trasporto di equipaggi in orbita bassa, l’accesso alla Luna e le future missioni verso Marte.",
@@ -274,17 +285,6 @@
    "iso": "2026-12-10T16:42:39+00:00",
    "fonte": "ASI",
    "link": "https://www.asi.it/2026/12/lo-spazio-indossa-una-nuova-veste-firmata-asi/",
-   "auto": false,
-   "en": false
-  },
-  {
-   "titolo": "Save the date: nuovo portale ASI dell’economia spaziale",
-   "orig": null,
-   "sintesi": "Workshop di presentazione, 11 febbraio 2027 – Aperta la registrazione al workshop…",
-   "data": "10/12/2026",
-   "iso": "2026-12-10T14:12:19+00:00",
-   "fonte": "ASI",
-   "link": "https://www.asi.it/2026/12/save-the-date-nuovo-portale-asi-delleconomia-spaziale/",
    "auto": false,
    "en": false
   }
@@ -437,73 +437,73 @@
   {
    "nome": "NASA · Webb",
    "cosa": "feed RSS di missione, notizie del telescopio",
-   "ora": "16/12 07:36",
+   "ora": "16/12 16:35",
    "url": "https://www.nasa.gov/missions/webb/feed/"
   },
   {
    "nome": "NASA · Hubble",
    "cosa": "feed RSS di missione, notizie del telescopio",
-   "ora": "16/12 07:36",
+   "ora": "16/12 16:35",
    "url": "https://www.nasa.gov/missions/hubble/feed/"
   },
   {
    "nome": "NASA · Chandra",
    "cosa": "feed RSS di missione, notizie del telescopio",
-   "ora": "16/12 07:36",
+   "ora": "16/12 16:35",
    "url": "https://www.nasa.gov/missions/chandra/feed/"
   },
   {
    "nome": "NASA · Roman",
    "cosa": "feed RSS di missione, notizie del telescopio",
-   "ora": "16/12 07:36",
+   "ora": "16/12 16:35",
    "url": "https://www.nasa.gov/missions/roman-space-telescope/feed/"
   },
   {
    "nome": "NASA · TESS",
    "cosa": "feed RSS di missione, notizie del telescopio",
-   "ora": "16/12 07:36",
+   "ora": "16/12 16:35",
    "url": "https://www.nasa.gov/missions/tess/feed/"
   },
   {
    "nome": "NASA · SPHEREx",
    "cosa": "feed RSS di missione, notizie del telescopio",
-   "ora": "16/12 07:36",
+   "ora": "16/12 16:35",
    "url": "https://www.nasa.gov/missions/spherex/feed/"
   },
   {
    "nome": "NASA · blog missioni",
    "cosa": "feed RSS nasa.gov",
-   "ora": "16/12 07:36",
+   "ora": "16/12 16:35",
    "url": "https://www.nasa.gov/blogs/feed/"
   },
   {
    "nome": "NASA · umani nello spazio",
    "cosa": "feed RSS nasa.gov",
-   "ora": "16/12 07:36",
+   "ora": "16/12 16:35",
    "url": "https://www.nasa.gov/humans-in-space/feed/"
   },
   {
    "nome": "ASI · notizie",
    "cosa": "feed RSS asi.it (Agenzia Spaziale Italiana)",
-   "ora": "16/12 07:36",
+   "ora": "16/12 16:35",
    "url": "https://www.asi.it/feed/"
   },
   {
    "nome": "ASI · eventi",
    "cosa": "feed RSS eventi asi.it (data = inizio evento)",
-   "ora": "16/12 07:36",
+   "ora": "16/12 16:35",
    "url": "https://www.asi.it/eventi/feed/"
   },
   {
    "nome": "SpaceX · lanci",
    "cosa": "Launch Library 2 (The Space Devs), API pubblica: prossimi lanci SpaceX",
-   "ora": "16/12 07:36",
+   "ora": "16/12 16:35",
    "url": "https://ll.thespacedevs.com/"
   },
   {
    "nome": "Eventi spaziali",
    "cosa": "Launch Library 2: eventi (fly-by, attracchi, test) con data precisa",
-   "ora": "16/12 07:36",
+   "ora": "16/12 16:35",
    "url": "https://ll.thespacedevs.com/"
   }
  ],
