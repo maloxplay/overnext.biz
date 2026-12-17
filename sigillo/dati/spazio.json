@@ -1,6 +1,20 @@
 {
- "generato": "2026-12-16T16:35+01:00",
+ "generato": "2026-12-17T07:37+01:00",
  "telescopi": [
+  {
+   "titolo": "L'Hubble della NASA cattura un'esplosione stellare",
+   "orig": null,
+   "sintesi": "Questa immagine dell'Hubble si basa su una delle eredità scientifiche fondamentali della missione: la misurazione del tasso di espansione dell'universo, o costante di Hubble.",
+   "data": "16/12/2026",
+   "iso": "2026-12-16T13:06:22+00:00",
+   "fonte": "NASA",
+   "link": "https://science.nasa.gov/missions/hubble/nasas-hubble-catches-an-exploding-star/",
+   "auto": true,
+   "en": false,
+   "tel": [
+    "Hubble"
+   ]
+  },
   {
    "titolo": "L'Hubble rivela il lato oscuro della formazione stellare",
    "orig": null,
@@ -13,20 +27,6 @@
    "en": false,
    "tel": [
     "Hubble"
-   ]
-  },
-  {
-   "titolo": "Il telescopio spaziale Roman della NASA completa l'accensione per l'inserimento in orbita e raggiunge il punto L2",
-   "orig": null,
-   "sintesi": "Il telescopio spaziale Nancy Grace Roman della NASA è ufficialmente arrivato sulla sua orbita operativa intorno al secondo punto di Lagrange Sole-Terra (L2).",
-   "data": "11/12/2026",
-   "iso": "2026-12-11T18:19:04+00:00",
-   "fonte": "NASA",
-   "link": "https://science.nasa.gov/blogs/roman/2026/12/11/nasas-roman-completes-orbital-insertion-burn-arrives-at-l2/",
-   "auto": false,
-   "en": false,
-   "tel": [
-    "Roman"
    ]
   },
   {
@@ -72,6 +72,20 @@
    ]
   },
   {
+   "titolo": "L'immagine della nebulosa di Orione catturata dal telescopio Roman della NASA mostra la nascita di stelle su larga scala",
+   "orig": null,
+   "sintesi": "Esplora l'immagine di Orione catturata da Roman per scoprire come l'osservatorio estenda il mosaico di piccole finestre ad alta risoluzione dei telescopi precedenti all'intera nebulosa, rivelando con nitidezza maggiori dettagli dell'ecosistema cosmico della fabbrica di stelle.",
+   "data": "07/12/2026",
+   "iso": "2026-12-07T20:36:30+00:00",
+   "fonte": "NASA",
+   "link": "https://science.nasa.gov/missions/roman-space-telescope/nasas-roman-image-of-orion-nebula-showcases-widespread-star-birth/",
+   "auto": false,
+   "en": false,
+   "tel": [
+    "Roman"
+   ]
+  },
+  {
    "titolo": "Hubble della NASA osserva un oceano di stelle, lavoro preparatorio per il telescopio spaziale Roman",
    "orig": null,
    "sintesi": "Queste osservazioni di Hubble fanno parte di un'indagine che aiuterà i ricercatori a interpretare meglio le prossime osservazioni del telescopio spaziale Nancy Grace Roman, mentre cercano di caratterizzare le stelle e individuare esopianeti in questa affollata…",
@@ -84,20 +98,6 @@
    "tel": [
     "Hubble",
     "Roman"
-   ]
-  },
-  {
-   "titolo": "La nuova immagine di NGC 4394 ripresa da Hubble della NASA «alza l'asticella» (gioco di parole sulla barra galattica)",
-   "orig": null,
-   "sintesi": "La brillante galassia NGC 4394, con la sua evidente barra, è protagonista di questa immagine del telescopio spaziale Hubble…",
-   "data": "24/11/2026",
-   "iso": "2026-11-24T13:58:28+00:00",
-   "fonte": "NASA",
-   "link": "https://science.nasa.gov/missions/hubble/nasa-hubbles-new-view-of-ngc-4394-raises-the-bar/",
-   "auto": false,
-   "en": false,
-   "tel": [
-    "Hubble"
    ]
   },
   {
@@ -124,9 +124,9 @@
   },
   {
    "telescopio": "Hubble",
-   "titolo": "L'Hubble rivela il lato oscuro della formazione stellare",
-   "data": "15/12/2026",
-   "link": "https://science.nasa.gov/missions/hubble/hubble-reveals-the-darker-side-of-star-formation/"
+   "titolo": "L'Hubble della NASA cattura un'esplosione stellare",
+   "data": "16/12/2026",
+   "link": "https://science.nasa.gov/missions/hubble/nasas-hubble-catches-an-exploding-star/"
   },
   {
    "telescopio": "Chandra",
@@ -136,9 +136,9 @@
   },
   {
    "telescopio": "Roman",
-   "titolo": "Il telescopio spaziale Roman della NASA completa l'accensione per l'inserimento in orbita e raggiunge il punto L2",
-   "data": "11/12/2026",
-   "link": "https://science.nasa.gov/blogs/roman/2026/12/11/nasas-roman-completes-orbital-insertion-burn-arrives-at-l2/"
+   "titolo": "Svelate le prime immagini del telescopio spaziale Roman della NASA",
+   "data": "08/12/2026",
+   "link": "https://www.nasa.gov/image-article/nasas-roman-space-telescope-first-images-revealed/"
   },
   {
    "telescopio": "TESS",
@@ -154,6 +154,39 @@
   }
  ],
  "nasa": [
+  {
+   "titolo": "L'X-59 della NASA completa il 50° volo",
+   "orig": null,
+   "sintesi": "L'X-59, il velivolo sperimentale supersonico silenzioso della NASA, ha completato il suo storico 50° volo a dicembre.",
+   "data": "16/12/2026",
+   "iso": "2026-12-16T21:13:32+00:00",
+   "fonte": "NASA",
+   "link": "https://www.nasa.gov/blogs/quesst/2026/12/16/nasas-x-59-completes-50th-flight/",
+   "auto": true,
+   "en": false
+  },
+  {
+   "titolo": "Il telescopio a raggi X termina le operazioni, l'equipaggio si dedica alle attività scientifiche e alle tute spaziali",
+   "orig": null,
+   "sintesi": "Un osservatorio a raggi X ha completato le sue operazioni e l'equipaggio della Missione 75 è impegnato nello studio della biologia spaziale a metà settimana a bordo della Stazione Spaziale Internazionale.",
+   "data": "16/12/2026",
+   "iso": "2026-12-16T19:46:19+00:00",
+   "fonte": "NASA",
+   "link": "https://www.nasa.gov/blogs/spacestation/2026/12/16/x-ray-telescope-ends-operations-crew-works-science-and-spacesuits/",
+   "auto": true,
+   "en": false
+  },
+  {
+   "titolo": "La missione SkyFall della NASA completa i primi test del rotore in galleria del vento",
+   "orig": null,
+   "sintesi": "Dimostrando nuove capacità per l'esplorazione aerea autonoma su Marte, la missione SkyFall della NASA è entrata nella fase successiva di sviluppo.",
+   "data": "16/12/2026",
+   "iso": "2026-12-16T19:15:55+00:00",
+   "fonte": "NASA",
+   "link": "https://science.nasa.gov/blogs/mars/2026/12/16/nasas-skyfall-mission-completes-initial-wind-tunnel-rotor-testing/",
+   "auto": true,
+   "en": false
+  },
   {
    "titolo": "Rilevatore di particelle cosmiche e tute spaziali mantengono l'equipaggio della stazione concentrato",
    "orig": null,
@@ -184,39 +217,6 @@
    "iso": "2026-12-15T18:21:41+00:00",
    "fonte": "NASA",
    "link": "https://www.nasa.gov/news-release/nasa-sets-coverage-for-crew-13-dragon-space-station-relocation/",
-   "auto": true,
-   "en": false
-  },
-  {
-   "titolo": "La settimana della missione Expedition 75 inizia con la biotecnologia e l'equipaggiamento per le passeggiate spaziali",
-   "orig": null,
-   "sintesi": "La settimana della missione Expedition 75 è iniziata con il proseguimento di un fitto programma di ricerche nel campo della biotecnologia e con la configurazione di una serie di attrezzature per le attività extraveicolari della NASA e di Roscosmos.",
-   "data": "15/12/2026",
-   "iso": "2026-12-14T23:09:06+00:00",
-   "fonte": "NASA",
-   "link": "https://www.nasa.gov/blogs/spacestation/2026/12/14/biotechnology-spacewalk-gear-start-the-week-for-expedition-75/",
-   "auto": true,
-   "en": false
-  },
-  {
-   "titolo": "Il team ULA inizia i primi preparativi per l'Atlas V del Boeing Starliner-1 della NASA",
-   "orig": null,
-   "sintesi": "Il razzo Atlas V della United Launch Alliance, che lancerà la missione Boeing Starliner-1 della NASA, ha iniziato le operazioni di assemblaggio sabato all'interno della Vertical Integration Facility presso lo Space Launch Complex 41 di Cape Canaveral Space…",
-   "data": "14/12/2026",
-   "iso": "2026-12-14T20:16:19+00:00",
-   "fonte": "NASA",
-   "link": "https://www.nasa.gov/blogs/commercialcrew/2026/12/14/ula-team-begins-early-atlas-v-preps-for-nasas-boeing-starliner-1/",
-   "auto": true,
-   "en": false
-  },
-  {
-   "titolo": "La missione della NASA per lo studio delle nubi di ghiaccio entra nella fase di integrazione",
-   "orig": null,
-   "sintesi": "Sono piccoli ma potenti. Due satelliti delle dimensioni di un forno a microonde si stanno preparando a osservare le nuvole ad alta quota formate da cristalli di ghiaccio nell'atmosfera terrestre.",
-   "data": "14/12/2026",
-   "iso": "2026-12-14T16:00:00+00:00",
-   "fonte": "NASA",
-   "link": "https://science.nasa.gov/blogs/polsir/2026/12/14/nasas-mission-to-study-ice-clouds-undergoes-integration/",
    "auto": true,
    "en": false
   }
@@ -294,9 +294,9 @@
    {
     "nome": "USSF-491",
     "razzo": "Falcon 9 Block 5",
-    "quando": "17/12/2026 03:21",
-    "iso": "2026-12-17T02:21:00Z",
-    "stato": "Go (confermato)",
+    "quando": "dicembre 2026 (data da definire)",
+    "iso": "2026-12-17T06:19:16Z",
+    "stato": "in volo",
     "tipo": "Governativa / riservata",
     "orbita": "LEO (orbita bassa)",
     "base": "Space Launch Complex 4E, Vandenberg SFB",
@@ -365,29 +365,21 @@
    }
   ],
   "ultimo": {
-   "nome": "USSF-321",
+   "nome": "USSF-491",
    "razzo": "Falcon 9 Block 5",
    "quando": "dicembre 2026 (data da definire)",
-   "iso": "2026-12-14T02:10:58Z",
-   "stato": "riuscito",
+   "iso": "2026-12-17T06:19:16Z",
+   "stato": "in volo",
    "tipo": "Governativa / riservata",
-   "orbita": "orbita polare",
+   "orbita": "LEO (orbita bassa)",
    "base": "Space Launch Complex 4E, Vandenberg SFB",
-   "n_anno": 137,
-   "mission_en": "A classified mission for the United States Space Force, possibly with a batch of Starshield satellites for the SB-AMTI program. The Space Based Airborne Target Indicator Program (SB-AMTI) aims to enhance the Space Force’s capabilities to the Joint Force through the establishment of a persistent, global capability to sense and track airborne targets from space, complementing military airborne platforms that have increasing difficulties to track moving targets as adversaries develop increasingly sophisticated anti-access/area-denial (A2/AD) systems. These Low Earth orbit satellites will satisfy the requirement for a layered, highly resilient tracking architecture.",
-   "esito": "riuscito"
+   "n_anno": 138,
+   "mission_en": "A classified mission for the United States Space Force, with a batch of Starshield satellites for the SDN Backbone program. The Space Data Network Backbone (SDN Backbone) is a proliferated LEO satellite constellation which functions as an integrated communication network, providing robust, resilient, high-capacity, and low-latency data transport for the Joint Force. The SDN Backbone works alongside the Space Development Agency’s (SDA) Transport Layer and will be responsible for high throughput, low latency data backhaul. Together, these systems will form a unified and open architecture to provide critical data transport for current and future Department of War missions.",
+   "esito": "in volo"
   },
   "nerd": "Curiosità da nerd: con il lancio n° 138 dell'anno (17/12) SpaceX tiene un ritmo di un lancio ogni 2,5 giorni (calcolo: giorno dell'anno ÷ numero del lancio)."
  },
  "eventi": [
-  {
-   "quando": "16/12/2026",
-   "sort": "2026-12-15T23:00:00+00:00",
-   "evento": "Space Arts: Rock Around the Moon",
-   "dettaglio": "Sede ASI di Roma, 16 dicembre 2026…",
-   "fonte": "ASI",
-   "link": "https://www.asi.it/event/space-arts-rock-around-the-moon/"
-  },
   {
    "quando": "21/12/2026 12:20",
    "sort": "2026-12-21T11:20:00+00:00",
@@ -430,80 +422,80 @@
   }
  ],
  "curiosita": {
-  "telescopio": "SPHEREx",
-  "testo": "SPHEREx, lanciato l'11 marzo 2025 con un Falcon 9, mappa tutto il cielo in 102 colori infrarossi: ogni punto del cielo è un piccolo spettro, e il dato più ricercato è il ghiaccio d'acqua nelle nubi interstellari."
+  "telescopio": "Roman",
+  "testo": "Il Nancy Grace Roman Space Telescope ha un campo visivo circa 100 volte più grande della camera infrarossa di Hubble, con lo stesso specchio da 2,4 m: una panoramica, non uno zoom."
  },
  "fonti": [
   {
    "nome": "NASA · Webb",
    "cosa": "feed RSS di missione, notizie del telescopio",
-   "ora": "16/12 16:35",
+   "ora": "17/12 07:37",
    "url": "https://www.nasa.gov/missions/webb/feed/"
   },
   {
    "nome": "NASA · Hubble",
    "cosa": "feed RSS di missione, notizie del telescopio",
-   "ora": "16/12 16:35",
+   "ora": "17/12 07:37",
    "url": "https://www.nasa.gov/missions/hubble/feed/"
   },
   {
    "nome": "NASA · Chandra",
    "cosa": "feed RSS di missione, notizie del telescopio",
-   "ora": "16/12 16:35",
+   "ora": "17/12 07:37",
    "url": "https://www.nasa.gov/missions/chandra/feed/"
   },
   {
    "nome": "NASA · Roman",
    "cosa": "feed RSS di missione, notizie del telescopio",
-   "ora": "16/12 16:35",
+   "ora": "17/12 07:37",
    "url": "https://www.nasa.gov/missions/roman-space-telescope/feed/"
   },
   {
    "nome": "NASA · TESS",
    "cosa": "feed RSS di missione, notizie del telescopio",
-   "ora": "16/12 16:35",
+   "ora": "17/12 07:37",
    "url": "https://www.nasa.gov/missions/tess/feed/"
   },
   {
    "nome": "NASA · SPHEREx",
    "cosa": "feed RSS di missione, notizie del telescopio",
-   "ora": "16/12 16:35",
+   "ora": "17/12 07:37",
    "url": "https://www.nasa.gov/missions/spherex/feed/"
   },
   {
    "nome": "NASA · blog missioni",
    "cosa": "feed RSS nasa.gov",
-   "ora": "16/12 16:35",
+   "ora": "17/12 07:37",
    "url": "https://www.nasa.gov/blogs/feed/"
   },
   {
    "nome": "NASA · umani nello spazio",
    "cosa": "feed RSS nasa.gov",
-   "ora": "16/12 16:35",
+   "ora": "17/12 07:37",
    "url": "https://www.nasa.gov/humans-in-space/feed/"
   },
   {
    "nome": "ASI · notizie",
    "cosa": "feed RSS asi.it (Agenzia Spaziale Italiana)",
-   "ora": "16/12 16:35",
+   "ora": "17/12 07:37",
    "url": "https://www.asi.it/feed/"
   },
   {
    "nome": "ASI · eventi",
    "cosa": "feed RSS eventi asi.it (data = inizio evento)",
-   "ora": "16/12 16:35",
+   "ora": "17/12 07:37",
    "url": "https://www.asi.it/eventi/feed/"
   },
   {
    "nome": "SpaceX · lanci",
    "cosa": "Launch Library 2 (The Space Devs), API pubblica: prossimi lanci SpaceX",
-   "ora": "16/12 16:35",
+   "ora": "17/12 07:37",
    "url": "https://ll.thespacedevs.com/"
   },
   {
    "nome": "Eventi spaziali",
    "cosa": "Launch Library 2: eventi (fly-by, attracchi, test) con data precisa",
-   "ora": "16/12 16:35",
+   "ora": "17/12 07:37",
    "url": "https://ll.thespacedevs.com/"
   }
  ],
