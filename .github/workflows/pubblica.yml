@@ -1,6 +1,7 @@
 # overnext.biz — build Eleventy e pubblicazione su GitHub Pages.
 # Parte a ogni push su main (anche il commit del mattino in sigillo/dati/), a mano e ogni mattina alle 06:40 ora di Roma
-# (cron GitHub è in UTC: due orari, uno per l'ora solare e uno per la legale; parte solo quello giusto).
+# (cron GitHub è in UTC: due orari, uno per l'ora solare e uno per la legale; parte solo quello giusto,
+# anche se GitHub lo lancia in ritardo).
 name: Pubblica overnext.biz
 on:
   push:
@@ -18,10 +19,16 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - name: Solo alle 06 ora di Roma (per i lanci programmati)
+      # I lanci programmati di GitHub partono spesso con ore di ritardo: si sceglie il cron giusto dall'ora legale/solare
+      # di Roma (+0200 = cron 04:40 UTC, +0100 = cron 05:40 UTC), non dall'ora in cui il lancio parte davvero.
+      - name: Un solo lancio programmato al giorno (quello dell'ora legale o solare di Roma)
         id: ora
+        env:
+          EVENTO: ${{ github.event_name }}
+          CRON: ${{ github.event.schedule }}
         run: |
-          if [ "${{ github.event_name }}" = "schedule" ] && [ "$(TZ=Europe/Rome date +%H)" != "06" ]; then echo "salta=1" >> "$GITHUB_OUTPUT"; else echo "salta=0" >> "$GITHUB_OUTPUT"; fi
+          scarto="$(TZ=Europe/Rome date +%z)"
+          if [ "$EVENTO" = "schedule" ] && [ -n "$CRON" ] && { { [ "$CRON" = "40 4 * * *" ] && [ "$scarto" != "+0200" ]; } || { [ "$CRON" = "40 5 * * *" ] && [ "$scarto" != "+0100" ]; }; }; then echo "salta=1" >> "$GITHUB_OUTPUT"; else echo "salta=0" >> "$GITHUB_OUTPUT"; fi
       - if: steps.ora.outputs.salta == '0'
         uses: actions/checkout@v4
       - if: steps.ora.outputs.salta == '0'

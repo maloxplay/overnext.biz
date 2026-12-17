@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { creditoNasa, leggiFeed, leggiPagina } from './nasa-iotd.mjs';
+import { attesaRiprova, creditoNasa, leggiFeed, leggiPagina } from './nasa-iotd.mjs';
 
 const RSS = `<?xml version="1.0"?><rss><channel><item><title>Close Black Hole Pair Confirmed by Chandra</title><link>https://www.nasa.gov/image-detail/pair-of-supermassive-black-holes/</link><description>Astronomers found &amp; confirmed.</description><enclosure url="https://www.nasa.gov/wp-content/uploads/2026/12/doubleagn-illus-labeled.jpg" length="355193" type="image/jpeg" /><pubDate>Fri, 11 Dec 2026 15:18 GMT</pubDate></item></channel></rss>`;
 
@@ -25,4 +25,13 @@ test('solo crediti NASA: ESA, CSA e crediti mancanti restano fuori', () => {
   assert.equal(creditoNasa('ESA/Webb, NASA & CSA, M. Reiter'), false);
   assert.equal(creditoNasa('CSA/Joshua Kutryk'), false);
   assert.equal(creditoNasa(''), false);
+});
+
+test('attesa prima di riprovare: esponenziale, oppure Retry-After se presente', () => {
+  assert.equal(attesaRiprova('', 0), 2000);
+  assert.equal(attesaRiprova('', 1), 4000);
+  assert.equal(attesaRiprova('', 2), 8000);
+  assert.equal(attesaRiprova('7', 0), 7000);
+  assert.equal(attesaRiprova('600', 0), 60000);
+  assert.equal(attesaRiprova('non valido', 1), 4000);
 });

@@ -7,6 +7,7 @@ import { execFile } from 'node:child_process';
 import { existsSync } from 'node:fs';
 import { copyFile, mkdir, readFile, writeFile } from 'node:fs/promises';
 import { promisify } from 'node:util';
+import { pathToFileURL } from 'node:url';
 
 const esegui = promisify(execFile);
 export const FEED = 'https://www.nasa.gov/feeds/iotd-feed/';
@@ -15,10 +16,36 @@ const RADICE = new URL('../', import.meta.url);
 const USCITA = new URL('_site/sigillo/dati/', RADICE);
 const RISERVA = new URL('data/sigillo/nasa/', RADICE);
 
+const pausa = (ms) => new Promise((ok) => setTimeout(ok, ms));
+// Attesa prima di riprovare: rispetta Retry-After (secondi o data HTTP), altrimenti attesa esponenziale 2 s, 4 s, 8 s… (massimo 60 s).
+export function attesaRiprova(retryAfter, tentativo) {
+  const base = Math.min(60000, 2000 * 2 ** tentativo);
+  if (retryAfter) {
+    const sec = Number(retryAfter);
+    const ms = Number.isFinite(sec) ? sec * 1000 : Date.parse(retryAfter) - Date.now();
+    if (Number.isFinite(ms) && ms > 0) return Math.min(60000, Math.max(ms, 1000));
+  }
+  return base;
+}
+const RIPROVE = 3;
+// Scarica con garbo: su 429 (troppe richieste) o 5xx riprova fino a 3 volte con attesa crescente, invece di arrendersi subito.
 async function scarica(url, tipo = 'text') {
-  const r = await fetch(url, { headers: UA, signal: AbortSignal.timeout(25000) });
-  if (!r.ok) throw new Error(url + ' ' + r.status);
-  return tipo === 'buffer' ? Buffer.from(await r.arrayBuffer()) : r.text();
+  for (let tentativo = 0; ; tentativo++) {
+    let motivo;
+    let ritentabile = true;
+    let retryAfter = '';
+    try {
+      const r = await fetch(url, { headers: UA, signal: AbortSignal.timeout(25000) });
+      if (r.ok) return tipo === 'buffer' ? Buffer.from(await r.arrayBuffer()) : r.text();
+      motivo = url + ' ' + r.status;
+      ritentabile = r.status === 429 || r.status >= 500;
+      retryAfter = r.headers.get('retry-after') || '';
+    } catch (e) { motivo = e.message; } // errore di rete o timeout: si riprova
+    if (!ritentabile || tentativo >= RIPROVE) throw new Error(motivo);
+    const ms = attesaRiprova(retryAfter, tentativo);
+    console.warn('[nasa] ' + motivo + ': riprovo tra ' + Math.round(ms / 1000) + ' s');
+    await pausa(ms);
+  }
 }
 
 const entita = (s) => s.replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, '$1')
@@ -105,11 +132,21 @@ async function prepara(voce) {
   };
 }
 
+const PAUSA_VOCI = 2000; // breve pausa tra una voce e l'altra, per non tempestare nasa.gov
+
 export default async function nasa() {
   if (process.env.NASA_DISATTIVA === '1') return riserva();
   try {
     const voci = leggiFeed(await scarica(FEED)).filter((v) => v.immagine && v.link && (!v.tipo || v.tipo.startsWith('image/')));
+    const salvata = await leggiRiserva();
+    // Se la riserva nel repository è già la voce più recente del feed, non serve altro da nasa.gov.
+    if (salvata && voci[0] && salvata.meta.link === voci[0].link) return riserva();
+    let primo = true;
     for (const v of voci.slice(0, 6)) {
+      // Voce già salvata e verificata in precedenza: si riusa senza riscaricare pagina e immagine.
+      if (salvata && salvata.meta.link === v.link) return riserva();
+      if (!primo) await pausa(PAUSA_VOCI);
+      primo = false;
       try {
         const voce = await prepara(v);
         if (!voce) continue;
@@ -121,13 +158,36 @@ export default async function nasa() {
   return riserva();
 }
 
-async function riserva() {
+async function leggiRiserva() {
   try {
     const meta = JSON.parse(await readFile(new URL('ultima.json', RISERVA), 'utf8'));
     const img = new URL('ultima.webp', RISERVA);
-    if (!existsSync(img)) return null;
-    await mkdir(USCITA, { recursive: true });
-    await copyFile(img, new URL('nasa.webp', USCITA));
-    return { ...meta, immagine: '/sigillo/dati/nasa.webp', riserva: true };
+    if (!meta?.link || !existsSync(img)) return null;
+    return { meta, img };
   } catch { return null; }
+}
+
+async function riserva() {
+  const salvata = await leggiRiserva();
+  if (!salvata) return null;
+  try {
+    await mkdir(USCITA, { recursive: true });
+    await copyFile(salvata.img, new URL('nasa.webp', USCITA));
+    return { ...salvata.meta, immagine: '/sigillo/dati/nasa.webp', riserva: true };
+  } catch { return null; }
+}
+
+// Uso manuale (per esempio dalla Zima): node strumenti/nasa-iotd.mjs --aggiorna-riserva
+// Scarica la voce valida più recente e aggiorna data/sigillo/nasa/ultima.json + ultima.webp (la riserva nel repository).
+if (process.argv[1] && pathToFileURL(process.argv[1]).href === import.meta.url && process.argv.includes('--aggiorna-riserva')) {
+  const voce = await nasa();
+  if (!voce || voce.riserva) {
+    console.log(voce ? 'RISERVA INVARIATA: ' + voce.titolo + ' (' + voce.data_it + ')' : 'ERRORE: nessuna voce');
+  } else {
+    await mkdir(RISERVA, { recursive: true });
+    await copyFile(new URL('nasa.webp', USCITA), new URL('ultima.webp', RISERVA));
+    const { riserva: _, ...meta } = voce;
+    await writeFile(new URL('ultima.json', RISERVA), JSON.stringify(meta, null, 1) + '\n');
+    console.log('OK: ' + voce.titolo + ' (' + voce.data_it + ')');
+  }
 }
