@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>iSINAPSi | networKING 16.11</title>
+<title>iSINAPSi | networKING 16.18</title>
 <meta name="robots" content="noindex,nofollow">
 <link rel="icon" href="assets/img/favicon-64.png">
 <link rel="stylesheet" href="assets/networking.css">
@@ -18,18 +18,18 @@
 </div></header>
 <section class="hero"><div class="wrap heroin">
 <div class="herotxt">
-<p class="kicker">Versione 16.11 · App portable per Windows</p>
-<h1><span class="nm">iSINAPSi <span class="bar">|</span> networKING</span> <span class="ver">16.11</span></h1>
+<p class="kicker">Versione 16.18 · App portable per Windows e Linux</p>
+<h1><span class="nm">iSINAPSi <span class="bar">|</span> networKING</span> <span class="ver">16.18</span></h1>
 <p class="tag">Il coltellino svizzero <span class="hl">DEFINITIVO</span><br>per tecnici di rete, sistemisti e professionisti ICT</p>
 <p class="pitch">Un software che aumenta la velocità e la qualità del lavoro di ogni tecnico o ingegnere di rete, in un&#x27;unica app.</p>
-<p class="chips"><span>Windows x64</span><span>Portable</span><span>Senza installazione</span><span>.NET 10 · Avalonia</span><span>Open source</span><span>GPL-3.0</span></p>
+<p class="chips"><span>Windows x64</span><span>Linux x64</span><span>Portable</span><span>.NET 10 · Avalonia</span><span>Open source</span><span>GPL-3.0</span></p>
 <p class="oss">Open source · GPL-3.0</p>
 </div>
 <div class="heroshot"><img src="assets/img/01-qualita-rete.png" alt="" loading="eager"></div>
 </div></section>
 <section class="wrap cards2">
-<div class="card"><h2 class="small">Origine</h2><p>Proviene da anni di script fatti a mano, fin dalle origini di <strong>EXTREME Computer</strong> nel 2000, il primo negozio di Informatica di Manuele Cesarini.</p></div>
-<div class="card lime"><h2 class="small">Provato sul campo</h2><p>Manuele Cesarini ha collaudato la versione 16.11 sul campo: funziona.</p></div>
+<div class="card"><h2 class="small">Origine</h2><p>Proviene da anni di script fatti a mano, fin dalle origini di <strong>EXTREME Computer</strong> nel 2000, il primo negozio di Informatica di Manuele Cesarini, ed è tra i primi software creati nel piccolo Comune di Sigillo (PG).</p></div>
+<div class="card lime"><h2 class="small">Provato sul campo</h2><p>Manuele Cesarini ha collaudato la versione 16.18 sul campo: funziona.</p></div>
 </section>
 <section class="wrap"><h2>Perché networKING</h2><p class="lead">Quante ore si perdono a capire se il problema è nella rete locale, dal gestore o più lontano? Quante volte un conflitto di IP resta invisibile, o una scansione si ferma proprio sulla porta che serviva? networKING nasce per il campo: apre gli strumenti giusti al momento giusto e mostra subito dove intervenire.</p>
 <table><thead><tr><th>Domanda sul campo</th><th>Lo strumento</th></tr></thead><tbody>
@@ -39,6 +39,7 @@
 <tr><td>Quanto va davvero la linea?</td><td>⚡ Speed test</td></tr>
 <tr><td>Quale canale Wi-Fi è libero?</td><td>📶 Grafico Wi-Fi</td></tr>
 <tr><td>Due apparati hanno lo stesso IP?</td><td>⚠️ Conflitti IP e VLAN</td></tr>
+<tr><td>Quali telecamere IP rispondono su ONVIF o RTSP?</td><td>📹 TVCC · Telecamere IP</td></tr>
 </tbody></table></section>
 <section class="wrap" id="it-strumenti"><h2>Gli strumenti del coltellino</h2><p class="lead">Ogni funzione è uno strumento, pronto quando serve sul campo.</p>
 <article class="tool"><div class="txt"><h3><span class="ico">🔍</span>Scansione dei dispositivi</h3>
@@ -99,12 +100,18 @@
 </div><div class="shots">
 <img src="assets/img/13-collaudo-cavi.png" alt="Collaudo cavi/link, modalità Semplice ed Esperto" loading="lazy">
 </div></article>
+<article class="tool rev" id="it-tvcc"><div class="txt"><h3><span class="ico">📹</span>TVCC · Telecamere IP (ONVIF &amp; RTSP)</h3>
+<ul><li><strong>Scoperta completa</strong> in rete locale (ARP + rilevamento marca/OUI + porte ONVIF, RTSP e HTTP) con selettore reti aggiornato in tempo reale al cambio Wi-Fi/Ethernet.</li><li><strong>Stato esplicito dei protocolli</strong> per ogni riga (ONVIF, RTSP, HTTP, codec, risoluzione, FPS e canali verificati).</li><li><strong>Anteprima video e istantanee</strong> (RTSP integrato, snapshot HTTP o apertura diretta in VLC) e generazione file pronti per <strong>VLC, go2rtc, Frigate, Home Assistant, ffmpeg e NVR</strong>.</li><li><strong>Credenziali salvate cifrate</strong> (AES-256-GCM) nella cartella dati portatile, sempre mascherate a schermo e nei rapporti <strong>CSV, HTML e PDF</strong>.</li></ul>
+</div><div class="shots two">
+<img src="assets/img/15-tvcc-telecamere.png" alt="TVCC: scoperta telecamere IP con stato ONVIF, RTSP e HTTP" loading="lazy">
+<img src="assets/img/16-tvcc-dettaglio.png" alt="TVCC: dettaglio flussi RTSP, anteprima e credenziali cifrate" loading="lazy">
+</div></article>
 <article class="tool more"><div class="txt"><h3>🧰 E anche…</h3><ul><li><strong>Modalità Semplice ed Esperto</strong>: all'avvio parte sempre in modalità Semplice.</li><li><strong>App portable, senza installazione</strong>: networKING sta in un'unica cartella, che si può copiare anche su una chiavetta USB. <strong>Cartella dati portabile</strong>: all'avvio l'app crea, accanto all'eseguibile, la cartella <code>iSINAPSi-networKING-Dati</code> con configurazione, rapporti, sessioni e log; se la cartella non è scrivibile usa Documenti. Gli aggiornamenti non la sovrascrivono.</li><li><strong>Menu a scomparsa</strong> per avere più spazio di lavoro.</li><li>Altri strumenti: <strong>Manutenzione rete</strong>, <strong>Subnet, VLAN e WoL</strong>, <strong>Strumenti di rete</strong>, <strong>Diagnostica avanzata</strong>.</li></ul></div></article>
 </section>
 <section class="wrap rep" id="it-rapporti"><div><h2>Rapporti ed esportazioni</h2><p class="lead">Esportazione in <strong>CSV</strong>, <strong>HTML</strong> e <strong>PDF</strong> dalle sezioni principali, e in <strong>XML compatibile con nmap</strong> dalla scansione dei dispositivi, per lavorare con gli altri strumenti professionali del settore. Le sessioni si possono salvare e riaprire.</p><p class="nota">Nota sulle immagini: tutte le schermate usano dati di esempio.</p></div><img src="assets/img/14-rapporto-pdf.png" alt="Rapporto PDF della qualità rete con gli indici" loading="lazy"></section>
 <section class="wrap" id="it-opensource"><div class="osbox"><h2>Open source e licenza</h2><p class="lead"><strong>Open source · GPL-3.0.</strong> Il codice di networKING è rilasciato con licenza <strong>GPL-3.0</strong>. Nasce da anni di script scritti a mano fin dal 2000, e i contributi sono benvenuti: segnalazioni, idee, correzioni e miglioramenti.</p><p class="lead">Il nome <strong>«iSINAPSi | networKING»</strong> e il logo sono <strong>marchi riservati di Manuele Cesarini overnext</strong> e non sono coperti dalla licenza GPL-3.0.</p><p class="lead">L&#x27;edizione open source non comprende le funzioni di controllo remoto, che restano riservate.</p></div></section>
-<section class="wrap" id="it-requisiti"><h2>Requisiti di sistema</h2><ul class="req"><li><strong>Windows 11 x64</strong> (anche ARM64 in emulazione) oppure <strong>Windows 10 x64</strong> 1607 o successiva.</li><li>Il runtime <strong>.NET 10</strong> è incluso nell'eseguibile.</li><li>All'avvio il programma chiede i diritti di amministratore (un solo avviso UAC). Alcune funzioni, come la cattura dei conflitti IP e delle VLAN, richiedono questi diritti.</li><li><strong>App portable</strong>: nessuna installazione, un'unica cartella, dati accanto all'eseguibile.</li></ul></section>
-<section class="wrap dl" id="it-download"><h2>Download</h2><p><a class="dlbtn" href="https://github.com/maloxplay/iSINAPSi-networKING-open/releases/download/v0.1.0-alpha16.11-gpl/iSINAPSi-networKING-0.1.0-alpha16.11-gpl-win-x64-portable.zip">Scarica networKING 16.11 GPL-3.0 · portable Windows x64</a></p><p class="dlinfo">Versione portable, senza installer: un unico file .exe. Al primo avvio la cartella dati viene creata accanto all'exe. <a href="https://github.com/maloxplay/iSINAPSi-networKING-open/releases/tag/v0.1.0-alpha16.11-gpl">Pagina della release e SHA-256</a> · <a href="https://github.com/maloxplay/iSINAPSi-networKING-open/releases/download/v0.1.0-alpha16.11-gpl/iSINAPSi-networKING-0.1.0-alpha16.11-gpl-win-x64-portable.zip.sha256">file SHA-256</a> · <a href="https://github.com/maloxplay/iSINAPSi-networKING-open">Codice sorgente su GitHub (GPL-3.0)</a></p></section>
+<section class="wrap" id="it-requisiti"><h2>Requisiti di sistema</h2><ul class="req"><li><strong>Windows 11 x64</strong> (anche ARM64 in emulazione), <strong>Windows 10 x64</strong> 1607 o successiva, oppure <strong>Linux x64</strong> (pacchetto portable <code>.tar.gz</code>).</li><li>Il runtime <strong>.NET 10</strong> è incluso nell'eseguibile.</li><li>All'avvio il programma chiede i diritti di amministratore (un solo avviso UAC). Alcune funzioni, come la cattura dei conflitti IP e delle VLAN, richiedono questi diritti.</li><li><strong>App portable</strong>: nessuna installazione, un'unica cartella, dati accanto all'eseguibile.</li></ul></section>
+<section class="wrap dl" id="it-download"><h2>Download</h2><div class="dl-row"><p><a class="dlbtn" href="https://github.com/maloxplay/iSINAPSi-networKING-open/releases/download/v0.1.0-alpha16.18-gpl/iSINAPSi-networKING-Portable-0.1.0-alpha16.18-gpl-win-x64.zip">Scarica networKING 16.18 GPL-3.0 · Windows x64 (.zip)</a></p><p class="dl-linux"><a class="dlbtn" href="https://github.com/maloxplay/iSINAPSi-networKING-open/releases/download/v0.1.0-alpha16.18-gpl/iSINAPSi-networKING-Portable-0.1.0-alpha16.18-gpl-linux-x64.tar.gz">Scarica networKING 16.18 GPL-3.0 · Linux x64 (.tar.gz)</a></p></div><p class="dlinfo">Versioni portable, senza installer: un unico eseguibile pronto all'uso. Al primo avvio la cartella dati viene creata accanto all'eseguibile. <a href="https://github.com/maloxplay/iSINAPSi-networKING-open/releases/tag/v0.1.0-alpha16.18-gpl">Pagina della release v0.1.0-alpha16.18-gpl</a> · <a href="https://github.com/maloxplay/iSINAPSi-networKING-open/releases/download/v0.1.0-alpha16.18-gpl/SHA256SUMS-0.1.0-alpha16.18-gpl.txt">SHA256SUMS</a> · <a href="https://github.com/maloxplay/iSINAPSi-networKING-open">Codice sorgente su GitHub (GPL-3.0)</a></p></section>
 <footer><div class="wrap"><img src="assets/img/logo.png" alt="" width="40" height="40"><p>iSINAPSi · developed by Manuele Cesarini overnext</p><p class="homef"><a href="../">← Torna alla home di overnext.biz</a></p></div></footer>
 </div>
 <div class="lingua" id="en" lang="en">
@@ -115,18 +122,18 @@
 </div></header>
 <section class="hero"><div class="wrap heroin">
 <div class="herotxt">
-<p class="kicker">Version 16.11 · Portable app for Windows</p>
-<h1><span class="nm">iSINAPSi <span class="bar">|</span> networKING</span> <span class="ver">16.11</span></h1>
+<p class="kicker">Version 16.18 · Portable app for Windows and Linux</p>
+<h1><span class="nm">iSINAPSi <span class="bar">|</span> networKING</span> <span class="ver">16.18</span></h1>
 <p class="tag">The <span class="hl">ULTIMATE</span> Swiss army knife<br>for network technicians, system administrators<br>and ICT professionals</p>
 <p class="pitch">Software that increases the speed and quality of every network technician&#x27;s or engineer&#x27;s work, in a single app.</p>
-<p class="chips"><span>Windows x64</span><span>Portable</span><span>No installation</span><span>.NET 10 · Avalonia</span><span>Open source</span><span>GPL-3.0</span></p>
+<p class="chips"><span>Windows x64</span><span>Linux x64</span><span>Portable</span><span>.NET 10 · Avalonia</span><span>Open source</span><span>GPL-3.0</span></p>
 <p class="oss">Open source · GPL-3.0</p>
 </div>
 <div class="heroshot"><img src="assets/img/01-qualita-rete.png" alt="" loading="eager"></div>
 </div></section>
 <section class="wrap cards2">
-<div class="card"><h2 class="small">Origin</h2><p>It comes from years of hand-written scripts, going back to the beginnings of <strong>EXTREME Computer</strong> in 2000, Manuele Cesarini's first computer shop.</p></div>
-<div class="card lime"><h2 class="small">Field-tested</h2><p>Manuele Cesarini tested version 16.11 in the field: it works.</p></div>
+<div class="card"><h2 class="small">Origin</h2><p>It comes from years of hand-written scripts, going back to the beginnings of <strong>EXTREME Computer</strong> in 2000, Manuele Cesarini's first computer shop, and is among the first software created in the small town of Sigillo (Perugia, Italy).</p></div>
+<div class="card lime"><h2 class="small">Field-tested</h2><p>Manuele Cesarini tested version 16.18 in the field: it works.</p></div>
 </section>
 <section class="wrap"><h2>Why networKING</h2><p class="lead">How many hours are lost working out whether the problem is in the local network, at the provider or further away? How often does an IP conflict stay invisible, or a scan stop right on the port that mattered? networKING is built for the field: it opens the right tools at the right moment and shows straight away where to act.</p>
 <table><thead><tr><th>Question in the field</th><th>The tool</th></tr></thead><tbody>
@@ -136,6 +143,7 @@
 <tr><td>How fast is the line, really?</td><td>⚡ Speed test</td></tr>
 <tr><td>Which Wi-Fi channel is free?</td><td>📶 Wi-Fi chart</td></tr>
 <tr><td>Are two devices using the same IP?</td><td>⚠️ IP conflicts and VLANs</td></tr>
+<tr><td>Which IP cameras respond on ONVIF or RTSP?</td><td>📹 CCTV · IP Cameras</td></tr>
 </tbody></table></section>
 <section class="wrap" id="en-strumenti"><h2>The tools in the knife</h2><p class="lead">Every feature is a tool, ready when the field needs it.</p>
 <article class="tool"><div class="txt"><h3><span class="ico">🔍</span>Device scan</h3>
@@ -196,12 +204,18 @@
 </div><div class="shots">
 <img src="assets/img/13-collaudo-cavi.png" alt="Cable/link test, Simple and Expert modes" loading="lazy">
 </div></article>
+<article class="tool rev" id="en-tvcc"><div class="txt"><h3><span class="ico">📹</span>CCTV · IP Cameras (ONVIF &amp; RTSP)</h3>
+<ul><li><strong>Full local discovery</strong> (ARP + vendor/OUI identification + ONVIF, RTSP and HTTP probing) with a live network selector that updates automatically when switching Wi-Fi or Ethernet.</li><li><strong>Explicit protocol status</strong> for every row (ONVIF, RTSP, HTTP, codec, resolution, FPS and verified channels).</li><li><strong>Video preview &amp; snapshots</strong> (built-in RTSP preview, HTTP snapshot or one-click open in VLC) plus ready-to-use export files for <strong>VLC, go2rtc, Frigate, Home Assistant, ffmpeg and NVRs</strong>.</li><li><strong>Encrypted portable credential vault</strong> (AES-256-GCM) kept inside the portable data folder, always masked on screen and in <strong>CSV, HTML and PDF</strong> reports.</li></ul>
+</div><div class="shots two">
+<img src="assets/img/15-tvcc-telecamere.png" alt="CCTV: IP camera discovery with ONVIF, RTSP and HTTP status" loading="lazy">
+<img src="assets/img/16-tvcc-dettaglio.png" alt="CCTV: RTSP stream details, preview and encrypted credential vault" loading="lazy">
+</div></article>
 <article class="tool more"><div class="txt"><h3>🧰 And more…</h3><ul><li><strong>Simple and Expert modes</strong>: the app always starts in Simple mode.</li><li><strong>Portable app, no installation</strong>: networKING lives in a single folder, which can also be copied to a USB stick. <strong>Portable data folder</strong>: at startup the app creates, next to the executable, the <code>iSINAPSi-networKING-Dati</code> folder holding configuration, reports, sessions and logs; if that folder is not writable it uses Documents. Updates never overwrite it.</li><li><strong>Collapsible menu</strong> for more workspace.</li><li>Other tools: <strong>Manutenzione rete</strong> (network maintenance), <strong>Subnet, VLAN e WoL</strong>, <strong>Strumenti di rete</strong> (network tools), <strong>Diagnostica avanzata</strong> (advanced diagnostics).</li></ul></div></article>
 </section>
 <section class="wrap rep" id="en-rapporti"><div><h2>Reports and exports</h2><p class="lead">Export to <strong>CSV</strong>, <strong>HTML</strong> and <strong>PDF</strong> from the main sections, and to <strong>nmap-compatible XML</strong> from the device scan, to work with other professional tools in the field. Sessions can be saved and reopened.</p><p class="nota">Note on the images: all screenshots use example data.</p></div><img src="assets/img/14-rapporto-pdf.png" alt="Network quality PDF report with the indices" loading="lazy"></section>
 <section class="wrap" id="en-opensource"><div class="osbox"><h2>Open source and licence</h2><p class="lead"><strong>Open source · GPL-3.0.</strong> The networKING code is released under the <strong>GPL-3.0</strong> licence. It is built from years of hand-written scripts since 2000, and contributions are welcome: reports, ideas, fixes and improvements.</p><p class="lead">The name <strong>“iSINAPSi | networKING”</strong> and the logo are <strong>reserved trademarks of Manuele Cesarini overnext</strong> and are not covered by the GPL-3.0 licence.</p><p class="lead">The open-source edition does not include the remote-control features, which remain reserved.</p></div></section>
-<section class="wrap" id="en-requisiti"><h2>System requirements</h2><ul class="req"><li><strong>Windows 11 x64</strong> (including ARM64 emulation) or <strong>Windows 10 x64</strong> 1607 or later.</li><li>The <strong>.NET 10</strong> runtime is included in the executable.</li><li>At startup the program asks for administrator rights (a single UAC prompt). Some features, such as capturing IP conflicts and VLANs, need these rights.</li><li><strong>Portable app</strong>: no installation, a single folder, data kept next to the executable.</li></ul></section>
-<section class="wrap dl" id="en-download"><h2>Download</h2><p><a class="dlbtn" href="https://github.com/maloxplay/iSINAPSi-networKING-open/releases/download/v0.1.0-alpha16.11-gpl/iSINAPSi-networKING-0.1.0-alpha16.11-gpl-win-x64-portable.zip">Download networKING 16.11 GPL-3.0 · portable Windows x64</a></p><p class="dlinfo">Portable version, no installer: a single .exe file. On first start the data folder is created next to the exe. <a href="https://github.com/maloxplay/iSINAPSi-networKING-open/releases/tag/v0.1.0-alpha16.11-gpl">Release page and SHA-256</a> · <a href="https://github.com/maloxplay/iSINAPSi-networKING-open/releases/download/v0.1.0-alpha16.11-gpl/iSINAPSi-networKING-0.1.0-alpha16.11-gpl-win-x64-portable.zip.sha256">SHA-256 file</a> · <a href="https://github.com/maloxplay/iSINAPSi-networKING-open">Source code on GitHub (GPL-3.0)</a></p></section>
+<section class="wrap" id="en-requisiti"><h2>System requirements</h2><ul class="req"><li><strong>Windows 11 x64</strong> (including ARM64 emulation), <strong>Windows 10 x64</strong> 1607 or later, or <strong>Linux x64</strong> (portable <code>.tar.gz</code> package).</li><li>The <strong>.NET 10</strong> runtime is included in the executable.</li><li>At startup the program asks for administrator rights (a single UAC prompt). Some features, such as capturing IP conflicts and VLANs, need these rights.</li><li><strong>Portable app</strong>: no installation, a single folder, data kept next to the executable.</li></ul></section>
+<section class="wrap dl" id="en-download"><h2>Download</h2><div class="dl-row"><p><a class="dlbtn" href="https://github.com/maloxplay/iSINAPSi-networKING-open/releases/download/v0.1.0-alpha16.18-gpl/iSINAPSi-networKING-Portable-0.1.0-alpha16.18-gpl-win-x64.zip">Download networKING 16.18 GPL-3.0 · Windows x64 (.zip)</a></p><p class="dl-linux"><a class="dlbtn" href="https://github.com/maloxplay/iSINAPSi-networKING-open/releases/download/v0.1.0-alpha16.18-gpl/iSINAPSi-networKING-Portable-0.1.0-alpha16.18-gpl-linux-x64.tar.gz">Download networKING 16.18 GPL-3.0 · Linux x64 (.tar.gz)</a></p></div><p class="dlinfo">Portable builds, no installer: a single ready-to-run executable. On first start the data folder is created next to the executable. <a href="https://github.com/maloxplay/iSINAPSi-networKING-open/releases/tag/v0.1.0-alpha16.18-gpl">Release page v0.1.0-alpha16.18-gpl</a> · <a href="https://github.com/maloxplay/iSINAPSi-networKING-open/releases/download/v0.1.0-alpha16.18-gpl/SHA256SUMS-0.1.0-alpha16.18-gpl.txt">SHA256SUMS</a> · <a href="https://github.com/maloxplay/iSINAPSi-networKING-open">Source code on GitHub (GPL-3.0)</a></p></section>
 <footer><div class="wrap"><img src="assets/img/logo.png" alt="" width="40" height="40"><p>iSINAPSi · developed by Manuele Cesarini overnext</p><p class="homef"><a href="../">← Back to the overnext.biz home</a></p></div></footer>
 </div>
 </body>
