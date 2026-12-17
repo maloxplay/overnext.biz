@@ -89,3 +89,32 @@ strong{color:#fff}
 nav a.home{color:var(--lime);font-weight:600}
 footer p.homef{margin:0}
 footer p.homef a{color:var(--lime);font-weight:600;font-size:15px}
+/* zoom al clic (lightbox) sulle schermate di networKING */
+img.lb-zoom{cursor:zoom-in;transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease}
+img.lb-zoom:hover{transform:scale(1.012);border-color:var(--lime)!important}
+img.lb-zoom:focus-visible{outline:3px solid var(--lime);outline-offset:3px}
+.lb{position:fixed;inset:0;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:56px 64px 20px;background:rgba(7,8,13,.95)}
+.lb[hidden]{display:none}
+.lb figure{margin:0;display:flex;flex-direction:column;align-items:center;justify-content:center;max-width:94vw;max-height:90vh}
+.lb figure img{display:block;max-width:94vw;max-height:calc(90vh - 64px);width:auto;height:auto;object-fit:contain;border-radius:10px;border:1px solid var(--viol);box-shadow:0 20px 70px rgba(0,0,0,.7);cursor:default}
+.lb figcaption{margin-top:12px;max-width:94vw;color:var(--txt);font-size:16px;text-align:center;text-align-last:center;hyphens:none}
+.lb figcaption:empty{display:none}
+.lb figcaption .lb-n{display:block;margin-top:4px;color:var(--mut);font-family:'JetBrains Mono',monospace;font-size:13px;text-align:center}
+.lb button{position:absolute;width:48px;height:48px;border-radius:50%;border:2px solid var(--lime);background:var(--viol);color:#fff;font-size:28px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0;text-align:center}
+.lb button:hover,.lb button:focus-visible{background:var(--lime);color:var(--bg);outline:none}
+.lb .lb-x{top:12px;right:12px;color:var(--lime);font-size:34px}
+.lb .lb-x:hover,.lb .lb-x:focus-visible{color:var(--bg)}
+.lb .lb-p,.lb .lb-s{top:50%;margin-top:-24px}
+.lb .lb-p{left:10px}
+.lb .lb-s{right:10px}
+.lb button[hidden]{display:none}
+body.lb-open{overflow:hidden}
+@media (max-width:700px){
+ .lb{padding:64px 10px 16px}
+ .lb figure img{max-height:calc(90vh - 110px)}
+ .lb .lb-p,.lb .lb-s{top:auto;bottom:10px;margin-top:0}
+ .lb .lb-p{left:calc(50% - 60px)}
+ .lb .lb-s{right:calc(50% - 60px)}
+ .lb button{width:44px;height:44px}
+}
+@media (prefers-reduced-motion:reduce){img.lb-zoom{transition:none}img.lb-zoom:hover{transform:none}}
