@@ -1,5 +1,5 @@
 {
- "generato": "2026-12-17T07:37+01:00",
+ "generato": "2026-12-17T16:35+01:00",
  "telescopi": [
   {
    "titolo": "L'Hubble della NASA cattura un'esplosione stellare",
@@ -223,6 +223,28 @@
  ],
  "asi": [
   {
+   "titolo": "CSES-02: al workshop di Pechino i primi risultati in orbita degli strumenti italiani Limadou",
+   "orig": null,
+   "sintesi": "Le verifiche in orbita confermano le prestazioni di HEPD-02 ed EFD-02, i due strumenti italiani a bordo del satellite…",
+   "data": "17/12/2026",
+   "iso": "2026-12-17T11:09:17+00:00",
+   "fonte": "ASI",
+   "link": "https://www.asi.it/2026/12/cses-02-al-workshop-di-pechino-i-primi-risultati-in-orbita-degli-strumenti-italiani-limadou/",
+   "auto": false,
+   "en": false
+  },
+  {
+   "titolo": "Celebrata in Agenzia Spaziale Italiana la sesta Giornata Nazionale dello Spazio",
+   "orig": null,
+   "sintesi": "La Luna e la sua esplorazione, dalla cronaca alla suggestione artistica.",
+   "data": "17/12/2026",
+   "iso": "2026-12-17T10:08:10+00:00",
+   "fonte": "ASI",
+   "link": "https://www.asi.it/2026/12/celebrata-in-agenzia-spaziale-italiana-la-sesta-giornata-nazionale-dello-spazio/",
+   "auto": false,
+   "en": false
+  },
+  {
    "titolo": "Tecnologie spaziali sulla Terra",
    "orig": null,
    "sintesi": "Al via la call per testare payload e tecnologie sull’Etna nell’estate 2027…",
@@ -265,44 +287,10 @@
    "link": "https://www.asi.it/2026/12/workshop-asi-current-and-future-applications-exploiting-esa-forum-earth-observation-data/",
    "auto": false,
    "en": false
-  },
-  {
-   "titolo": "“Current and Future Applications Exploiting ESA FORUM Earth Observation Data” – Presentazioni/Presentations",
-   "orig": null,
-   "sintesi": "Di seguito si riportano le presentazioni tenute il workshop “Current and Future Applications Exploiting ESA FORUM Earth Observation Data”, svoltosi in ASI il 17 novembre 2026.",
-   "data": "11/12/2026",
-   "iso": "2026-12-11T09:35:44+00:00",
-   "fonte": "ASI",
-   "link": "https://www.asi.it/2026/12/current-and-future-applications-exploiting-esa-forum-earth-observation-data-presentazioni-presentations/",
-   "auto": false,
-   "en": false
-  },
-  {
-   "titolo": "Lo Spazio indossa una nuova veste firmata ASI",
-   "orig": null,
-   "sintesi": "Online la collezione ufficiale con capi e accessori ispirati alle missioni dell’Agenzia e una capsule da collezione dedicata ad Artemis…",
-   "data": "10/12/2026",
-   "iso": "2026-12-10T16:42:39+00:00",
-   "fonte": "ASI",
-   "link": "https://www.asi.it/2026/12/lo-spazio-indossa-una-nuova-veste-firmata-asi/",
-   "auto": false,
-   "en": false
   }
  ],
  "spacex": {
   "prossimi": [
-   {
-    "nome": "USSF-491",
-    "razzo": "Falcon 9 Block 5",
-    "quando": "dicembre 2026 (data da definire)",
-    "iso": "2026-12-17T06:19:16Z",
-    "stato": "in volo",
-    "tipo": "Governativa / riservata",
-    "orbita": "LEO (orbita bassa)",
-    "base": "Space Launch Complex 4E, Vandenberg SFB",
-    "n_anno": 138,
-    "mission_en": "A classified mission for the United States Space Force, with a batch of Starshield satellites for the SDN Backbone program. The Space Data Network Backbone (SDN Backbone) is a proliferated LEO satellite constellation which functions as an integrated communication network, providing robust, resilient, high-capacity, and low-latency data transport for the Joint Force. The SDN Backbone works alongside the Space Development Agency’s (SDA) Transport Layer and will be responsible for high throughput, low latency data backhaul. Together, these systems will form a unified and open architecture to provide critical data transport for current and future Department of War missions."
-   },
    {
     "nome": "Amazon Leo (LF-04)",
     "razzo": "Falcon 9 Block 5",
@@ -362,6 +350,18 @@
     "base": "Space Launch Complex 40, Cape Canaveral SFS",
     "n_anno": 149,
     "mission_en": "The Globalstar global mobile communications network offers global, digital real time voice, data and fax services via its Low Earth Orbit satellite constellation. The constellation operates in a 1410 km orbit inclined at 52 degrees. In early 2022, Globalstar contracted with MDA for the construction of 17 new 2nd generation refresh satellites to replenish the existing constellation. Rocket Lab is sub-contracted to build the satellites' buses and the launch dispensers."
+   },
+   {
+    "nome": "SDA Tranche 1 Tracking Layer A",
+    "razzo": "Falcon 9 Block 5",
+    "quando": "dicembre 2026 (data da definire)",
+    "iso": "2026-12-31T00:00:00Z",
+    "stato": "data da definire",
+    "tipo": "Governativa / riservata",
+    "orbita": "orbita polare",
+    "base": "Space Launch Complex 4E, Vandenberg SFB",
+    "n_anno": 149,
+    "mission_en": "Tranche 1 Tracking Layer A is one of five missions by the United States Space Force Space Development Agency (SDA) for the Proliferated Warfighter Space Architecture (PWSA) Tranche 1 Tracking Layer constellation, which will provide global indications, warning, tracking, and targeting of advanced missile threats, including hypersonic missile systems."
    }
   ],
   "ultimo": {
@@ -369,15 +369,15 @@
    "razzo": "Falcon 9 Block 5",
    "quando": "dicembre 2026 (data da definire)",
    "iso": "2026-12-17T06:19:16Z",
-   "stato": "in volo",
+   "stato": "riuscito",
    "tipo": "Governativa / riservata",
    "orbita": "LEO (orbita bassa)",
    "base": "Space Launch Complex 4E, Vandenberg SFB",
    "n_anno": 138,
    "mission_en": "A classified mission for the United States Space Force, with a batch of Starshield satellites for the SDN Backbone program. The Space Data Network Backbone (SDN Backbone) is a proliferated LEO satellite constellation which functions as an integrated communication network, providing robust, resilient, high-capacity, and low-latency data transport for the Joint Force. The SDN Backbone works alongside the Space Development Agency’s (SDA) Transport Layer and will be responsible for high throughput, low latency data backhaul. Together, these systems will form a unified and open architecture to provide critical data transport for current and future Department of War missions.",
-   "esito": "in volo"
+   "esito": "riuscito"
   },
-  "nerd": "Curiosità da nerd: con il lancio n° 138 dell'anno (17/12) SpaceX tiene un ritmo di un lancio ogni 2,5 giorni (calcolo: giorno dell'anno ÷ numero del lancio)."
+  "nerd": "Curiosità da nerd: con il lancio n° 139 dell'anno (19/12) SpaceX tiene un ritmo di un lancio ogni 2,5 giorni (calcolo: giorno dell'anno ÷ numero del lancio)."
  },
  "eventi": [
   {
@@ -429,73 +429,73 @@
   {
    "nome": "NASA · Webb",
    "cosa": "feed RSS di missione, notizie del telescopio",
-   "ora": "17/12 07:37",
+   "ora": "17/12 16:35",
    "url": "https://www.nasa.gov/missions/webb/feed/"
   },
   {
    "nome": "NASA · Hubble",
    "cosa": "feed RSS di missione, notizie del telescopio",
-   "ora": "17/12 07:37",
+   "ora": "17/12 16:35",
    "url": "https://www.nasa.gov/missions/hubble/feed/"
   },
   {
    "nome": "NASA · Chandra",
    "cosa": "feed RSS di missione, notizie del telescopio",
-   "ora": "17/12 07:37",
+   "ora": "17/12 16:35",
    "url": "https://www.nasa.gov/missions/chandra/feed/"
   },
   {
    "nome": "NASA · Roman",
    "cosa": "feed RSS di missione, notizie del telescopio",
-   "ora": "17/12 07:37",
+   "ora": "17/12 16:35",
    "url": "https://www.nasa.gov/missions/roman-space-telescope/feed/"
   },
   {
    "nome": "NASA · TESS",
    "cosa": "feed RSS di missione, notizie del telescopio",
-   "ora": "17/12 07:37",
+   "ora": "17/12 16:35",
    "url": "https://www.nasa.gov/missions/tess/feed/"
   },
   {
    "nome": "NASA · SPHEREx",
    "cosa": "feed RSS di missione, notizie del telescopio",
-   "ora": "17/12 07:37",
+   "ora": "17/12 16:35",
    "url": "https://www.nasa.gov/missions/spherex/feed/"
   },
   {
    "nome": "NASA · blog missioni",
    "cosa": "feed RSS nasa.gov",
-   "ora": "17/12 07:37",
+   "ora": "17/12 16:35",
    "url": "https://www.nasa.gov/blogs/feed/"
   },
   {
    "nome": "NASA · umani nello spazio",
    "cosa": "feed RSS nasa.gov",
-   "ora": "17/12 07:37",
+   "ora": "17/12 16:35",
    "url": "https://www.nasa.gov/humans-in-space/feed/"
   },
   {
    "nome": "ASI · notizie",
    "cosa": "feed RSS asi.it (Agenzia Spaziale Italiana)",
-   "ora": "17/12 07:37",
+   "ora": "17/12 16:35",
    "url": "https://www.asi.it/feed/"
   },
   {
    "nome": "ASI · eventi",
    "cosa": "feed RSS eventi asi.it (data = inizio evento)",
-   "ora": "17/12 07:37",
+   "ora": "17/12 16:35",
    "url": "https://www.asi.it/eventi/feed/"
   },
   {
    "nome": "SpaceX · lanci",
    "cosa": "Launch Library 2 (The Space Devs), API pubblica: prossimi lanci SpaceX",
-   "ora": "17/12 07:37",
+   "ora": "17/12 16:35",
    "url": "https://ll.thespacedevs.com/"
   },
   {
    "nome": "Eventi spaziali",
    "cosa": "Launch Library 2: eventi (fly-by, attracchi, test) con data precisa",
-   "ora": "17/12 07:37",
+   "ora": "17/12 16:35",
    "url": "https://ll.thespacedevs.com/"
   }
  ],
