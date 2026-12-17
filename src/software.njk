@@ -33,7 +33,7 @@ senzaInfografiche: true
   <div class="griglia g3">
   {%- for p in [
      {id:'pcxx1', nome:'iSINAPSi PCXX1', logo:'logo-pcxx1.png', desc:'Il coltellino svizzero per Windows. Due edizioni, Lite e Pro: pulizia, analisi dello spazio, rete, stato dell’hardware, report per il cliente e, nella Pro, riparazione, driver, programmi all’avvio, servizi, disinstallazione e automazione.', req:'Windows 10/11 · .NET Framework 4.8', url:'https://maloxplay.github.io/iSINAPSi-PCXX1/pcxx1.html', repo:'https://github.com/maloxplay/iSINAPSi-PCXX1'},
-     {id:'networking', nome:'iSINAPSi networKING', logo:'logo-networking.png', desc:'Il coltellino svizzero per le reti: scansione dei dispositivi, terminale SSH, Telnet e seriale, scheda di rete, diagnostica, speed test, manutenzione, subnet, VLAN e Wake-on-LAN. In sviluppo; non è ancora disponibile.', req:'0.1.0-alpha · Windows', url:'https://maloxplay.github.io/iSINAPSi-PCXX1/networking.html'},
+     {id:'networking', nome:'iSINAPSi networKING', logo:'logo-networking.png', desc:'Il coltellino svizzero per le reti: scansione dei dispositivi, terminale SSH, Telnet e seriale, scheda di rete, diagnostica, speed test, manutenzione, subnet, VLAN e Wake-on-LAN. In sviluppo; non è ancora disponibile.', req:'0.1.0-alpha · Windows', url:'/networking/'},
      {id:'mailx', nome:'iSINAPSi mailx', logo:'logo-mailx.png', desc:'Conversione PST → Thunderbird, archivio locale → IMAP, Thunderbird → IMAP ed estrazione della rubrica in vCard e CSV. In sviluppo; non è ancora disponibile.', req:'alpha · Windows', url:'https://maloxplay.github.io/iSINAPSi-PCXX1/mailx.html'}
    ] %}{% set d = dl[p.id] %}
    <article class="scheda prodotto" data-prodotto="{{ p.id }}">

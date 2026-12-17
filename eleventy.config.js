@@ -17,6 +17,8 @@ export default function (cfg) {
   // Strumento privato (bozza locale): copia identica, senza layout né trasformazioni.
   cfg.addPassthroughCopy({ 'src/strumenti/amazon-post/index.html': 'strumenti/amazon-post/index.html' });
   if (pubblicazione.cname) cfg.addPassthroughCopy({ 'src/CNAME': 'CNAME' });
+  // Pagina networKING: grafica proposta (sito-1611), copiata identica senza layout ne trasformazioni.
+  cfg.addPassthroughCopy({ 'src/networking': 'networking' });
   const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   cfg.addShortcode('youtube', (id, titolo) => `
 <div class="clic" data-tipo="yt" data-id="${esc(id)}" data-titolo="${esc(titolo)}"><button type="button" aria-label="Riproduci il video: ${esc(titolo)}"><img src="/img/youtube/${esc(id)}.webp" alt="" loading="lazy"><span class="play">▶</span><span class="nota">${esc(titolo) || 'Video YouTube'} · si carica da YouTube solo dopo il clic</span></button><noscript><a href="https://www.youtube.com/watch?v=${esc(id)}">Guarda su YouTube</a></noscript></div>
