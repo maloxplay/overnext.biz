@@ -1,5 +1,5 @@
 {
- "generato": "2026-12-17T16:35+01:00",
+ "generato": "2026-12-18T07:37+01:00",
  "telescopi": [
   {
    "titolo": "L'Hubble della NASA cattura un'esplosione stellare",
@@ -155,6 +155,50 @@
  ],
  "nasa": [
   {
+   "titolo": "Biologia spaziale avanzata e compiti legati alle tute spaziali tengono occupato l'equipaggio della Stazione",
+   "orig": null,
+   "sintesi": "Giovedì, a bordo della Stazione Spaziale Internazionale, la ricerca sulle cellule staminali e il sequenziamento del DNA hanno avuto la precedenza, al fine di proteggere la salute sulla Terra e nello spazio.",
+   "data": "18/12/2026",
+   "iso": "2026-12-17T23:24:11+00:00",
+   "fonte": "NASA",
+   "link": "https://www.nasa.gov/blogs/spacestation/2026/12/17/advanced-space-biology-spacesuit-duties-keep-station-crew-busy/",
+   "auto": true,
+   "en": false
+  },
+  {
+   "titolo": "Lo scienziato della NASA Steve Howell insignito della Medaglia Bruce",
+   "orig": null,
+   "sintesi": "Premio: la medaglia d'oro Catherine Wolfe Bruce della Società Astronomica del Pacifico viene assegnata ogni anno a un astronomo professionista in riconoscimento di una vita dedicata a risultati eccezionali e contributi alla ricerca astrofisica.",
+   "data": "17/12/2026",
+   "iso": "2026-12-17T20:43:48+00:00",
+   "fonte": "NASA",
+   "link": "https://science.nasa.gov/blogs/honors/2026/12/17/nasa-scientist-steve-howell-awarded-bruce-medal/",
+   "auto": true,
+   "en": false
+  },
+  {
+   "titolo": "I programmi della NASA e di Boeing valutano lo stato di preparazione dello Starliner durante la revisione per la missione Starliner-1",
+   "orig": null,
+   "sintesi": "Il programma Low Earth Orbit della NASA e Boeing hanno avviato la prima fase delle verifiche di idoneità al volo il",
+   "data": "17/12/2026",
+   "iso": "2026-12-17T17:23:51+00:00",
+   "fonte": "NASA",
+   "link": "https://www.nasa.gov/blogs/commercialcrew/2026/12/17/nasa-boeing-programs-evaluate-starliner-readiness-during-review-for-starliner-1/",
+   "auto": true,
+   "en": false
+  },
+  {
+   "titolo": "La NASA aggiorna l'architettura di esplorazione per allinearla alla politica spaziale",
+   "orig": null,
+   "sintesi": "Giovedì la NASA ha pubblicato documenti chiave che allineano l'architettura dell'esplorazione umana della NASA con le priorità della Politica spaziale nazionale.",
+   "data": "17/12/2026",
+   "iso": "2026-12-17T16:52:46+00:00",
+   "fonte": "NASA",
+   "link": "https://www.nasa.gov/general/nasa-updates-exploration-architecture-to-align-with-space-policy/",
+   "auto": true,
+   "en": false
+  },
+  {
    "titolo": "L'X-59 della NASA completa il 50° volo",
    "orig": null,
    "sintesi": "L'X-59, il velivolo sperimentale supersonico silenzioso della NASA, ha completato il suo storico 50° volo a dicembre.",
@@ -173,50 +217,6 @@
    "iso": "2026-12-16T19:46:19+00:00",
    "fonte": "NASA",
    "link": "https://www.nasa.gov/blogs/spacestation/2026/12/16/x-ray-telescope-ends-operations-crew-works-science-and-spacesuits/",
-   "auto": true,
-   "en": false
-  },
-  {
-   "titolo": "La missione SkyFall della NASA completa i primi test del rotore in galleria del vento",
-   "orig": null,
-   "sintesi": "Dimostrando nuove capacità per l'esplorazione aerea autonoma su Marte, la missione SkyFall della NASA è entrata nella fase successiva di sviluppo.",
-   "data": "16/12/2026",
-   "iso": "2026-12-16T19:15:55+00:00",
-   "fonte": "NASA",
-   "link": "https://science.nasa.gov/blogs/mars/2026/12/16/nasas-skyfall-mission-completes-initial-wind-tunnel-rotor-testing/",
-   "auto": true,
-   "en": false
-  },
-  {
-   "titolo": "Rilevatore di particelle cosmiche e tute spaziali mantengono l'equipaggio della stazione concentrato",
-   "orig": null,
-   "sintesi": "Martedì l'equipaggio della missione Expedition 75 si è concentrato sul rilevatore di particelle cosmiche installato sulla Stazione Spaziale Internazionale e sulla manutenzione delle tute spaziali.",
-   "data": "15/12/2026",
-   "iso": "2026-12-15T20:53:43+00:00",
-   "fonte": "NASA",
-   "link": "https://www.nasa.gov/blogs/spacestation/2026/12/15/cosmic-particle-detector-spacesuits-keep-station-crew-focused/",
-   "auto": true,
-   "en": false
-  },
-  {
-   "titolo": "La NASA punta al lancio di MUSE entro la fine del 2027 e assembla gli strumenti chiave",
-   "orig": null,
-   "sintesi": "La NASA prevede di lanciare la missione MUSE (Multi-slit Solar Explorer) dell'agenzia non prima della fine del 2027.",
-   "data": "15/12/2026",
-   "iso": "2026-12-15T18:43:15+00:00",
-   "fonte": "NASA",
-   "link": "https://science.nasa.gov/blogs/muse/2026/12/15/nasas-muse-targets-late-2027-launch-assembles-key-instruments/",
-   "auto": true,
-   "en": false
-  },
-  {
-   "titolo": "La NASA organizza la copertura mediatica per il trasferimento della Crew-13 Dragon alla Stazione Spaziale",
-   "orig": null,
-   "sintesi": "Nota del redattore: questo avviso è stato aggiornato il",
-   "data": "15/12/2026",
-   "iso": "2026-12-15T18:21:41+00:00",
-   "fonte": "NASA",
-   "link": "https://www.nasa.gov/news-release/nasa-sets-coverage-for-crew-13-dragon-space-station-relocation/",
    "auto": true,
    "en": false
   }
@@ -306,8 +306,8 @@
    {
     "nome": "Starlink Group 15-21",
     "razzo": "Falcon 9 Block 5",
-    "quando": "19/12/2026 17:35",
-    "iso": "2026-12-19T16:35:00Z",
+    "quando": "20/12/2026 21:45",
+    "iso": "2026-12-20T20:45:00Z",
     "stato": "Go (confermato)",
     "tipo": "Comunicazioni",
     "orbita": "LEO (orbita bassa)",
@@ -422,80 +422,80 @@
   }
  ],
  "curiosita": {
-  "telescopio": "Roman",
-  "testo": "Il Nancy Grace Roman Space Telescope ha un campo visivo circa 100 volte più grande della camera infrarossa di Hubble, con lo stesso specchio da 2,4 m: una panoramica, non uno zoom."
+  "telescopio": "Webb",
+  "testo": "Lo specchio primario di Webb misura 6,5 m ed è fatto di 18 segmenti esagonali di berillio rivestiti d'oro; vive nel punto di Lagrange L2, a circa 1,5 milioni di km dalla Terra, dietro uno schermo solare grande come un campo da tennis."
  },
  "fonti": [
   {
    "nome": "NASA · Webb",
    "cosa": "feed RSS di missione, notizie del telescopio",
-   "ora": "17/12 16:35",
+   "ora": "18/12 07:37",
    "url": "https://www.nasa.gov/missions/webb/feed/"
   },
   {
    "nome": "NASA · Hubble",
    "cosa": "feed RSS di missione, notizie del telescopio",
-   "ora": "17/12 16:35",
+   "ora": "18/12 07:37",
    "url": "https://www.nasa.gov/missions/hubble/feed/"
   },
   {
    "nome": "NASA · Chandra",
    "cosa": "feed RSS di missione, notizie del telescopio",
-   "ora": "17/12 16:35",
+   "ora": "18/12 07:37",
    "url": "https://www.nasa.gov/missions/chandra/feed/"
   },
   {
    "nome": "NASA · Roman",
    "cosa": "feed RSS di missione, notizie del telescopio",
-   "ora": "17/12 16:35",
+   "ora": "18/12 07:37",
    "url": "https://www.nasa.gov/missions/roman-space-telescope/feed/"
   },
   {
    "nome": "NASA · TESS",
    "cosa": "feed RSS di missione, notizie del telescopio",
-   "ora": "17/12 16:35",
+   "ora": "18/12 07:37",
    "url": "https://www.nasa.gov/missions/tess/feed/"
   },
   {
    "nome": "NASA · SPHEREx",
    "cosa": "feed RSS di missione, notizie del telescopio",
-   "ora": "17/12 16:35",
+   "ora": "18/12 07:37",
    "url": "https://www.nasa.gov/missions/spherex/feed/"
   },
   {
    "nome": "NASA · blog missioni",
    "cosa": "feed RSS nasa.gov",
-   "ora": "17/12 16:35",
+   "ora": "18/12 07:37",
    "url": "https://www.nasa.gov/blogs/feed/"
   },
   {
    "nome": "NASA · umani nello spazio",
    "cosa": "feed RSS nasa.gov",
-   "ora": "17/12 16:35",
+   "ora": "18/12 07:37",
    "url": "https://www.nasa.gov/humans-in-space/feed/"
   },
   {
    "nome": "ASI · notizie",
    "cosa": "feed RSS asi.it (Agenzia Spaziale Italiana)",
-   "ora": "17/12 16:35",
+   "ora": "18/12 07:37",
    "url": "https://www.asi.it/feed/"
   },
   {
    "nome": "ASI · eventi",
    "cosa": "feed RSS eventi asi.it (data = inizio evento)",
-   "ora": "17/12 16:35",
+   "ora": "18/12 07:37",
    "url": "https://www.asi.it/eventi/feed/"
   },
   {
    "nome": "SpaceX · lanci",
    "cosa": "Launch Library 2 (The Space Devs), API pubblica: prossimi lanci SpaceX",
-   "ora": "17/12 16:35",
+   "ora": "18/12 07:37",
    "url": "https://ll.thespacedevs.com/"
   },
   {
    "nome": "Eventi spaziali",
    "cosa": "Launch Library 2: eventi (fly-by, attracchi, test) con data precisa",
-   "ora": "17/12 16:35",
+   "ora": "18/12 07:37",
    "url": "https://ll.thespacedevs.com/"
   }
  ],
