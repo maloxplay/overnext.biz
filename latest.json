@@ -1,0 +1,59 @@
+{
+  "schema": 2,
+  "stazione": {
+    "id": "sigillo",
+    "nome": "Osservatorio Meteorologico di Sigillo",
+    "lat": 43.3456,
+    "lon": 12.7255,
+    "quota_m": 490
+  },
+  "fonte": "https://sigillometeo.it/completi.php",
+  "raccolto": "2026-12-19T18:11:46.935Z",
+  "pagina_t": "2026-12-19T19:11:00+01:00",
+  "sensori_esterni": true,
+  "esterni": {
+    "t": "2026-12-19T19:11:00+01:00",
+    "temperatura_c": 11.2,
+    "consolle_temperatura_max_c": 12.8,
+    "consolle_temperatura_min_c": 9.9,
+    "punto_rugiada_c": 9.4,
+    "indice_calore_c": 11.1,
+    "wind_chill_c": 11.1,
+    "umidita_pct": 88,
+    "vento_kmh": 8,
+    "vento_direzione": "SSE",
+    "vento_media_10min_kmh": 6.3,
+    "raffica_max_giorno_kmh": 40.2,
+    "pioggia_intensita_mmh": 0,
+    "pioggia_giorno_mm": 0.3,
+    "radiazione_wm2": 0,
+    "evapotraspirazione_giorno_mm": 0.5
+  },
+  "pressione": {
+    "t": "2026-12-19T19:11:00+01:00",
+    "pressione_stazione_hpa": 952.1,
+    "pressione_slm_hpa": 1009.5,
+    "pressione_tendenza_3h_hpa": 0
+  },
+  "lettura": {
+    "t": "2026-12-19T19:11:00+01:00",
+    "temperatura_c": 11.2,
+    "punto_rugiada_c": 9.4,
+    "umidita_pct": 88,
+    "pressione_stazione_hpa": 952.1,
+    "pressione_slm_hpa": 1009.5,
+    "pressione_tendenza_3h_hpa": 0,
+    "vento_kmh": 8,
+    "vento_media_10min_kmh": 6.3,
+    "raffica_max_giorno_kmh": 40.2,
+    "pioggia_giorno_mm": 0.3,
+    "pioggia_intensita_mmh": 0,
+    "radiazione_wm2": 0,
+    "evapotraspirazione_giorno_mm": 0.5,
+    "wind_chill_c": 11.1,
+    "indice_calore_c": 11.1,
+    "consolle_temperatura_max_c": 12.8,
+    "consolle_temperatura_min_c": 9.9,
+    "vento_direzione": "SSE"
+  }
+}
