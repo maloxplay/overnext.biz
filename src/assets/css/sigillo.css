@@ -287,3 +287,26 @@ body.sigillo .nasa h3{margin:12px 0 6px;font-size:18px}
   .hero > .nasa{grid-column:1;grid-row:2;align-self:start}
   .hero > .locandina{grid-column:2;grid-row:1 / span 2}
 }
+
+/* mappa 3D della zona (MapLibre GL) */
+.mappa3d-testo{text-align:justify;hyphens:none;-webkit-hyphens:none;max-width:62rem}
+.mappa3d-azioni{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+.m3d-btn{min-height:40px;padding:7px 14px;background:var(--p2,#11131b);color:var(--tx,#e8e8ee);border:1px solid var(--ln,#262a36);border-radius:8px;font:600 14px var(--sans,system-ui);cursor:pointer;text-align:center}
+.m3d-btn:hover{border-color:#B0FF00}
+.m3d-btn.attivo{background:#B0FF00;color:#07080d;border-color:#B0FF00}
+.m3d-btn.m3d-base{border-color:#6D28D9}
+.m3d-btn.m3d-base:hover{background:#6D28D9;color:#fff}
+.mappa3d-box{width:100%;height:520px;min-height:460px;border:1px solid var(--ln,#262a36);border-radius:12px;overflow:hidden;background:#07080d;box-shadow:0 0 0 1px rgba(109,40,217,.25),0 10px 30px rgba(0,0,0,.45)}
+.mappa3d-fallback{padding:14px;border:1px dashed #6D28D9;border-radius:10px}
+@media (max-width:640px){.mappa3d-box{height:380px;min-height:340px}}
+.m3d-pin{display:flex;align-items:center;gap:6px;cursor:pointer;font:700 12px var(--sans,system-ui);color:#fff;text-shadow:0 1px 3px #000,0 0 6px #000;white-space:nowrap}
+.m3d-pin i{width:16px;height:16px;border-radius:50%;border:2px solid #07080d;box-shadow:0 0 0 2px currentColor,0 0 10px currentColor;display:block;flex:none}
+.m3d-pin span{background:rgba(7,8,13,.78);padding:2px 7px;border-radius:6px;border:1px solid rgba(255,255,255,.14)}
+.m3d-pin.sx{flex-direction:row-reverse}
+.mappa3d .maplibregl-popup-content{background:#0d0f17;color:#e8e8ee;border:1px solid #6D28D9;border-radius:10px;font:14px/1.45 var(--sans,system-ui);max-width:270px}
+.mappa3d .maplibregl-popup-content h3{margin:0 0 6px!important;font-size:15px!important;color:#B0FF00}
+.mappa3d .maplibregl-popup-content p{margin:4px 0;text-align:justify;hyphens:none;-webkit-hyphens:none}
+.mappa3d .maplibregl-popup-content .mono{font-family:var(--mono,monospace);font-size:12px;color:#aab}
+.mappa3d .maplibregl-popup-tip{border-top-color:#6D28D9!important;border-bottom-color:#6D28D9!important}
+.mappa3d .maplibregl-popup-close-button{color:#fff;font-size:18px}
+.mappa3d .maplibregl-ctrl-attrib{font-size:11px}

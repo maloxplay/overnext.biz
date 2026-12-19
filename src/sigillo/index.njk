@@ -76,7 +76,7 @@ eleventyComputed:
   {% endif %}
   </div>
 
-  <p class="salti"><a href="#stazione-adesso">La stazione adesso</a> <a href="#curiosita-nerd">Curiosità per nerd</a> <a href="#esporta-dati">Scarica i dati</a> <a href="#come-funziona">Come funziona</a></p>
+  <p class="salti"><a href="#stazione-adesso">La stazione adesso</a> <a href="#mappa-3d">Mappa 3D</a> <a href="#curiosita-nerd">Curiosità per nerd</a> <a href="#esporta-dati">Scarica i dati</a> <a href="#come-funziona">Come funziona</a></p>
 
   <h2>Cosa fare con questi numeri</h2>
   <ul id="checklist" class="checklist">
@@ -93,6 +93,22 @@ eleventyComputed:
     <figcaption>Cielo di overnext, non uno scatto della webcam. Le notti terse si giudicano dalle nubi, nella pagina Tendenze.</figcaption>
    </figure>
   </div>
+
+<section id="mappa-3d" class="mappa3d" aria-labelledby="titolo-mappa-3d">
+   <h2 id="titolo-mappa-3d">La zona in 3D: Monte Cucco, atterraggio, stazione e grotta</h2>
+   <p class="mappa3d-testo">Il rilievo vero del Monte Cucco visto dalla valle di Sigillo, su base OpenStreetMap e con il modello del terreno in tre dimensioni. Trascina per ruotare, usa due dita o il tasto destro per inclinare, tocca un punto per la sua scheda.</p>
+   <div class="mappa3d-azioni" role="group" aria-label="Inquadrature della mappa">
+    <button type="button" class="m3d-btn attivo" data-vista="tutto">Vista 3D completa</button>
+    <button type="button" class="m3d-btn" data-vista="cucco">Monte Cucco</button>
+    <button type="button" class="m3d-btn" data-vista="atterraggio">Zona Atterraggio</button>
+    <button type="button" class="m3d-btn" data-vista="stazione">Stazione Meteo</button>
+    <button type="button" class="m3d-btn" data-vista="grotta">Grotta · Ingresso Est</button>
+    <button type="button" class="m3d-btn m3d-base" id="m3d-base">Topografica 3D</button>
+   </div>
+   <div id="mappa3d" class="mappa3d-box" role="region" aria-label="Mappa 3D interattiva della zona del Monte Cucco"></div>
+   <p id="mappa3d-fallback" class="mappa3d-testo mappa3d-fallback" hidden>Questo dispositivo non mostra la mappa 3D (serve WebGL). La zona è comunque consultabile su <a href="https://www.openstreetmap.org/?mlat=43.3570&amp;mlon=12.7360#map=14/43.3570/12.7360">OpenStreetMap</a>.</p>
+   <p class="nota mappa3d-testo">Coordinate: vetta del Monte Cucco e ingresso della grotta da OpenStreetMap; l'ingresso, che il Catasto speleologico umbro (FUGS, UM17) chiama anche Ingresso Est, Turistico o Principale, è verificato sul campo dal catasto il 17 ottobre 2021. Zona di atterraggio: centro dell'area Atterraggio Sud di Villa Scirca nel regolamento del Comune di Sigillo pubblicato dal Centro Volo Libero Monte Cucco. Stazione meteo: il punto usato da questa pagina, nella zona di atterraggio dove la Davis è stata installata. Rilievo: Terrarium (Mapzen, AWS Open Data). Mappe © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>, stile topografico © <a href="https://opentopomap.org/">OpenTopoMap</a> (CC-BY-SA).</p>
+  </section>
 
   {% include "sigillo-nerd.njk" %}
 
@@ -128,3 +144,4 @@ eleventyComputed:
 </section>
 <script type="application/ld+json">{{ sigillo.place | dump | safe }}</script>
 <script type="module" src="/assets/js/sigillo/dashboard.js"></script>
+<script type="module" src="/assets/js/sigillo/mappa3d.js"></script>
