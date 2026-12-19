@@ -243,28 +243,25 @@ argomenti: [generale, reti, bonding, starlink, telefonia, sicurezza, energia, ev
   <div class="griglia g3">
    {%- set prodotti = [
      {id:'pcxx1', nome:'iSINAPSi PCXX1', logo:'logo-pcxx1.png', desc:'Il coltellino svizzero per Windows. Due edizioni, Lite e Pro: pulizia, analisi dello spazio, rete, report e, nella Pro, gli strumenti da tecnico.', url:'https://maloxplay.github.io/iSINAPSi-PCXX1/pcxx1.html'},
+     {id:'overmind', nome:'iSINAPSi | overmind', logo:'overmind', desc:'Il controllo totale del tuo patrimonio tecnologico e informatico: sedi, server, reti, UPS e sicurezza Zero-Trust in un’unica piattaforma privata.', url:'/overmind/'},
      {id:'networking', nome:'iSINAPSi | networKING', logo:'logo-networking.png', desc:'Il coltellino svizzero open source (GPL-3.0) per le reti: scansione, TVCC (ONVIF/RTSP), diagnostica, schede, speed test e manutenzione · Windows & Linux.', url:'/networking/'},
      {id:'mailx', nome:'iSINAPSi mailx', logo:'logo-mailx.png', desc:'Conversione di archivi di posta, migrazione verso caselle IMAP ed estrazione della rubrica.', url:'https://maloxplay.github.io/iSINAPSi-PCXX1/mailx.html'}
    ] -%}
    {%- for p in prodotti %}{% set d = dl[p.id] %}
    <article class="scheda prodotto" data-prodotto="{{ p.id }}">
-    <img src="/img/brand/{{ p.logo }}" alt="" width="64" height="64">
+    <img src="{% if p.logo == 'overmind' %}/assets/img/overmind/logo-overmind.svg{% else %}/img/brand/{{ p.logo }}{% endif %}" alt="" width="64" height="64">
     <h3 class="mono">{{ p.nome }}</h3>
     <p>{{ p.desc }}</p>
-    {%- if d and d.status == 'available' %}
+    {%- if p.id == 'overmind' %}<p class="contatore mono"><span class="ql">PIATTAFORMA</span><br><span class="ult">&gt; Controllo totale_</span></p>
+    {%- elif d and d.status == 'available' %}
     <p class="contatore mono"><span class="ql">DOWNLOAD</span><strong class="n seg7" data-g="8888">{{ d.total | pad(4) }}</strong><br><span class="ult">ultima: {{ d.releases[0].tag }} ({{ d.releases[0].download_count }})</span></p>
     {%- else %}
     <p class="contatore mono attesa"><span class="ql">DOWNLOAD</span><strong class="seg7" data-g="8888">----</strong><br><span class="ult">&gt; In arrivo_</span></p>
     {%- endif %}
-    <a class="btn mx" href="{{ p.url }}">{% if d and d.status == 'available' %}Scheda e download{% else %}Anteprima{% endif %} →</a>
+    <a class="btn mx" href="{{ p.url }}">{% if p.id == 'overmind' %}Scopri iSINAPSi | overmind{% elif d and d.status == 'available' %}Scheda e download{% else %}Anteprima{% endif %} →</a>
    </article>
    {%- endfor %}
   </div>
-  <article class="scheda prodotto" data-prodotto="overmind" style="margin-top:24px">
-   <h3 class="mono">iSINAPSi | overmind</h3>
-   <p style="text-align:justify;text-align-last:left;hyphens:none;-webkit-hyphens:none">Il controllo totale del tuo patrimonio tecnologico e informatico, senza intermediari: sedi, server, reti, UPS e sicurezza Zero-Trust in un’unica piattaforma privata. Nata da un’esperienza professionale nel settore ICT attiva dal 2000, parte dei primi software creati nel piccolo Comune di Sigillo (PG).</p>
-   <a class="btn mx" href="/overmind/">Scopri iSINAPSi | overmind →</a>
-  </article>
   <p class="nota mono">Download dalle release GitHub, pre-release incluse · aggiornato il <span class="agg">{{ downloads.updated_at | dataOraIt }}</span> · iSINAPSi · powered by Manuele overnext</p>
  </div>
 </section>
