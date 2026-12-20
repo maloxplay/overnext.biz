@@ -1,5 +1,5 @@
 {
- "generato": "2026-12-20T07:38+01:00",
+ "generato": "2026-12-20T16:37+01:00",
  "telescopi": [
   {
    "titolo": "L'Hubble della NASA cattura un'esplosione stellare",
@@ -429,73 +429,73 @@
   {
    "nome": "NASA · Webb",
    "cosa": "feed RSS di missione, notizie del telescopio",
-   "ora": "20/12 07:38",
+   "ora": "20/12 16:37",
    "url": "https://www.nasa.gov/missions/webb/feed/"
   },
   {
    "nome": "NASA · Hubble",
    "cosa": "feed RSS di missione, notizie del telescopio",
-   "ora": "20/12 07:38",
+   "ora": "20/12 16:37",
    "url": "https://www.nasa.gov/missions/hubble/feed/"
   },
   {
    "nome": "NASA · Chandra",
    "cosa": "feed RSS di missione, notizie del telescopio",
-   "ora": "20/12 07:38",
+   "ora": "20/12 16:37",
    "url": "https://www.nasa.gov/missions/chandra/feed/"
   },
   {
    "nome": "NASA · Roman",
    "cosa": "feed RSS di missione, notizie del telescopio",
-   "ora": "20/12 07:38",
+   "ora": "20/12 16:37",
    "url": "https://www.nasa.gov/missions/roman-space-telescope/feed/"
   },
   {
    "nome": "NASA · TESS",
    "cosa": "feed RSS di missione, notizie del telescopio",
-   "ora": "20/12 07:38",
+   "ora": "20/12 16:37",
    "url": "https://www.nasa.gov/missions/tess/feed/"
   },
   {
    "nome": "NASA · SPHEREx",
    "cosa": "feed RSS di missione, notizie del telescopio",
-   "ora": "20/12 07:38",
+   "ora": "20/12 16:37",
    "url": "https://www.nasa.gov/missions/spherex/feed/"
   },
   {
    "nome": "NASA · blog missioni",
    "cosa": "feed RSS nasa.gov",
-   "ora": "20/12 07:38",
+   "ora": "20/12 16:37",
    "url": "https://www.nasa.gov/blogs/feed/"
   },
   {
    "nome": "NASA · umani nello spazio",
    "cosa": "feed RSS nasa.gov",
-   "ora": "20/12 07:38",
+   "ora": "20/12 16:37",
    "url": "https://www.nasa.gov/humans-in-space/feed/"
   },
   {
    "nome": "ASI · notizie",
    "cosa": "feed RSS asi.it (Agenzia Spaziale Italiana)",
-   "ora": "20/12 07:38",
+   "ora": "20/12 16:37",
    "url": "https://www.asi.it/feed/"
   },
   {
    "nome": "ASI · eventi",
    "cosa": "feed RSS eventi asi.it (data = inizio evento)",
-   "ora": "20/12 07:38",
+   "ora": "20/12 16:37",
    "url": "https://www.asi.it/eventi/feed/"
   },
   {
    "nome": "SpaceX · lanci",
    "cosa": "Launch Library 2 (The Space Devs), API pubblica: prossimi lanci SpaceX",
-   "ora": "20/12 07:38",
+   "ora": "20/12 16:37",
    "url": "https://ll.thespacedevs.com/"
   },
   {
    "nome": "Eventi spaziali",
    "cosa": "Launch Library 2: eventi (fly-by, attracchi, test) con data precisa",
-   "ora": "20/12 07:38",
+   "ora": "20/12 16:37",
    "url": "https://ll.thespacedevs.com/"
   }
  ],
