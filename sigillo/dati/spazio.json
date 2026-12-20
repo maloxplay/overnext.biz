@@ -1,5 +1,5 @@
 {
- "generato": "2026-12-19T16:36+01:00",
+ "generato": "2026-12-20T07:38+01:00",
  "telescopi": [
   {
    "titolo": "L'Hubble della NASA cattura un'esplosione stellare",
@@ -294,8 +294,8 @@
    {
     "nome": "Starlink Group 15-21",
     "razzo": "Falcon 9 Block 5",
-    "quando": "20/12/2026 21:45",
-    "iso": "2026-12-20T20:45:00Z",
+    "quando": "dicembre 2026 (data da definire)",
+    "iso": "2026-12-20T20:59:29Z",
     "stato": "Go (confermato)",
     "tipo": "Comunicazioni",
     "orbita": "LEO (orbita bassa)",
@@ -359,8 +359,8 @@
     "stato": "data da definire",
     "tipo": "Comunicazioni",
     "orbita": "LEO (orbita bassa)",
-    "base": "Unknown Pad, Cape Canaveral SFS",
-    "n_anno": 7,
+    "base": "Space Launch Complex 40, Cape Canaveral SFS",
+    "n_anno": 8,
     "mission_en": "Amazon Leo, formerly known as Project Kuiper, is a mega constellation of satellites in Low Earth Orbit designed to offer broadband internet access managed by Kuiper Systems LLC, a subsidiary of Amazon. This constellation is planned to be composed of 3,276 satellites. The satellites are projected to be placed in 98 orbital planes in three orbital layers, one at 590 km, 610 km and 630 km altitude."
    }
   ],
@@ -369,13 +369,13 @@
    "razzo": "Falcon 9 Block 5",
    "quando": "19/12/2026 12:18",
    "iso": "2026-12-19T11:18:00Z",
-   "stato": "in volo",
+   "stato": "riuscito",
    "tipo": "Comunicazioni",
    "orbita": "LEO (orbita bassa)",
    "base": "Space Launch Complex 40, Cape Canaveral SFS",
    "n_anno": 139,
    "mission_en": "Amazon Leo, formerly known as Project Kuiper, is a mega constellation of satellites in Low Earth Orbit designed to offer broadband internet access managed by Kuiper Systems LLC, a subsidiary of Amazon. This constellation is planned to be composed of 3,276 satellites. The satellites are projected to be placed in 98 orbital planes in three orbital layers, one at 590 km, 610 km and 630 km altitude. This launch will carry 24 satellites to orbit.",
-   "esito": "in volo"
+   "esito": "riuscito"
   },
   "nerd": "Curiosità da nerd: con il lancio n° 140 dell'anno (20/12) SpaceX tiene un ritmo di un lancio ogni 2,5 giorni (calcolo: giorno dell'anno ÷ numero del lancio)."
  },
@@ -422,80 +422,80 @@
   }
  ],
  "curiosita": {
-  "telescopio": "Hubble",
-  "testo": "Hubble è in orbita dal 24 aprile 1990 a circa 540 km di quota e il suo specchio misura 2,4 m: lo stesso diametro di quello di Roman, il suo erede a infrarossi con un campo visivo molto più ampio."
+  "telescopio": "Chandra",
+  "testo": "Chandra, lanciato il 23 luglio 1999 dallo Space Shuttle Columbia (STS-93), osserva i raggi X, che l'atmosfera blocca: la sua orbita ellittica lo porta fino a circa un terzo della distanza Terra–Luna."
  },
  "fonti": [
   {
    "nome": "NASA · Webb",
    "cosa": "feed RSS di missione, notizie del telescopio",
-   "ora": "19/12 16:36",
+   "ora": "20/12 07:38",
    "url": "https://www.nasa.gov/missions/webb/feed/"
   },
   {
    "nome": "NASA · Hubble",
    "cosa": "feed RSS di missione, notizie del telescopio",
-   "ora": "19/12 16:36",
+   "ora": "20/12 07:38",
    "url": "https://www.nasa.gov/missions/hubble/feed/"
   },
   {
    "nome": "NASA · Chandra",
    "cosa": "feed RSS di missione, notizie del telescopio",
-   "ora": "19/12 16:36",
+   "ora": "20/12 07:38",
    "url": "https://www.nasa.gov/missions/chandra/feed/"
   },
   {
    "nome": "NASA · Roman",
    "cosa": "feed RSS di missione, notizie del telescopio",
-   "ora": "19/12 16:36",
+   "ora": "20/12 07:38",
    "url": "https://www.nasa.gov/missions/roman-space-telescope/feed/"
   },
   {
    "nome": "NASA · TESS",
    "cosa": "feed RSS di missione, notizie del telescopio",
-   "ora": "19/12 16:36",
+   "ora": "20/12 07:38",
    "url": "https://www.nasa.gov/missions/tess/feed/"
   },
   {
    "nome": "NASA · SPHEREx",
    "cosa": "feed RSS di missione, notizie del telescopio",
-   "ora": "19/12 16:36",
+   "ora": "20/12 07:38",
    "url": "https://www.nasa.gov/missions/spherex/feed/"
   },
   {
    "nome": "NASA · blog missioni",
    "cosa": "feed RSS nasa.gov",
-   "ora": "19/12 16:36",
+   "ora": "20/12 07:38",
    "url": "https://www.nasa.gov/blogs/feed/"
   },
   {
    "nome": "NASA · umani nello spazio",
    "cosa": "feed RSS nasa.gov",
-   "ora": "19/12 16:36",
+   "ora": "20/12 07:38",
    "url": "https://www.nasa.gov/humans-in-space/feed/"
   },
   {
    "nome": "ASI · notizie",
    "cosa": "feed RSS asi.it (Agenzia Spaziale Italiana)",
-   "ora": "19/12 16:36",
+   "ora": "20/12 07:38",
    "url": "https://www.asi.it/feed/"
   },
   {
    "nome": "ASI · eventi",
    "cosa": "feed RSS eventi asi.it (data = inizio evento)",
-   "ora": "19/12 16:36",
+   "ora": "20/12 07:38",
    "url": "https://www.asi.it/eventi/feed/"
   },
   {
    "nome": "SpaceX · lanci",
    "cosa": "Launch Library 2 (The Space Devs), API pubblica: prossimi lanci SpaceX",
-   "ora": "19/12 16:36",
+   "ora": "20/12 07:38",
    "url": "https://ll.thespacedevs.com/"
   },
   {
    "nome": "Eventi spaziali",
    "cosa": "Launch Library 2: eventi (fly-by, attracchi, test) con data precisa",
-   "ora": "19/12 16:36",
+   "ora": "20/12 07:38",
    "url": "https://ll.thespacedevs.com/"
   }
  ],
