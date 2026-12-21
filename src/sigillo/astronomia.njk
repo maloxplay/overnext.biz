@@ -11,6 +11,38 @@ descrizione: "Astronomia pratica da Sigillo (PG), Umbria, 43,3° N: alba e tramo
   <p class="intro">{% if sigillo.giorno %}{{ sigillo.giorno.aggancio }}{% endif %} Polaris, da questa latitudine, sta a circa 43° di altezza: è il primo strumento, prima di qualsiasi telescopio.</p>
   <p>Manuele fotografa il cielo profondo con un telescopio smart Dwarf 3 e con uno strumento autocostruito che chiama HACKerscopio. Qui non ci sono lunghezze focali: non le ho verificate su una pagina pubblica. I bersagli si scelgono con la geometria (altezza sopra i 40°) e con la magnitudine del catalogo.</p>
   <!-- TODO: schede tecniche di Dwarf 3 e HACKerscopio non verificate, non pubblicare numeri. -->
+  <section id="locandina-gennaio-2027" class="locandina-2027">
+   <h2>Locandina astronomica · Gennaio 2027</h2>
+   <p class="occhiello mono">Observatory Plate 01/12 · Sigillo / Monte Cucco</p>
+   <div class="loc-griglia">
+    <a class="loc-anteprima" href="{{ '/assets/pdf/Sigillo-Cielo-Gennaio-2027-A4.pdf' | url }}" target="_blank" rel="noopener"><img src="{{ '/assets/img/spazio/Sigillo-Cielo-Gennaio-2027-preview.png' | url }}" alt="Locandina astronomica di Gennaio 2027 per Sigillo e il Monte Cucco: carta stellare, anello lunare, bande in codice Morse" loading="lazy" width="1653" height="2339"></a>
+    <div class="loc-testo">
+     <p>È la prima tavola di un calendario del cielo pensato qui, sopra Sigillo: <b>Observatory Plate 01/12 — Gennaio 2027</b>, in formato <b>A4 verticale, 100% vettoriale</b>, pronta da scaricare e stampare a casa o in ufficio.</p>
+     <p>I dati non sono generici: sono calcolati per Sigillo e il Monte Cucco (43°21'N, 12°44'E, 1566 m). C'è la carta stellare J2000 del 15 gennaio 2027 alle 21:30 CET, l'anello orbitale lunare dei 31 giorni del mese, la finestra delle <b>notti più buie (3–11 gennaio)</b> per l'astrofotografia, il picco delle <b>Quadrantidi (3–4 gennaio)</b> con il cielo libero dalla Luna e il <b>perielio terrestre (3 gennaio)</b>. Tra i bersagli Deep Sky: M42 in Orione, le Pleiadi M45, Andromeda M31, il doppio ammasso NGC 869/884, M36–38, M35, M41 e M1; tra i pianeti Giove, Marte, Saturno e Venere all'alba.</p>
+     <p>Lo stile è quello di overnext: il profilo del Monte Cucco (1566 m) e di Sigillo (490 m) all'orizzonte, quattro bande in <b>codice Morse ITU autentico</b> con la frase in italiano sopra e in inglese sotto (GENNAIO 2027, SIGILLO, MONTE CUCCO, OVERNEXT) e il box <b>Orbita · SpaceX &amp; NASA</b> con tre tappe storiche di gennaio.</p>
+     <p class="loc-azioni"><a class="loc-bottone" href="{{ '/assets/pdf/Sigillo-Cielo-Gennaio-2027-A4.pdf' | url }}" download>Scarica PDF A4 (stampabile)</a></p>
+    </div>
+   </div>
+  </section>
+  <section id="hackerscopio" class="loc-storia">
+   <h2>Perché «HACKerscopio»</h2>
+   <p>I miei telescopi smart li chiamo HACKerscopio, e il nome ha due ragioni precise.</p>
+   <ol>
+    <li><b>In onore degli hacker.</b> Smontare, capire e modificare i dispositivi è la mia passione da sempre. E il primissimo HACKerscopio l'ho costruito da solo, mettendo insieme motori passo-passo, vari componenti elettrici e un Raspberry Pi con il modulo camera.</li>
+    <li><b>In onore di Margherita Hack.</b> Un tributo alla grande astrofisica italiana, che ha insegnato a generazioni a guardare il cielo con curiosità, rigore e libertà.</li>
+   </ol>
+  </section>
+  <style>
+   .locandina-2027,.loc-storia{margin:28px 0;padding:20px;border:1px solid #6D28D9;border-radius:14px;background:#07080d}
+   .locandina-2027 h2,.loc-storia h2{margin-top:0;color:#B0FF00}
+   .loc-griglia{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:22px;align-items:start}
+   .loc-anteprima img{display:block;width:100%;height:auto;border-radius:8px;border:1px solid #B0FF00}
+   .loc-testo p,.loc-storia p,.loc-storia li{text-align:justify;hyphens:none;-webkit-hyphens:none;line-height:1.6}
+   .loc-testo p.loc-azioni{text-align:left}
+   .loc-bottone{display:inline-block;padding:10px 18px;border-radius:999px;background:#B0FF00;color:#07080d;font-weight:700;text-decoration:none}
+   .loc-bottone:hover{background:#6D28D9;color:#fff}
+   @media (max-width:720px){.loc-griglia{grid-template-columns:1fr}}
+  </style>
   {% if sigillo.stasera and sigillo.stasera.finestra %}
   <h2>Finestra per l'astrofoto, questa notte</h2>
   <p>Buio astronomico {{ sigillo.stasera.finestra.buio }}.{% if sigillo.stasera.finestra.lunaInvadente %} La Luna resta alta e abbastanza illuminata: non c'è un buco davvero buio.{% elif sigillo.stasera.finestra.utile %} Finestra con la Luna sotto l'orizzonte oppure illuminata meno del 20%: {{ sigillo.stasera.finestra.utile }}.{% endif %} L'orario è quello calcolato alla pubblicazione della pagina. Il browser, se può, ricalcola.</p>
