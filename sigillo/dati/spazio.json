@@ -1,5 +1,5 @@
 {
- "generato": "2026-12-20T16:37+01:00",
+ "generato": "2026-12-21T07:39+01:00",
  "telescopi": [
   {
    "titolo": "L'Hubble della NASA cattura un'esplosione stellare",
@@ -292,31 +292,19 @@
  "spacex": {
   "prossimi": [
    {
-    "nome": "Starlink Group 15-21",
-    "razzo": "Falcon 9 Block 5",
-    "quando": "dicembre 2026 (data da definire)",
-    "iso": "2026-12-20T20:59:29Z",
-    "stato": "Go (confermato)",
-    "tipo": "Comunicazioni",
-    "orbita": "LEO (orbita bassa)",
-    "base": "Space Launch Complex 4E, Vandenberg SFB",
-    "n_anno": 140,
-    "mission_en": "A batch of 27 satellites for the Starlink mega-constellation - SpaceX's project for space-based Internet communication system."
-   },
-   {
     "nome": "Starlink Group 31-3 (Starship Flight 16)",
     "razzo": "Starship V3",
-    "quando": "20/12/2026 22:00",
-    "iso": "2026-12-20T21:00:00Z",
+    "quando": "21/12/2026 22:00",
+    "iso": "2026-12-21T21:00:00Z",
     "stato": "Go (confermato)",
     "tipo": "Comunicazioni",
     "orbita": "LEO (orbita bassa)",
     "base": "Orbital Launch Pad 2, SpaceX Starbase",
-    "n_anno": 141,
+    "n_anno": 140,
     "mission_en": "16th test flight of the two-stage Starship launch vehicle and 5th flight of Starship V3. 3rd Starship flight to deploy Starlink satellites (Starlink Group 31-3) into Low Earth Orbit. Both the booster and the ship are planned to be returned to their launch site at Pad 2 of Starbase by catching. The ship is expected to fly at an altitude approximately 275 km above Earth and complete approximately 14 orbits around the planet for more than 22 hours, with the ship expected to attempt returning back to Starbase, Texas on its launch pad by pad arms catching. The booster’s primary objective on Flight 16 will be executing a successful launch, ascent, stage separation, boostback burn, and return to the launch site for catch. This will potentially become the 1st ever orbital launch vehicle to fully recover all hardware stages. Starship will deliver 24 Starlink V3 satellites to orbit, which aim to greatly expand the network's capacity and user speeds. Each Starlink V3 satellite will add 1 Tbps of capacity to the constellation. 3 of the satellites have been modified with a suite of cameras to scan Starship’s heatshield and transmit imagery down to operators."
    },
    {
-    "nome": "Starlink Group 15-19",
+    "nome": "Starlink Group 15-21",
     "razzo": "Falcon 9 Block 5",
     "quando": "23/12/2026 21:02",
     "iso": "2026-12-23T20:02:00Z",
@@ -324,7 +312,7 @@
     "tipo": "Comunicazioni",
     "orbita": "LEO (orbita bassa)",
     "base": "Space Launch Complex 4E, Vandenberg SFB",
-    "n_anno": 142,
+    "n_anno": 141,
     "mission_en": "A batch of 27 satellites for the Starlink mega-constellation - SpaceX's project for space-based Internet communication system."
    },
    {
@@ -336,8 +324,20 @@
     "tipo": "Governativa / riservata",
     "orbita": "LEO (orbita bassa)",
     "base": "Space Launch Complex 4E, Vandenberg SFB",
-    "n_anno": 143,
+    "n_anno": 142,
     "mission_en": "A classified mission for the United States Space Force, with a batch of Starshield satellites for the SDN Backbone program. The Space Data Network Backbone (SDN Backbone) is a proliferated LEO satellite constellation which functions as an integrated communication network, providing robust, resilient, high-capacity, and low-latency data transport for the Joint Force. The SDN Backbone works alongside the Space Development Agency’s (SDA) Transport Layer and will be responsible for high throughput, low latency data backhaul. Together, these systems will form a unified and open architecture to provide critical data transport for current and future Department of War missions."
+   },
+   {
+    "nome": "Starlink Group 15-19",
+    "razzo": "Falcon 9 Block 5",
+    "quando": "30/12/2026 19:21",
+    "iso": "2026-12-30T18:21:00Z",
+    "stato": "Go (confermato)",
+    "tipo": "Comunicazioni",
+    "orbita": "LEO (orbita bassa)",
+    "base": "Space Launch Complex 4E, Vandenberg SFB",
+    "n_anno": 143,
+    "mission_en": "A batch of 27 satellites for the Starlink mega-constellation - SpaceX's project for space-based Internet communication system."
    },
    {
     "nome": "NROL-195",
@@ -377,7 +377,7 @@
    "mission_en": "Amazon Leo, formerly known as Project Kuiper, is a mega constellation of satellites in Low Earth Orbit designed to offer broadband internet access managed by Kuiper Systems LLC, a subsidiary of Amazon. This constellation is planned to be composed of 3,276 satellites. The satellites are projected to be placed in 98 orbital planes in three orbital layers, one at 590 km, 610 km and 630 km altitude. This launch will carry 24 satellites to orbit.",
    "esito": "riuscito"
   },
-  "nerd": "Curiosità da nerd: con il lancio n° 140 dell'anno (20/12) SpaceX tiene un ritmo di un lancio ogni 2,5 giorni (calcolo: giorno dell'anno ÷ numero del lancio)."
+  "nerd": "Curiosità da nerd: con il lancio n° 140 dell'anno (21/12) SpaceX tiene un ritmo di un lancio ogni 2,5 giorni (calcolo: giorno dell'anno ÷ numero del lancio)."
  },
  "eventi": [
   {
@@ -422,80 +422,80 @@
   }
  ],
  "curiosita": {
-  "telescopio": "Chandra",
-  "testo": "Chandra, lanciato il 23 luglio 1999 dallo Space Shuttle Columbia (STS-93), osserva i raggi X, che l'atmosfera blocca: la sua orbita ellittica lo porta fino a circa un terzo della distanza Terra–Luna."
+  "telescopio": "TESS",
+  "testo": "TESS, lanciato il 18 aprile 2018 con un Falcon 9, ha un'orbita ellittica in risonanza 2:1 con la Luna (due giri per ogni giro lunare): un trucco di meccanica celeste per restare stabile quasi senza propellente."
  },
  "fonti": [
   {
    "nome": "NASA · Webb",
    "cosa": "feed RSS di missione, notizie del telescopio",
-   "ora": "20/12 16:37",
+   "ora": "21/12 07:39",
    "url": "https://www.nasa.gov/missions/webb/feed/"
   },
   {
    "nome": "NASA · Hubble",
    "cosa": "feed RSS di missione, notizie del telescopio",
-   "ora": "20/12 16:37",
+   "ora": "21/12 07:39",
    "url": "https://www.nasa.gov/missions/hubble/feed/"
   },
   {
    "nome": "NASA · Chandra",
    "cosa": "feed RSS di missione, notizie del telescopio",
-   "ora": "20/12 16:37",
+   "ora": "21/12 07:39",
    "url": "https://www.nasa.gov/missions/chandra/feed/"
   },
   {
    "nome": "NASA · Roman",
    "cosa": "feed RSS di missione, notizie del telescopio",
-   "ora": "20/12 16:37",
+   "ora": "21/12 07:39",
    "url": "https://www.nasa.gov/missions/roman-space-telescope/feed/"
   },
   {
    "nome": "NASA · TESS",
    "cosa": "feed RSS di missione, notizie del telescopio",
-   "ora": "20/12 16:37",
+   "ora": "21/12 07:39",
    "url": "https://www.nasa.gov/missions/tess/feed/"
   },
   {
    "nome": "NASA · SPHEREx",
    "cosa": "feed RSS di missione, notizie del telescopio",
-   "ora": "20/12 16:37",
+   "ora": "21/12 07:39",
    "url": "https://www.nasa.gov/missions/spherex/feed/"
   },
   {
    "nome": "NASA · blog missioni",
    "cosa": "feed RSS nasa.gov",
-   "ora": "20/12 16:37",
+   "ora": "21/12 07:39",
    "url": "https://www.nasa.gov/blogs/feed/"
   },
   {
    "nome": "NASA · umani nello spazio",
    "cosa": "feed RSS nasa.gov",
-   "ora": "20/12 16:37",
+   "ora": "21/12 07:39",
    "url": "https://www.nasa.gov/humans-in-space/feed/"
   },
   {
    "nome": "ASI · notizie",
    "cosa": "feed RSS asi.it (Agenzia Spaziale Italiana)",
-   "ora": "20/12 16:37",
+   "ora": "21/12 07:39",
    "url": "https://www.asi.it/feed/"
   },
   {
    "nome": "ASI · eventi",
    "cosa": "feed RSS eventi asi.it (data = inizio evento)",
-   "ora": "20/12 16:37",
+   "ora": "21/12 07:39",
    "url": "https://www.asi.it/eventi/feed/"
   },
   {
    "nome": "SpaceX · lanci",
    "cosa": "Launch Library 2 (The Space Devs), API pubblica: prossimi lanci SpaceX",
-   "ora": "20/12 16:37",
+   "ora": "21/12 07:39",
    "url": "https://ll.thespacedevs.com/"
   },
   {
    "nome": "Eventi spaziali",
    "cosa": "Launch Library 2: eventi (fly-by, attracchi, test) con data precisa",
-   "ora": "20/12 16:37",
+   "ora": "21/12 07:39",
    "url": "https://ll.thespacedevs.com/"
   }
  ],
