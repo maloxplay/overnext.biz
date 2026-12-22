@@ -1,5 +1,5 @@
 {
- "generato": "2026-12-22T07:40+01:00",
+ "generato": "2026-12-22T16:37+01:00",
  "telescopi": [
   {
    "titolo": "L'Hubble della NASA cattura un'esplosione stellare",
@@ -223,6 +223,17 @@
  ],
  "asi": [
   {
+   "titolo": "L’Agenzia Spaziale Italiana presenta il calendario 2027",
+   "orig": null,
+   "sintesi": "Il calendario è disponibile per il download…",
+   "data": "22/12/2026",
+   "iso": "2026-12-22T14:58:20+00:00",
+   "fonte": "ASI",
+   "link": "https://www.asi.it/2026/12/lagenzia-spaziale-italiana-presenta-il-calendario-2027/",
+   "auto": false,
+   "en": false
+  },
+  {
    "titolo": "Spazio 2050 – Fabbriche e satelliti intelligenti – Ottobre 2026",
    "orig": null,
    "sintesi": "Online il numero di ottobre di Spazio 2050.",
@@ -274,17 +285,6 @@
    "iso": "2026-12-16T09:15:10+00:00",
    "fonte": "ASI",
    "link": "https://www.asi.it/2026/12/tecnologie-spaziali-sulla-terra/",
-   "auto": false,
-   "en": false
-  },
-  {
-   "titolo": "IMM26 ESA, l’Italia al centro delle strategie europee per l’esplorazione spaziale",
-   "orig": null,
-   "sintesi": "Gli Stati membri hanno definito le priorità per il trasporto di equipaggi in orbita bassa, l’accesso alla Luna e le future missioni verso Marte.",
-   "data": "15/12/2026",
-   "iso": "2026-12-15T16:42:45+00:00",
-   "fonte": "ASI",
-   "link": "https://www.asi.it/2026/12/imm26-esa-litalia-al-centro-delle-strategie-europee-per-lesplorazione-spaziale/",
    "auto": false,
    "en": false
   }
@@ -437,73 +437,73 @@
   {
    "nome": "NASA · Webb",
    "cosa": "feed RSS di missione, notizie del telescopio",
-   "ora": "22/12 07:40",
+   "ora": "22/12 16:37",
    "url": "https://www.nasa.gov/missions/webb/feed/"
   },
   {
    "nome": "NASA · Hubble",
    "cosa": "feed RSS di missione, notizie del telescopio",
-   "ora": "22/12 07:40",
+   "ora": "22/12 16:37",
    "url": "https://www.nasa.gov/missions/hubble/feed/"
   },
   {
    "nome": "NASA · Chandra",
    "cosa": "feed RSS di missione, notizie del telescopio",
-   "ora": "22/12 07:40",
+   "ora": "22/12 16:37",
    "url": "https://www.nasa.gov/missions/chandra/feed/"
   },
   {
    "nome": "NASA · Roman",
    "cosa": "feed RSS di missione, notizie del telescopio",
-   "ora": "22/12 07:40",
+   "ora": "22/12 16:37",
    "url": "https://www.nasa.gov/missions/roman-space-telescope/feed/"
   },
   {
    "nome": "NASA · TESS",
    "cosa": "feed RSS di missione, notizie del telescopio",
-   "ora": "22/12 07:40",
+   "ora": "22/12 16:37",
    "url": "https://www.nasa.gov/missions/tess/feed/"
   },
   {
    "nome": "NASA · SPHEREx",
    "cosa": "feed RSS di missione, notizie del telescopio",
-   "ora": "22/12 07:40",
+   "ora": "22/12 16:37",
    "url": "https://www.nasa.gov/missions/spherex/feed/"
   },
   {
    "nome": "NASA · blog missioni",
    "cosa": "feed RSS nasa.gov",
-   "ora": "22/12 07:40",
+   "ora": "22/12 16:37",
    "url": "https://www.nasa.gov/blogs/feed/"
   },
   {
    "nome": "NASA · umani nello spazio",
    "cosa": "feed RSS nasa.gov",
-   "ora": "22/12 07:40",
+   "ora": "22/12 16:37",
    "url": "https://www.nasa.gov/humans-in-space/feed/"
   },
   {
    "nome": "ASI · notizie",
    "cosa": "feed RSS asi.it (Agenzia Spaziale Italiana)",
-   "ora": "22/12 07:40",
+   "ora": "22/12 16:37",
    "url": "https://www.asi.it/feed/"
   },
   {
    "nome": "ASI · eventi",
    "cosa": "feed RSS eventi asi.it (data = inizio evento)",
-   "ora": "22/12 07:40",
+   "ora": "22/12 16:37",
    "url": "https://www.asi.it/eventi/feed/"
   },
   {
    "nome": "SpaceX · lanci",
    "cosa": "Launch Library 2 (The Space Devs), API pubblica: prossimi lanci SpaceX",
-   "ora": "22/12 07:40",
+   "ora": "22/12 16:37",
    "url": "https://ll.thespacedevs.com/"
   },
   {
    "nome": "Eventi spaziali",
    "cosa": "Launch Library 2: eventi (fly-by, attracchi, test) con data precisa",
-   "ora": "22/12 07:40",
+   "ora": "22/12 16:37",
    "url": "https://ll.thespacedevs.com/"
   }
  ],
