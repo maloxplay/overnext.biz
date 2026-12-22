@@ -1,5 +1,5 @@
 {
- "generato": "2026-12-21T16:37+01:00",
+ "generato": "2026-12-22T07:40+01:00",
  "telescopi": [
   {
    "titolo": "L'Hubble della NASA cattura un'esplosione stellare",
@@ -155,6 +155,50 @@
  ],
  "nasa": [
   {
+   "titolo": "La NASA risolve un problema al sistema termico della Stazione Spaziale",
+   "orig": null,
+   "sintesi": "I team a terra della NASA stanno valutando un problema con uno dei due circuiti di raffreddamento esterni della Stazione Spaziale Internazionale, che contribuiscono a regolare le temperature per mantenere operativi i sistemi della stazione.",
+   "data": "22/12/2026",
+   "iso": "2026-12-22T00:40:13+00:00",
+   "fonte": "NASA",
+   "link": "https://www.nasa.gov/blogs/spacestation/2026/12/21/nasa-troubleshooting-space-station-thermal-system-issue/",
+   "auto": true,
+   "en": false
+  },
+  {
+   "titolo": "La mostra \"Moon Joy\" della NASA presenta Artemis II ai viaggiatori di Orlando",
+   "orig": null,
+   "sintesi": "I visitatori dell'Aeroporto Internazionale di Orlando, in Florida, possono osservare la Luna attraverso gli occhi degli astronauti della missione Artemis II in \"Moon Joy\", una nuova mostra fotografica della NASA che presenta immagini selezionate dall'equipaggio e accompagnate da…",
+   "data": "21/12/2026",
+   "iso": "2026-12-21T21:27:20+00:00",
+   "fonte": "NASA",
+   "link": "https://www.nasa.gov/news-release/nasa-moon-joy-exhibit-shares-artemis-ii-with-orlando-travelers/",
+   "auto": true,
+   "en": false
+  },
+  {
+   "titolo": "Il veicolo spaziale Ascent della NASA completa i test iniziali dei propulsori",
+   "orig": null,
+   "sintesi": "La sonda spaziale APDM (ASCENT Propulsion Dual Mode) della NASA sta ufficialmente scaldando i motori in orbita terrestre bassa.",
+   "data": "21/12/2026",
+   "iso": "2026-12-21T20:20:18+00:00",
+   "fonte": "NASA",
+   "link": "https://www.nasa.gov/blogs/smallsatellites/2026/12/21/apdm-thruster-tests/",
+   "auto": true,
+   "en": false
+  },
+  {
+   "titolo": "Volume 13 – Numero 3",
+   "orig": null,
+   "sintesi": "Luglio 2009 | Volume 13 – Numero 3…",
+   "data": "21/12/2026",
+   "iso": "2026-12-21T18:52:54+00:00",
+   "fonte": "NASA",
+   "link": "https://www.nasa.gov/blogs/odpo-quarterly/2026/12/21/volume-13-issue-3/",
+   "auto": true,
+   "en": false
+  },
+  {
    "titolo": "La NASA lancia il primo pallone della stagione antartica 2026-2027",
    "orig": null,
    "sintesi": "Il primo volo con pallone scientifico della campagna NASA Long-Duration Balloon di quest'anno dall'Antartide ha raggiunto la sua quota di galleggiamento dopo il decollo dalla struttura dell'agenzia situata vicino alla base",
@@ -173,50 +217,6 @@
    "iso": "2026-12-21T12:11:53+00:00",
    "fonte": "NASA",
    "link": "https://www.nasa.gov/blogs/spacestation/2026/12/21/crew-redocks-dragon-spacecraft-to-different-station-port/",
-   "auto": true,
-   "en": false
-  },
-  {
-   "titolo": "La navicella spaziale Dragon si sgancia dalla stazione per cambiare attracco",
-   "orig": null,
-   "sintesi": "La navicella spaziale SpaceX Dragon con a bordo gli astronauti della NASA Jessica Watkins e Luke Delaney, l'astronauta dell'ASC (Agenzia spaziale canadese) Joshua Kutryk e il cosmonauta di Roscosmos Sergey Teteryatnikov si è sganciata alle 6:20.",
-   "data": "21/12/2026",
-   "iso": "2026-12-21T11:23:01+00:00",
-   "fonte": "NASA",
-   "link": "https://www.nasa.gov/blogs/spacestation/2026/12/21/dragon-spacecraft-undocks-from-station-to-switch-ports/",
-   "auto": true,
-   "en": false
-  },
-  {
-   "titolo": "L'equipaggio sale a bordo del Dragon per il trasferimento dell'attracco alla Stazione",
-   "orig": null,
-   "sintesi": "La NASA sta trasmettendo in streaming il trasferimento della navicella spaziale SpaceX Crew-13 Dragon dell'agenzia dal portello di prua del modulo Harmony della Stazione Spaziale Internazionale al portello rivolto verso lo spazio.",
-   "data": "21/12/2026",
-   "iso": "2026-12-21T11:03:11+00:00",
-   "fonte": "NASA",
-   "link": "https://www.nasa.gov/blogs/spacestation/2026/12/21/crew-boards-dragon-for-station-port-relocation/",
-   "auto": true,
-   "en": false
-  },
-  {
-   "titolo": "Volume 4 – Numero 2",
-   "orig": null,
-   "sintesi": "Aprile 1999 | Volume 4 – Numero 2…",
-   "data": "18/12/2026",
-   "iso": "2026-12-18T20:47:44+00:00",
-   "fonte": "NASA",
-   "link": "https://www.nasa.gov/blogs/odpo-quarterly/2026/12/18/volume-4-issue-2/",
-   "auto": true,
-   "en": false
-  },
-  {
-   "titolo": "Volume 2 – Numero 1",
-   "orig": null,
-   "sintesi": "Gennaio 1997 | Volume 2 – Numero 1…",
-   "data": "18/12/2026",
-   "iso": "2026-12-18T19:52:14+00:00",
-   "fonte": "NASA",
-   "link": "https://www.nasa.gov/blogs/odpo-quarterly/2026/12/18/volume-2-issue-1-2/",
    "auto": true,
    "en": false
   }
@@ -292,18 +292,6 @@
  "spacex": {
   "prossimi": [
    {
-    "nome": "Starlink Group 31-3 (Starship Flight 16)",
-    "razzo": "Starship V3",
-    "quando": "dicembre 2026 (data da definire)",
-    "iso": "2026-12-21T21:01:35Z",
-    "stato": "Go (confermato)",
-    "tipo": "Comunicazioni",
-    "orbita": "LEO (orbita bassa)",
-    "base": "Orbital Launch Pad 2, SpaceX Starbase",
-    "n_anno": 140,
-    "mission_en": "16th test flight of the two-stage Starship launch vehicle and 5th flight of Starship V3. 3rd Starship flight to deploy Starlink satellites (Starlink Group 31-3) into Low Earth Orbit. Both the booster and the ship are planned to be returned to their launch site at Pad 2 of Starbase by catching. The ship is expected to fly at an altitude approximately 275 km above Earth and complete approximately 14 orbits around the planet for more than 22 hours, with the ship expected to attempt returning back to Starbase, Texas on its launch pad by pad arms catching. The booster’s primary objective on Flight 16 will be executing a successful launch, ascent, stage separation, boostback burn, and return to the launch site for catch. This will potentially become the 1st ever orbital launch vehicle to fully recover all hardware stages. Starship will deliver 24 Starlink V3 satellites to orbit, which aim to greatly expand the network's capacity and user speeds. Each Starlink V3 satellite will add 1 Tbps of capacity to the constellation. 3 of the satellites have been modified with a suite of cameras to scan Starship’s heatshield and transmit imagery down to operators."
-   },
-   {
     "nome": "Starlink Group 15-21",
     "razzo": "Falcon 9 Block 5",
     "quando": "23/12/2026 21:02",
@@ -362,37 +350,41 @@
     "base": "Space Launch Complex 40, Cape Canaveral SFS",
     "n_anno": 8,
     "mission_en": "Amazon Leo, formerly known as Project Kuiper, is a mega constellation of satellites in Low Earth Orbit designed to offer broadband internet access managed by Kuiper Systems LLC, a subsidiary of Amazon. This constellation is planned to be composed of 3,276 satellites. The satellites are projected to be placed in 98 orbital planes in three orbital layers, one at 590 km, 610 km and 630 km altitude."
+   },
+   {
+    "nome": "Amazon Leo (LF-06)",
+    "razzo": "Falcon 9 Block 5",
+    "quando": "gennaio 2027 (data da definire)",
+    "iso": "2027-01-31T00:00:00Z",
+    "stato": "data da definire",
+    "tipo": "Comunicazioni",
+    "orbita": "LEO (orbita bassa)",
+    "base": "Space Launch Complex 40, Cape Canaveral SFS",
+    "n_anno": 8,
+    "mission_en": "Amazon Leo, formerly known as Project Kuiper, is a mega constellation of satellites in Low Earth Orbit designed to offer broadband internet access managed by Kuiper Systems LLC, a subsidiary of Amazon. This constellation is planned to be composed of 3,276 satellites. The satellites are projected to be placed in 98 orbital planes in three orbital layers, one at 590 km, 610 km and 630 km altitude."
    }
   ],
   "ultimo": {
-   "nome": "Amazon Leo (LF-04)",
-   "razzo": "Falcon 9 Block 5",
-   "quando": "19/12/2026 12:18",
-   "iso": "2026-12-19T11:18:00Z",
-   "stato": "riuscito",
+   "nome": "Starlink Group 31-3 (Starship Flight 16)",
+   "razzo": "Starship V3",
+   "quando": "dicembre 2026 (data da definire)",
+   "iso": "2026-12-21T21:13:57Z",
+   "stato": "Payload Deployed",
    "tipo": "Comunicazioni",
    "orbita": "LEO (orbita bassa)",
-   "base": "Space Launch Complex 40, Cape Canaveral SFS",
-   "n_anno": 139,
-   "mission_en": "Amazon Leo, formerly known as Project Kuiper, is a mega constellation of satellites in Low Earth Orbit designed to offer broadband internet access managed by Kuiper Systems LLC, a subsidiary of Amazon. This constellation is planned to be composed of 3,276 satellites. The satellites are projected to be placed in 98 orbital planes in three orbital layers, one at 590 km, 610 km and 630 km altitude. This launch will carry 24 satellites to orbit.",
-   "esito": "riuscito"
+   "base": "Orbital Launch Pad 2, SpaceX Starbase",
+   "n_anno": 140,
+   "mission_en": "16th test flight of the two-stage Starship launch vehicle and 5th flight of Starship V3. 3rd Starship flight to deploy Starlink satellites (Starlink Group 31-3) into Low Earth Orbit. Both the booster and the ship are planned to be returned to their launch site at Pad 2 of Starbase by catching. The ship is expected to fly at an altitude approximately 275 km above Earth and complete approximately 14 orbits around the planet for more than 22 hours, with the ship expected to attempt returning back to Starbase, Texas on its launch pad by pad arms catching. The booster’s primary objective on Flight 16 will be executing a successful launch, ascent, stage separation, boostback burn, and return to the launch site for catch. This will potentially become the 1st ever orbital launch vehicle to fully recover all hardware stages. Starship will deliver 24 Starlink V3 satellites to orbit, which aim to greatly expand the network's capacity and user speeds. Each Starlink V3 satellite will add 1 Tbps of capacity to the constellation. 3 of the satellites have been modified with a suite of cameras to scan Starship’s heatshield and transmit imagery down to operators.",
+   "esito": "Payload Deployed"
   },
-  "nerd": "Curiosità da nerd: con il lancio n° 140 dell'anno (21/12) SpaceX tiene un ritmo di un lancio ogni 2,5 giorni (calcolo: giorno dell'anno ÷ numero del lancio)."
+  "nerd": "Curiosità da nerd: con il lancio n° 141 dell'anno (23/12) SpaceX tiene un ritmo di un lancio ogni 2,5 giorni (calcolo: giorno dell'anno ÷ numero del lancio)."
  },
  "eventi": [
   {
-   "quando": "21/12/2026 12:20",
-   "sort": "2026-12-21T11:20:00+00:00",
-   "evento": "Crew-13 Crew Dragon Relocation",
-   "dettaglio": "Spacecraft Relocation",
-   "fonte": "Launch Library 2",
-   "link": ""
-  },
-  {
-   "quando": "21/12/2026 16:30",
-   "sort": "2026-12-21T15:30:00+00:00",
-   "evento": "NASA Moon Base Fireside Chat",
-   "dettaglio": "evento stampa",
+   "quando": "22/12/2026",
+   "sort": "2026-12-22T19:46:06+00:00",
+   "evento": "Starship Ship 43 RTLS Catch Attempt",
+   "dettaglio": "atterraggio",
    "fonte": "Launch Library 2",
    "link": ""
   },
@@ -413,6 +405,14 @@
    "link": "https://www.asi.it/event/workshop-space-life-sciences-research-and-public-health/"
   },
   {
+   "quando": "29/01/2027",
+   "sort": "2027-01-28T23:00:00+00:00",
+   "evento": "Spazio Cinema: The Day After Tomorrow – L’alba del giorno dopo",
+   "dettaglio": "Sede ASI di Roma, 29 gennaio 2027…",
+   "fonte": "ASI",
+   "link": "https://www.asi.it/event/spazio-cinema-the-day-after-tomorrow-lalba-del-giorno-dopo/"
+  },
+  {
    "quando": "11/02/2027",
    "sort": "2027-02-10T23:00:00+00:00",
    "evento": "Nuovo portale ASI per la mappatura e l’analisi dell’ecosistema spaziale nazionale",
@@ -430,80 +430,80 @@
   }
  ],
  "curiosita": {
-  "telescopio": "TESS",
-  "testo": "TESS, lanciato il 18 aprile 2018 con un Falcon 9, ha un'orbita ellittica in risonanza 2:1 con la Luna (due giri per ogni giro lunare): un trucco di meccanica celeste per restare stabile quasi senza propellente."
+  "telescopio": "SPHEREx",
+  "testo": "SPHEREx, lanciato l'11 marzo 2025 con un Falcon 9, mappa tutto il cielo in 102 colori infrarossi: ogni punto del cielo è un piccolo spettro, e il dato più ricercato è il ghiaccio d'acqua nelle nubi interstellari."
  },
  "fonti": [
   {
    "nome": "NASA · Webb",
    "cosa": "feed RSS di missione, notizie del telescopio",
-   "ora": "21/12 16:37",
+   "ora": "22/12 07:40",
    "url": "https://www.nasa.gov/missions/webb/feed/"
   },
   {
    "nome": "NASA · Hubble",
    "cosa": "feed RSS di missione, notizie del telescopio",
-   "ora": "21/12 16:37",
+   "ora": "22/12 07:40",
    "url": "https://www.nasa.gov/missions/hubble/feed/"
   },
   {
    "nome": "NASA · Chandra",
    "cosa": "feed RSS di missione, notizie del telescopio",
-   "ora": "21/12 16:37",
+   "ora": "22/12 07:40",
    "url": "https://www.nasa.gov/missions/chandra/feed/"
   },
   {
    "nome": "NASA · Roman",
    "cosa": "feed RSS di missione, notizie del telescopio",
-   "ora": "21/12 16:37",
+   "ora": "22/12 07:40",
    "url": "https://www.nasa.gov/missions/roman-space-telescope/feed/"
   },
   {
    "nome": "NASA · TESS",
    "cosa": "feed RSS di missione, notizie del telescopio",
-   "ora": "21/12 16:37",
+   "ora": "22/12 07:40",
    "url": "https://www.nasa.gov/missions/tess/feed/"
   },
   {
    "nome": "NASA · SPHEREx",
    "cosa": "feed RSS di missione, notizie del telescopio",
-   "ora": "21/12 16:37",
+   "ora": "22/12 07:40",
    "url": "https://www.nasa.gov/missions/spherex/feed/"
   },
   {
    "nome": "NASA · blog missioni",
    "cosa": "feed RSS nasa.gov",
-   "ora": "21/12 16:37",
+   "ora": "22/12 07:40",
    "url": "https://www.nasa.gov/blogs/feed/"
   },
   {
    "nome": "NASA · umani nello spazio",
    "cosa": "feed RSS nasa.gov",
-   "ora": "21/12 16:37",
+   "ora": "22/12 07:40",
    "url": "https://www.nasa.gov/humans-in-space/feed/"
   },
   {
    "nome": "ASI · notizie",
    "cosa": "feed RSS asi.it (Agenzia Spaziale Italiana)",
-   "ora": "21/12 16:37",
+   "ora": "22/12 07:40",
    "url": "https://www.asi.it/feed/"
   },
   {
    "nome": "ASI · eventi",
    "cosa": "feed RSS eventi asi.it (data = inizio evento)",
-   "ora": "21/12 16:37",
+   "ora": "22/12 07:40",
    "url": "https://www.asi.it/eventi/feed/"
   },
   {
    "nome": "SpaceX · lanci",
    "cosa": "Launch Library 2 (The Space Devs), API pubblica: prossimi lanci SpaceX",
-   "ora": "21/12 16:37",
+   "ora": "22/12 07:40",
    "url": "https://ll.thespacedevs.com/"
   },
   {
    "nome": "Eventi spaziali",
    "cosa": "Launch Library 2: eventi (fly-by, attracchi, test) con data precisa",
-   "ora": "21/12 16:37",
+   "ora": "22/12 07:40",
    "url": "https://ll.thespacedevs.com/"
   }
  ],
