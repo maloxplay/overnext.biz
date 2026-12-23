@@ -45,7 +45,9 @@
   ]},
   {"t": "Chi sono", "u": "/chi-sono/"},
   {"t": "Competenze", "u": "/competenze/"},
-  {"t": "Software", "u": "/software/"},
+  {"t": "Software", "u": "/software/", "figli": [
+    {"t": "iSINAPSi | 3D create", "u": "/3d-create/"}
+  ]},
   {"t": "Blog", "u": "/blog/"},
   {"t": "Mondo overnext", "u": "/#mondo", "figli": [
     {"t": "Sigillo Meteo Space", "u": "/sigillo/"},

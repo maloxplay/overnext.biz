@@ -256,6 +256,13 @@ body.tema-b2.home .scheda h3,body.tema-b2.home .scheda.foto h3,body.tema-b2.home
 .tema-b2 .presentazione .prosa{max-width:46rem}
 .tema-b2 .presentazione .prosa p{color:#d6dae8;text-align:justify;text-align-last:left;hyphens:none}
 .tema-b2 .presentazione .prosa .motto{margin-top:1.6em;color:var(--lime);letter-spacing:.08em;text-align:left;text-align-last:auto}
+
+/* Galleria iSINAPSi | 3D create: schermate a tutta larghezza, clic per la lightbox già usata nel museo */
+.tema-b2 .c3d-galleria{display:grid;grid-template-columns:1fr;gap:22px;margin:22px 0 0}
+.tema-b2 .c3d-galleria figure{margin:0;background:#0f1220;border:1px solid rgba(176,255,0,.25);border-radius:16px;padding:12px;overflow:hidden}
+.tema-b2 .c3d-galleria a.zoom{display:block}
+.tema-b2 .c3d-galleria img{display:block;width:100%;height:auto;border-radius:10px;cursor:zoom-in}
+.tema-b2 .c3d-galleria figcaption{margin-top:10px;font:600 15px/1.45 var(--sans);letter-spacing:0;text-transform:none;color:#cfd4e4;text-align:left}
 @media(max-width:760px){
   .tema-b2 .eroe-pagina h1.ruoli-titolo{letter-spacing:.03em;max-width:none}
 }
