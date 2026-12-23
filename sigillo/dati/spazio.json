@@ -1,5 +1,5 @@
 {
- "generato": "2026-12-23T07:40+01:00",
+ "generato": "2026-12-23T16:38+01:00",
  "telescopi": [
   {
    "titolo": "Il coronografo Roman della NASA raggiunge un obiettivo fondamentale",
@@ -223,6 +223,17 @@
  ],
  "asi": [
   {
+   "titolo": "SysNova Challenge: Innovative Mission Concepts for ESA’s LightShip “Equinox”",
+   "orig": null,
+   "sintesi": "Il lancio è previsto nel 2032…",
+   "data": "23/12/2026",
+   "iso": "2026-12-23T08:17:41+00:00",
+   "fonte": "ASI",
+   "link": "https://www.asi.it/2026/12/sysnova-challenge-innovative-mission-concepts-for-esas-lightship-equinox/",
+   "auto": false,
+   "en": false
+  },
+  {
    "titolo": "L’Agenzia Spaziale Italiana presenta il calendario 2027",
    "orig": null,
    "sintesi": "Il calendario è disponibile per il download…",
@@ -274,17 +285,6 @@
    "iso": "2026-12-17T10:08:10+00:00",
    "fonte": "ASI",
    "link": "https://www.asi.it/2026/12/celebrata-in-agenzia-spaziale-italiana-la-sesta-giornata-nazionale-dello-spazio/",
-   "auto": false,
-   "en": false
-  },
-  {
-   "titolo": "Tecnologie spaziali sulla Terra",
-   "orig": null,
-   "sintesi": "Al via la call per testare payload e tecnologie sull’Etna nell’estate 2027…",
-   "data": "16/12/2026",
-   "iso": "2026-12-16T09:15:10+00:00",
-   "fonte": "ASI",
-   "link": "https://www.asi.it/2026/12/tecnologie-spaziali-sulla-terra/",
    "auto": false,
    "en": false
   }
@@ -381,14 +381,6 @@
  },
  "eventi": [
   {
-   "quando": "22/12/2026",
-   "sort": "2026-12-22T19:46:06+00:00",
-   "evento": "Starship Ship 43 RTLS Catch Attempt",
-   "dettaglio": "atterraggio",
-   "fonte": "Launch Library 2",
-   "link": ""
-  },
-  {
    "quando": "24/12/2026",
    "sort": "2026-12-24T00:00:00+00:00",
    "evento": "Solar Orbiter Venus Flyby",
@@ -453,73 +445,73 @@
   {
    "nome": "NASA · Webb",
    "cosa": "feed RSS di missione, notizie del telescopio",
-   "ora": "23/12 07:40",
+   "ora": "23/12 16:38",
    "url": "https://www.nasa.gov/missions/webb/feed/"
   },
   {
    "nome": "NASA · Hubble",
    "cosa": "feed RSS di missione, notizie del telescopio",
-   "ora": "23/12 07:40",
+   "ora": "23/12 16:38",
    "url": "https://www.nasa.gov/missions/hubble/feed/"
   },
   {
    "nome": "NASA · Chandra",
    "cosa": "feed RSS di missione, notizie del telescopio",
-   "ora": "23/12 07:40",
+   "ora": "23/12 16:38",
    "url": "https://www.nasa.gov/missions/chandra/feed/"
   },
   {
    "nome": "NASA · Roman",
    "cosa": "feed RSS di missione, notizie del telescopio",
-   "ora": "23/12 07:40",
+   "ora": "23/12 16:38",
    "url": "https://www.nasa.gov/missions/roman-space-telescope/feed/"
   },
   {
    "nome": "NASA · TESS",
    "cosa": "feed RSS di missione, notizie del telescopio",
-   "ora": "23/12 07:40",
+   "ora": "23/12 16:38",
    "url": "https://www.nasa.gov/missions/tess/feed/"
   },
   {
    "nome": "NASA · SPHEREx",
    "cosa": "feed RSS di missione, notizie del telescopio",
-   "ora": "23/12 07:40",
+   "ora": "23/12 16:38",
    "url": "https://www.nasa.gov/missions/spherex/feed/"
   },
   {
    "nome": "NASA · blog missioni",
    "cosa": "feed RSS nasa.gov",
-   "ora": "23/12 07:40",
+   "ora": "23/12 16:38",
    "url": "https://www.nasa.gov/blogs/feed/"
   },
   {
    "nome": "NASA · umani nello spazio",
    "cosa": "feed RSS nasa.gov",
-   "ora": "23/12 07:40",
+   "ora": "23/12 16:38",
    "url": "https://www.nasa.gov/humans-in-space/feed/"
   },
   {
    "nome": "ASI · notizie",
    "cosa": "feed RSS asi.it (Agenzia Spaziale Italiana)",
-   "ora": "23/12 07:40",
+   "ora": "23/12 16:38",
    "url": "https://www.asi.it/feed/"
   },
   {
    "nome": "ASI · eventi",
    "cosa": "feed RSS eventi asi.it (data = inizio evento)",
-   "ora": "23/12 07:40",
+   "ora": "23/12 16:38",
    "url": "https://www.asi.it/eventi/feed/"
   },
   {
    "nome": "SpaceX · lanci",
    "cosa": "Launch Library 2 (The Space Devs), API pubblica: prossimi lanci SpaceX",
-   "ora": "23/12 07:40",
+   "ora": "23/12 16:38",
    "url": "https://ll.thespacedevs.com/"
   },
   {
    "nome": "Eventi spaziali",
    "cosa": "Launch Library 2: eventi (fly-by, attracchi, test) con data precisa",
-   "ora": "23/12 07:40",
+   "ora": "23/12 16:38",
    "url": "https://ll.thespacedevs.com/"
   }
  ],
