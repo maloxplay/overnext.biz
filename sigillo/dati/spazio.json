@@ -1,6 +1,20 @@
 {
- "generato": "2026-12-22T16:37+01:00",
+ "generato": "2026-12-23T07:40+01:00",
  "telescopi": [
+  {
+   "titolo": "Il coronografo Roman della NASA raggiunge un obiettivo fondamentale",
+   "orig": null,
+   "sintesi": "Lo strumento coronografo del telescopio spaziale Nancy Grace Roman della NASA ha superato una tappa fondamentale.",
+   "data": "22/12/2026",
+   "iso": "2026-12-22T18:11:58+00:00",
+   "fonte": "NASA",
+   "link": "https://science.nasa.gov/blogs/roman/2026/12/22/nasas-roman-coronagraph-achieves-key-goal/",
+   "auto": true,
+   "en": false,
+   "tel": [
+    "Roman"
+   ]
+  },
   {
    "titolo": "L'Hubble della NASA cattura un'esplosione stellare",
    "orig": null,
@@ -72,20 +86,6 @@
    ]
   },
   {
-   "titolo": "L'immagine della nebulosa di Orione catturata dal telescopio Roman della NASA mostra la nascita di stelle su larga scala",
-   "orig": null,
-   "sintesi": "Esplora l'immagine di Orione catturata da Roman per scoprire come l'osservatorio estenda il mosaico di piccole finestre ad alta risoluzione dei telescopi precedenti all'intera nebulosa, rivelando con nitidezza maggiori dettagli dell'ecosistema cosmico della fabbrica di stelle.",
-   "data": "07/12/2026",
-   "iso": "2026-12-07T20:36:30+00:00",
-   "fonte": "NASA",
-   "link": "https://science.nasa.gov/missions/roman-space-telescope/nasas-roman-image-of-orion-nebula-showcases-widespread-star-birth/",
-   "auto": false,
-   "en": false,
-   "tel": [
-    "Roman"
-   ]
-  },
-  {
    "titolo": "Hubble della NASA osserva un oceano di stelle, lavoro preparatorio per il telescopio spaziale Roman",
    "orig": null,
    "sintesi": "Queste osservazioni di Hubble fanno parte di un'indagine che aiuterà i ricercatori a interpretare meglio le prossime osservazioni del telescopio spaziale Nancy Grace Roman, mentre cercano di caratterizzare le stelle e individuare esopianeti in questa affollata…",
@@ -136,9 +136,9 @@
   },
   {
    "telescopio": "Roman",
-   "titolo": "Svelate le prime immagini del telescopio spaziale Roman della NASA",
-   "data": "08/12/2026",
-   "link": "https://www.nasa.gov/image-article/nasas-roman-space-telescope-first-images-revealed/"
+   "titolo": "Il coronografo Roman della NASA raggiunge un obiettivo fondamentale",
+   "data": "22/12/2026",
+   "link": "https://science.nasa.gov/blogs/roman/2026/12/22/nasas-roman-coronagraph-achieves-key-goal/"
   },
   {
    "telescopio": "TESS",
@@ -154,6 +154,28 @@
   }
  ],
  "nasa": [
+  {
+   "titolo": "La NASA trasmetterà le attività extraveicolari statunitensi per risolvere un problema termico e sostituire un modulo pompa",
+   "orig": null,
+   "sintesi": "Nota del redattore: questo avviso è stato aggiornato il",
+   "data": "22/12/2026",
+   "iso": "2026-12-22T21:57:06+00:00",
+   "fonte": "NASA",
+   "link": "https://www.nasa.gov/news-release/nasa-to-cover-us-spacewalks-to-fix-thermal-issue-replace-pump-module/",
+   "auto": true,
+   "en": false
+  },
+  {
+   "titolo": "Il Voyager 1 della NASA invia nuovamente dati scientifici alla Terra",
+   "orig": null,
+   "sintesi": "Per la prima volta dopo oltre un mese, la sonda Voyager 1 della NASA sta inviando dati scientifici ai controllori a terra sulla Terra.",
+   "data": "22/12/2026",
+   "iso": "2026-12-22T20:21:04+00:00",
+   "fonte": "NASA",
+   "link": "https://science.nasa.gov/blogs/voyager/2026/12/22/nasas-voyager-1-returns-science-data-to-earth-again/",
+   "auto": true,
+   "en": false
+  },
   {
    "titolo": "La NASA risolve un problema al sistema termico della Stazione Spaziale",
    "orig": null,
@@ -188,17 +210,6 @@
    "en": false
   },
   {
-   "titolo": "Volume 13 – Numero 3",
-   "orig": null,
-   "sintesi": "Luglio 2009 | Volume 13 – Numero 3…",
-   "data": "21/12/2026",
-   "iso": "2026-12-21T18:52:54+00:00",
-   "fonte": "NASA",
-   "link": "https://www.nasa.gov/blogs/odpo-quarterly/2026/12/21/volume-13-issue-3/",
-   "auto": true,
-   "en": false
-  },
-  {
    "titolo": "La NASA lancia il primo pallone della stagione antartica 2026-2027",
    "orig": null,
    "sintesi": "Il primo volo con pallone scientifico della campagna NASA Long-Duration Balloon di quest'anno dall'Antartide ha raggiunto la sua quota di galleggiamento dopo il decollo dalla struttura dell'agenzia situata vicino alla base",
@@ -206,17 +217,6 @@
    "iso": "2026-12-21T14:06:48+00:00",
    "fonte": "NASA",
    "link": "https://www.nasa.gov/blogs/scientific-balloons/2026/12/21/nasa-launches-first-balloon-of-2026-2027-antarctic-season/",
-   "auto": true,
-   "en": false
-  },
-  {
-   "titolo": "L'equipaggio riaggancia la navicella spaziale Dragon a un diverso portello della stazione",
-   "orig": null,
-   "sintesi": "Alle 7:08 EST, gli astronauti della NASA Jessica Watkins e Luke Delaney, l'astronauta dell'ASC (Agenzia spaziale canadese) Joshua Kutryk e il cosmonauta di Roscosmos Sergey Teteryatnikov hanno trasferito la loro navicella spaziale SpaceX Dragon sul modulo rivolto verso lo spazio…",
-   "data": "21/12/2026",
-   "iso": "2026-12-21T12:11:53+00:00",
-   "fonte": "NASA",
-   "link": "https://www.nasa.gov/blogs/spacestation/2026/12/21/crew-redocks-dragon-spacecraft-to-different-station-port/",
    "auto": true,
    "en": false
   }
@@ -369,13 +369,13 @@
    "razzo": "Starship V3",
    "quando": "dicembre 2026 (data da definire)",
    "iso": "2026-12-21T21:13:57Z",
-   "stato": "Payload Deployed",
+   "stato": "riuscito",
    "tipo": "Comunicazioni",
    "orbita": "LEO (orbita bassa)",
    "base": "Orbital Launch Pad 2, SpaceX Starbase",
    "n_anno": 140,
    "mission_en": "16th test flight of the two-stage Starship launch vehicle and 5th flight of Starship V3. 3rd Starship flight to deploy Starlink satellites (Starlink Group 31-3) into Low Earth Orbit. Both the booster and the ship are planned to be returned to their launch site at Pad 2 of Starbase by catching. The ship is expected to fly at an altitude approximately 275 km above Earth and complete approximately 14 orbits around the planet for more than 22 hours, with the ship expected to attempt returning back to Starbase, Texas on its launch pad by pad arms catching. The booster’s primary objective on Flight 16 will be executing a successful launch, ascent, stage separation, boostback burn, and return to the launch site for catch. This will potentially become the 1st ever orbital launch vehicle to fully recover all hardware stages. Starship will deliver 24 Starlink V3 satellites to orbit, which aim to greatly expand the network's capacity and user speeds. Each Starlink V3 satellite will add 1 Tbps of capacity to the constellation. 3 of the satellites have been modified with a suite of cameras to scan Starship’s heatshield and transmit imagery down to operators.",
-   "esito": "Payload Deployed"
+   "esito": "riuscito"
   },
   "nerd": "Curiosità da nerd: con il lancio n° 141 dell'anno (23/12) SpaceX tiene un ritmo di un lancio ogni 2,5 giorni (calcolo: giorno dell'anno ÷ numero del lancio)."
  },
@@ -393,6 +393,22 @@
    "sort": "2026-12-24T00:00:00+00:00",
    "evento": "Solar Orbiter Venus Flyby",
    "dettaglio": "sorvolo ravvicinato",
+   "fonte": "Launch Library 2",
+   "link": ""
+  },
+  {
+   "quando": "24/12/2026 13:00",
+   "sort": "2026-12-24T12:00:00+00:00",
+   "evento": "US EVA-102",
+   "dettaglio": "EVA",
+   "fonte": "Launch Library 2",
+   "link": ""
+  },
+  {
+   "quando": "26/12/2026",
+   "sort": "2026-12-26T00:00:00+00:00",
+   "evento": "US EVA-103",
+   "dettaglio": "EVA",
    "fonte": "Launch Library 2",
    "link": ""
   },
@@ -430,80 +446,80 @@
   }
  ],
  "curiosita": {
-  "telescopio": "SPHEREx",
-  "testo": "SPHEREx, lanciato l'11 marzo 2025 con un Falcon 9, mappa tutto il cielo in 102 colori infrarossi: ogni punto del cielo è un piccolo spettro, e il dato più ricercato è il ghiaccio d'acqua nelle nubi interstellari."
+  "telescopio": "Roman",
+  "testo": "Il Nancy Grace Roman Space Telescope ha un campo visivo circa 100 volte più grande della camera infrarossa di Hubble, con lo stesso specchio da 2,4 m: una panoramica, non uno zoom."
  },
  "fonti": [
   {
    "nome": "NASA · Webb",
    "cosa": "feed RSS di missione, notizie del telescopio",
-   "ora": "22/12 16:37",
+   "ora": "23/12 07:40",
    "url": "https://www.nasa.gov/missions/webb/feed/"
   },
   {
    "nome": "NASA · Hubble",
    "cosa": "feed RSS di missione, notizie del telescopio",
-   "ora": "22/12 16:37",
+   "ora": "23/12 07:40",
    "url": "https://www.nasa.gov/missions/hubble/feed/"
   },
   {
    "nome": "NASA · Chandra",
    "cosa": "feed RSS di missione, notizie del telescopio",
-   "ora": "22/12 16:37",
+   "ora": "23/12 07:40",
    "url": "https://www.nasa.gov/missions/chandra/feed/"
   },
   {
    "nome": "NASA · Roman",
    "cosa": "feed RSS di missione, notizie del telescopio",
-   "ora": "22/12 16:37",
+   "ora": "23/12 07:40",
    "url": "https://www.nasa.gov/missions/roman-space-telescope/feed/"
   },
   {
    "nome": "NASA · TESS",
    "cosa": "feed RSS di missione, notizie del telescopio",
-   "ora": "22/12 16:37",
+   "ora": "23/12 07:40",
    "url": "https://www.nasa.gov/missions/tess/feed/"
   },
   {
    "nome": "NASA · SPHEREx",
    "cosa": "feed RSS di missione, notizie del telescopio",
-   "ora": "22/12 16:37",
+   "ora": "23/12 07:40",
    "url": "https://www.nasa.gov/missions/spherex/feed/"
   },
   {
    "nome": "NASA · blog missioni",
    "cosa": "feed RSS nasa.gov",
-   "ora": "22/12 16:37",
+   "ora": "23/12 07:40",
    "url": "https://www.nasa.gov/blogs/feed/"
   },
   {
    "nome": "NASA · umani nello spazio",
    "cosa": "feed RSS nasa.gov",
-   "ora": "22/12 16:37",
+   "ora": "23/12 07:40",
    "url": "https://www.nasa.gov/humans-in-space/feed/"
   },
   {
    "nome": "ASI · notizie",
    "cosa": "feed RSS asi.it (Agenzia Spaziale Italiana)",
-   "ora": "22/12 16:37",
+   "ora": "23/12 07:40",
    "url": "https://www.asi.it/feed/"
   },
   {
    "nome": "ASI · eventi",
    "cosa": "feed RSS eventi asi.it (data = inizio evento)",
-   "ora": "22/12 16:37",
+   "ora": "23/12 07:40",
    "url": "https://www.asi.it/eventi/feed/"
   },
   {
    "nome": "SpaceX · lanci",
    "cosa": "Launch Library 2 (The Space Devs), API pubblica: prossimi lanci SpaceX",
-   "ora": "22/12 16:37",
+   "ora": "23/12 07:40",
    "url": "https://ll.thespacedevs.com/"
   },
   {
    "nome": "Eventi spaziali",
    "cosa": "Launch Library 2: eventi (fly-by, attracchi, test) con data precisa",
-   "ora": "22/12 16:37",
+   "ora": "23/12 07:40",
    "url": "https://ll.thespacedevs.com/"
   }
  ],
