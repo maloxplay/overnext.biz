@@ -1,5 +1,5 @@
 {
- "generato": "2026-12-23T16:38+01:00",
+ "generato": "2026-12-24T07:41+01:00",
  "telescopi": [
   {
    "titolo": "Il coronografo Roman della NASA raggiunge un obiettivo fondamentale",
@@ -155,6 +155,39 @@
  ],
  "nasa": [
   {
+   "titolo": "La NASA avanza nei preparativi per il test del razzo Artemis III e nella costruzione del veicolo spaziale",
+   "orig": null,
+   "sintesi": "Proseguono i preparativi presso il Kennedy Space Center della NASA in Florida, dove i team stanno allestendo il razzo SLS (Space Launch System) e i due razzi ausiliari a propellente solido per il trasferimento dall'Edificio di assemblaggio dei veicoli alla Piattaforma di lancio 39B.",
+   "data": "23/12/2026",
+   "iso": "2026-12-23T19:20:32+00:00",
+   "fonte": "NASA",
+   "link": "https://www.nasa.gov/blogs/missions/2026/12/23/nasa-advances-artemis-iii-rocket-test-preparations-spacecraft-build/",
+   "auto": true,
+   "en": false
+  },
+  {
+   "titolo": "L'equipaggio della missione Expedition 75 si prepara per la passeggiata spaziale della vigilia di Natale",
+   "orig": null,
+   "sintesi": "La missione Expedition 75 si sta preparando per due attività extraveicolari volte a sostituire un modulo di pompaggio esterno guasto che fa circolare l'ammoniaca per raffreddare i sistemi della Stazione Spaziale Internazionale.",
+   "data": "23/12/2026",
+   "iso": "2026-12-23T17:35:11+00:00",
+   "fonte": "NASA",
+   "link": "https://www.nasa.gov/blogs/spacestation/2026/12/23/expedition-75-crew-prepares-for-christmas-eve-spacewalk/",
+   "auto": true,
+   "en": false
+  },
+  {
+   "titolo": "LOXSAT viene lanciato per far progredire le tecnologie criogeniche nello spazio",
+   "orig": null,
+   "sintesi": "Il carico utile della dimostrazione di volo con ossigeno liquido, o LOXSAT, è decollato con successo alle 00:16.",
+   "data": "23/12/2026",
+   "iso": "2026-12-23T15:16:33+00:00",
+   "fonte": "NASA",
+   "link": "https://www.nasa.gov/blogs/smallsatellites/2026/12/23/loxsat-launch/",
+   "auto": true,
+   "en": false
+  },
+  {
    "titolo": "La NASA trasmetterà le attività extraveicolari statunitensi per risolvere un problema termico e sostituire un modulo pompa",
    "orig": null,
    "sintesi": "Nota del redattore: questo avviso è stato aggiornato il",
@@ -184,39 +217,6 @@
    "iso": "2026-12-22T00:40:13+00:00",
    "fonte": "NASA",
    "link": "https://www.nasa.gov/blogs/spacestation/2026/12/21/nasa-troubleshooting-space-station-thermal-system-issue/",
-   "auto": true,
-   "en": false
-  },
-  {
-   "titolo": "La mostra \"Moon Joy\" della NASA presenta Artemis II ai viaggiatori di Orlando",
-   "orig": null,
-   "sintesi": "I visitatori dell'Aeroporto Internazionale di Orlando, in Florida, possono osservare la Luna attraverso gli occhi degli astronauti della missione Artemis II in \"Moon Joy\", una nuova mostra fotografica della NASA che presenta immagini selezionate dall'equipaggio e accompagnate da…",
-   "data": "21/12/2026",
-   "iso": "2026-12-21T21:27:20+00:00",
-   "fonte": "NASA",
-   "link": "https://www.nasa.gov/news-release/nasa-moon-joy-exhibit-shares-artemis-ii-with-orlando-travelers/",
-   "auto": true,
-   "en": false
-  },
-  {
-   "titolo": "Il veicolo spaziale Ascent della NASA completa i test iniziali dei propulsori",
-   "orig": null,
-   "sintesi": "La sonda spaziale APDM (ASCENT Propulsion Dual Mode) della NASA sta ufficialmente scaldando i motori in orbita terrestre bassa.",
-   "data": "21/12/2026",
-   "iso": "2026-12-21T20:20:18+00:00",
-   "fonte": "NASA",
-   "link": "https://www.nasa.gov/blogs/smallsatellites/2026/12/21/apdm-thruster-tests/",
-   "auto": true,
-   "en": false
-  },
-  {
-   "titolo": "La NASA lancia il primo pallone della stagione antartica 2026-2027",
-   "orig": null,
-   "sintesi": "Il primo volo con pallone scientifico della campagna NASA Long-Duration Balloon di quest'anno dall'Antartide ha raggiunto la sua quota di galleggiamento dopo il decollo dalla struttura dell'agenzia situata vicino alla base",
-   "data": "21/12/2026",
-   "iso": "2026-12-21T14:06:48+00:00",
-   "fonte": "NASA",
-   "link": "https://www.nasa.gov/blogs/scientific-balloons/2026/12/21/nasa-launches-first-balloon-of-2026-2027-antarctic-season/",
    "auto": true,
    "en": false
   }
@@ -294,8 +294,8 @@
    {
     "nome": "Starlink Group 15-21",
     "razzo": "Falcon 9 Block 5",
-    "quando": "23/12/2026 21:02",
-    "iso": "2026-12-23T20:02:00Z",
+    "quando": "26/12/2026 20:18",
+    "iso": "2026-12-26T19:18:00Z",
     "stato": "Go (confermato)",
     "tipo": "Comunicazioni",
     "orbita": "LEO (orbita bassa)",
@@ -377,7 +377,7 @@
    "mission_en": "16th test flight of the two-stage Starship launch vehicle and 5th flight of Starship V3. 3rd Starship flight to deploy Starlink satellites (Starlink Group 31-3) into Low Earth Orbit. Both the booster and the ship are planned to be returned to their launch site at Pad 2 of Starbase by catching. The ship is expected to fly at an altitude approximately 275 km above Earth and complete approximately 14 orbits around the planet for more than 22 hours, with the ship expected to attempt returning back to Starbase, Texas on its launch pad by pad arms catching. The booster’s primary objective on Flight 16 will be executing a successful launch, ascent, stage separation, boostback burn, and return to the launch site for catch. This will potentially become the 1st ever orbital launch vehicle to fully recover all hardware stages. Starship will deliver 24 Starlink V3 satellites to orbit, which aim to greatly expand the network's capacity and user speeds. Each Starlink V3 satellite will add 1 Tbps of capacity to the constellation. 3 of the satellites have been modified with a suite of cameras to scan Starship’s heatshield and transmit imagery down to operators.",
    "esito": "riuscito"
   },
-  "nerd": "Curiosità da nerd: con il lancio n° 141 dell'anno (23/12) SpaceX tiene un ritmo di un lancio ogni 2,5 giorni (calcolo: giorno dell'anno ÷ numero del lancio)."
+  "nerd": "Curiosità da nerd: con il lancio n° 141 dell'anno (26/12) SpaceX tiene un ritmo di un lancio ogni 2,6 giorni (calcolo: giorno dell'anno ÷ numero del lancio)."
  },
  "eventi": [
   {
@@ -438,80 +438,80 @@
   }
  ],
  "curiosita": {
-  "telescopio": "Roman",
-  "testo": "Il Nancy Grace Roman Space Telescope ha un campo visivo circa 100 volte più grande della camera infrarossa di Hubble, con lo stesso specchio da 2,4 m: una panoramica, non uno zoom."
+  "telescopio": "Webb",
+  "testo": "Lo specchio primario di Webb misura 6,5 m ed è fatto di 18 segmenti esagonali di berillio rivestiti d'oro; vive nel punto di Lagrange L2, a circa 1,5 milioni di km dalla Terra, dietro uno schermo solare grande come un campo da tennis."
  },
  "fonti": [
   {
    "nome": "NASA · Webb",
    "cosa": "feed RSS di missione, notizie del telescopio",
-   "ora": "23/12 16:38",
+   "ora": "24/12 07:41",
    "url": "https://www.nasa.gov/missions/webb/feed/"
   },
   {
    "nome": "NASA · Hubble",
    "cosa": "feed RSS di missione, notizie del telescopio",
-   "ora": "23/12 16:38",
+   "ora": "24/12 07:41",
    "url": "https://www.nasa.gov/missions/hubble/feed/"
   },
   {
    "nome": "NASA · Chandra",
    "cosa": "feed RSS di missione, notizie del telescopio",
-   "ora": "23/12 16:38",
+   "ora": "24/12 07:41",
    "url": "https://www.nasa.gov/missions/chandra/feed/"
   },
   {
    "nome": "NASA · Roman",
    "cosa": "feed RSS di missione, notizie del telescopio",
-   "ora": "23/12 16:38",
+   "ora": "24/12 07:41",
    "url": "https://www.nasa.gov/missions/roman-space-telescope/feed/"
   },
   {
    "nome": "NASA · TESS",
    "cosa": "feed RSS di missione, notizie del telescopio",
-   "ora": "23/12 16:38",
+   "ora": "24/12 07:41",
    "url": "https://www.nasa.gov/missions/tess/feed/"
   },
   {
    "nome": "NASA · SPHEREx",
    "cosa": "feed RSS di missione, notizie del telescopio",
-   "ora": "23/12 16:38",
+   "ora": "24/12 07:41",
    "url": "https://www.nasa.gov/missions/spherex/feed/"
   },
   {
    "nome": "NASA · blog missioni",
    "cosa": "feed RSS nasa.gov",
-   "ora": "23/12 16:38",
+   "ora": "24/12 07:41",
    "url": "https://www.nasa.gov/blogs/feed/"
   },
   {
    "nome": "NASA · umani nello spazio",
    "cosa": "feed RSS nasa.gov",
-   "ora": "23/12 16:38",
+   "ora": "24/12 07:41",
    "url": "https://www.nasa.gov/humans-in-space/feed/"
   },
   {
    "nome": "ASI · notizie",
    "cosa": "feed RSS asi.it (Agenzia Spaziale Italiana)",
-   "ora": "23/12 16:38",
+   "ora": "24/12 07:41",
    "url": "https://www.asi.it/feed/"
   },
   {
    "nome": "ASI · eventi",
    "cosa": "feed RSS eventi asi.it (data = inizio evento)",
-   "ora": "23/12 16:38",
+   "ora": "24/12 07:41",
    "url": "https://www.asi.it/eventi/feed/"
   },
   {
    "nome": "SpaceX · lanci",
    "cosa": "Launch Library 2 (The Space Devs), API pubblica: prossimi lanci SpaceX",
-   "ora": "23/12 16:38",
+   "ora": "24/12 07:41",
    "url": "https://ll.thespacedevs.com/"
   },
   {
    "nome": "Eventi spaziali",
    "cosa": "Launch Library 2: eventi (fly-by, attracchi, test) con data precisa",
-   "ora": "23/12 16:38",
+   "ora": "24/12 07:41",
    "url": "https://ll.thespacedevs.com/"
   }
  ],
