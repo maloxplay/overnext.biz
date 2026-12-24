@@ -1,5 +1,5 @@
 {
- "generato": "2026-12-24T07:41+01:00",
+ "generato": "2026-12-24T16:39+01:00",
  "telescopi": [
   {
    "titolo": "Il coronografo Roman della NASA raggiunge un obiettivo fondamentale",
@@ -155,6 +155,28 @@
  ],
  "nasa": [
   {
+   "titolo": "Gli astronauti escono dalla stazione per sostituire una pompa difettosa con una di riserva",
+   "orig": null,
+   "sintesi": "L'astronauta della NASA Anil Menon e l'astronauta della CSA (Agenzia spaziale canadese) Joshua Kutryk hanno iniziato una passeggiata spaziale alle 7:22.",
+   "data": "24/12/2026",
+   "iso": "2026-12-24T12:25:40+00:00",
+   "fonte": "NASA",
+   "link": "https://www.nasa.gov/blogs/spacestation/2026/12/24/spacewalkers-exit-station-to-replace-faulty-pump-with-spare/",
+   "auto": true,
+   "en": false
+  },
+  {
+   "titolo": "Gli astronauti si preparano a risolvere il problema termico e a sostituire il modulo della pompa",
+   "orig": null,
+   "sintesi": "La NASA sta trasmettendo in diretta la preparazione di due astronauti a una passeggiata spaziale al di fuori della Stazione Spaziale Internazionale per ripristinare la funzionalità di uno dei due circuiti di raffreddamento esterni del complesso orbitante, che contribuiscono a regolare...",
+   "data": "24/12/2026",
+   "iso": "2026-12-24T11:00:56+00:00",
+   "fonte": "NASA",
+   "link": "https://www.nasa.gov/blogs/spacestation/2026/12/24/spacewalkers-prepare-to-fix-thermal-issue-replace-pump-module/",
+   "auto": true,
+   "en": false
+  },
+  {
    "titolo": "La NASA avanza nei preparativi per il test del razzo Artemis III e nella costruzione del veicolo spaziale",
    "orig": null,
    "sintesi": "Proseguono i preparativi presso il Kennedy Space Center della NASA in Florida, dove i team stanno allestendo il razzo SLS (Space Launch System) e i due razzi ausiliari a propellente solido per il trasferimento dall'Edificio di assemblaggio dei veicoli alla Piattaforma di lancio 39B.",
@@ -195,28 +217,6 @@
    "iso": "2026-12-22T21:57:06+00:00",
    "fonte": "NASA",
    "link": "https://www.nasa.gov/news-release/nasa-to-cover-us-spacewalks-to-fix-thermal-issue-replace-pump-module/",
-   "auto": true,
-   "en": false
-  },
-  {
-   "titolo": "Il Voyager 1 della NASA invia nuovamente dati scientifici alla Terra",
-   "orig": null,
-   "sintesi": "Per la prima volta dopo oltre un mese, la sonda Voyager 1 della NASA sta inviando dati scientifici ai controllori a terra sulla Terra.",
-   "data": "22/12/2026",
-   "iso": "2026-12-22T20:21:04+00:00",
-   "fonte": "NASA",
-   "link": "https://science.nasa.gov/blogs/voyager/2026/12/22/nasas-voyager-1-returns-science-data-to-earth-again/",
-   "auto": true,
-   "en": false
-  },
-  {
-   "titolo": "La NASA risolve un problema al sistema termico della Stazione Spaziale",
-   "orig": null,
-   "sintesi": "I team a terra della NASA stanno valutando un problema con uno dei due circuiti di raffreddamento esterni della Stazione Spaziale Internazionale, che contribuiscono a regolare le temperature per mantenere operativi i sistemi della stazione.",
-   "data": "22/12/2026",
-   "iso": "2026-12-22T00:40:13+00:00",
-   "fonte": "NASA",
-   "link": "https://www.nasa.gov/blogs/spacestation/2026/12/21/nasa-troubleshooting-space-station-thermal-system-issue/",
    "auto": true,
    "en": false
   }
@@ -381,14 +381,6 @@
  },
  "eventi": [
   {
-   "quando": "24/12/2026",
-   "sort": "2026-12-24T00:00:00+00:00",
-   "evento": "Solar Orbiter Venus Flyby",
-   "dettaglio": "sorvolo ravvicinato",
-   "fonte": "Launch Library 2",
-   "link": ""
-  },
-  {
    "quando": "24/12/2026 13:00",
    "sort": "2026-12-24T12:00:00+00:00",
    "evento": "US EVA-102",
@@ -445,73 +437,73 @@
   {
    "nome": "NASA · Webb",
    "cosa": "feed RSS di missione, notizie del telescopio",
-   "ora": "24/12 07:41",
+   "ora": "24/12 16:39",
    "url": "https://www.nasa.gov/missions/webb/feed/"
   },
   {
    "nome": "NASA · Hubble",
    "cosa": "feed RSS di missione, notizie del telescopio",
-   "ora": "24/12 07:41",
+   "ora": "24/12 16:39",
    "url": "https://www.nasa.gov/missions/hubble/feed/"
   },
   {
    "nome": "NASA · Chandra",
    "cosa": "feed RSS di missione, notizie del telescopio",
-   "ora": "24/12 07:41",
+   "ora": "24/12 16:39",
    "url": "https://www.nasa.gov/missions/chandra/feed/"
   },
   {
    "nome": "NASA · Roman",
    "cosa": "feed RSS di missione, notizie del telescopio",
-   "ora": "24/12 07:41",
+   "ora": "24/12 16:39",
    "url": "https://www.nasa.gov/missions/roman-space-telescope/feed/"
   },
   {
    "nome": "NASA · TESS",
    "cosa": "feed RSS di missione, notizie del telescopio",
-   "ora": "24/12 07:41",
+   "ora": "24/12 16:39",
    "url": "https://www.nasa.gov/missions/tess/feed/"
   },
   {
    "nome": "NASA · SPHEREx",
    "cosa": "feed RSS di missione, notizie del telescopio",
-   "ora": "24/12 07:41",
+   "ora": "24/12 16:39",
    "url": "https://www.nasa.gov/missions/spherex/feed/"
   },
   {
    "nome": "NASA · blog missioni",
    "cosa": "feed RSS nasa.gov",
-   "ora": "24/12 07:41",
+   "ora": "24/12 16:39",
    "url": "https://www.nasa.gov/blogs/feed/"
   },
   {
    "nome": "NASA · umani nello spazio",
    "cosa": "feed RSS nasa.gov",
-   "ora": "24/12 07:41",
+   "ora": "24/12 16:39",
    "url": "https://www.nasa.gov/humans-in-space/feed/"
   },
   {
    "nome": "ASI · notizie",
    "cosa": "feed RSS asi.it (Agenzia Spaziale Italiana)",
-   "ora": "24/12 07:41",
+   "ora": "24/12 16:39",
    "url": "https://www.asi.it/feed/"
   },
   {
    "nome": "ASI · eventi",
    "cosa": "feed RSS eventi asi.it (data = inizio evento)",
-   "ora": "24/12 07:41",
+   "ora": "24/12 16:39",
    "url": "https://www.asi.it/eventi/feed/"
   },
   {
    "nome": "SpaceX · lanci",
    "cosa": "Launch Library 2 (The Space Devs), API pubblica: prossimi lanci SpaceX",
-   "ora": "24/12 07:41",
+   "ora": "24/12 16:39",
    "url": "https://ll.thespacedevs.com/"
   },
   {
    "nome": "Eventi spaziali",
    "cosa": "Launch Library 2: eventi (fly-by, attracchi, test) con data precisa",
-   "ora": "24/12 07:41",
+   "ora": "24/12 16:39",
    "url": "https://ll.thespacedevs.com/"
   }
  ],
