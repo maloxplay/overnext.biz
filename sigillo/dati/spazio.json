@@ -1,6 +1,20 @@
 {
- "generato": "2026-12-24T16:39+01:00",
+ "generato": "2026-12-25T07:41+01:00",
  "telescopi": [
+  {
+   "titolo": "Il telescopio Hubble della NASA individua una stella ospite che sta privando un pianeta della sua atmosfera",
+   "orig": null,
+   "sintesi": "Gli astronomi che utilizzano il telescopio Hubble hanno scoperto un pianeta la cui atmosfera viene rimossa e incanalata verso la stella dal campo magnetico di quest'ultima.",
+   "data": "24/12/2026",
+   "iso": "2026-12-24T10:00:00+00:00",
+   "fonte": "NASA",
+   "link": "https://science.nasa.gov/missions/hubble/nasas-hubble-telescope-spots-host-star-stripping-planets-atmosphere/",
+   "auto": true,
+   "en": false,
+   "tel": [
+    "Hubble"
+   ]
+  },
   {
    "titolo": "Il coronografo Roman della NASA raggiunge un obiettivo fondamentale",
    "orig": null,
@@ -86,21 +100,6 @@
    ]
   },
   {
-   "titolo": "Hubble della NASA osserva un oceano di stelle, lavoro preparatorio per il telescopio spaziale Roman",
-   "orig": null,
-   "sintesi": "Queste osservazioni di Hubble fanno parte di un'indagine che aiuterà i ricercatori a interpretare meglio le prossime osservazioni del telescopio spaziale Nancy Grace Roman, mentre cercano di caratterizzare le stelle e individuare esopianeti in questa affollata…",
-   "data": "25/11/2026",
-   "iso": "2026-11-25T14:56:54+00:00",
-   "fonte": "NASA",
-   "link": "https://science.nasa.gov/missions/hubble/nasas-hubble-views-ocean-of-stars-in-groundwork-for-roman/",
-   "auto": false,
-   "en": false,
-   "tel": [
-    "Hubble",
-    "Roman"
-   ]
-  },
-  {
    "titolo": "Il telescopio Webb della NASA mostra come la polvere delle supernove racconti l'evoluzione delle stelle",
    "orig": null,
    "sintesi": "Il telescopio spaziale James Webb della NASA ha dipinto un vivace quadro del leggendario resto di supernova Cassiopea A (Cas A).",
@@ -124,9 +123,9 @@
   },
   {
    "telescopio": "Hubble",
-   "titolo": "L'Hubble della NASA cattura un'esplosione stellare",
-   "data": "16/12/2026",
-   "link": "https://science.nasa.gov/missions/hubble/nasas-hubble-catches-an-exploding-star/"
+   "titolo": "Il telescopio Hubble della NASA individua una stella ospite che sta privando un pianeta della sua atmosfera",
+   "data": "24/12/2026",
+   "link": "https://science.nasa.gov/missions/hubble/nasas-hubble-telescope-spots-host-star-stripping-planets-atmosphere/"
   },
   {
    "telescopio": "Chandra",
@@ -154,6 +153,28 @@
   }
  ],
  "nasa": [
+  {
+   "titolo": "La NASA aggiorna le date delle attività extraveicolari per sostituire il modulo pompa della Stazione Spaziale",
+   "orig": null,
+   "sintesi": "La NASA riprenderà la sua copertura non prima di domenica 10 dicembre.",
+   "data": "25/12/2026",
+   "iso": "2026-12-24T23:53:35+00:00",
+   "fonte": "NASA",
+   "link": "https://www.nasa.gov/blogs/spacestation/2026/12/24/nasa-updates-spacewalk-dates-to-replace-space-station-pump-module/",
+   "auto": true,
+   "en": false
+  },
+  {
+   "titolo": "Gli astronauti completano la prima attività extraveicolare per le riparazioni termiche",
+   "orig": null,
+   "sintesi": "L'astronauta della NASA Anil Menon e l'astronauta della CSA (Agenzia spaziale canadese) Joshua Kutryk hanno concluso la loro attività extraveicolare al di fuori della Stazione spaziale internazionale alle 13:42",
+   "data": "24/12/2026",
+   "iso": "2026-12-24T18:52:02+00:00",
+   "fonte": "NASA",
+   "link": "https://www.nasa.gov/blogs/spacestation/2026/12/24/astronauts-complete-first-spacewalk-for-thermal-repairs/",
+   "auto": true,
+   "en": false
+  },
   {
    "titolo": "Gli astronauti escono dalla stazione per sostituire una pompa difettosa con una di riserva",
    "orig": null,
@@ -195,28 +216,6 @@
    "iso": "2026-12-23T17:35:11+00:00",
    "fonte": "NASA",
    "link": "https://www.nasa.gov/blogs/spacestation/2026/12/23/expedition-75-crew-prepares-for-christmas-eve-spacewalk/",
-   "auto": true,
-   "en": false
-  },
-  {
-   "titolo": "LOXSAT viene lanciato per far progredire le tecnologie criogeniche nello spazio",
-   "orig": null,
-   "sintesi": "Il carico utile della dimostrazione di volo con ossigeno liquido, o LOXSAT, è decollato con successo alle 00:16.",
-   "data": "23/12/2026",
-   "iso": "2026-12-23T15:16:33+00:00",
-   "fonte": "NASA",
-   "link": "https://www.nasa.gov/blogs/smallsatellites/2026/12/23/loxsat-launch/",
-   "auto": true,
-   "en": false
-  },
-  {
-   "titolo": "La NASA trasmetterà le attività extraveicolari statunitensi per risolvere un problema termico e sostituire un modulo pompa",
-   "orig": null,
-   "sintesi": "Nota del redattore: questo avviso è stato aggiornato il",
-   "data": "22/12/2026",
-   "iso": "2026-12-22T21:57:06+00:00",
-   "fonte": "NASA",
-   "link": "https://www.nasa.gov/news-release/nasa-to-cover-us-spacewalks-to-fix-thermal-issue-replace-pump-module/",
    "auto": true,
    "en": false
   }
@@ -306,8 +305,8 @@
    {
     "nome": "USSF-494",
     "razzo": "Falcon 9 Block 5",
-    "quando": "28/12/2026 02:48",
-    "iso": "2026-12-28T01:48:00Z",
+    "quando": "30/12/2026 02:20",
+    "iso": "2026-12-30T01:20:00Z",
     "stato": "Go (confermato)",
     "tipo": "Governativa / riservata",
     "orbita": "LEO (orbita bassa)",
@@ -318,26 +317,14 @@
    {
     "nome": "Starlink Group 15-19",
     "razzo": "Falcon 9 Block 5",
-    "quando": "30/12/2026 19:21",
-    "iso": "2026-12-30T18:21:00Z",
+    "quando": "02/01/2027 18:38",
+    "iso": "2027-01-02T17:38:00Z",
     "stato": "Go (confermato)",
     "tipo": "Comunicazioni",
     "orbita": "LEO (orbita bassa)",
     "base": "Space Launch Complex 4E, Vandenberg SFB",
-    "n_anno": 143,
-    "mission_en": "A batch of 27 satellites for the Starlink mega-constellation - SpaceX's project for space-based Internet communication system."
-   },
-   {
-    "nome": "NROL-195",
-    "razzo": "Falcon 9 Block 5",
-    "quando": "03/01/2027 09:50",
-    "iso": "2027-01-03T08:50:00Z",
-    "stato": "da confermare",
-    "tipo": "Governativa / riservata",
-    "orbita": "LEO (orbita bassa)",
-    "base": "Space Launch Complex 4E, Vandenberg SFB",
     "n_anno": 1,
-    "mission_en": "Seventeenth batch of satellites for a reconnaissance satellite constellation built by SpaceX and Northrop Grumman for the National Reconnaissance Office to provide imaging and other reconnaissance capabilities."
+    "mission_en": "A batch of 27 satellites for the Starlink mega-constellation - SpaceX's project for space-based Internet communication system."
    },
    {
     "nome": "Amazon Leo (LF-05)",
@@ -348,7 +335,7 @@
     "tipo": "Comunicazioni",
     "orbita": "LEO (orbita bassa)",
     "base": "Space Launch Complex 40, Cape Canaveral SFS",
-    "n_anno": 8,
+    "n_anno": 9,
     "mission_en": "Amazon Leo, formerly known as Project Kuiper, is a mega constellation of satellites in Low Earth Orbit designed to offer broadband internet access managed by Kuiper Systems LLC, a subsidiary of Amazon. This constellation is planned to be composed of 3,276 satellites. The satellites are projected to be placed in 98 orbital planes in three orbital layers, one at 590 km, 610 km and 630 km altitude."
    },
    {
@@ -360,8 +347,20 @@
     "tipo": "Comunicazioni",
     "orbita": "LEO (orbita bassa)",
     "base": "Space Launch Complex 40, Cape Canaveral SFS",
-    "n_anno": 8,
+    "n_anno": 9,
     "mission_en": "Amazon Leo, formerly known as Project Kuiper, is a mega constellation of satellites in Low Earth Orbit designed to offer broadband internet access managed by Kuiper Systems LLC, a subsidiary of Amazon. This constellation is planned to be composed of 3,276 satellites. The satellites are projected to be placed in 98 orbital planes in three orbital layers, one at 590 km, 610 km and 630 km altitude."
+   },
+   {
+    "nome": "Axiom Space Mission 5",
+    "razzo": "Falcon 9 Block 5",
+    "quando": "gennaio 2027 (data da definire)",
+    "iso": "2027-01-31T00:00:00Z",
+    "stato": "data da definire",
+    "tipo": "Turismo spaziale",
+    "orbita": "LEO (orbita bassa)",
+    "base": "Space Launch Complex 40, Cape Canaveral SFS",
+    "n_anno": 9,
+    "mission_en": "This is a Crew Dragon flight for a private company Axiom Space. The mission will carry a professionally trained commander alongside three private astronauts to and from the International Space Station for a month."
    }
   ],
   "ultimo": {
@@ -381,16 +380,8 @@
  },
  "eventi": [
   {
-   "quando": "24/12/2026 13:00",
-   "sort": "2026-12-24T12:00:00+00:00",
-   "evento": "US EVA-102",
-   "dettaglio": "EVA",
-   "fonte": "Launch Library 2",
-   "link": ""
-  },
-  {
-   "quando": "26/12/2026",
-   "sort": "2026-12-26T00:00:00+00:00",
+   "quando": "27/12/2026 13:30",
+   "sort": "2026-12-27T12:30:00+00:00",
    "evento": "US EVA-103",
    "dettaglio": "EVA",
    "fonte": "Launch Library 2",
@@ -430,80 +421,80 @@
   }
  ],
  "curiosita": {
-  "telescopio": "Webb",
-  "testo": "Lo specchio primario di Webb misura 6,5 m ed è fatto di 18 segmenti esagonali di berillio rivestiti d'oro; vive nel punto di Lagrange L2, a circa 1,5 milioni di km dalla Terra, dietro uno schermo solare grande come un campo da tennis."
+  "telescopio": "Hubble",
+  "testo": "Hubble è in orbita dal 24 aprile 1990 a circa 540 km di quota e il suo specchio misura 2,4 m: lo stesso diametro di quello di Roman, il suo erede a infrarossi con un campo visivo molto più ampio."
  },
  "fonti": [
   {
    "nome": "NASA · Webb",
    "cosa": "feed RSS di missione, notizie del telescopio",
-   "ora": "24/12 16:39",
+   "ora": "25/12 07:41",
    "url": "https://www.nasa.gov/missions/webb/feed/"
   },
   {
    "nome": "NASA · Hubble",
    "cosa": "feed RSS di missione, notizie del telescopio",
-   "ora": "24/12 16:39",
+   "ora": "25/12 07:41",
    "url": "https://www.nasa.gov/missions/hubble/feed/"
   },
   {
    "nome": "NASA · Chandra",
    "cosa": "feed RSS di missione, notizie del telescopio",
-   "ora": "24/12 16:39",
+   "ora": "25/12 07:41",
    "url": "https://www.nasa.gov/missions/chandra/feed/"
   },
   {
    "nome": "NASA · Roman",
    "cosa": "feed RSS di missione, notizie del telescopio",
-   "ora": "24/12 16:39",
+   "ora": "25/12 07:41",
    "url": "https://www.nasa.gov/missions/roman-space-telescope/feed/"
   },
   {
    "nome": "NASA · TESS",
    "cosa": "feed RSS di missione, notizie del telescopio",
-   "ora": "24/12 16:39",
+   "ora": "25/12 07:41",
    "url": "https://www.nasa.gov/missions/tess/feed/"
   },
   {
    "nome": "NASA · SPHEREx",
    "cosa": "feed RSS di missione, notizie del telescopio",
-   "ora": "24/12 16:39",
+   "ora": "25/12 07:41",
    "url": "https://www.nasa.gov/missions/spherex/feed/"
   },
   {
    "nome": "NASA · blog missioni",
    "cosa": "feed RSS nasa.gov",
-   "ora": "24/12 16:39",
+   "ora": "25/12 07:41",
    "url": "https://www.nasa.gov/blogs/feed/"
   },
   {
    "nome": "NASA · umani nello spazio",
    "cosa": "feed RSS nasa.gov",
-   "ora": "24/12 16:39",
+   "ora": "25/12 07:41",
    "url": "https://www.nasa.gov/humans-in-space/feed/"
   },
   {
    "nome": "ASI · notizie",
    "cosa": "feed RSS asi.it (Agenzia Spaziale Italiana)",
-   "ora": "24/12 16:39",
+   "ora": "25/12 07:41",
    "url": "https://www.asi.it/feed/"
   },
   {
    "nome": "ASI · eventi",
    "cosa": "feed RSS eventi asi.it (data = inizio evento)",
-   "ora": "24/12 16:39",
+   "ora": "25/12 07:41",
    "url": "https://www.asi.it/eventi/feed/"
   },
   {
    "nome": "SpaceX · lanci",
    "cosa": "Launch Library 2 (The Space Devs), API pubblica: prossimi lanci SpaceX",
-   "ora": "24/12 16:39",
+   "ora": "25/12 07:41",
    "url": "https://ll.thespacedevs.com/"
   },
   {
    "nome": "Eventi spaziali",
    "cosa": "Launch Library 2: eventi (fly-by, attracchi, test) con data precisa",
-   "ora": "24/12 16:39",
+   "ora": "25/12 07:41",
    "url": "https://ll.thespacedevs.com/"
   }
  ],
