@@ -46,7 +46,8 @@
   {"t": "Chi sono", "u": "/chi-sono/"},
   {"t": "Competenze", "u": "/competenze/"},
   {"t": "Software", "u": "/software/", "figli": [
-    {"t": "iSINAPSi | 3D create", "u": "/3d-create/"}
+    {"t": "iSINAPSi | 3D create", "u": "/3d-create/"},
+    {"t": "iSINAPSi | Lazarus", "u": "/lazarus/"}
   ]},
   {"t": "Blog", "u": "/blog/"},
   {"t": "Mondo overnext", "u": "/#mondo", "figli": [

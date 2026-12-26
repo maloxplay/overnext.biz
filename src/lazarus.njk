@@ -1,0 +1,98 @@
+---
+layout: base.njk
+title: "iSINAPSi | Lazarus"
+descrizione: "iSINAPSi | Lazarus: recupero dati e riparazione file di livello forense, nato da anni di esperienza in laboratorio e dagli script accumulati nel tempo. Software proprietario in Rust, sempre in sola lettura."
+permalink: /lazarus/
+senzaInfografiche: true
+---
+<style>
+.lz-logo{width:96px;height:96px;border-radius:20px;margin:0 0 14px}
+.lz-flussi{display:grid;grid-template-columns:1fr;gap:22px;margin-top:22px}
+@media(min-width:900px){.lz-flussi{grid-template-columns:1fr 1fr}}
+.lz-flusso{background:#0f1220;border:1px solid rgba(176,255,0,.25);border-radius:16px;padding:22px 22px 8px}
+.lz-flusso h3{margin:0 0 12px;font-size:24px;color:#B0FF00}
+.lz-flusso .num{display:inline-block;margin-right:8px;color:#6D28D9;background:#B0FF00;border-radius:999px;padding:0 10px;font-size:16px;line-height:1.6;vertical-align:middle}
+.lz-caratt{display:grid;grid-template-columns:1fr;gap:14px;margin:22px 0 0;padding:0;list-style:none}
+@media(min-width:760px){.lz-caratt{grid-template-columns:1fr 1fr}}
+.lz-caratt li{margin:0;background:#0f1220;border:1px solid rgba(109,40,217,.55);border-left:4px solid #B0FF00;border-radius:12px;padding:14px 16px;color:#d6dae8}
+.lz-caratt li strong{display:block;color:#fff;margin-bottom:4px}
+</style>
+<section class="eroe-pagina isx-eroe" id="presentazione"><div class="in">
+ <p class="occhiello mono"><a href="/">← Home</a> · <a href="/software/">Software iSINAPSi</a></p>
+ <img class="lz-logo" src="/assets/img/lazarus/logo-lazarus.png" alt="Logo di iSINAPSi | Lazarus" width="96" height="96">
+ <h1 class="mono">iSINAPSi | Lazarus</h1>
+ <p class="qualifica-riga">Recupero dati e riparazione file di livello forense, sempre in sola lettura sui supporti originali.</p>
+ <p class="azioni"><a class="btn primario" href="#caratteristiche">Caratteristiche principali</a> <a class="btn" href="/software/">Tutti i software iSINAPSi</a></p>
+</div></section>
+<section class="sez"><div class="in"><h2 class="titolo">Dagli anni di laboratorio a un unico software</h2><div class="prosa">
+ <p style="text-align:justify;text-align-last:left;hyphens:none;-webkit-hyphens:none">Quando un disco smette di rispondere, una chiavetta viene formattata per errore o un video si interrompe a metà, ogni minuto e ogni scelta contano. In laboratorio, davanti a supporti danneggiati e a clienti che aspettano i propri ricordi o i propri documenti di lavoro, Manuele Cesarini ha raccolto per anni esperienza sul campo, affiancandola a script e strumenti scritti e perfezionati caso dopo caso.</p>
+ <p style="text-align:justify;text-align-last:left;hyphens:none;-webkit-hyphens:none"><strong>iSINAPSi | Lazarus</strong> nasce proprio da quegli <strong>anni di esperienza sul campo in laboratorio</strong> e dalla <strong>raccolta di script e strumenti accumulati nel tempo</strong>, evoluti in un unico software proprietario di <strong>recupero dati e riparazione file di livello forense</strong>. L’obiettivo è offrire al tecnico uno strumento completo, affidabile e comprensibile, capace di accompagnare ogni lavorazione dall’analisi del supporto fino alla consegna della relazione al cliente.</p>
+ <p style="text-align:justify;text-align-last:left;hyphens:none;-webkit-hyphens:none">È scritto in <strong>Rust</strong>, è <strong>portatile</strong> ed è pensato per lavorare sempre in <strong>sola lettura</strong> sui supporti originali, senza mai alterare le prove o i dati residui. I file recuperati o riparati vengono salvati soltanto su una destinazione diversa dal supporto di origine.</p>
+</div></div></section>
+<section class="sez" id="flussi"><div class="in"><h2 class="titolo">Due funzioni principali</h2><div class="prosa">
+ <p style="text-align:justify;text-align-last:left;hyphens:none;-webkit-hyphens:none">All’avvio iSINAPSi | Lazarus mette in evidenza due percorsi di lavoro distinti: recuperare ciò che è stato eliminato o perso da un supporto, oppure riparare file che esistono ancora ma non si aprono più.</p>
+</div>
+<div class="lz-flussi">
+ <div class="lz-flusso"><h3 class="mono"><span class="num">1</span>Recupera file</h3>
+  <ul>
+   <li style="text-align:justify;text-align-last:left;hyphens:none;-webkit-hyphens:none">Scansione profonda e <em>Carving</em> selettivo nello spazio libero, attivabile quando serve.</li>
+   <li style="text-align:justify;text-align-last:left;hyphens:none;-webkit-hyphens:none">Supporto dei filesystem di Windows, Linux e macOS: <strong>NTFS</strong>, <strong>FAT/exFAT</strong>, <strong>ext4</strong>, <strong>HFS+</strong> e <strong>APFS</strong>.</li>
+   <li style="text-align:justify;text-align-last:left;hyphens:none;-webkit-hyphens:none">Ricostruzione di array <strong>RAID 0/1/5</strong>, anche degradati, e dei volumi <strong>mdadm</strong>.</li>
+   <li style="text-align:justify;text-align-last:left;hyphens:none;-webkit-hyphens:none">Supporto dei volumi cifrati <strong>BitLocker</strong> e <strong>LUKS</strong>.</li>
+   <li style="text-align:justify;text-align-last:left;hyphens:none;-webkit-hyphens:none">Recupero dalle <strong>Copie Shadow (VSS)</strong> e dalla <strong>cache delle miniature</strong> di Windows.</li>
+   <li style="text-align:justify;text-align-last:left;hyphens:none;-webkit-hyphens:none">Anteprima integrata prima del recupero: foto, testo, PDF e vista esadecimale (hex).</li>
+   <li style="text-align:justify;text-align-last:left;hyphens:none;-webkit-hyphens:none">Deduplica per impronta <strong>SHA-256</strong>, per evitare doppioni tra i file recuperati.</li>
+  </ul>
+ </div>
+ <div class="lz-flusso"><h3 class="mono"><span class="num">2</span>Ripara file</h3>
+  <ul>
+   <li style="text-align:justify;text-align-last:left;hyphens:none;-webkit-hyphens:none">Funzione autonoma e immediata, su singoli file o su intere cartelle danneggiate, senza bisogno di una scansione.</li>
+   <li style="text-align:justify;text-align-last:left;hyphens:none;-webkit-hyphens:none">Foto <strong>JPEG, PNG, HEIC</strong> e <strong>RAW</strong>.</li>
+   <li style="text-align:justify;text-align-last:left;hyphens:none;-webkit-hyphens:none">Video <strong>MP4/MOV</strong> H.264/H.265, anche con ricostruzione strutturale a partire da un file di riferimento.</li>
+   <li style="text-align:justify;text-align-last:left;hyphens:none;-webkit-hyphens:none">Documenti <strong>PDF</strong> e <strong>Office</strong>, archivi <strong>ZIP</strong>.</li>
+   <li style="text-align:justify;text-align-last:left;hyphens:none;-webkit-hyphens:none">Posta <strong>PST, OST, EML, MBOX</strong> e database <strong>SQLite</strong>.</li>
+   <li style="text-align:justify;text-align-last:left;hyphens:none;-webkit-hyphens:none">I file già integri vengono riconosciuti e non vengono duplicati.</li>
+  </ul>
+ </div>
+</div>
+</div></section>
+<section class="sez" id="caratteristiche"><div class="in"><h2 class="titolo">Caratteristiche principali</h2><div class="prosa">
+ <p style="text-align:justify;text-align-last:left;hyphens:none;-webkit-hyphens:none">In sintesi, le caratteristiche che rendono iSINAPSi | Lazarus uno strumento completo per il recupero e la riparazione dei dati:</p>
+</div>
+<ul class="lz-caratt">
+ <li style="text-align:justify;text-align-last:left;hyphens:none;-webkit-hyphens:none"><strong>Sola lettura sui supporti originali</strong>Nessuna scrittura sul disco, sulla chiavetta o sulla scheda da analizzare: prove e dati residui restano intatti.</li>
+ <li style="text-align:justify;text-align-last:left;hyphens:none;-webkit-hyphens:none"><strong>Software proprietario nativo in Rust</strong>Veloce, robusto e portatile, senza installazioni invasive.</li>
+ <li style="text-align:justify;text-align-last:left;hyphens:none;-webkit-hyphens:none"><strong>Filesystem Windows, Linux e macOS</strong>NTFS, FAT/exFAT, ext4, HFS+ e APFS, con ricostruzione di nomi e cartelle eliminati.</li>
+ <li style="text-align:justify;text-align-last:left;hyphens:none;-webkit-hyphens:none"><strong>Carving selettivo</strong>Ricerca dei file nello spazio libero tramite le loro firme, saltando i file già presenti e sani.</li>
+ <li style="text-align:justify;text-align-last:left;hyphens:none;-webkit-hyphens:none"><strong>RAID e volumi mdadm</strong>Ricostruzione logica di RAID 0, 1 e 5, anche degradati, e riconoscimento dei volumi Linux mdadm.</li>
+ <li style="text-align:justify;text-align-last:left;hyphens:none;-webkit-hyphens:none"><strong>Volumi cifrati</strong>Riconoscimento dei volumi BitLocker e LUKS, con sblocco in sola lettura dei volumi LUKS tramite la passphrase del proprietario.</li>
+ <li style="text-align:justify;text-align-last:left;hyphens:none;-webkit-hyphens:none"><strong>Copie Shadow e miniature</strong>Recupero di versioni precedenti dalle Copie Shadow (VSS) e immagini dalla cache delle miniature di Windows.</li>
+ <li style="text-align:justify;text-align-last:left;hyphens:none;-webkit-hyphens:none"><strong>Anteprima integrata</strong>Foto, testo, PDF e vista esadecimale, con un giudizio in parole semplici sullo stato reale dei dati.</li>
+ <li style="text-align:justify;text-align-last:left;hyphens:none;-webkit-hyphens:none"><strong>Riparazione autonoma</strong>Foto, video, documenti, archivi, posta e database, su singoli file o intere cartelle.</li>
+ <li style="text-align:justify;text-align-last:left;hyphens:none;-webkit-hyphens:none"><strong>Ricostruzione video H.264/H.265</strong>Riassemblaggio dei video frammentati e ricostruzione strutturale da un file di riferimento.</li>
+ <li style="text-align:justify;text-align-last:left;hyphens:none;-webkit-hyphens:none"><strong>Deduplica SHA-256</strong>I contenuti identici vengono riconosciuti, così non si accumulano doppioni.</li>
+ <li style="text-align:justify;text-align-last:left;hyphens:none;-webkit-hyphens:none"><strong>Diagnostica e imaging dei supporti</strong>Salute SMART, analisi non distruttiva dei supporti danneggiati e creazione di immagini forensi multi-passaggio.</li>
+ <li style="text-align:justify;text-align-last:left;hyphens:none;-webkit-hyphens:none"><strong>Catena di custodia e relazioni PDF</strong>Impronte SHA-256 e quattro relazioni tecniche, ridotte ed estese, scritte anche per il cliente.</li>
+ <li style="text-align:justify;text-align-last:left;hyphens:none;-webkit-hyphens:none"><strong>Strumenti disco sicuri</strong>Eliminazione sicura, formattazione e creazione di supporti avviabili, con protezioni anti-errore e doppia conferma.</li>
+ <li style="text-align:justify;text-align-last:left;hyphens:none;-webkit-hyphens:none"><strong>Multipiattaforma</strong>Applicazione desktop per Windows e server web headless per macOS e Linux.</li>
+ <li style="text-align:justify;text-align-last:left;hyphens:none;-webkit-hyphens:none"><strong>Dati sempre accanto al programma</strong>Configurazioni, sessioni, rapporti e log restano nella cartella dati portatile del software.</li>
+</ul>
+</div></section>
+<section class="sez" id="relazioni"><div class="in"><h2 class="titolo">Relazioni tecniche pronte per il cliente e per l’uso forense</h2><div class="prosa">
+ <p style="text-align:justify;text-align-last:left;hyphens:none;-webkit-hyphens:none">Ogni lavorazione può essere documentata con una <strong>catena di custodia</strong> basata sulle impronte <strong>SHA-256</strong> del supporto, dell’immagine e dei file recuperati o riparati. iSINAPSi | Lazarus produce due categorie di relazioni tecniche in PDF: la <strong>Relazione Recupero</strong> e la <strong>Relazione Ripristino</strong>, ciascuna disponibile in versione <strong>ridotta</strong> ed <strong>estesa</strong>.</p>
+ <ul>
+  <li style="text-align:justify;text-align-last:left;hyphens:none;-webkit-hyphens:none"><strong>Relazione Recupero ridotta</strong>: sintesi chiara della lavorazione, degli esiti e delle raccomandazioni.</li>
+  <li style="text-align:justify;text-align-last:left;hyphens:none;-webkit-hyphens:none"><strong>Relazione Recupero estesa</strong>: dettaglio completo, con l’elenco dei file e le impronte SHA-256 di ciascuno.</li>
+  <li style="text-align:justify;text-align-last:left;hyphens:none;-webkit-hyphens:none"><strong>Relazione Ripristino ridotta</strong>: riepilogo dei file analizzati, riparati, già integri e non recuperabili.</li>
+  <li style="text-align:justify;text-align-last:left;hyphens:none;-webkit-hyphens:none"><strong>Relazione Ripristino estesa</strong>: dettaglio di ogni file, con le impronte SHA-256 delle copie riparate.</li>
+ </ul>
+ <p style="text-align:justify;text-align-last:left;hyphens:none;-webkit-hyphens:none">Le relazioni sono scritte con spiegazioni tecniche chiare e comprensibili anche al cliente non esperto, così chi riceve il lavoro capisce che cosa è stato fatto, che cosa è stato recuperato e perché.</p>
+</div></div></section>
+<section class="sez" id="architettura"><div class="in"><h2 class="titolo">Portatile, multipiattaforma e sicuro</h2><div class="prosa">
+ <p style="text-align:justify;text-align-last:left;hyphens:none;-webkit-hyphens:none">iSINAPSi | Lazarus è un’architettura portatile multipiattaforma: applicazione desktop per <strong>Windows</strong> e server web headless per <strong>macOS</strong> e <strong>Linux</strong>. All’avvio crea, accanto al programma, la propria cartella dati, dove conserva configurazioni, sessioni, rapporti e log.</p>
+ <p style="text-align:justify;text-align-last:left;hyphens:none;-webkit-hyphens:none">Gli <strong>strumenti disco sicuri</strong>, riservati alla modalità Esperto, non toccano mai il disco di sistema e agiscono solo su file o supporti rimovibili, sempre con doppia conferma esplicita: protezioni anti-errore pensate per evitare di cancellare per sbaglio il supporto sbagliato.</p>
+</div></div></section>
+<section class="sez contatti"><div class="in"><h2 class="titolo">Hai un supporto da recuperare o file da riparare?</h2><div class="prosa"><p style="text-align:justify;text-align-last:left;hyphens:none;-webkit-hyphens:none">Contattaci per una valutazione tecnica del tuo caso di recupero dati o di riparazione file.</p></div>
+ <p class="azioni"><a class="btn primario" href="/#contatti">Contattaci</a> <a class="btn" href="/software/">Software iSINAPSi</a></p>
+ <p class="nota mono">iSINAPSi · developed by Manuele Cesarini overnext</p>
+</div></section>
