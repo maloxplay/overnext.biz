@@ -1,5 +1,5 @@
 {
- "generato": "2026-12-27T07:42+01:00",
+ "generato": "2026-12-27T16:41+01:00",
  "telescopi": [
   {
    "titolo": "Il telescopio Hubble della NASA individua una stella ospite che sta privando un pianeta della sua atmosfera",
@@ -13,20 +13,6 @@
    "en": false,
    "tel": [
     "Hubble"
-   ]
-  },
-  {
-   "titolo": "Il coronografo Roman della NASA raggiunge un obiettivo fondamentale",
-   "orig": null,
-   "sintesi": "Lo strumento coronografo del telescopio spaziale Nancy Grace Roman della NASA ha superato una tappa fondamentale.",
-   "data": "22/12/2026",
-   "iso": "2026-12-22T18:11:58+00:00",
-   "fonte": "NASA",
-   "link": "https://science.nasa.gov/blogs/roman/2026/12/22/nasas-roman-coronagraph-achieves-key-goal/",
-   "auto": true,
-   "en": false,
-   "tel": [
-    "Roman"
    ]
   },
   {
@@ -100,6 +86,20 @@
    ]
   },
   {
+   "titolo": "L'immagine della nebulosa di Orione catturata dal telescopio Roman della NASA mostra la nascita di stelle su larga scala",
+   "orig": null,
+   "sintesi": "Esplora l'immagine di Orione catturata da Roman per scoprire come l'osservatorio estenda il mosaico di piccole finestre ad alta risoluzione dei telescopi precedenti all'intera nebulosa, rivelando con nitidezza maggiori dettagli dell'ecosistema cosmico della fabbrica di stelle.",
+   "data": "07/12/2026",
+   "iso": "2026-12-07T20:36:30+00:00",
+   "fonte": "NASA",
+   "link": "https://science.nasa.gov/missions/roman-space-telescope/nasas-roman-image-of-orion-nebula-showcases-widespread-star-birth/",
+   "auto": false,
+   "en": false,
+   "tel": [
+    "Roman"
+   ]
+  },
+  {
    "titolo": "Il telescopio Webb della NASA mostra come la polvere delle supernove racconti l'evoluzione delle stelle",
    "orig": null,
    "sintesi": "Il telescopio spaziale James Webb della NASA ha dipinto un vivace quadro del leggendario resto di supernova Cassiopea A (Cas A).",
@@ -135,9 +135,9 @@
   },
   {
    "telescopio": "Roman",
-   "titolo": "Il coronografo Roman della NASA raggiunge un obiettivo fondamentale",
-   "data": "22/12/2026",
-   "link": "https://science.nasa.gov/blogs/roman/2026/12/22/nasas-roman-coronagraph-achieves-key-goal/"
+   "titolo": "Svelate le prime immagini del telescopio spaziale Roman della NASA",
+   "data": "08/12/2026",
+   "link": "https://www.nasa.gov/image-article/nasas-roman-space-telescope-first-images-revealed/"
   },
   {
    "telescopio": "TESS",
@@ -153,6 +153,28 @@
   }
  ],
  "nasa": [
+  {
+   "titolo": "Inizia la seconda attività extraveicolare per sostituire il modulo pompa guasto",
+   "orig": null,
+   "sintesi": "L'astronauta della NASA Anil Menon e l'astronauta della CSA (Agenzia spaziale canadese) Joshua Kutryk hanno iniziato una passeggiata spaziale alle 7:14.",
+   "data": "27/12/2026",
+   "iso": "2026-12-27T12:21:42+00:00",
+   "fonte": "NASA",
+   "link": "https://www.nasa.gov/blogs/spacestation/2026/12/27/second-spacewalk-begins-to-replace-failed-pump-module/",
+   "auto": true,
+   "en": false
+  },
+  {
+   "titolo": "Gli astronauti si preparano per un'attività extraveicolare per continuare le riparazioni del sistema termico",
+   "orig": null,
+   "sintesi": "La NASA sta trasmettendo in diretta mentre due astronauti si preparano per la seconda di una serie di",
+   "data": "27/12/2026",
+   "iso": "2026-12-27T11:03:52+00:00",
+   "fonte": "NASA",
+   "link": "https://www.nasa.gov/blogs/spacestation/2026/12/27/astronauts-prep-for-spacewalk-to-continue-thermal-repairs/",
+   "auto": true,
+   "en": false
+  },
   {
    "titolo": "La NASA dà il via libera alla 103ª attività extraveicolare statunitense per sostituire il modulo della pompa",
    "orig": null,
@@ -194,28 +216,6 @@
    "iso": "2026-12-24T12:25:40+00:00",
    "fonte": "NASA",
    "link": "https://www.nasa.gov/blogs/spacestation/2026/12/24/spacewalkers-exit-station-to-replace-faulty-pump-with-spare/",
-   "auto": true,
-   "en": false
-  },
-  {
-   "titolo": "Gli astronauti si preparano a risolvere il problema termico e a sostituire il modulo della pompa",
-   "orig": null,
-   "sintesi": "La NASA sta trasmettendo in diretta la preparazione di due astronauti a una passeggiata spaziale al di fuori della Stazione Spaziale Internazionale per ripristinare la funzionalità di uno dei due circuiti di raffreddamento esterni del complesso orbitante, che contribuiscono a regolare...",
-   "data": "24/12/2026",
-   "iso": "2026-12-24T11:00:56+00:00",
-   "fonte": "NASA",
-   "link": "https://www.nasa.gov/blogs/spacestation/2026/12/24/spacewalkers-prepare-to-fix-thermal-issue-replace-pump-module/",
-   "auto": true,
-   "en": false
-  },
-  {
-   "titolo": "La NASA avanza nei preparativi per il test del razzo Artemis III e nella costruzione del veicolo spaziale",
-   "orig": null,
-   "sintesi": "Proseguono i preparativi presso il Kennedy Space Center della NASA in Florida, dove i team stanno allestendo il razzo SLS (Space Launch System) e i due razzi ausiliari a propellente solido per il trasferimento dall'Edificio di assemblaggio dei veicoli alla Piattaforma di lancio 39B.",
-   "data": "23/12/2026",
-   "iso": "2026-12-23T19:20:32+00:00",
-   "fonte": "NASA",
-   "link": "https://www.nasa.gov/blogs/missions/2026/12/23/nasa-advances-artemis-iii-rocket-test-preparations-spacecraft-build/",
    "auto": true,
    "en": false
   }
@@ -323,7 +323,7 @@
     "tipo": "Comunicazioni",
     "orbita": "LEO (orbita bassa)",
     "base": "Space Launch Complex 40, Cape Canaveral SFS",
-    "n_anno": 8,
+    "n_anno": 5,
     "mission_en": "Amazon Leo, formerly known as Project Kuiper, is a mega constellation of satellites in Low Earth Orbit designed to offer broadband internet access managed by Kuiper Systems LLC, a subsidiary of Amazon. This constellation is planned to be composed of 3,276 satellites. The satellites are projected to be placed in 98 orbital planes in three orbital layers, one at 590 km, 610 km and 630 km altitude."
    },
    {
@@ -335,7 +335,7 @@
     "tipo": "Comunicazioni",
     "orbita": "LEO (orbita bassa)",
     "base": "Space Launch Complex 40, Cape Canaveral SFS",
-    "n_anno": 8,
+    "n_anno": 5,
     "mission_en": "Amazon Leo, formerly known as Project Kuiper, is a mega constellation of satellites in Low Earth Orbit designed to offer broadband internet access managed by Kuiper Systems LLC, a subsidiary of Amazon. This constellation is planned to be composed of 3,276 satellites. The satellites are projected to be placed in 98 orbital planes in three orbital layers, one at 590 km, 610 km and 630 km altitude."
    },
    {
@@ -347,7 +347,7 @@
     "tipo": "Governativa / riservata",
     "orbita": "LEO (orbita bassa)",
     "base": "Space Launch Complex 4E, Vandenberg SFB",
-    "n_anno": 8,
+    "n_anno": 5,
     "mission_en": "Seventeenth batch of satellites for a reconnaissance satellite constellation built by SpaceX and Northrop Grumman for the National Reconnaissance Office to provide imaging and other reconnaissance capabilities."
    },
    {
@@ -359,7 +359,7 @@
     "tipo": "Comunicazioni",
     "orbita": "LEO (orbita bassa)",
     "base": "Launch Complex 39A Starship Pad, Kennedy Space Center",
-    "n_anno": 8,
+    "n_anno": 5,
     "mission_en": "17th test flight of the two-stage Starship launch vehicle and 6th flight of Starship V3. 4th Starship flight to deploy Starlink satellites (Starlink Group 30-1) into Low Earth Orbit. Currently planned to be the first ever Starship launch from Cape Canaveral, Florida."
    }
   ],
@@ -452,73 +452,73 @@
   {
    "nome": "NASA · Webb",
    "cosa": "feed RSS di missione, notizie del telescopio",
-   "ora": "27/12 07:42",
+   "ora": "27/12 16:41",
    "url": "https://www.nasa.gov/missions/webb/feed/"
   },
   {
    "nome": "NASA · Hubble",
    "cosa": "feed RSS di missione, notizie del telescopio",
-   "ora": "27/12 07:42",
+   "ora": "27/12 16:41",
    "url": "https://www.nasa.gov/missions/hubble/feed/"
   },
   {
    "nome": "NASA · Chandra",
    "cosa": "feed RSS di missione, notizie del telescopio",
-   "ora": "27/12 07:42",
+   "ora": "27/12 16:41",
    "url": "https://www.nasa.gov/missions/chandra/feed/"
   },
   {
    "nome": "NASA · Roman",
    "cosa": "feed RSS di missione, notizie del telescopio",
-   "ora": "27/12 07:42",
+   "ora": "27/12 16:41",
    "url": "https://www.nasa.gov/missions/roman-space-telescope/feed/"
   },
   {
    "nome": "NASA · TESS",
    "cosa": "feed RSS di missione, notizie del telescopio",
-   "ora": "27/12 07:42",
+   "ora": "27/12 16:41",
    "url": "https://www.nasa.gov/missions/tess/feed/"
   },
   {
    "nome": "NASA · SPHEREx",
    "cosa": "feed RSS di missione, notizie del telescopio",
-   "ora": "27/12 07:42",
+   "ora": "27/12 16:41",
    "url": "https://www.nasa.gov/missions/spherex/feed/"
   },
   {
    "nome": "NASA · blog missioni",
    "cosa": "feed RSS nasa.gov",
-   "ora": "27/12 07:42",
+   "ora": "27/12 16:41",
    "url": "https://www.nasa.gov/blogs/feed/"
   },
   {
    "nome": "NASA · umani nello spazio",
    "cosa": "feed RSS nasa.gov",
-   "ora": "27/12 07:42",
+   "ora": "27/12 16:41",
    "url": "https://www.nasa.gov/humans-in-space/feed/"
   },
   {
    "nome": "ASI · notizie",
    "cosa": "feed RSS asi.it (Agenzia Spaziale Italiana)",
-   "ora": "27/12 07:42",
+   "ora": "27/12 16:41",
    "url": "https://www.asi.it/feed/"
   },
   {
    "nome": "ASI · eventi",
    "cosa": "feed RSS eventi asi.it (data = inizio evento)",
-   "ora": "27/12 07:42",
+   "ora": "27/12 16:41",
    "url": "https://www.asi.it/eventi/feed/"
   },
   {
    "nome": "SpaceX · lanci",
    "cosa": "Launch Library 2 (The Space Devs), API pubblica: prossimi lanci SpaceX",
-   "ora": "27/12 07:42",
+   "ora": "27/12 16:41",
    "url": "https://ll.thespacedevs.com/"
   },
   {
    "nome": "Eventi spaziali",
    "cosa": "Launch Library 2: eventi (fly-by, attracchi, test) con data precisa",
-   "ora": "27/12 07:42",
+   "ora": "27/12 16:41",
    "url": "https://ll.thespacedevs.com/"
   }
  ],
