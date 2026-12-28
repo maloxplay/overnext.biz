@@ -1,6 +1,20 @@
 {
- "generato": "2026-12-28T07:42+01:00",
+ "generato": "2026-12-28T16:41+01:00",
  "telescopi": [
+  {
+   "titolo": "Il telescopio Webb porta alla luce stelle nascoste",
+   "orig": null,
+   "sintesi": "NGC 602, un ammasso stellare nella Piccola Nube di Magellano, è raffigurato in questa immagine del",
+   "data": "28/12/2026",
+   "iso": "2026-12-28T15:13:01+00:00",
+   "fonte": "NASA",
+   "link": "https://www.nasa.gov/image-article/webb-telescope-brings-hidden-stars-to-light/",
+   "auto": true,
+   "en": false,
+   "tel": [
+    "Webb"
+   ]
+  },
   {
    "titolo": "Il telescopio Hubble della NASA individua una stella ospite che sta privando un pianeta della sua atmosfera",
    "orig": null,
@@ -98,28 +112,14 @@
    "tel": [
     "Roman"
    ]
-  },
-  {
-   "titolo": "Il telescopio Webb della NASA mostra come la polvere delle supernove racconti l'evoluzione delle stelle",
-   "orig": null,
-   "sintesi": "Il telescopio spaziale James Webb della NASA ha dipinto un vivace quadro del leggendario resto di supernova Cassiopea A (Cas A).",
-   "data": "23/11/2026",
-   "iso": "2026-11-23T15:00:00+00:00",
-   "fonte": "NASA",
-   "link": "https://science.nasa.gov/missions/webb/nasas-webb-shows-how-supernova-dust-chronicles-star-evolution/",
-   "auto": false,
-   "en": false,
-   "tel": [
-    "Webb"
-   ]
   }
  ],
  "telescopi_ultimi": [
   {
    "telescopio": "Webb",
-   "titolo": "Il telescopio Webb della NASA mostra come la polvere delle supernove racconti l'evoluzione delle stelle",
-   "data": "23/11/2026",
-   "link": "https://science.nasa.gov/missions/webb/nasas-webb-shows-how-supernova-dust-chronicles-star-evolution/"
+   "titolo": "Il telescopio Webb porta alla luce stelle nascoste",
+   "data": "28/12/2026",
+   "link": "https://www.nasa.gov/image-article/webb-telescope-brings-hidden-stars-to-light/"
   },
   {
    "telescopio": "Hubble",
@@ -153,6 +153,17 @@
   }
  ],
  "nasa": [
+  {
+   "titolo": "Artemis III SLS Short Stack si sposta sulla piattaforma di lancio per il test di rifornimento",
+   "orig": null,
+   "sintesi": "Il razzo SLS (Space Launch System) Artemis III della NASA nella configurazione a stack corto, che comprende lo stadio centrale e i razzi ausiliari a propellente solido senza lo stadio superiore né il veicolo spaziale Orion, ha iniziato a spostarsi verso la rampa di lancio 39B...",
+   "data": "28/12/2026",
+   "iso": "2026-12-28T12:38:40+00:00",
+   "fonte": "NASA",
+   "link": "https://www.nasa.gov/blogs/missions/2026/12/28/artemis-iii-sls-short-stack-rolls-to-pad-for-tanking-test/",
+   "auto": true,
+   "en": false
+  },
   {
    "titolo": "Gli astronauti completano la seconda attività extraveicolare per la sostituzione del modulo della pompa",
    "orig": null,
@@ -207,20 +218,20 @@
    "link": "https://www.nasa.gov/blogs/spacestation/2026/12/24/nasa-updates-spacewalk-dates-to-replace-space-station-pump-module/",
    "auto": true,
    "en": false
-  },
-  {
-   "titolo": "Gli astronauti completano la prima attività extraveicolare per le riparazioni termiche",
-   "orig": null,
-   "sintesi": "L'astronauta della NASA Anil Menon e l'astronauta della CSA (Agenzia spaziale canadese) Joshua Kutryk hanno concluso la loro attività extraveicolare al di fuori della Stazione spaziale internazionale alle 13:42",
-   "data": "24/12/2026",
-   "iso": "2026-12-24T18:52:02+00:00",
-   "fonte": "NASA",
-   "link": "https://www.nasa.gov/blogs/spacestation/2026/12/24/astronauts-complete-first-spacewalk-for-thermal-repairs/",
-   "auto": true,
-   "en": false
   }
  ],
  "asi": [
+  {
+   "titolo": "IRIDE: lanciati i primi sei satelliti radar Nimbus con Vega-C",
+   "orig": null,
+   "sintesi": "Un successo della filiera spaziale italiana…",
+   "data": "28/12/2026",
+   "iso": "2026-12-28T12:45:50+00:00",
+   "fonte": "ASI",
+   "link": "https://www.asi.it/2026/12/iride-lanciati-i-primi-sei-satelliti-radar-nimbus-con-vega-c/",
+   "auto": false,
+   "en": false
+  },
   {
    "titolo": "SysNova Challenge: Innovative Mission Concepts for ESA’s LightShip “Equinox”",
    "orig": null,
@@ -273,17 +284,6 @@
    "iso": "2026-12-17T11:09:17+00:00",
    "fonte": "ASI",
    "link": "https://www.asi.it/2026/12/cses-02-al-workshop-di-pechino-i-primi-risultati-in-orbita-degli-strumenti-italiani-limadou/",
-   "auto": false,
-   "en": false
-  },
-  {
-   "titolo": "Celebrata in Agenzia Spaziale Italiana la sesta Giornata Nazionale dello Spazio",
-   "orig": null,
-   "sintesi": "La Luna e la sua esplorazione, dalla cronaca alla suggestione artistica.",
-   "data": "17/12/2026",
-   "iso": "2026-12-17T10:08:10+00:00",
-   "fonte": "ASI",
-   "link": "https://www.asi.it/2026/12/celebrata-in-agenzia-spaziale-italiana-la-sesta-giornata-nazionale-dello-spazio/",
    "auto": false,
    "en": false
   }
@@ -452,55 +452,55 @@
   {
    "nome": "NASA · Webb",
    "cosa": "feed RSS di missione, notizie del telescopio",
-   "ora": "28/12 07:42",
+   "ora": "28/12 16:41",
    "url": "https://www.nasa.gov/missions/webb/feed/"
   },
   {
    "nome": "NASA · Hubble",
    "cosa": "feed RSS di missione, notizie del telescopio",
-   "ora": "28/12 07:42",
+   "ora": "28/12 16:41",
    "url": "https://www.nasa.gov/missions/hubble/feed/"
   },
   {
    "nome": "NASA · Chandra",
    "cosa": "feed RSS di missione, notizie del telescopio",
-   "ora": "28/12 07:42",
+   "ora": "28/12 16:41",
    "url": "https://www.nasa.gov/missions/chandra/feed/"
   },
   {
    "nome": "NASA · Roman",
    "cosa": "feed RSS di missione, notizie del telescopio",
-   "ora": "28/12 07:42",
+   "ora": "28/12 16:41",
    "url": "https://www.nasa.gov/missions/roman-space-telescope/feed/"
   },
   {
    "nome": "NASA · TESS",
    "cosa": "feed RSS di missione, notizie del telescopio",
-   "ora": "28/12 07:42",
+   "ora": "28/12 16:41",
    "url": "https://www.nasa.gov/missions/tess/feed/"
   },
   {
    "nome": "NASA · SPHEREx",
    "cosa": "feed RSS di missione, notizie del telescopio",
-   "ora": "28/12 07:42",
+   "ora": "28/12 16:41",
    "url": "https://www.nasa.gov/missions/spherex/feed/"
   },
   {
    "nome": "NASA · blog missioni",
    "cosa": "feed RSS nasa.gov",
-   "ora": "28/12 07:42",
+   "ora": "28/12 16:41",
    "url": "https://www.nasa.gov/blogs/feed/"
   },
   {
    "nome": "NASA · umani nello spazio",
    "cosa": "feed RSS nasa.gov",
-   "ora": "28/12 07:42",
+   "ora": "28/12 16:41",
    "url": "https://www.nasa.gov/humans-in-space/feed/"
   },
   {
    "nome": "ASI · notizie",
    "cosa": "feed RSS asi.it (Agenzia Spaziale Italiana)",
-   "ora": "28/12 07:42",
+   "ora": "28/12 16:41",
    "url": "https://www.asi.it/feed/"
   },
   {
@@ -512,15 +512,17 @@
   {
    "nome": "SpaceX · lanci",
    "cosa": "Launch Library 2 (The Space Devs), API pubblica: prossimi lanci SpaceX",
-   "ora": "28/12 07:42",
+   "ora": "28/12 16:41",
    "url": "https://ll.thespacedevs.com/"
   },
   {
    "nome": "Eventi spaziali",
    "cosa": "Launch Library 2: eventi (fly-by, attracchi, test) con data precisa",
-   "ora": "28/12 07:42",
+   "ora": "28/12 16:41",
    "url": "https://ll.thespacedevs.com/"
   }
  ],
- "errori": []
+ "errori": [
+  "feed:https://www.asi.it/eventi/feed/: HTTPError HTTP Error 504: Gateway Time-out"
+ ]
 }
