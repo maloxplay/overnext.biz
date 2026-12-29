@@ -1,5 +1,5 @@
 {
- "generato": "2026-12-28T16:41+01:00",
+ "generato": "2026-12-29T07:42+01:00",
  "telescopi": [
   {
    "titolo": "Il telescopio Webb porta alla luce stelle nascoste",
@@ -154,6 +154,17 @@
  ],
  "nasa": [
   {
+   "titolo": "Il primo stadio dell'SLS di Artemis III arriva sulla rampa di lancio per il test di rifornimento",
+   "orig": null,
+   "sintesi": "Lunedì 18 dicembre, intorno alle 16:00 EST,",
+   "data": "28/12/2026",
+   "iso": "2026-12-28T22:54:45+00:00",
+   "fonte": "NASA",
+   "link": "https://www.nasa.gov/blogs/missions/2026/12/28/artemis-iii-sls-short-stack-arrives-at-pad-for-tanking-test/",
+   "auto": true,
+   "en": false
+  },
+  {
    "titolo": "Artemis III SLS Short Stack si sposta sulla piattaforma di lancio per il test di rifornimento",
    "orig": null,
    "sintesi": "Il razzo SLS (Space Launch System) Artemis III della NASA nella configurazione a stack corto, che comprende lo stadio centrale e i razzi ausiliari a propellente solido senza lo stadio superiore né il veicolo spaziale Orion, ha iniziato a spostarsi verso la rampa di lancio 39B...",
@@ -205,17 +216,6 @@
    "iso": "2026-12-26T23:25:01+00:00",
    "fonte": "NASA",
    "link": "https://www.nasa.gov/blogs/spacestation/2026/12/26/nasa-go-for-us-spacewalk-103-to-replace-pump-module/",
-   "auto": true,
-   "en": false
-  },
-  {
-   "titolo": "La NASA aggiorna le date delle attività extraveicolari per sostituire il modulo pompa della Stazione Spaziale",
-   "orig": null,
-   "sintesi": "La NASA riprenderà la sua copertura non prima di domenica 10 dicembre.",
-   "data": "25/12/2026",
-   "iso": "2026-12-24T23:53:35+00:00",
-   "fonte": "NASA",
-   "link": "https://www.nasa.gov/blogs/spacestation/2026/12/24/nasa-updates-spacewalk-dates-to-replace-space-station-pump-module/",
    "auto": true,
    "en": false
   }
@@ -380,14 +380,6 @@
  },
  "eventi": [
   {
-   "quando": "28/12/2026 12:00",
-   "sort": "2026-12-28T11:00:00+00:00",
-   "evento": "Artemis III SLS Wet Dress Rehearsal Rollout",
-   "dettaglio": "trasferimento in rampa",
-   "fonte": "Launch Library 2",
-   "link": ""
-  },
-  {
    "quando": "29/12/2026 13:30",
    "sort": "2026-12-29T12:30:00+00:00",
    "evento": "US EVA-104",
@@ -445,84 +437,82 @@
   }
  ],
  "curiosita": {
-  "telescopio": "SPHEREx",
-  "testo": "SPHEREx, lanciato l'11 marzo 2025 con un Falcon 9, mappa tutto il cielo in 102 colori infrarossi: ogni punto del cielo è un piccolo spettro, e il dato più ricercato è il ghiaccio d'acqua nelle nubi interstellari."
+  "telescopio": "Roman",
+  "testo": "Il Nancy Grace Roman Space Telescope ha un campo visivo circa 100 volte più grande della camera infrarossa di Hubble, con lo stesso specchio da 2,4 m: una panoramica, non uno zoom."
  },
  "fonti": [
   {
    "nome": "NASA · Webb",
    "cosa": "feed RSS di missione, notizie del telescopio",
-   "ora": "28/12 16:41",
+   "ora": "29/12 07:42",
    "url": "https://www.nasa.gov/missions/webb/feed/"
   },
   {
    "nome": "NASA · Hubble",
    "cosa": "feed RSS di missione, notizie del telescopio",
-   "ora": "28/12 16:41",
+   "ora": "29/12 07:42",
    "url": "https://www.nasa.gov/missions/hubble/feed/"
   },
   {
    "nome": "NASA · Chandra",
    "cosa": "feed RSS di missione, notizie del telescopio",
-   "ora": "28/12 16:41",
+   "ora": "29/12 07:42",
    "url": "https://www.nasa.gov/missions/chandra/feed/"
   },
   {
    "nome": "NASA · Roman",
    "cosa": "feed RSS di missione, notizie del telescopio",
-   "ora": "28/12 16:41",
+   "ora": "29/12 07:42",
    "url": "https://www.nasa.gov/missions/roman-space-telescope/feed/"
   },
   {
    "nome": "NASA · TESS",
    "cosa": "feed RSS di missione, notizie del telescopio",
-   "ora": "28/12 16:41",
+   "ora": "29/12 07:42",
    "url": "https://www.nasa.gov/missions/tess/feed/"
   },
   {
    "nome": "NASA · SPHEREx",
    "cosa": "feed RSS di missione, notizie del telescopio",
-   "ora": "28/12 16:41",
+   "ora": "29/12 07:42",
    "url": "https://www.nasa.gov/missions/spherex/feed/"
   },
   {
    "nome": "NASA · blog missioni",
    "cosa": "feed RSS nasa.gov",
-   "ora": "28/12 16:41",
+   "ora": "29/12 07:42",
    "url": "https://www.nasa.gov/blogs/feed/"
   },
   {
    "nome": "NASA · umani nello spazio",
    "cosa": "feed RSS nasa.gov",
-   "ora": "28/12 16:41",
+   "ora": "29/12 07:42",
    "url": "https://www.nasa.gov/humans-in-space/feed/"
   },
   {
    "nome": "ASI · notizie",
    "cosa": "feed RSS asi.it (Agenzia Spaziale Italiana)",
-   "ora": "28/12 16:41",
+   "ora": "29/12 07:42",
    "url": "https://www.asi.it/feed/"
   },
   {
    "nome": "ASI · eventi",
    "cosa": "feed RSS eventi asi.it (data = inizio evento)",
-   "ora": "28/12 07:42",
+   "ora": "29/12 07:42",
    "url": "https://www.asi.it/eventi/feed/"
   },
   {
    "nome": "SpaceX · lanci",
    "cosa": "Launch Library 2 (The Space Devs), API pubblica: prossimi lanci SpaceX",
-   "ora": "28/12 16:41",
+   "ora": "29/12 07:42",
    "url": "https://ll.thespacedevs.com/"
   },
   {
    "nome": "Eventi spaziali",
    "cosa": "Launch Library 2: eventi (fly-by, attracchi, test) con data precisa",
-   "ora": "28/12 16:41",
+   "ora": "29/12 07:42",
    "url": "https://ll.thespacedevs.com/"
   }
  ],
- "errori": [
-  "feed:https://www.asi.it/eventi/feed/: HTTPError HTTP Error 504: Gateway Time-out"
- ]
+ "errori": []
 }
