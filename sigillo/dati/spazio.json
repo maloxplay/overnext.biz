@@ -1,6 +1,20 @@
 {
- "generato": "2026-12-29T07:42+01:00",
+ "generato": "2026-12-29T16:42+01:00",
  "telescopi": [
+  {
+   "titolo": "Scena spettacolare e colorata in Orione A",
+   "orig": null,
+   "sintesi": "Orione A, una gigantesca nube di gas e polvere interstellare, è raffigurata in questa immagine pubblicata il",
+   "data": "29/12/2026",
+   "iso": "2026-12-29T15:23:02+00:00",
+   "fonte": "NASA",
+   "link": "https://www.nasa.gov/image-article/dramatic-colorful-scene-in-orion-a/",
+   "auto": true,
+   "en": false,
+   "tel": [
+    "Chandra"
+   ]
+  },
   {
    "titolo": "Il telescopio Webb porta alla luce stelle nascoste",
    "orig": null,
@@ -98,20 +112,6 @@
    "tel": [
     "Roman"
    ]
-  },
-  {
-   "titolo": "L'immagine della nebulosa di Orione catturata dal telescopio Roman della NASA mostra la nascita di stelle su larga scala",
-   "orig": null,
-   "sintesi": "Esplora l'immagine di Orione catturata da Roman per scoprire come l'osservatorio estenda il mosaico di piccole finestre ad alta risoluzione dei telescopi precedenti all'intera nebulosa, rivelando con nitidezza maggiori dettagli dell'ecosistema cosmico della fabbrica di stelle.",
-   "data": "07/12/2026",
-   "iso": "2026-12-07T20:36:30+00:00",
-   "fonte": "NASA",
-   "link": "https://science.nasa.gov/missions/roman-space-telescope/nasas-roman-image-of-orion-nebula-showcases-widespread-star-birth/",
-   "auto": false,
-   "en": false,
-   "tel": [
-    "Roman"
-   ]
   }
  ],
  "telescopi_ultimi": [
@@ -129,9 +129,9 @@
   },
   {
    "telescopio": "Chandra",
-   "titolo": "Il telescopio Chandra della NASA conferma l'esistenza di una coppia di buchi neri da record",
-   "data": "09/12/2026",
-   "link": "https://science.nasa.gov/missions/chandra/nasas-chandra-confirms-record-breaking-black-hole-pair/"
+   "titolo": "Scena spettacolare e colorata in Orione A",
+   "data": "29/12/2026",
+   "link": "https://www.nasa.gov/image-article/dramatic-colorful-scene-in-orion-a/"
   },
   {
    "telescopio": "Roman",
@@ -153,6 +153,28 @@
   }
  ],
  "nasa": [
+  {
+   "titolo": "Inizia la passeggiata spaziale per completare l'installazione del modulo pompa sulla stazione",
+   "orig": null,
+   "sintesi": "L'astronauta della NASA Anil Menon e l'astronauta della CSA (Agenzia spaziale canadese) Joshua Kutryk hanno iniziato una passeggiata spaziale alle 7:06",
+   "data": "29/12/2026",
+   "iso": "2026-12-29T12:11:56+00:00",
+   "fonte": "NASA",
+   "link": "https://www.nasa.gov/blogs/spacestation/2026/12/29/spacewalk-begins-to-complete-pump-module-installation-on-station/",
+   "auto": true,
+   "en": false
+  },
+  {
+   "titolo": "Gli astronauti si preparano a uscire dalla Stazione e a completare la manutenzione termica",
+   "orig": null,
+   "sintesi": "La NASA sta trasmettendo in diretta mentre due astronauti si preparano per la terza di una serie di",
+   "data": "29/12/2026",
+   "iso": "2026-12-29T11:02:32+00:00",
+   "fonte": "NASA",
+   "link": "https://www.nasa.gov/blogs/spacestation/2026/12/29/spacewalkers-prepare-to-exit-station-and-complete-thermal-maintenance/",
+   "auto": true,
+   "en": false
+  },
   {
    "titolo": "Il primo stadio dell'SLS di Artemis III arriva sulla rampa di lancio per il test di rifornimento",
    "orig": null,
@@ -194,28 +216,6 @@
    "iso": "2026-12-27T12:21:42+00:00",
    "fonte": "NASA",
    "link": "https://www.nasa.gov/blogs/spacestation/2026/12/27/second-spacewalk-begins-to-replace-failed-pump-module/",
-   "auto": true,
-   "en": false
-  },
-  {
-   "titolo": "Gli astronauti si preparano per un'attività extraveicolare per continuare le riparazioni del sistema termico",
-   "orig": null,
-   "sintesi": "La NASA sta trasmettendo in diretta mentre due astronauti si preparano per la seconda di una serie di",
-   "data": "27/12/2026",
-   "iso": "2026-12-27T11:03:52+00:00",
-   "fonte": "NASA",
-   "link": "https://www.nasa.gov/blogs/spacestation/2026/12/27/astronauts-prep-for-spacewalk-to-continue-thermal-repairs/",
-   "auto": true,
-   "en": false
-  },
-  {
-   "titolo": "La NASA dà il via libera alla 103ª attività extraveicolare statunitense per sostituire il modulo della pompa",
-   "orig": null,
-   "sintesi": "Dopo che i responsabili della missione e gli ingegneri della NASA si sono riuniti negli ultimi due giorni, i team hanno dato il via libera al secondo di una serie di lanci di veicoli spaziali statunitensi",
-   "data": "27/12/2026",
-   "iso": "2026-12-26T23:25:01+00:00",
-   "fonte": "NASA",
-   "link": "https://www.nasa.gov/blogs/spacestation/2026/12/26/nasa-go-for-us-spacewalk-103-to-replace-pump-module/",
    "auto": true,
    "en": false
   }
@@ -293,8 +293,8 @@
    {
     "nome": "USSF-494",
     "razzo": "Falcon 9 Block 5",
-    "quando": "30/12/2026 02:20",
-    "iso": "2026-12-30T01:20:00Z",
+    "quando": "dicembre 2026 (data da definire)",
+    "iso": "2026-12-30T01:28:11Z",
     "stato": "Go (confermato)",
     "tipo": "Governativa / riservata",
     "orbita": "LEO (orbita bassa)",
@@ -444,73 +444,73 @@
   {
    "nome": "NASA · Webb",
    "cosa": "feed RSS di missione, notizie del telescopio",
-   "ora": "29/12 07:42",
+   "ora": "29/12 16:42",
    "url": "https://www.nasa.gov/missions/webb/feed/"
   },
   {
    "nome": "NASA · Hubble",
    "cosa": "feed RSS di missione, notizie del telescopio",
-   "ora": "29/12 07:42",
+   "ora": "29/12 16:42",
    "url": "https://www.nasa.gov/missions/hubble/feed/"
   },
   {
    "nome": "NASA · Chandra",
    "cosa": "feed RSS di missione, notizie del telescopio",
-   "ora": "29/12 07:42",
+   "ora": "29/12 16:42",
    "url": "https://www.nasa.gov/missions/chandra/feed/"
   },
   {
    "nome": "NASA · Roman",
    "cosa": "feed RSS di missione, notizie del telescopio",
-   "ora": "29/12 07:42",
+   "ora": "29/12 16:42",
    "url": "https://www.nasa.gov/missions/roman-space-telescope/feed/"
   },
   {
    "nome": "NASA · TESS",
    "cosa": "feed RSS di missione, notizie del telescopio",
-   "ora": "29/12 07:42",
+   "ora": "29/12 16:42",
    "url": "https://www.nasa.gov/missions/tess/feed/"
   },
   {
    "nome": "NASA · SPHEREx",
    "cosa": "feed RSS di missione, notizie del telescopio",
-   "ora": "29/12 07:42",
+   "ora": "29/12 16:42",
    "url": "https://www.nasa.gov/missions/spherex/feed/"
   },
   {
    "nome": "NASA · blog missioni",
    "cosa": "feed RSS nasa.gov",
-   "ora": "29/12 07:42",
+   "ora": "29/12 16:42",
    "url": "https://www.nasa.gov/blogs/feed/"
   },
   {
    "nome": "NASA · umani nello spazio",
    "cosa": "feed RSS nasa.gov",
-   "ora": "29/12 07:42",
+   "ora": "29/12 16:42",
    "url": "https://www.nasa.gov/humans-in-space/feed/"
   },
   {
    "nome": "ASI · notizie",
    "cosa": "feed RSS asi.it (Agenzia Spaziale Italiana)",
-   "ora": "29/12 07:42",
+   "ora": "29/12 16:42",
    "url": "https://www.asi.it/feed/"
   },
   {
    "nome": "ASI · eventi",
    "cosa": "feed RSS eventi asi.it (data = inizio evento)",
-   "ora": "29/12 07:42",
+   "ora": "29/12 16:42",
    "url": "https://www.asi.it/eventi/feed/"
   },
   {
    "nome": "SpaceX · lanci",
    "cosa": "Launch Library 2 (The Space Devs), API pubblica: prossimi lanci SpaceX",
-   "ora": "29/12 07:42",
+   "ora": "29/12 16:42",
    "url": "https://ll.thespacedevs.com/"
   },
   {
    "nome": "Eventi spaziali",
    "cosa": "Launch Library 2: eventi (fly-by, attracchi, test) con data precisa",
-   "ora": "29/12 07:42",
+   "ora": "29/12 16:42",
    "url": "https://ll.thespacedevs.com/"
   }
  ],
