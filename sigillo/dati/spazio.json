@@ -1,5 +1,5 @@
 {
- "generato": "2026-12-29T16:42+01:00",
+ "generato": "2026-12-30T07:42+01:00",
  "telescopi": [
   {
    "titolo": "Scena spettacolare e colorata in Orione A",
@@ -154,6 +154,50 @@
  ],
  "nasa": [
   {
+   "titolo": "Il secondo pallone della NASA è pronto per il volo in Antartide",
+   "orig": null,
+   "sintesi": "Il carico utile del pallone scientifico ADAPT (Antarctic Demonstrator for the Advanced Particle-astrophysics Telescope) della NASA ha superato la verifica di idoneità in vista di un volo di più giorni previsto dal Polo Sud.",
+   "data": "29/12/2026",
+   "iso": "2026-12-29T21:17:46+00:00",
+   "fonte": "NASA",
+   "link": "https://www.nasa.gov/blogs/scientific-balloons/2026/12/29/second-nasa-balloon-ready-for-antarctica-flight/",
+   "auto": true,
+   "en": false
+  },
+  {
+   "titolo": "Boeing Starliner-1 della NASA: inizia il rifornimento del veicolo spaziale",
+   "orig": null,
+   "sintesi": "Questa settimana il personale di Boeing ha iniziato diverse giornate di attività di rifornimento per caricare il propellente nella navicella spaziale Starliner in vista del lancio del mese prossimo.",
+   "data": "29/12/2026",
+   "iso": "2026-12-29T19:30:40+00:00",
+   "fonte": "NASA",
+   "link": "https://www.nasa.gov/blogs/commercialcrew/2026/12/29/nasas-boeing-starliner-1-spacecraft-fueling-begins/",
+   "auto": true,
+   "en": false
+  },
+  {
+   "titolo": "Gli astronauti completano la passeggiata spaziale e ripristinano la funzionalità di raffreddamento della stazione",
+   "orig": null,
+   "sintesi": "L'astronauta della NASA Anil Menon e l'astronauta della CSA (Agenzia spaziale canadese) Joshua Kutryk hanno concluso la loro attività extraveicolare al di fuori della Stazione spaziale internazionale alle 13:33",
+   "data": "29/12/2026",
+   "iso": "2026-12-29T18:49:36+00:00",
+   "fonte": "NASA",
+   "link": "https://www.nasa.gov/blogs/spacestation/2026/12/29/astronauts-complete-spacewalk-restore-station-cooling-functionality/",
+   "auto": true,
+   "en": false
+  },
+  {
+   "titolo": "La NASA costruisce lo scudo termico della missione SkyFall",
+   "orig": null,
+   "sintesi": "Quando la capsula che trasporta gli elicotteri SkyFall della NASA raggiungerà Marte nel 2030, l'arrivo in sicurezza sulla superficie del pianeta dipenderà da un sistema fondamentale progettato, sviluppato e costruito internamente.",
+   "data": "29/12/2026",
+   "iso": "2026-12-29T18:00:00+00:00",
+   "fonte": "NASA",
+   "link": "https://science.nasa.gov/blogs/mars/2026/12/29/nasa-builds-skyfall-missions-heat-shield/",
+   "auto": true,
+   "en": false
+  },
+  {
    "titolo": "Inizia la passeggiata spaziale per completare l'installazione del modulo pompa sulla stazione",
    "orig": null,
    "sintesi": "L'astronauta della NASA Anil Menon e l'astronauta della CSA (Agenzia spaziale canadese) Joshua Kutryk hanno iniziato una passeggiata spaziale alle 7:06",
@@ -172,50 +216,6 @@
    "iso": "2026-12-29T11:02:32+00:00",
    "fonte": "NASA",
    "link": "https://www.nasa.gov/blogs/spacestation/2026/12/29/spacewalkers-prepare-to-exit-station-and-complete-thermal-maintenance/",
-   "auto": true,
-   "en": false
-  },
-  {
-   "titolo": "Il primo stadio dell'SLS di Artemis III arriva sulla rampa di lancio per il test di rifornimento",
-   "orig": null,
-   "sintesi": "Lunedì 18 dicembre, intorno alle 16:00 EST,",
-   "data": "28/12/2026",
-   "iso": "2026-12-28T22:54:45+00:00",
-   "fonte": "NASA",
-   "link": "https://www.nasa.gov/blogs/missions/2026/12/28/artemis-iii-sls-short-stack-arrives-at-pad-for-tanking-test/",
-   "auto": true,
-   "en": false
-  },
-  {
-   "titolo": "Artemis III SLS Short Stack si sposta sulla piattaforma di lancio per il test di rifornimento",
-   "orig": null,
-   "sintesi": "Il razzo SLS (Space Launch System) Artemis III della NASA nella configurazione a stack corto, che comprende lo stadio centrale e i razzi ausiliari a propellente solido senza lo stadio superiore né il veicolo spaziale Orion, ha iniziato a spostarsi verso la rampa di lancio 39B...",
-   "data": "28/12/2026",
-   "iso": "2026-12-28T12:38:40+00:00",
-   "fonte": "NASA",
-   "link": "https://www.nasa.gov/blogs/missions/2026/12/28/artemis-iii-sls-short-stack-rolls-to-pad-for-tanking-test/",
-   "auto": true,
-   "en": false
-  },
-  {
-   "titolo": "Gli astronauti completano la seconda attività extraveicolare per la sostituzione del modulo della pompa",
-   "orig": null,
-   "sintesi": "L'astronauta della NASA Anil Menon e l'astronauta della CSA (Agenzia spaziale canadese) Joshua Kutryk hanno concluso la loro attività extraveicolare all'esterno della Stazione spaziale internazionale alle 13:23",
-   "data": "27/12/2026",
-   "iso": "2026-12-27T18:56:46+00:00",
-   "fonte": "NASA",
-   "link": "https://www.nasa.gov/blogs/spacestation/2026/12/27/spacewalkers-successfully-install-spare-pump-module/",
-   "auto": true,
-   "en": false
-  },
-  {
-   "titolo": "Inizia la seconda attività extraveicolare per sostituire il modulo pompa guasto",
-   "orig": null,
-   "sintesi": "L'astronauta della NASA Anil Menon e l'astronauta della CSA (Agenzia spaziale canadese) Joshua Kutryk hanno iniziato una passeggiata spaziale alle 7:14.",
-   "data": "27/12/2026",
-   "iso": "2026-12-27T12:21:42+00:00",
-   "fonte": "NASA",
-   "link": "https://www.nasa.gov/blogs/spacestation/2026/12/27/second-spacewalk-begins-to-replace-failed-pump-module/",
    "auto": true,
    "en": false
   }
@@ -291,18 +291,6 @@
  "spacex": {
   "prossimi": [
    {
-    "nome": "USSF-494",
-    "razzo": "Falcon 9 Block 5",
-    "quando": "dicembre 2026 (data da definire)",
-    "iso": "2026-12-30T01:28:11Z",
-    "stato": "Go (confermato)",
-    "tipo": "Governativa / riservata",
-    "orbita": "LEO (orbita bassa)",
-    "base": "Space Launch Complex 4E, Vandenberg SFB",
-    "n_anno": 142,
-    "mission_en": "A classified mission for the United States Space Force, with a batch of Starshield satellites for the SDN Backbone program. The Space Data Network Backbone (SDN Backbone) is a proliferated LEO satellite constellation which functions as an integrated communication network, providing robust, resilient, high-capacity, and low-latency data transport for the Joint Force. The SDN Backbone works alongside the Space Development Agency’s (SDA) Transport Layer and will be responsible for high throughput, low latency data backhaul. Together, these systems will form a unified and open architecture to provide critical data transport for current and future Department of War missions."
-   },
-   {
     "nome": "Starlink Group 15-19",
     "razzo": "Falcon 9 Block 5",
     "quando": "02/01/2027 18:38",
@@ -315,6 +303,30 @@
     "mission_en": "A batch of 27 satellites for the Starlink mega-constellation - SpaceX's project for space-based Internet communication system."
    },
    {
+    "nome": "USSF-494",
+    "razzo": "Falcon 9 Block 5",
+    "quando": "04/01/2027 01:11",
+    "iso": "2027-01-04T00:11:00Z",
+    "stato": "Go (confermato)",
+    "tipo": "Governativa / riservata",
+    "orbita": "LEO (orbita bassa)",
+    "base": "Space Launch Complex 4E, Vandenberg SFB",
+    "n_anno": 2,
+    "mission_en": "A classified mission for the United States Space Force, with a batch of Starshield satellites for the SDN Backbone program. The Space Data Network Backbone (SDN Backbone) is a proliferated LEO satellite constellation which functions as an integrated communication network, providing robust, resilient, high-capacity, and low-latency data transport for the Joint Force. The SDN Backbone works alongside the Space Development Agency’s (SDA) Transport Layer and will be responsible for high throughput, low latency data backhaul. Together, these systems will form a unified and open architecture to provide critical data transport for current and future Department of War missions."
+   },
+   {
+    "nome": "NROL-159",
+    "razzo": "Falcon 9 Block 5",
+    "quando": "12/01/2027 19:20",
+    "iso": "2027-01-12T18:20:00Z",
+    "stato": "Go (confermato)",
+    "tipo": "Governativa / riservata",
+    "orbita": "LEO (orbita bassa)",
+    "base": "Space Launch Complex 4E, Vandenberg SFB",
+    "n_anno": 2,
+    "mission_en": "Seventeenth batch of satellites for a reconnaissance satellite constellation built by SpaceX and Northrop Grumman for the National Reconnaissance Office to provide imaging and other reconnaissance capabilities."
+   },
+   {
     "nome": "Amazon Leo (LF-05)",
     "razzo": "Falcon 9 Block 5",
     "quando": "gennaio 2027 (data da definire)",
@@ -323,7 +335,7 @@
     "tipo": "Comunicazioni",
     "orbita": "LEO (orbita bassa)",
     "base": "Space Launch Complex 40, Cape Canaveral SFS",
-    "n_anno": 5,
+    "n_anno": 7,
     "mission_en": "Amazon Leo, formerly known as Project Kuiper, is a mega constellation of satellites in Low Earth Orbit designed to offer broadband internet access managed by Kuiper Systems LLC, a subsidiary of Amazon. This constellation is planned to be composed of 3,276 satellites. The satellites are projected to be placed in 98 orbital planes in three orbital layers, one at 590 km, 610 km and 630 km altitude."
    },
    {
@@ -335,7 +347,7 @@
     "tipo": "Comunicazioni",
     "orbita": "LEO (orbita bassa)",
     "base": "Space Launch Complex 40, Cape Canaveral SFS",
-    "n_anno": 5,
+    "n_anno": 7,
     "mission_en": "Amazon Leo, formerly known as Project Kuiper, is a mega constellation of satellites in Low Earth Orbit designed to offer broadband internet access managed by Kuiper Systems LLC, a subsidiary of Amazon. This constellation is planned to be composed of 3,276 satellites. The satellites are projected to be placed in 98 orbital planes in three orbital layers, one at 590 km, 610 km and 630 km altitude."
    },
    {
@@ -347,20 +359,8 @@
     "tipo": "Governativa / riservata",
     "orbita": "LEO (orbita bassa)",
     "base": "Space Launch Complex 4E, Vandenberg SFB",
-    "n_anno": 5,
+    "n_anno": 7,
     "mission_en": "Seventeenth batch of satellites for a reconnaissance satellite constellation built by SpaceX and Northrop Grumman for the National Reconnaissance Office to provide imaging and other reconnaissance capabilities."
-   },
-   {
-    "nome": "Starlink Group 30-1 (Starship Flight 17)",
-    "razzo": "Starship V3",
-    "quando": "gennaio 2027 (data da definire)",
-    "iso": "2027-01-31T00:00:00Z",
-    "stato": "data da definire",
-    "tipo": "Comunicazioni",
-    "orbita": "LEO (orbita bassa)",
-    "base": "Launch Complex 39A Starship Pad, Kennedy Space Center",
-    "n_anno": 5,
-    "mission_en": "17th test flight of the two-stage Starship launch vehicle and 6th flight of Starship V3. 4th Starship flight to deploy Starlink satellites (Starlink Group 30-1) into Low Earth Orbit. Currently planned to be the first ever Starship launch from Cape Canaveral, Florida."
    }
   ],
   "ultimo": {
@@ -376,17 +376,9 @@
    "mission_en": "A batch of 27 satellites for the Starlink mega-constellation - SpaceX's project for space-based Internet communication system.",
    "esito": "riuscito"
   },
-  "nerd": "Curiosità da nerd: con il lancio n° 142 dell'anno (30/12) SpaceX tiene un ritmo di un lancio ogni 2,6 giorni (calcolo: giorno dell'anno ÷ numero del lancio)."
+  "nerd": "Curiosità da nerd: con il lancio n° 1 dell'anno (02/01) SpaceX tiene un ritmo di un lancio ogni 2,0 giorni (calcolo: giorno dell'anno ÷ numero del lancio)."
  },
  "eventi": [
-  {
-   "quando": "29/12/2026 13:30",
-   "sort": "2026-12-29T12:30:00+00:00",
-   "evento": "US EVA-104",
-   "dettaglio": "EVA",
-   "fonte": "Launch Library 2",
-   "link": ""
-  },
   {
    "quando": "06/01/2027 13:00",
    "sort": "2027-01-06T12:00:00+00:00",
@@ -437,80 +429,80 @@
   }
  ],
  "curiosita": {
-  "telescopio": "Roman",
-  "testo": "Il Nancy Grace Roman Space Telescope ha un campo visivo circa 100 volte più grande della camera infrarossa di Hubble, con lo stesso specchio da 2,4 m: una panoramica, non uno zoom."
+  "telescopio": "Webb",
+  "testo": "Lo specchio primario di Webb misura 6,5 m ed è fatto di 18 segmenti esagonali di berillio rivestiti d'oro; vive nel punto di Lagrange L2, a circa 1,5 milioni di km dalla Terra, dietro uno schermo solare grande come un campo da tennis."
  },
  "fonti": [
   {
    "nome": "NASA · Webb",
    "cosa": "feed RSS di missione, notizie del telescopio",
-   "ora": "29/12 16:42",
+   "ora": "30/12 07:42",
    "url": "https://www.nasa.gov/missions/webb/feed/"
   },
   {
    "nome": "NASA · Hubble",
    "cosa": "feed RSS di missione, notizie del telescopio",
-   "ora": "29/12 16:42",
+   "ora": "30/12 07:42",
    "url": "https://www.nasa.gov/missions/hubble/feed/"
   },
   {
    "nome": "NASA · Chandra",
    "cosa": "feed RSS di missione, notizie del telescopio",
-   "ora": "29/12 16:42",
+   "ora": "30/12 07:42",
    "url": "https://www.nasa.gov/missions/chandra/feed/"
   },
   {
    "nome": "NASA · Roman",
    "cosa": "feed RSS di missione, notizie del telescopio",
-   "ora": "29/12 16:42",
+   "ora": "30/12 07:42",
    "url": "https://www.nasa.gov/missions/roman-space-telescope/feed/"
   },
   {
    "nome": "NASA · TESS",
    "cosa": "feed RSS di missione, notizie del telescopio",
-   "ora": "29/12 16:42",
+   "ora": "30/12 07:42",
    "url": "https://www.nasa.gov/missions/tess/feed/"
   },
   {
    "nome": "NASA · SPHEREx",
    "cosa": "feed RSS di missione, notizie del telescopio",
-   "ora": "29/12 16:42",
+   "ora": "30/12 07:42",
    "url": "https://www.nasa.gov/missions/spherex/feed/"
   },
   {
    "nome": "NASA · blog missioni",
    "cosa": "feed RSS nasa.gov",
-   "ora": "29/12 16:42",
+   "ora": "30/12 07:42",
    "url": "https://www.nasa.gov/blogs/feed/"
   },
   {
    "nome": "NASA · umani nello spazio",
    "cosa": "feed RSS nasa.gov",
-   "ora": "29/12 16:42",
+   "ora": "30/12 07:42",
    "url": "https://www.nasa.gov/humans-in-space/feed/"
   },
   {
    "nome": "ASI · notizie",
    "cosa": "feed RSS asi.it (Agenzia Spaziale Italiana)",
-   "ora": "29/12 16:42",
+   "ora": "30/12 07:42",
    "url": "https://www.asi.it/feed/"
   },
   {
    "nome": "ASI · eventi",
    "cosa": "feed RSS eventi asi.it (data = inizio evento)",
-   "ora": "29/12 16:42",
+   "ora": "30/12 07:42",
    "url": "https://www.asi.it/eventi/feed/"
   },
   {
    "nome": "SpaceX · lanci",
    "cosa": "Launch Library 2 (The Space Devs), API pubblica: prossimi lanci SpaceX",
-   "ora": "29/12 16:42",
+   "ora": "30/12 07:42",
    "url": "https://ll.thespacedevs.com/"
   },
   {
    "nome": "Eventi spaziali",
    "cosa": "Launch Library 2: eventi (fly-by, attracchi, test) con data precisa",
-   "ora": "29/12 16:42",
+   "ora": "30/12 07:42",
    "url": "https://ll.thespacedevs.com/"
   }
  ],
