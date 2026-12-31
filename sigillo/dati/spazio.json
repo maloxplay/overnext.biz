@@ -1,5 +1,5 @@
 {
- "generato": "2026-12-31T07:42+01:00",
+ "generato": "2026-12-31T16:44+01:00",
  "telescopi": [
   {
    "titolo": "Scena spettacolare e colorata in Orione A",
@@ -335,7 +335,7 @@
     "tipo": "Governativa / riservata",
     "orbita": "LEO (orbita bassa)",
     "base": "Space Launch Complex 4E, Vandenberg SFB",
-    "n_anno": 2,
+    "n_anno": 4,
     "mission_en": "Seventeenth batch of satellites for a reconnaissance satellite constellation built by SpaceX and Northrop Grumman for the National Reconnaissance Office to provide imaging and other reconnaissance capabilities."
    },
    {
@@ -347,7 +347,7 @@
     "tipo": "Comunicazioni",
     "orbita": "LEO (orbita bassa)",
     "base": "Space Launch Complex 40, Cape Canaveral SFS",
-    "n_anno": 7,
+    "n_anno": 8,
     "mission_en": "Amazon Leo, formerly known as Project Kuiper, is a mega constellation of satellites in Low Earth Orbit designed to offer broadband internet access managed by Kuiper Systems LLC, a subsidiary of Amazon. This constellation is planned to be composed of 3,276 satellites. The satellites are projected to be placed in 98 orbital planes in three orbital layers, one at 590 km, 610 km and 630 km altitude."
    },
    {
@@ -359,7 +359,7 @@
     "tipo": "Governativa / riservata",
     "orbita": "LEO (orbita bassa)",
     "base": "Space Launch Complex 4E, Vandenberg SFB",
-    "n_anno": 7,
+    "n_anno": 8,
     "mission_en": "Seventeenth batch of satellites for a reconnaissance satellite constellation built by SpaceX and Northrop Grumman for the National Reconnaissance Office to provide imaging and other reconnaissance capabilities."
    }
   ],
@@ -436,73 +436,73 @@
   {
    "nome": "NASA · Webb",
    "cosa": "feed RSS di missione, notizie del telescopio",
-   "ora": "31/12 07:42",
+   "ora": "31/12 16:44",
    "url": "https://www.nasa.gov/missions/webb/feed/"
   },
   {
    "nome": "NASA · Hubble",
    "cosa": "feed RSS di missione, notizie del telescopio",
-   "ora": "31/12 07:42",
+   "ora": "31/12 16:44",
    "url": "https://www.nasa.gov/missions/hubble/feed/"
   },
   {
    "nome": "NASA · Chandra",
    "cosa": "feed RSS di missione, notizie del telescopio",
-   "ora": "31/12 07:42",
+   "ora": "31/12 16:44",
    "url": "https://www.nasa.gov/missions/chandra/feed/"
   },
   {
    "nome": "NASA · Roman",
    "cosa": "feed RSS di missione, notizie del telescopio",
-   "ora": "31/12 07:42",
+   "ora": "31/12 16:44",
    "url": "https://www.nasa.gov/missions/roman-space-telescope/feed/"
   },
   {
    "nome": "NASA · TESS",
    "cosa": "feed RSS di missione, notizie del telescopio",
-   "ora": "31/12 07:42",
+   "ora": "31/12 16:44",
    "url": "https://www.nasa.gov/missions/tess/feed/"
   },
   {
    "nome": "NASA · SPHEREx",
    "cosa": "feed RSS di missione, notizie del telescopio",
-   "ora": "31/12 07:42",
+   "ora": "31/12 16:44",
    "url": "https://www.nasa.gov/missions/spherex/feed/"
   },
   {
    "nome": "NASA · blog missioni",
    "cosa": "feed RSS nasa.gov",
-   "ora": "31/12 07:42",
+   "ora": "31/12 16:44",
    "url": "https://www.nasa.gov/blogs/feed/"
   },
   {
    "nome": "NASA · umani nello spazio",
    "cosa": "feed RSS nasa.gov",
-   "ora": "31/12 07:42",
+   "ora": "31/12 16:44",
    "url": "https://www.nasa.gov/humans-in-space/feed/"
   },
   {
    "nome": "ASI · notizie",
    "cosa": "feed RSS asi.it (Agenzia Spaziale Italiana)",
-   "ora": "31/12 07:42",
+   "ora": "31/12 16:44",
    "url": "https://www.asi.it/feed/"
   },
   {
    "nome": "ASI · eventi",
    "cosa": "feed RSS eventi asi.it (data = inizio evento)",
-   "ora": "31/12 07:42",
+   "ora": "31/12 16:44",
    "url": "https://www.asi.it/eventi/feed/"
   },
   {
    "nome": "SpaceX · lanci",
    "cosa": "Launch Library 2 (The Space Devs), API pubblica: prossimi lanci SpaceX",
-   "ora": "31/12 07:42",
+   "ora": "31/12 16:44",
    "url": "https://ll.thespacedevs.com/"
   },
   {
    "nome": "Eventi spaziali",
    "cosa": "Launch Library 2: eventi (fly-by, attracchi, test) con data precisa",
-   "ora": "31/12 07:42",
+   "ora": "31/12 16:44",
    "url": "https://ll.thespacedevs.com/"
   }
  ],
