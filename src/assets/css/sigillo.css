@@ -62,14 +62,14 @@ body.sigillo .nota-stato{color:var(--mu);font-size:14.5px;max-width:62rem;margin
 .dato .valore{margin:6px 0 0;font-size:clamp(26px,6vw,36px);line-height:1.1;font-weight:700;color:var(--ac)}
 .dato .valore span,.dato .sotto{color:var(--mu);font-size:14px;font-weight:400}
 .dato .sotto{margin:8px 0 0}
-.avviso{border:1px solid #7a5c10;border-left:3px solid var(--warn);border-radius:10px;background:#1b1608;color:#f7e7b4;padding:12px 14px}
+.avviso{border:2px solid var(--warn);border-radius:18px;background:#1b1608;color:#f7e7b4;padding:12px 14px}
 
-/* elenchi: gli avvisi di overmind, barra colorata a sinistra */
+/* elenchi: il colore che stava a sinistra ora è il bordo intero della scheda */
 .checklist{list-style:none;padding:0;margin:0}
-.checklist li{position:relative;padding:12px 16px;margin:0 0 10px;background:var(--p1);border:1px solid var(--ln);border-left:3px solid var(--ac);border-radius:10px}
-.checklist li:nth-child(4n+2){border-left-color:var(--pl)}
-.checklist li:nth-child(4n+3){border-left-color:var(--az)}
-.checklist li:nth-child(4n){border-left-color:var(--warn)}
+.checklist li{position:relative;padding:12px 16px;margin:0 0 10px;background:var(--p1);border:2px solid var(--ac);border-radius:18px}
+.checklist li:nth-child(4n+2){border-color:var(--pl)}
+.checklist li:nth-child(4n+3){border-color:var(--az)}
+.checklist li:nth-child(4n){border-color:var(--warn)}
 
 .coppie{display:grid;grid-template-columns:1fr;gap:10px;margin:0}
 .coppie div{display:flex;justify-content:space-between;align-items:baseline;gap:12px;background:var(--p1);border:1px solid var(--ln);border-radius:10px;padding:10px 14px}
@@ -98,16 +98,16 @@ body.sigillo td{padding:8px 10px;border:1px solid var(--ln);text-align:left;vert
 body.sigillo .tabella-wrap :is(th,td):first-child{border-left:0}
 body.sigillo .tabella-wrap :is(th,td):last-child{border-right:0}
 
-.livello{font-size:16px;padding:12px 14px;background:var(--p1);border:1px solid var(--ln);border-left:3px solid var(--ac);border-radius:10px}
-.livello-bassa,.livello-nessuna{border-left-color:var(--crit);color:#ffd7de}
-.livello-media{border-left-color:var(--warn)}
+.livello{font-size:16px;padding:12px 14px;background:var(--p1);border:2px solid var(--ac);border-radius:18px}
+.livello-bassa,.livello-nessuna{border-color:var(--crit);color:#ffd7de}
+.livello-media{border-color:var(--warn)}
 .voto{display:inline-block;border-radius:6px;padding:0 8px;font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.4px;border:1px solid var(--ln);background:#161a26}
 .voto-promettente{color:var(--ok);background:#0f2a18;border-color:#1f6b3a}
 .voto-incerta{color:var(--warn);background:#2b2108;border-color:#7a5c10}
 .voto-coperta{color:var(--crit);background:#2d0e16;border-color:#7a1d33}
 .eventi{padding-left:0;list-style:none}
 .eventi li{margin:0 0 12px}
-.curiosita{margin-top:28px;border-left:3px solid var(--pl)}
+.curiosita{margin-top:28px;border:2px solid var(--pl);border-radius:18px}
 .curiosita h2{font-size:20px;border-left:0;padding-left:0;margin-top:6px}
 
 /* piede condiviso del sito */
@@ -208,8 +208,8 @@ details[open]>summary{border-bottom:1px solid var(--ln);margin-bottom:12px}
 /* ===== Curiosità per nerd ===== */
 .nerd .intro-nerd{max-width:52rem;color:var(--tx);text-align:justify;hyphens:none}
 .nerd-griglia{display:grid;gap:14px;grid-template-columns:1fr}
-.nerd-card{background:var(--p1);border:1px solid var(--ln);border-left:3px solid var(--ac);border-radius:12px;padding:14px 18px;min-width:0}
-.nerd-card:nth-child(4n+2){border-left-color:var(--pl)}.nerd-card:nth-child(4n+3){border-left-color:var(--az)}.nerd-card:nth-child(4n){border-left-color:#FF4600}
+.nerd-card{background:var(--p1);border:2px solid var(--ac);border-radius:18px;padding:14px 18px;min-width:0}
+.nerd-card:nth-child(4n+2){border-color:var(--pl)}.nerd-card:nth-child(4n+3){border-color:var(--az)}.nerd-card:nth-child(4n){border-color:#FF4600}
 body.sigillo .nerd-card h3{margin:2px 0 8px;font-size:17px}
 body.sigillo .nerd-card h4{margin:2px 0 8px;font-size:15.5px;font-weight:700;font-family:var(--sans);text-transform:none;color:var(--tx)}
 .nerd-card p{margin:0 0 10px;text-align:justify;hyphens:none;line-height:1.6}
@@ -286,7 +286,7 @@ body.sigillo main h2#stazione-adesso{margin-top:26px}
 .testata-sigillo .intro{margin-bottom:0}
 
 /* immagine del giorno della NASA: riempie lo spazio sotto «Alba, tramonto e Luna», accanto alla locandina */
-.nasa{margin:22px 0 0;background:var(--p1);border:1px solid var(--ln);border-left:3px solid #1E6BFF;border-radius:12px;padding:14px 16px}
+.nasa{margin:22px 0 0;background:var(--p1);border:2px solid #1E6BFF;border-radius:18px;padding:14px 16px}
 .nasa .occhiello{color:var(--az);margin-bottom:10px}
 .nasa img{display:block;width:100%;height:auto;border-radius:8px;background:var(--p2)}
 .nasa a:focus-visible{outline:3px solid #FF00C8;outline-offset:2px}
