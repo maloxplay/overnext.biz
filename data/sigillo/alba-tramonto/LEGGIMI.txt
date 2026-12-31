@@ -1,0 +1,1 @@
+Letture di alba e tramonto: un CSV per mese, scritte da onX. Vuoto finché il servizio non ha catturato un evento.

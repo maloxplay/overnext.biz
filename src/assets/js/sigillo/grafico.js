@@ -31,7 +31,14 @@ export function grafico(serie, { titolo, unita = '', altezza = 220 } = {}) {
     const yy = T + f * (H - T - B);
     return `<line x1="${L}" y1="${yy}" x2="${W - R}" y2="${yy}" stroke="rgba(233,242,236,.18)"/><text x="${L - 6}" y="${yy + 4}" text-anchor="end" fill="#c6d3ca" font-size="12">${fmt(v, 0)}</text>`;
   }).join('');
-  const asse = `<text x="${L}" y="${H - 6}" fill="#c6d3ca" font-size="12">${oraIt(new Date(t0))}</text><text x="${W - R}" y="${H - 6}" text-anchor="end" fill="#c6d3ca" font-size="12">${oraIt(new Date(t1))}</text>`;
+  const etichettaAsse = (t) => {
+    const d = new Date(t);
+    if (t1 - t0 > 36 * 3600000) {
+      return new Intl.DateTimeFormat('it-IT', { timeZone: 'Europe/Rome', day: '2-digit', month: '2-digit' }).format(d);
+    }
+    return oraIt(d);
+  };
+  const asse = `<text x="${L}" y="${H - 6}" fill="#c6d3ca" font-size="12">${etichettaAsse(t0)}</text><text x="${W - R}" y="${H - 6}" text-anchor="end" fill="#c6d3ca" font-size="12">${etichettaAsse(t1)}</text>`;
   const legenda = serie.map((s, i) => `<text x="${L + i * 160}" y="12" fill="${s.colore}" font-size="13">${testoSicuro(s.nome)}</text>`).join('');
   return `<figure class="grafico"><figcaption>${testoSicuro(titolo)}${unita ? ` (${testoSicuro(unita)})` : ''}</figcaption><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${testoSicuro(titolo)}">
     <title>${testoSicuro(titolo)}</title>${griglia}${linee}${asse}${legenda}</svg></figure>`;

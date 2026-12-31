@@ -24,12 +24,11 @@ npm run build    # genera il sito (in locale in ../bozza, in Actions in _site)
 
 Mini-sito in `/sigillo/`, dal fondo delle grotte del Monte Cucco fino allo spazio: meteo in diretta, webcam, tendenze, archivio giornaliero, cielo, ISS e grotte. I testi visibili sono in italiano. Il nome in testata, titoli e dati strutturati è «Sigillo Meteo Space».
 
-I dati stanno in `data/sigillo/`, file JSON e CSV descritti in `data/sigillo/LEGGIMI.md` e `data/sigillo/schema.json`. Un altro raccoglitore, per esempio sul ZimaBoard, può scrivere gli stessi file.
+I dati live restano in `data/sigillo/latest.json` e sul ramo `dati-live`. L'archivio storico è nei CSV `data/sigillo/giornalieri/` e `data/sigillo/alba-tramonto/`, descritti in `data/sigillo/LEGGIMI.md`.
 
-- `node strumenti/sigillo-archivio.mjs` legge la stazione (una richiesta), e con meno fretta il bollettino dell'Aeronautica e il TLE della ISS.
-- `--fixture strumenti/fixture/completi.html` usa un HTML salvato. `--senza-rete` non chiama gli altri servizi.
-- `.github/workflows/sigillo-archivio.yml` parte ogni 5 minuti: scrive il file live sul ramo `dati-live` (letto dal browser, età calcolata sull'ora attuale, soglia 60 minuti) e, a cavallo dell'ora e della mezz'ora, fa un commit su main solo se un valore è cambiato, poi chiede al workflow di pubblicazione di rifare le pagine. Non modifica il deploy e, se la rete fallisce, non fa fallire il job.
-- La prima riga dell'archivio (12 dicembre 2026, ore 23:37) è stata letta sulla pagina pubblica durante la costruzione: da questo ambiente Cloudflare bloccava il client automatico. Il parser è lo stesso delle prove.
+- La raccolta dell'archivio gira sul server onX: `onx/sigillo-archivio/` (Docker, CSV, un push al giorno). GitHub Actions non archivia più la stazione.
+- Resta `.github/workflows/pubblica.yml` per costruire e pubblicare il sito.
+- Il parser della pagina completa riconosce i titoli `card-header` anche quando sono `h2`: senza quel titolo la temperatura attuale non veniva letta.
 
 Le pagine del giorno sono `/sigillo/archivio/AAAA-MM-GG/`. Titolo, descrizione e numeri sono nel HTML, non solo nei grafici.
 
