@@ -2,3 +2,5 @@ node_modules/
 _site/
 onx/sigillo-archivio/.env
 **/.env
+**/__pycache__/
+*.pyc
