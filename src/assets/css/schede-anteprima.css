@@ -1,0 +1,229 @@
+/* overnext.biz — proposte di cornice per le schede informative.
+   File autonomo: le classi .card-hud, .card-neon e .card-circuit non sono ancora
+   applicate alle pagine esistenti. Palette: fondo #07080d / #0d0f17, testo #e6e9f2,
+   fucsia #FF00C8, lime #A6FF00, blu #1E6BFF, arancio #FF4600. */
+
+.anteprima-schede{padding:96px 0 64px}
+.anteprima-schede .intro-anteprima{max-width:52rem;color:#cfd4e4;margin:0 0 8px}
+.anteprima-schede .nota-anteprima{color:var(--mu);font-size:14.5px;margin:0 0 28px}
+.anteprima-schede h2.titolo-variante{
+  font-size:clamp(20px,3vw,25px);line-height:1.25;font-weight:700;
+  margin:44px 0 8px;color:var(--tx);
+}
+.anteprima-schede .codice-variante{
+  display:inline-block;margin:0 0 16px;padding:2px 9px;border-radius:6px;
+  background:#1d2c05;color:var(--lime);border:1px solid #567f00;
+  font:700 12px/20px var(--mono);letter-spacing:.04em;
+}
+.anteprima-griglia{display:grid;gap:22px;grid-template-columns:1fr}
+@media(min-width:760px){.anteprima-griglia{grid-template-columns:1fr 1fr}}
+@media(min-width:1100px){.anteprima-griglia{grid-template-columns:1fr 1fr 1fr}}
+
+.card-hud,.card-neon,.card-circuit{
+  min-width:0;color:var(--tx);background:var(--p1);
+}
+.card-hud h3,.card-neon h3,.card-circuit h3{
+  margin:4px 0 10px;font-size:18px;font-weight:700;line-height:1.3;color:var(--tx);
+}
+.card-hud p,.card-neon p,.card-circuit p{
+  margin:0 0 10px;color:#d6dae8;font-size:16px;line-height:1.6;
+}
+main .card-hud p,main .card-neon p,main .card-circuit p{
+  text-align:left;text-align-last:auto;
+}
+.card-hud p:last-child,.card-neon p:last-child,.card-circuit p:last-child{margin-bottom:0}
+.card-hud .card-k,.card-neon .card-k,.card-circuit .card-k{
+  margin:0;font:700 12px/1.4 var(--sans);letter-spacing:.6px;text-transform:uppercase;color:var(--mu);
+  text-align:left;text-align-last:auto;
+}
+.card-hud .card-val,.card-neon .card-val,.card-circuit .card-val{
+  margin:8px 0 10px;font-size:clamp(26px,4vw,34px);line-height:1.1;font-weight:800;
+  color:var(--lime);font-variant-numeric:tabular-nums;letter-spacing:-.02em;
+  text-align:left;text-align-last:auto;
+}
+.card-hud .card-val span,.card-neon .card-val span,.card-circuit .card-val span{
+  font-size:14px;font-weight:600;color:var(--mu);letter-spacing:0;
+}
+
+/* ===== A) HUD: angoli tagliati, staffe da mirino, scanline ===== */
+.card-hud{
+  --hud-cut:18px;
+  --hud-line:#A6FF00;
+  position:relative;
+  isolation:isolate;
+  padding:2px;
+  clip-path:polygon(
+    var(--hud-cut) 0,
+    calc(100% - var(--hud-cut)) 0,
+    100% var(--hud-cut),
+    100% calc(100% - var(--hud-cut)),
+    calc(100% - var(--hud-cut)) 100%,
+    var(--hud-cut) 100%,
+    0 calc(100% - var(--hud-cut)),
+    0 var(--hud-cut)
+  );
+  background:linear-gradient(135deg,#A6FF00 0%,#1E6BFF 52%,#A6FF00 100%);
+}
+.card-hud-fill{
+  position:relative;
+  min-height:100%;
+  padding:22px 22px 20px;
+  clip-path:polygon(
+    16px 0,
+    calc(100% - 16px) 0,
+    100% 16px,
+    100% calc(100% - 16px),
+    calc(100% - 16px) 100%,
+    16px 100%,
+    0 calc(100% - 16px),
+    0 16px
+  );
+  background:
+    repeating-linear-gradient(
+      180deg,
+      rgba(166,255,0,.05) 0 1px,
+      transparent 1px 4px
+    ),
+    linear-gradient(180deg,rgba(30,107,255,.1),transparent 42%),
+    #0d0f17;
+}
+.card-hud-fill::before,
+.card-hud-fill::after{
+  content:"";
+  position:absolute;
+  width:18px;height:18px;
+  pointer-events:none;
+  z-index:1;
+}
+.card-hud-fill::before{
+  top:8px;left:8px;
+  border-top:2px solid var(--hud-line);
+  border-left:2px solid var(--hud-line);
+}
+.card-hud-fill::after{
+  right:8px;bottom:8px;
+  border-right:2px solid var(--hud-line);
+  border-bottom:2px solid var(--hud-line);
+}
+.card-hud .card-hud-angoli{
+  position:absolute;inset:0;pointer-events:none;z-index:1;
+}
+.card-hud .card-hud-angoli::before,
+.card-hud .card-hud-angoli::after{
+  content:"";
+  position:absolute;
+  width:18px;height:18px;
+}
+.card-hud .card-hud-angoli::before{
+  top:8px;right:8px;
+  border-top:2px solid #1E6BFF;
+  border-right:2px solid #1E6BFF;
+}
+.card-hud .card-hud-angoli::after{
+  left:8px;bottom:8px;
+  border-left:2px solid #1E6BFF;
+  border-bottom:2px solid #1E6BFF;
+}
+.card-hud .card-k{color:#A6FF00}
+
+/* ===== B) Neon: bordo a gradiente conico che scorre ===== */
+@property --card-neon-angolo{
+  syntax:"<angle>";
+  inherits:false;
+  initial-value:0deg;
+}
+.card-neon{
+  --card-neon-angolo:0deg;
+  position:relative;
+  isolation:isolate;
+  border-radius:14px;
+  padding:22px 22px 20px;
+  background:#0d0f17;
+  box-shadow:0 0 0 1px #262b3c, 0 0 22px rgba(255,0,200,.12);
+}
+.card-neon::before,
+.card-neon::after{
+  content:"";
+  position:absolute;
+  pointer-events:none;
+  border-radius:16px;
+}
+.card-neon::before{
+  inset:-2px;
+  padding:2px;
+  background:conic-gradient(
+    from var(--card-neon-angolo),
+    #FF00C8 0deg,
+    #A6FF00 90deg,
+    #1E6BFF 180deg,
+    #FF4600 270deg,
+    #FF00C8 360deg
+  );
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+  -webkit-mask-composite:xor;
+  mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+  mask-composite:exclude;
+  animation:card-neon-scorre 8s linear infinite;
+  z-index:-1;
+}
+.card-neon::after{
+  inset:-8px;
+  background:conic-gradient(
+    from var(--card-neon-angolo),
+    #FF00C8,#A6FF00,#1E6BFF,#FF4600,#FF00C8
+  );
+  filter:blur(14px);
+  opacity:.28;
+  animation:card-neon-scorre 8s linear infinite;
+  z-index:-2;
+}
+@keyframes card-neon-scorre{
+  to{--card-neon-angolo:360deg}
+}
+.card-neon .card-k{color:#FF00C8}
+
+/* ===== C) Circuito: tracce SVG, piazzole, riga da terminale ===== */
+.card-circuit{
+  position:relative;
+  isolation:isolate;
+  padding:28px 26px 26px;
+  background:
+    radial-gradient(circle at 12px 12px,#A6FF00 0 2.4px,transparent 2.8px),
+    radial-gradient(circle at calc(100% - 12px) 12px,#FF00C8 0 2.4px,transparent 2.8px),
+    radial-gradient(circle at 12px calc(100% - 12px),#1E6BFF 0 2.4px,transparent 2.8px),
+    radial-gradient(circle at calc(100% - 12px) calc(100% - 12px),#FF4600 0 2.4px,transparent 2.8px),
+    #0d0f17;
+  box-shadow:inset 0 0 0 1px #262b3c;
+}
+.card-circuit-svg{
+  position:absolute;inset:0;width:100%;height:100%;
+  pointer-events:none;z-index:0;overflow:visible;
+}
+.card-circuit-svg .traccia{
+  fill:none;stroke-width:1.4;stroke-linecap:square;stroke-linejoin:miter;
+  vector-effect:non-scaling-stroke;
+}
+.card-circuit-svg .traccia-lime{stroke:#A6FF00}
+.card-circuit-svg .traccia-blu{stroke:#1E6BFF}
+.card-circuit-svg .traccia-fucsia{stroke:#FF00C8}
+.card-circuit-svg .piazzola{stroke:#0d0f17;stroke-width:1.2;vector-effect:non-scaling-stroke}
+.card-circuit-svg .piazzola-lime{fill:#A6FF00}
+.card-circuit-svg .piazzola-blu{fill:#1E6BFF}
+.card-circuit-svg .piazzola-fucsia{fill:#FF00C8}
+.card-circuit-svg .piazzola-arancio{fill:#FF4600}
+.card-circuit > *:not(.card-circuit-svg){position:relative;z-index:1}
+.card-circuit-term{
+  margin:0 0 10px;padding:5px 0 8px;
+  border-bottom:1px dashed #262b3c;
+  font:700 12px/1.4 var(--mono);letter-spacing:.02em;color:#A6FF00;
+  text-align:left;text-align-last:auto;
+}
+.card-circuit .card-k{color:#7dd3fc}
+
+@media(prefers-reduced-motion:reduce){
+  .card-neon::before,
+  .card-neon::after{
+    animation:none;
+    --card-neon-angolo:42deg;
+  }
+}

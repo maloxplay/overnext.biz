@@ -1,0 +1,127 @@
+---
+layout: base.njk
+title: Anteprima schede
+descrizione: "Proposta grafica overnext: tre cornici alternative per le schede informative, senza barra laterale colorata."
+permalink: /anteprima-schede/
+robots: "noindex,nofollow"
+eleventyExcludeFromCollections: true
+senzaInfografiche: true
+cssExtra: /assets/css/schede-anteprima.css
+---
+{% macro tracceCircuito() %}
+<svg class="card-circuit-svg" viewBox="0 0 400 240" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+ <path class="traccia traccia-lime" d="M18 8 H112 L122 16 H278 L288 8 H382"/>
+ <path class="traccia traccia-blu" d="M392 18 V72 L384 82 V158 L392 168 V222"/>
+ <path class="traccia traccia-fucsia" d="M382 232 H288 L278 224 H122 L112 232 H18"/>
+ <path class="traccia traccia-lime" d="M8 222 V168 L16 158 V82 L8 72 V18"/>
+ <circle class="piazzola piazzola-lime" cx="112" cy="8" r="3"/>
+ <circle class="piazzola piazzola-lime" cx="288" cy="8" r="3"/>
+ <circle class="piazzola piazzola-blu" cx="392" cy="72" r="3"/>
+ <circle class="piazzola piazzola-blu" cx="392" cy="168" r="3"/>
+ <circle class="piazzola piazzola-fucsia" cx="288" cy="232" r="3"/>
+ <circle class="piazzola piazzola-fucsia" cx="112" cy="232" r="3"/>
+ <circle class="piazzola piazzola-arancio" cx="8" cy="168" r="3"/>
+ <circle class="piazzola piazzola-arancio" cx="8" cy="72" r="3"/>
+ <rect class="piazzola piazzola-lime" x="196" y="13" width="8" height="6" rx="1"/>
+ <rect class="piazzola piazzola-fucsia" x="196" y="221" width="8" height="6" rx="1"/>
+</svg>
+{% endmacro %}
+
+{% macro schede(stile) %}
+<div class="anteprima-griglia">
+ {% if stile == 'hud' %}
+ <article class="card-hud">
+  <div class="card-hud-fill">
+  <span class="card-hud-angoli" aria-hidden="true"></span>
+  <p class="card-k">vento · stazione di Sigillo</p>
+  <h3>Vento da est, raffica a 34 km/h</h3>
+  <p class="card-val">12 <span>km/h · ENE</span></p>
+  <p>Lettura della Davis a 490 m: vento medio 12 km/h da est-nord-est, media degli ultimi 10 minuti 8 km/h, raffica massima del giorno 33,8 km/h. Aria fredda e secca, wind chill allineato alla temperatura.</p>
+  </div>
+ </article>
+ <article class="card-hud">
+  <div class="card-hud-fill">
+  <span class="card-hud-angoli" aria-hidden="true"></span>
+  <p class="card-k">cielo · sciame IMO</p>
+  <h3>Quadrantidi, massimo il 4 gennaio</h3>
+  <p class="card-val">ZHR 80</p>
+  <p>Le Quadrantidi restano attive fino al 12 gennaio. Nel 2027 il massimo slitta al 4 gennaio, con tasso zenitale 80 e velocità 41 km/s. Da Sigillo si guardano dopo mezzanotte, con il radiante alto a nord-est.</p>
+  </div>
+ </article>
+ <article class="card-hud">
+  <div class="card-hud-fill">
+  <span class="card-hud-angoli" aria-hidden="true"></span>
+  <p class="card-k">sole · 31 dicembre</p>
+  <h3>Alba e tramonto a Sigillo</h3>
+  <p class="card-val">07:37</p>
+  <p>Alba alle 07:37, tramonto alle 16:46, giorno lungo 9 ore e 10 minuti. Calcolo per Sigillo (PG), 43,3° N, ai piedi del Monte Cucco. Il buio astronomico della sera cade verso le 18:29.</p>
+  </div>
+ </article>
+ {% elif stile == 'neon' %}
+ <article class="card-neon">
+  <p class="card-k">vento · stazione di Sigillo</p>
+  <h3>Vento da est, raffica a 34 km/h</h3>
+  <p class="card-val">12 <span>km/h · ENE</span></p>
+  <p>Lettura della Davis a 490 m: vento medio 12 km/h da est-nord-est, media degli ultimi 10 minuti 8 km/h, raffica massima del giorno 33,8 km/h. Aria fredda e secca, wind chill allineato alla temperatura.</p>
+ </article>
+ <article class="card-neon">
+  <p class="card-k">cielo · sciame IMO</p>
+  <h3>Quadrantidi, massimo il 4 gennaio</h3>
+  <p class="card-val">ZHR 80</p>
+  <p>Le Quadrantidi restano attive fino al 12 gennaio. Nel 2027 il massimo slitta al 4 gennaio, con tasso zenitale 80 e velocità 41 km/s. Da Sigillo si guardano dopo mezzanotte, con il radiante alto a nord-est.</p>
+ </article>
+ <article class="card-neon">
+  <p class="card-k">sole · 31 dicembre</p>
+  <h3>Alba e tramonto a Sigillo</h3>
+  <p class="card-val">07:37</p>
+  <p>Alba alle 07:37, tramonto alle 16:46, giorno lungo 9 ore e 10 minuti. Calcolo per Sigillo (PG), 43,3° N, ai piedi del Monte Cucco. Il buio astronomico della sera cade verso le 18:29.</p>
+ </article>
+ {% else %}
+ <article class="card-circuit">
+  {{ tracceCircuito() }}
+  <p class="card-circuit-term">&gt; wind.read // ok</p>
+  <p class="card-k">vento · stazione di Sigillo</p>
+  <h3>Vento da est, raffica a 34 km/h</h3>
+  <p class="card-val">12 <span>km/h · ENE</span></p>
+  <p>Lettura della Davis a 490 m: vento medio 12 km/h da est-nord-est, media degli ultimi 10 minuti 8 km/h, raffica massima del giorno 33,8 km/h. Aria fredda e secca, wind chill allineato alla temperatura.</p>
+ </article>
+ <article class="card-circuit">
+  {{ tracceCircuito() }}
+  <p class="card-circuit-term">&gt; sky.meteor // watch</p>
+  <p class="card-k">cielo · sciame IMO</p>
+  <h3>Quadrantidi, massimo il 4 gennaio</h3>
+  <p class="card-val">ZHR 80</p>
+  <p>Le Quadrantidi restano attive fino al 12 gennaio. Nel 2027 il massimo slitta al 4 gennaio, con tasso zenitale 80 e velocità 41 km/s. Da Sigillo si guardano dopo mezzanotte, con il radiante alto a nord-est.</p>
+ </article>
+ <article class="card-circuit">
+  {{ tracceCircuito() }}
+  <p class="card-circuit-term">&gt; sun.rise // ok</p>
+  <p class="card-k">sole · 31 dicembre</p>
+  <h3>Alba e tramonto a Sigillo</h3>
+  <p class="card-val">07:37</p>
+  <p>Alba alle 07:37, tramonto alle 16:46, giorno lungo 9 ore e 10 minuti. Calcolo per Sigillo (PG), 43,3° N, ai piedi del Monte Cucco. Il buio astronomico della sera cade verso le 18:29.</p>
+ </article>
+ {% endif %}
+</div>
+{% endmacro %}
+
+<section class="sez anteprima-schede">
+ <div class="in">
+  <p class="occhiello mono">proposta grafica · overnext · non è in menu</p>
+  <h1 class="titolo">Anteprima schede</h1>
+  <p class="intro-anteprima">Tre cornici alternative per le schede informative. Stesso testo di esempio: una lettura di vento, una nota sulle Quadrantidi e l’orario dell’alba. Le pagine attuali restano invariate.</p>
+  <p class="nota-anteprima">Pagina di prova, esclusa da menu e sitemap, con noindex. Solo CSS e SVG, senza immagini esterne.</p>
+
+  <h2 class="titolo-variante" id="variante-hud">A · Cornice HUD</h2>
+  <p class="codice-variante">.card-hud</p>
+  {{ schede('hud') }}
+
+  <h2 class="titolo-variante" id="variante-neon">B · Bordo neon</h2>
+  <p class="codice-variante">.card-neon</p>
+  {{ schede('neon') }}
+
+  <h2 class="titolo-variante" id="variante-circuit">C · Tracce di circuito</h2>
+  <p class="codice-variante">.card-circuit</p>
+  {{ schede('circuit') }}
+ </div>
+</section>
