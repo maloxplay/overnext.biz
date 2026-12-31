@@ -1,5 +1,5 @@
 {
- "generato": "2026-12-30T16:43+01:00",
+ "generato": "2026-12-31T07:42+01:00",
  "telescopi": [
   {
    "titolo": "Scena spettacolare e colorata in Orione A",
@@ -154,6 +154,17 @@
  ],
  "nasa": [
   {
+   "titolo": "Spiegazione del conto alla rovescia del test di rifornimento Short Stack della NASA per la missione Artemis III",
+   "orig": null,
+   "sintesi": "Prima che la missione Artemis III invii gli astronauti della NASA Randy Bresnik, Andre Douglas, Frank Rubio e l'astronauta dell'ESA (Agenzia spaziale europea) Luca Parmitano a testare una serie di obiettivi di rendezvous e docking in orbita terrestre bassa con…",
+   "data": "30/12/2026",
+   "iso": "2026-12-30T19:21:39+00:00",
+   "fonte": "NASA",
+   "link": "https://www.nasa.gov/missions/artemis/nasas-artemis-iii-short-stack-tanking-test-countdown-explained/",
+   "auto": true,
+   "en": false
+  },
+  {
    "titolo": "Il secondo pallone della NASA è pronto per il volo in Antartide",
    "orig": null,
    "sintesi": "Il carico utile del pallone scientifico ADAPT (Antarctic Demonstrator for the Advanced Particle-astrophysics Telescope) della NASA ha superato la verifica di idoneità in vista di un volo di più giorni previsto dal Polo Sud.",
@@ -205,17 +216,6 @@
    "iso": "2026-12-29T12:11:56+00:00",
    "fonte": "NASA",
    "link": "https://www.nasa.gov/blogs/spacestation/2026/12/29/spacewalk-begins-to-complete-pump-module-installation-on-station/",
-   "auto": true,
-   "en": false
-  },
-  {
-   "titolo": "Gli astronauti si preparano a uscire dalla Stazione e a completare la manutenzione termica",
-   "orig": null,
-   "sintesi": "La NASA sta trasmettendo in diretta mentre due astronauti si preparano per la terza di una serie di",
-   "data": "29/12/2026",
-   "iso": "2026-12-29T11:02:32+00:00",
-   "fonte": "NASA",
-   "link": "https://www.nasa.gov/blogs/spacestation/2026/12/29/spacewalkers-prepare-to-exit-station-and-complete-thermal-maintenance/",
    "auto": true,
    "en": false
   }
@@ -291,18 +291,6 @@
  "spacex": {
   "prossimi": [
    {
-    "nome": "USSF-494",
-    "razzo": "Falcon 9 Block 5",
-    "quando": "04/01/2027 01:11",
-    "iso": "2027-01-04T00:11:00Z",
-    "stato": "Go (confermato)",
-    "tipo": "Governativa / riservata",
-    "orbita": "LEO (orbita bassa)",
-    "base": "Space Launch Complex 4E, Vandenberg SFB",
-    "n_anno": 1,
-    "mission_en": "A classified mission for the United States Space Force, with a batch of Starshield satellites for the SDN Backbone program. The Space Data Network Backbone (SDN Backbone) is a proliferated LEO satellite constellation which functions as an integrated communication network, providing robust, resilient, high-capacity, and low-latency data transport for the Joint Force. The SDN Backbone works alongside the Space Development Agency’s (SDA) Transport Layer and will be responsible for high throughput, low latency data backhaul. Together, these systems will form a unified and open architecture to provide critical data transport for current and future Department of War missions."
-   },
-   {
     "nome": "Amazon Leo (LF-05)",
     "razzo": "Falcon 9 Block 5",
     "quando": "08/01/2027 00:49",
@@ -311,8 +299,20 @@
     "tipo": "Comunicazioni",
     "orbita": "LEO (orbita bassa)",
     "base": "Space Launch Complex 40, Cape Canaveral SFS",
-    "n_anno": 2,
+    "n_anno": 1,
     "mission_en": "Amazon Leo, formerly known as Project Kuiper, is a mega constellation of satellites in Low Earth Orbit designed to offer broadband internet access managed by Kuiper Systems LLC, a subsidiary of Amazon. This constellation is planned to be composed of 3,276 satellites. The satellites are projected to be placed in 98 orbital planes in three orbital layers, one at 590 km, 610 km and 630 km altitude."
+   },
+   {
+    "nome": "USSF-494",
+    "razzo": "Falcon 9 Block 5",
+    "quando": "09/01/2027 00:02",
+    "iso": "2027-01-08T23:02:00Z",
+    "stato": "Go (confermato)",
+    "tipo": "Governativa / riservata",
+    "orbita": "LEO (orbita bassa)",
+    "base": "Space Launch Complex 4E, Vandenberg SFB",
+    "n_anno": 2,
+    "mission_en": "A classified mission for the United States Space Force, with a batch of Starshield satellites for the SDN Backbone program. The Space Data Network Backbone (SDN Backbone) is a proliferated LEO satellite constellation which functions as an integrated communication network, providing robust, resilient, high-capacity, and low-latency data transport for the Joint Force. The SDN Backbone works alongside the Space Development Agency’s (SDA) Transport Layer and will be responsible for high throughput, low latency data backhaul. Together, these systems will form a unified and open architecture to provide critical data transport for current and future Department of War missions."
    },
    {
     "nome": "USSF-xxx (\"R-10\")",
@@ -376,7 +376,7 @@
    "mission_en": "A batch of 27 satellites for the Starlink mega-constellation - SpaceX's project for space-based Internet communication system.",
    "esito": "riuscito"
   },
-  "nerd": "Curiosità da nerd: con il lancio n° 1 dell'anno (04/01) SpaceX tiene un ritmo di un lancio ogni 4,0 giorni (calcolo: giorno dell'anno ÷ numero del lancio)."
+  "nerd": "Curiosità da nerd: con il lancio n° 1 dell'anno (08/01) SpaceX tiene un ritmo di un lancio ogni 8,0 giorni (calcolo: giorno dell'anno ÷ numero del lancio)."
  },
  "eventi": [
   {
@@ -429,80 +429,80 @@
   }
  ],
  "curiosita": {
-  "telescopio": "Webb",
-  "testo": "Lo specchio primario di Webb misura 6,5 m ed è fatto di 18 segmenti esagonali di berillio rivestiti d'oro; vive nel punto di Lagrange L2, a circa 1,5 milioni di km dalla Terra, dietro uno schermo solare grande come un campo da tennis."
+  "telescopio": "Hubble",
+  "testo": "Hubble è in orbita dal 24 aprile 1990 a circa 540 km di quota e il suo specchio misura 2,4 m: lo stesso diametro di quello di Roman, il suo erede a infrarossi con un campo visivo molto più ampio."
  },
  "fonti": [
   {
    "nome": "NASA · Webb",
    "cosa": "feed RSS di missione, notizie del telescopio",
-   "ora": "30/12 16:43",
+   "ora": "31/12 07:42",
    "url": "https://www.nasa.gov/missions/webb/feed/"
   },
   {
    "nome": "NASA · Hubble",
    "cosa": "feed RSS di missione, notizie del telescopio",
-   "ora": "30/12 16:43",
+   "ora": "31/12 07:42",
    "url": "https://www.nasa.gov/missions/hubble/feed/"
   },
   {
    "nome": "NASA · Chandra",
    "cosa": "feed RSS di missione, notizie del telescopio",
-   "ora": "30/12 16:43",
+   "ora": "31/12 07:42",
    "url": "https://www.nasa.gov/missions/chandra/feed/"
   },
   {
    "nome": "NASA · Roman",
    "cosa": "feed RSS di missione, notizie del telescopio",
-   "ora": "30/12 16:43",
+   "ora": "31/12 07:42",
    "url": "https://www.nasa.gov/missions/roman-space-telescope/feed/"
   },
   {
    "nome": "NASA · TESS",
    "cosa": "feed RSS di missione, notizie del telescopio",
-   "ora": "30/12 16:43",
+   "ora": "31/12 07:42",
    "url": "https://www.nasa.gov/missions/tess/feed/"
   },
   {
    "nome": "NASA · SPHEREx",
    "cosa": "feed RSS di missione, notizie del telescopio",
-   "ora": "30/12 16:43",
+   "ora": "31/12 07:42",
    "url": "https://www.nasa.gov/missions/spherex/feed/"
   },
   {
    "nome": "NASA · blog missioni",
    "cosa": "feed RSS nasa.gov",
-   "ora": "30/12 16:43",
+   "ora": "31/12 07:42",
    "url": "https://www.nasa.gov/blogs/feed/"
   },
   {
    "nome": "NASA · umani nello spazio",
    "cosa": "feed RSS nasa.gov",
-   "ora": "30/12 16:43",
+   "ora": "31/12 07:42",
    "url": "https://www.nasa.gov/humans-in-space/feed/"
   },
   {
    "nome": "ASI · notizie",
    "cosa": "feed RSS asi.it (Agenzia Spaziale Italiana)",
-   "ora": "30/12 16:43",
+   "ora": "31/12 07:42",
    "url": "https://www.asi.it/feed/"
   },
   {
    "nome": "ASI · eventi",
    "cosa": "feed RSS eventi asi.it (data = inizio evento)",
-   "ora": "30/12 16:43",
+   "ora": "31/12 07:42",
    "url": "https://www.asi.it/eventi/feed/"
   },
   {
    "nome": "SpaceX · lanci",
    "cosa": "Launch Library 2 (The Space Devs), API pubblica: prossimi lanci SpaceX",
-   "ora": "30/12 16:43",
+   "ora": "31/12 07:42",
    "url": "https://ll.thespacedevs.com/"
   },
   {
    "nome": "Eventi spaziali",
    "cosa": "Launch Library 2: eventi (fly-by, attracchi, test) con data precisa",
-   "ora": "30/12 16:43",
+   "ora": "31/12 07:42",
    "url": "https://ll.thespacedevs.com/"
   }
  ],
