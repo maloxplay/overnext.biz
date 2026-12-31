@@ -1,6 +1,18 @@
 /* Sigillo Meteo Space: componenti specifici della sezione. Palette, testata, titoli, chip e pill sono quelli globali del sito (overmind.css). */
 
 body.sigillo a{color:var(--ac)}
+body.sigillo a.loc-bottone,
+body.sigillo a.loc-bottone:hover,
+body.sigillo a.loc-bottone:focus,
+body.sigillo a.loc-bottone:focus-visible{color:#000;background:#B0FF00}
+body.sigillo .sigillo-nav a[aria-current="page"],
+body.sigillo .sigillo-nav a[aria-current="page"]:hover,
+body.sigillo .sigillo-nav a[aria-current="page"]:focus,
+body.sigillo .sigillo-nav a[aria-current="page"]:focus-visible{color:#000}
+body.sigillo .m3d-btn.attivo,
+body.sigillo .m3d-btn.attivo:hover,
+body.sigillo .m3d-btn.attivo:focus,
+body.sigillo .m3d-btn.attivo:focus-visible{color:#000}
 body.sigillo .sigillo-pagina{padding:88px 0 56px;border-top:0} /* la testata del sito (tema-b2) è fissa e fuori dal flusso: 57 px di barra + 31 di respiro */
 
 /* titoli: sans grassetto, niente maiuscolo né bagliore; sezioni con barretta lime */

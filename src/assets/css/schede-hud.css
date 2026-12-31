@@ -1,0 +1,134 @@
+/* overnext.biz — cornice HUD delle schede informative.
+   Angoli tondi ampi, un solo bordo continuo lime→blu di spessore uniforme,
+   scanline leggere sul fondo scuro. Nessuna staffa d'angolo.
+   Non si applica alle pagine Sigillo (body.sigillo). */
+
+body.tema-b2:not(.sigillo){
+  --hud-r:18px;
+  --hud-bordo:2px;
+}
+
+body.tema-b2:not(.sigillo) :is(
+  .scheda,
+  .card-hud,
+  .c3d-galleria figure,
+  .lz-flusso,
+  .lz-caratt li,
+  .om-fig,
+  .elenco-blog li
+){
+  --hud-r:18px;
+  position:relative;
+  isolation:isolate;
+  border:var(--hud-bordo, 2px) solid transparent;
+  border-radius:var(--hud-r);
+  background-color:#0d0f17;
+  background-image:
+    repeating-linear-gradient(
+      180deg,
+      rgba(166,255,0,.045) 0 1px,
+      transparent 1px 4px
+    ),
+    linear-gradient(#0d0f17,#0d0f17),
+    linear-gradient(135deg,#A6FF00 0%,#1E6BFF 52%,#A6FF00 100%);
+  background-origin:border-box;
+  background-clip:padding-box, padding-box, border-box;
+  box-shadow:none;
+}
+
+body.tema-b2:not(.sigillo) :is(.scheda, .card-hud) p,
+body.tema-b2:not(.sigillo) .elenco-blog li p{
+  color:#cfd4e4;
+}
+
+/* schede foto / articolo / portfolio / giochi: niente scanline sopra l'immagine */
+body.tema-b2:not(.sigillo) :is(.scheda.foto, .scheda.articolo, .scheda.portfolio-card, .scheda.gioco-card, .c3d-galleria figure, .om-fig){
+  overflow:hidden;
+  background-image:
+    linear-gradient(#0d0f17,#0d0f17),
+    linear-gradient(135deg,#A6FF00 0%,#1E6BFF 52%,#A6FF00 100%);
+  background-clip:padding-box, border-box;
+}
+
+body.tema-b2:not(.sigillo) :is(.scheda.foto, .scheda.articolo) img,
+body.tema-b2:not(.sigillo) .scheda.portfolio-card img,
+body.tema-b2:not(.sigillo) .scheda.gioco-card img,
+body.tema-b2:not(.sigillo) .scheda.gioco-card .anteprima-gioco{
+  border-radius:calc(var(--hud-r) - 2px) calc(var(--hud-r) - 2px) 0 0;
+}
+
+body.tema-b2:not(.sigillo) a.scheda:hover,
+body.tema-b2:not(.sigillo) .scheda:hover,
+body.tema-b2:not(.sigillo) .card-hud:hover{
+  border-color:transparent;
+  background-image:
+    repeating-linear-gradient(
+      180deg,
+      rgba(166,255,0,.045) 0 1px,
+      transparent 1px 4px
+    ),
+    linear-gradient(#0d0f17,#0d0f17),
+    linear-gradient(135deg,#A6FF00 0%,#1E6BFF 50%,#A6FF00 100%);
+  filter:brightness(1.04);
+}
+
+body.tema-b2:not(.sigillo) :is(a.scheda.foto, a.scheda.articolo, a.scheda.portfolio-card):hover{
+  background-image:
+    linear-gradient(#0d0f17,#0d0f17),
+    linear-gradient(135deg,#A6FF00 0%,#1E6BFF 50%,#A6FF00 100%);
+}
+
+/* elenco blog: da riga a scheda */
+body.tema-b2:not(.sigillo) .elenco-blog{
+  display:grid;
+  gap:14px;
+}
+body.tema-b2:not(.sigillo) .elenco-blog li{
+  margin:0;
+  padding:16px 18px;
+  border-bottom:0;
+}
+body.tema-b2:not(.sigillo) .elenco-blog a{
+  color:var(--testo);
+}
+
+/* galleria 3D create, Lazarus, overmind: stesso bordo HUD */
+body.tema-b2:not(.sigillo) .c3d-galleria figure,
+body.tema-b2:not(.sigillo) .om-fig{
+  padding:12px;
+}
+body.tema-b2:not(.sigillo) .lz-flusso{
+  padding:22px 22px 8px;
+}
+body.tema-b2:not(.sigillo) .lz-caratt li{
+  padding:14px 16px;
+  border-left:var(--hud-bordo, 2px) solid transparent;
+}
+
+/* testo nero sui bottoni a fondo lime, anche hover e focus */
+.tema-b2 a.btn.primario,
+.tema-b2 a.btn.pri,
+.tema-b2 .btn.primario,
+.tema-b2 .btn.pri,
+.tema-b2 a.manuhelp-btn,
+.tema-b2 .manuhelp-btn,
+.tema-b2 a.btn.primario:hover,
+.tema-b2 a.btn.pri:hover,
+.tema-b2 .btn.primario:hover,
+.tema-b2 .btn.pri:hover,
+.tema-b2 a.manuhelp-btn:hover,
+.tema-b2 .manuhelp-btn:hover,
+.tema-b2 a.btn.primario:focus,
+.tema-b2 a.btn.pri:focus,
+.tema-b2 .btn.primario:focus,
+.tema-b2 .btn.pri:focus,
+.tema-b2 a.manuhelp-btn:focus,
+.tema-b2 .manuhelp-btn:focus,
+.tema-b2 a.btn.primario:focus-visible,
+.tema-b2 a.btn.pri:focus-visible,
+.tema-b2 .btn.primario:focus-visible,
+.tema-b2 .btn.pri:focus-visible,
+.tema-b2 a.manuhelp-btn:focus-visible,
+.tema-b2 .manuhelp-btn:focus-visible{
+  color:#000;
+}
