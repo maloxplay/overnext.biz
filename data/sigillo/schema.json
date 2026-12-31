@@ -1,12 +1,11 @@
 {
   "schema": 1,
-  "descrizione": "Archivio dell'Osservatorio Meteorologico di Sigillo. Il JSON mensile è il file che fa fede. I CSV sono la stessa cosa, scritti per chi vuole aprirli in un foglio di calcolo.",
+  "descrizione": "Archivio dell'Osservatorio Meteorologico di Sigillo. I CSV giornalieri e di alba/tramonto sono i file che fanno fede.",
   "file": {
     "latest.json": "File live (schema 2): esterni = ultimo campione con i sensori esterni ricevuti, pressione = ultima pressione letta, ciascuno con la propria ora t; pagina_t, raccolto, sensori_esterni; lettura = ultimo campione archiviato. Nel ramo dati-live si riscrive ogni 5 minuti.",
-    "indice.json": "Elenco dei mesi presenti, forma AAAA/MM.",
-    "AAAA/MM.json": "Letture del mese e riepiloghi ricalcolati dalle letture.",
-    "AAAA/MM.csv": "Le stesse letture, una riga per campione.",
-    "AAAA/MM-giorni.csv": "Riepilogo per giorno civile, ora di Roma.",
+    "archivio.json": "Indice dei mesi giornalieri e di alba/tramonto, con prima e ultima data.",
+    "giornalieri/AAAA/MM.csv": "Un report giornaliero per riga, come pubblicato da sigillometeo.it. Fonte in ogni riga.",
+    "alba-tramonto/AAAA/MM.csv": "Una lettura all'alba e una al tramonto, tipo alba|tramonto.",
     "am.json": "Bollettini testuali dell'Aeronautica Militare, se la raccolta è riuscita. disponibile=false vuol dire che non c'è testo: non va inventato.",
     "iss-tle.json": "Due righe TLE della ISS copiate da CelesTrak, per quando il browser non legge CelesTrak direttamente.",
     "curiosita.json": "Testi fissi con la fonte. Li ruota la pagina, non il raccoglitore.",

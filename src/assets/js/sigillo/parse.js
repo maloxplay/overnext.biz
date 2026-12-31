@@ -45,8 +45,9 @@ function tabelle(html) {
     if (!testoCella(cap)) {
       // La pagina vera non usa <caption>: il titolo sta in <div class="card-header"> prima della tabella.
       const prima = pulito.slice(Math.max(0, m.index - 900), m.index);
-      const teste = [...prima.matchAll(/<div[^>]*class="[^"]*card-header[^"]*"[^>]*>([\s\S]*?)<\/div>/gi)];
-      if (teste.length) cap = teste[teste.length - 1][1];
+      // La pagina vera mette il titolo in .card-header: nel 2026-12 è un <h2>, prima era un <div>.
+      const teste = [...prima.matchAll(/<(div|h[1-6])[^>]*class="[^"]*card-header[^"]*"[^>]*>([\s\S]*?)<\/\1>/gi)];
+      if (teste.length) cap = teste[teste.length - 1][2];
     }
     const righe = [];
     const rr = /<tr\b[^>]*>([\s\S]*?)<\/tr>/gi;

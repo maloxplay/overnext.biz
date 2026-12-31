@@ -114,14 +114,22 @@ eleventyComputed:
 
   <section id="esporta-dati" class="esporta" aria-labelledby="titolo-esporta">
    <h2 id="titolo-esporta">Scarica i dati in CSV e PDF</h2>
-   <p>Tutto nasce e resta nel tuo browser: nessun account, nessun invio. Il CSV ha le unità nelle intestazioni e le ore in Europe/Rome; il PDF è una scheda stampabile con la fonte.</p>
+   <p>Tutto nasce e resta nel tuo browser: nessun account, nessun invio. L’archivio è fatto dei report giornalieri pubblicati dalla stazione e, da quando il servizio su onX è attivo, di una lettura all’alba e una al tramonto. Il CSV ha le unità nelle intestazioni; il PDF è una scheda stampabile con la fonte.</p>
+   <div class="esporta-filtri">
+    <label><input type="checkbox" id="esporta-giornalieri" checked> Report giornalieri</label>
+    <label><input type="checkbox" id="esporta-sole" checked> Alba e tramonto</label>
+    <label>Dal <input type="date" id="esporta-da"></label>
+    <label>Al <input type="date" id="esporta-a"></label>
+    <label>Oppure un solo giorno <input type="date" id="esporta-giorno"></label>
+   </div>
    <p id="esporta-stato" class="esporta-stato" role="status">Per scaricare serve JavaScript.</p>
    <div class="esporta-azioni">
     <button type="button" class="btn-es btn-es-csv" data-esporta="csv" disabled>Scarica CSV</button>
     <button type="button" class="btn-es btn-es-xl" data-esporta="csv-it" disabled>CSV per Excel italiano</button>
     <button type="button" class="btn-es btn-es-pdf" data-esporta="pdf" disabled>Scarica PDF</button>
    </div>
-   <p class="nota">Che cosa copre, onestamente: la lettura in corso più le letture dell'archivio pubblicato con il sito. Oggi non è ancora una serie storica continua: il sito pubblica la lettura più recente ogni 10 minuti ma ne conserva in archivio solo alcune, perciò il file è corto. Quando l'archivio crescerà, gli stessi pulsanti includeranno le nuove righe, senza cambiare formato. Il CSV standard usa la virgola come separatore e il punto decimale (UTF-8); quello per Excel italiano usa il punto e virgola e la virgola decimale.</p>
+   <div id="archivio-anteprima" class="tabella-wrap" hidden></div>
+   <p class="nota">Che cosa copre questo file: i report giornalieri dell’Osservatorio (una riga per giorno, fonte sigillometeo.it) e le letture prese all’alba e al tramonto della zona di atterraggio. Scegli un giorno solo oppure un intervallo. Un valore che la stazione non ha pubblicato resta vuoto. Il CSV standard usa la virgola come separatore e il punto decimale (UTF-8); quello per Excel italiano usa il punto e virgola e la virgola decimale. Se scegli tutte e due le serie, partono due CSV, uno per serie.</p>
    <p class="nota">Dati letti dalla consolle, non validati e senza valore ufficiale. Per un lavoro pubblicato cita la fonte: Osservatorio Meteorologico di Sigillo (<a href="https://sigillometeo.it/">sigillometeo.it</a>), via overnext.biz.</p>
    <p class="nota">A cura di Manuele Cesarini · overnext · <a href="https://www.overnext.biz/">www.overnext.biz</a>. Nel CSV il credito è nel nome del file (sigillo-meteo-…-a-cura-di-manuele-cesarini-overnext.csv) e non in una riga in più, così intestazione e colonne si importano come prima. Nel PDF la riga sta accanto alla fonte.</p>
    <details class="formule-lunghe"><summary>Colonne e unità</summary><div class="tabella-wrap"><table id="esporta-colonne"></table></div></details>
@@ -132,7 +140,7 @@ eleventyComputed:
   <details id="come-funziona" class="come-funziona">
    <summary>Come funziona</summary>
    <ul>
-    <li><b>Da dove arrivano i numeri.</b> Dalla consolle Davis, letti su <a href="https://sigillometeo.it/completi.php">sigillometeo.it</a>. Un raccoglitore li riscrive ogni 10 minuti e la pagina rilegge il file ogni 2 minuti.</li>
+    <li><b>Da dove arrivano i numeri.</b> Dalla consolle Davis, letti su <a href="https://sigillometeo.it/completi.php">sigillometeo.it</a>. La lettura in corso si aggiorna ogni 10 minuti. L’archivio usa i report giornalieri della stazione; all’alba e al tramonto si salva anche la lettura di quel momento.</li>
     <li><b>Ogni gruppo ha la sua ora.</b> Sensori esterni e barometro portano ciascuno l'ora della propria lettura. Se un dato ha più di 60 minuti, o i sensori esterni tacciono, lo strumento si spegne e lo scrivo, invece di spacciarlo per «adesso». Un valore che manca resta «n.d.»: non lo stimo mai.</li>
     <li><b>Che cosa significano le voci.</b> La direzione del vento è quella di provenienza. La raffica è il massimo di oggi sulla consolle, la pioggia è il totale dalla mezzanotte, minima e massima di oggi sono lette sulla Davis. La pressione ridotta al livello del mare è un ricalcolo (formula nelle curiosità), non un secondo barometro.</li>
     <li><b>Il cielo è calcolato.</b> Coordinate usate: 43,3456° N, 12,7255° E, la zona di atterraggio dei deltaplani; la pagina della stazione pubblica 43,331° N e 12,741° E, circa due chilometri più a est. Alba e tramonto seguono le formule NOAA, con rifrazione, semidiametro del Sole e depressione dell'orizzonte a 490 m; crepuscolo civile a −6°, nautico a −12°, astronomico a −18°. La Luna è di Paul Schlyter, con parallasse semplificata. Fonti: <a href="https://gml.noaa.gov/grad/solcalc/calcdetails.html">NOAA</a>, <a href="https://stjarnhimlen.se/comp/ppcomp.html">Schlyter</a>.</li>

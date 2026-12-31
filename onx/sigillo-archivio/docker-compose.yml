@@ -1,0 +1,15 @@
+services:
+  sigillo-archivio:
+    build: .
+    container_name: sigillo-archivio
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      TZ: Europe/Rome
+      SIGILLO_DATA: /data
+      SIGILLO_REPO: /repo
+    volumes:
+      - /media/SSD1TB/apps/sigillo-archivio/data:/data
+      - /media/SSD1TB/apps/sigillo-archivio/repo:/repo
+      - /media/SSD1TB/apps/sigillo-archivio/ssh:/ssh:ro

@@ -1,0 +1,3 @@
+data,t_media_c,t_max_c,ora_max,t_min_c,ora_min,umidita_pct,radiazione_wm2,pioggia_mm,vento_kmh,raffica_kmh,dir_dominante,et_mm,fonte
+2024-05-30,17.3,19.8,17:30,15.7,23:00,77,27,0,1.3,20.9,S,0.2,https://sigillometeo.it/report.php?tipo=mese&mese=2024-05
+2024-05-31,16.9,21,16:00,13.8,00:00,72,138,0,6.6,43.5,S,2.5,https://sigillometeo.it/report.php?tipo=mese&mese=2024-05

@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Google Tag Manager: i tag (statistiche ecc.) si gestiscono da tagmanager.google.com -->
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-MBPH3387"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
+  <!-- Fine Google Tag Manager -->
+  <title>Meteo Sigillo dicembre 2026: temperature e pioggia</title>
+  <meta name="description" content="Dati meteo di Sigillo (PG) di dicembre 2026, giorno per giorno: temperature minime e massime, pioggia, vento e umidità, con medie e totali del mese.">
+  <link rel="canonical" href="https://sigillometeo.it/report.php">
+  <meta name="robots" content="max-image-preview:large">
+  <meta property="og:url" content="https://sigillometeo.it/report.php">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="it_IT">
+  <meta property="og:site_name" content="Osservatorio Meteorologico di Sigillo">
+  <meta property="og:title" content="Meteo Sigillo dicembre 2026: temperature e pioggia">
+  <meta property="og:description" content="Dati meteo di Sigillo (PG) di dicembre 2026, giorno per giorno: temperature minime e massime, pioggia, vento e umidità, con medie e totali del mese.">
+  <meta property="og:image" content="https://sigillometeo.it/assets/img/anteprima.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Osservatorio Meteorologico di Sigillo (PG), Umbria">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0b2d4f">
+  <link rel="icon" href="favicon.ico" sizes="48x48">
+  <link rel="icon" href="assets/img/icona.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/img/icona-180.png">
+  <link rel="stylesheet" href="assets/vendor/bootstrap/bootstrap.min.css">
+  <link rel="stylesheet" href="assets/vendor/bootstrap-icons/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="assets/css/sito.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://sigillometeo.it/#sito","url":"https://sigillometeo.it/","name":"Osservatorio Meteorologico di Sigillo","alternateName":["Sigillo Meteo","sigillometeo.it"],"inLanguage":"it-IT","publisher":{"@id":"https://sigillometeo.it/#osservatorio"}},{"@type":"Organization","@id":"https://sigillometeo.it/#osservatorio","name":"Osservatorio Meteorologico di Sigillo","url":"https://sigillometeo.it/","logo":"https://sigillometeo.it/assets/img/icona-512.png","parentOrganization":{"@type":"GovernmentOrganization","name":"Comune di Sigillo"},"location":{"@type":"Place","name":"Sigillo","address":{"@type":"PostalAddress","addressLocality":"Sigillo","addressRegion":"PG","addressCountry":"IT"},"geo":{"@type":"GeoCoordinates","latitude":43.331,"longitude":12.741,"elevation":490}}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://sigillometeo.it/"},{"@type":"ListItem","position":2,"name":"Report","item":"https://sigillometeo.it/report.php"}]}]}</script>
+</head>
+<body>
+
+<header class="testata">
+  <div class="container d-flex flex-wrap align-items-center justify-content-between gap-2 py-3">
+    <a href="./" class="d-flex align-items-center gap-3 text-decoration-none text-white">
+      <i class="bi bi-cloud-haze2 fs-1" aria-hidden="true"></i>
+      <div>
+        <div class="testata-titolo">Osservatorio Meteorologico di Sigillo</div>
+        <div class="testata-sotto">Sigillo (PG), Umbria · 490 m s.l.m. · 43.331N 12.741E</div>
+      </div>
+    </a>
+          <div class="d-flex align-items-center gap-3 small">
+        <span class="badge-stato badge-stato-success"><span class="pallino"></span>Centralina online</span>
+                  <span class="text-white-50">Aggiornato 31/12/26 · 14:21</span>
+              </div>
+      </div>
+  <nav class="menu">
+    <div class="container">
+      <ul class="nav">
+                  <li class="nav-item">
+                          <a class="nav-link" href="./">Dashboard</a>
+                      </li>
+                  <li class="nav-item">
+                          <a class="nav-link" href="completi.php">Dati completi</a>
+                      </li>
+                  <li class="nav-item">
+                          <a class="nav-link" href="grafici.php">Grafici</a>
+                      </li>
+                  <li class="nav-item">
+                          <a class="nav-link" href="archivio.php">Archivio storico</a>
+                      </li>
+                  <li class="nav-item">
+                          <a class="nav-link" href="archivio.php?tipo=aria">Qualità dell&#039;aria</a>
+                      </li>
+                  <li class="nav-item">
+                          <a class="nav-link active" aria-current="page" href="report.php">Report</a>
+                      </li>
+                  <li class="nav-item">
+                          <a class="nav-link" href="webcam.php">Webcam</a>
+                      </li>
+                  <li class="nav-item">
+                          <a class="nav-link" href="meteosat.php">Meteosat</a>
+                      </li>
+              </ul>
+    </div>
+  </nav>
+</header>
+
+<main class="container py-4">
+
+<h1 class="h4 mb-3">Report di Dicembre 2026 — Sigillo</h1>
+
+<div class="card card-meteo mb-3">
+  <div class="card-body">
+    <div class="row g-3">
+      <form class="col-md-auto d-flex align-items-end gap-2" method="get">
+        <input type="hidden" name="tipo" value="mese">
+        <div>
+          <label class="etichetta d-block" for="mese">Report mensile</label>
+          <input class="form-control form-control-sm" type="month" id="mese" name="mese" value="2026-12"
+                 min="2024-05" max="2026-12">
+        </div>
+        <button class="btn btn-sm btn-primary" type="submit">Mostra</button>
+      </form>
+      <form class="col-md-auto d-flex align-items-end gap-2" method="get">
+        <input type="hidden" name="tipo" value="anno">
+        <div>
+          <label class="etichetta d-block" for="anno">Report annuale</label>
+          <select class="form-select form-select-sm" id="anno" name="anno">
+            <option selected>2026</option><option>2025</option><option>2024</option>          </select>
+        </div>
+        <button class="btn btn-sm btn-primary" type="submit">Mostra</button>
+      </form>
+      <div class="col-md-auto d-flex align-items-end">
+        <a class="btn btn-sm btn-outline-primary" rel="nofollow" href="?tipo=mese&amp;mese=2026-12&amp;csv=1">
+          <i class="bi bi-filetype-csv"></i> Scarica CSV
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="card card-meteo">
+  <div class="table-responsive tabella-archivio">
+    <table class="table table-sm table-striped table-hover mb-0">
+      <thead><tr><th>Giorno</th><th>T media °C</th><th>T max °C</th><th>Ora max</th><th>T min °C</th><th>Ora min</th><th>Umidità %</th><th>Radiazione W/m²</th><th>Pioggia mm</th><th>Vento km/h</th><th>Raffica km/h</th><th>Dir. dominante</th><th>ET mm</th></tr></thead>
+      <tbody>
+                  <tr>            <td>1</td>
+                      <td>3,3</td>
+                      <td>5,7</td>
+                      <td>14:30</td>
+                      <td>0,1</td>
+                      <td>00:00</td>
+                      <td>49</td>
+                      <td>41</td>
+                      <td>0,0</td>
+                      <td>4,8</td>
+                      <td>37,0</td>
+                      <td>NNE</td>
+                      <td>0,5</td>
+          </tr>
+                  <tr>            <td>2</td>
+                      <td>3,3</td>
+                      <td>7,7</td>
+                      <td>15:30</td>
+                      <td>-0,9</td>
+                      <td>00:00</td>
+                      <td>52</td>
+                      <td>86</td>
+                      <td>0,0</td>
+                      <td>1,6</td>
+                      <td>11,3</td>
+                      <td>NNE</td>
+                      <td>0,8</td>
+          </tr>
+                  <tr>            <td>3</td>
+                      <td>3,9</td>
+                      <td>11,9</td>
+                      <td>16:00</td>
+                      <td>-3,8</td>
+                      <td>08:30</td>
+                      <td>41</td>
+                      <td>88</td>
+                      <td>0,0</td>
+                      <td>0,0</td>
+                      <td>4,8</td>
+                      <td>E</td>
+                      <td>0,8</td>
+          </tr>
+                  <tr>            <td>4</td>
+                      <td>6,6</td>
+                      <td>14,1</td>
+                      <td>14:30</td>
+                      <td>-1,6</td>
+                      <td>00:30</td>
+                      <td>28</td>
+                      <td>88</td>
+                      <td>0,0</td>
+                      <td>0,9</td>
+                      <td>8,0</td>
+                      <td>E</td>
+                      <td>0,9</td>
+          </tr>
+                  <tr>            <td>5</td>
+                      <td>7,9</td>
+                      <td>12,4</td>
+                      <td>14:00</td>
+                      <td>3,5</td>
+                      <td>08:30</td>
+                      <td>41</td>
+                      <td>82</td>
+                      <td>0,0</td>
+                      <td>2,9</td>
+                      <td>20,9</td>
+                      <td>N</td>
+                      <td>1,0</td>
+          </tr>
+                  <tr>            <td>6</td>
+                      <td>6,2</td>
+                      <td>7,8</td>
+                      <td>15:00</td>
+                      <td>4,8</td>
+                      <td>00:00</td>
+                      <td>43</td>
+                      <td>44</td>
+                      <td>0,0</td>
+                      <td>13,6</td>
+                      <td>75,6</td>
+                      <td>NNO</td>
+                      <td>0,9</td>
+          </tr>
+                  <tr>            <td>7</td>
+                      <td>4,6</td>
+                      <td>8,4</td>
+                      <td>14:30</td>
+                      <td>0,5</td>
+                      <td>00:00</td>
+                      <td>64</td>
+                      <td>122</td>
+                      <td>0,0</td>
+                      <td>3,8</td>
+                      <td>29,0</td>
+                      <td>ESE</td>
+                      <td>0,9</td>
+          </tr>
+                  <tr>            <td>8</td>
+                      <td>4,4</td>
+                      <td>9,7</td>
+                      <td>15:00</td>
+                      <td>-1,7</td>
+                      <td>08:30</td>
+                      <td>64</td>
+                      <td>120</td>
+                      <td>0,0</td>
+                      <td>1,2</td>
+                      <td>11,3</td>
+                      <td>S</td>
+                      <td>0,9</td>
+          </tr>
+                  <tr>            <td>9</td>
+                      <td>5,1</td>
+                      <td>7,1</td>
+                      <td>22:30</td>
+                      <td>0,0</td>
+                      <td>00:30</td>
+                      <td>76</td>
+                      <td>23</td>
+                      <td>0,0</td>
+                      <td>0,6</td>
+                      <td>9,7</td>
+                      <td>SO</td>
+                      <td>0,2</td>
+          </tr>
+                  <tr>            <td>10</td>
+                      <td>8,1</td>
+                      <td>10,1</td>
+                      <td>13:30</td>
+                      <td>6,4</td>
+                      <td>10:00</td>
+                      <td>77</td>
+                      <td>75</td>
+                      <td>0,0</td>
+                      <td>1,7</td>
+                      <td>16,1</td>
+                      <td>S</td>
+                      <td>0,6</td>
+          </tr>
+                  <tr>            <td>11</td>
+                      <td>8,0</td>
+                      <td>10,8</td>
+                      <td>16:00</td>
+                      <td>5,5</td>
+                      <td>23:30</td>
+                      <td>89</td>
+                      <td>40</td>
+                      <td>0,0</td>
+                      <td>0,6</td>
+                      <td>6,4</td>
+                      <td>SSE</td>
+                      <td>0,3</td>
+          </tr>
+                  <tr>            <td>12</td>
+                      <td>5,6</td>
+                      <td>9,8</td>
+                      <td>14:30</td>
+                      <td>-1,3</td>
+                      <td>00:00</td>
+                      <td>58</td>
+                      <td>116</td>
+                      <td>0,0</td>
+                      <td>4,5</td>
+                      <td>33,8</td>
+                      <td>SSE</td>
+                      <td>1,1</td>
+          </tr>
+                  <tr>            <td>13</td>
+                      <td>6,5</td>
+                      <td>9,6</td>
+                      <td>15:00</td>
+                      <td>-3,1</td>
+                      <td>08:30</td>
+                      <td>65</td>
+                      <td>94</td>
+                      <td>0,0</td>
+                      <td>2,9</td>
+                      <td>20,9</td>
+                      <td>NO</td>
+                      <td>0,8</td>
+          </tr>
+                  <tr>            <td>14</td>
+                      <td>8,0</td>
+                      <td>13,2</td>
+                      <td>15:00</td>
+                      <td>2,8</td>
+                      <td>00:00</td>
+                      <td>76</td>
+                      <td>120</td>
+                      <td>0,0</td>
+                      <td>1,2</td>
+                      <td>12,9</td>
+                      <td>E</td>
+                      <td>0,9</td>
+          </tr>
+                  <tr>            <td>15</td>
+                      <td>6,9</td>
+                      <td>12,9</td>
+                      <td>14:00</td>
+                      <td>-0,4</td>
+                      <td>08:30</td>
+                      <td>71</td>
+                      <td>112</td>
+                      <td>0,0</td>
+                      <td>0,5</td>
+                      <td>8,0</td>
+                      <td>SO</td>
+                      <td>0,8</td>
+          </tr>
+                  <tr>            <td>16</td>
+                      <td>8,1</td>
+                      <td>12,3</td>
+                      <td>14:30</td>
+                      <td>0,4</td>
+                      <td>08:30</td>
+                      <td>79</td>
+                      <td>109</td>
+                      <td>0,0</td>
+                      <td>1,1</td>
+                      <td>11,3</td>
+                      <td>S</td>
+                      <td>0,8</td>
+          </tr>
+                  <tr>            <td>17</td>
+                      <td>9,4</td>
+                      <td>11,8</td>
+                      <td>14:30</td>
+                      <td>6,3</td>
+                      <td>23:30</td>
+                      <td>80</td>
+                      <td>50</td>
+                      <td>0,0</td>
+                      <td>1,4</td>
+                      <td>17,7</td>
+                      <td>ENE</td>
+                      <td>0,4</td>
+          </tr>
+                  <tr>            <td>18</td>
+                      <td>11,3</td>
+                      <td>13,2</td>
+                      <td>14:30</td>
+                      <td>6,4</td>
+                      <td>00:30</td>
+                      <td>84</td>
+                      <td>41</td>
+                      <td>12,0</td>
+                      <td>8,4</td>
+                      <td>35,4</td>
+                      <td>SSE</td>
+                      <td>0,6</td>
+          </tr>
+                  <tr>            <td>19</td>
+                      <td>11,6</td>
+                      <td>12,8</td>
+                      <td>14:30</td>
+                      <td>9,9</td>
+                      <td>11:00</td>
+                      <td>86</td>
+                      <td>52</td>
+                      <td>12,7</td>
+                      <td>8,5</td>
+                      <td>45,1</td>
+                      <td>SSE</td>
+                      <td>0,5</td>
+          </tr>
+                  <tr>            <td>20</td>
+                      <td>—</td>
+                      <td>—</td>
+                      <td>—</td>
+                      <td>—</td>
+                      <td>—</td>
+                      <td>—</td>
+                      <td>—</td>
+                      <td>—</td>
+                      <td>—</td>
+                      <td>—</td>
+                      <td>—</td>
+                      <td>—</td>
+          </tr>
+                  <tr>            <td>21</td>
+                      <td>7,1</td>
+                      <td>9,4</td>
+                      <td>12:00</td>
+                      <td>4,3</td>
+                      <td>23:30</td>
+                      <td>89</td>
+                      <td>35</td>
+                      <td>32,6</td>
+                      <td>3,3</td>
+                      <td>22,5</td>
+                      <td>NNO</td>
+                      <td>0,3</td>
+          </tr>
+                  <tr>            <td>22</td>
+                      <td>8,2</td>
+                      <td>11,3</td>
+                      <td>15:00</td>
+                      <td>5,5</td>
+                      <td>23:30</td>
+                      <td>79</td>
+                      <td>114</td>
+                      <td>0,0</td>
+                      <td>1,4</td>
+                      <td>17,7</td>
+                      <td>ONO</td>
+                      <td>0,8</td>
+          </tr>
+                  <tr>            <td>23</td>
+                      <td>6,1</td>
+                      <td>8,9</td>
+                      <td>12:30</td>
+                      <td>3,1</td>
+                      <td>23:00</td>
+                      <td>83</td>
+                      <td>125</td>
+                      <td>0,0</td>
+                      <td>5,9</td>
+                      <td>45,1</td>
+                      <td>SE</td>
+                      <td>0,9</td>
+          </tr>
+                  <tr>            <td>24</td>
+                      <td>7,1</td>
+                      <td>11,6</td>
+                      <td>15:00</td>
+                      <td>1,7</td>
+                      <td>08:30</td>
+                      <td>70</td>
+                      <td>96</td>
+                      <td>0,0</td>
+                      <td>1,0</td>
+                      <td>12,9</td>
+                      <td>SO</td>
+                      <td>0,8</td>
+          </tr>
+                  <tr>            <td>25</td>
+                      <td>9,3</td>
+                      <td>12,8</td>
+                      <td>15:00</td>
+                      <td>2,8</td>
+                      <td>10:00</td>
+                      <td>67</td>
+                      <td>57</td>
+                      <td>2,4</td>
+                      <td>6,9</td>
+                      <td>41,8</td>
+                      <td>E</td>
+                      <td>0,9</td>
+          </tr>
+                  <tr>            <td>26</td>
+                      <td>8,2</td>
+                      <td>10,3</td>
+                      <td>15:00</td>
+                      <td>5,4</td>
+                      <td>21:00</td>
+                      <td>69</td>
+                      <td>109</td>
+                      <td>0,0</td>
+                      <td>8,8</td>
+                      <td>62,8</td>
+                      <td>NNE</td>
+                      <td>1,1</td>
+          </tr>
+                  <tr>            <td>27</td>
+                      <td>7,2</td>
+                      <td>9,9</td>
+                      <td>13:30</td>
+                      <td>1,1</td>
+                      <td>08:30</td>
+                      <td>70</td>
+                      <td>80</td>
+                      <td>0,0</td>
+                      <td>4,0</td>
+                      <td>59,5</td>
+                      <td>O</td>
+                      <td>0,7</td>
+          </tr>
+                  <tr>            <td>28</td>
+                      <td>7,3</td>
+                      <td>11,6</td>
+                      <td>15:30</td>
+                      <td>2,2</td>
+                      <td>00:00</td>
+                      <td>77</td>
+                      <td>86</td>
+                      <td>0,0</td>
+                      <td>1,8</td>
+                      <td>22,5</td>
+                      <td>S</td>
+                      <td>0,7</td>
+          </tr>
+                  <tr>            <td>29</td>
+                      <td>5,7</td>
+                      <td>12,3</td>
+                      <td>14:30</td>
+                      <td>-0,9</td>
+                      <td>08:30</td>
+                      <td>79</td>
+                      <td>115</td>
+                      <td>0,0</td>
+                      <td>0,9</td>
+                      <td>12,9</td>
+                      <td>S</td>
+                      <td>0,8</td>
+          </tr>
+                  <tr>            <td>30</td>
+                      <td>9,4</td>
+                      <td>10,3</td>
+                      <td>14:30</td>
+                      <td>1,8</td>
+                      <td>00:30</td>
+                      <td>77</td>
+                      <td>35</td>
+                      <td>2,6</td>
+                      <td>3,1</td>
+                      <td>19,3</td>
+                      <td>NNE</td>
+                      <td>0,3</td>
+          </tr>
+                  <tr>            <td>31</td>
+                      <td>11,3</td>
+                      <td>12,2</td>
+                      <td>14:00</td>
+                      <td>10,2</td>
+                      <td>10:00</td>
+                      <td>80</td>
+                      <td>27</td>
+                      <td>0,0</td>
+                      <td>14,3</td>
+                      <td>49,9</td>
+                      <td>S</td>
+                      <td>0,2</td>
+          </tr>
+              </tbody>
+      <tfoot>
+        <tr>          <td>Mese</td>
+                  <td>7,2</td>
+                  <td>14,1</td>
+                  <td></td>
+                  <td>-3,8</td>
+                  <td></td>
+                  <td>69</td>
+                  <td>79</td>
+                  <td>62,3</td>
+                  <td>3,7</td>
+                  <td>75,6</td>
+                  <td></td>
+                  <td>21,2</td>
+        </tr>
+      </tfoot>
+    </table>
+  </div>
+</div>
+
+<p class="etichetta mt-2">
+      Giorni piovosi (almeno 1 mm): <strong>5</strong>.
+    Nella riga "Mese": medie per temperatura media, umidità, radiazione e vento; estremi per massima, minima e raffica; totali per pioggia ed ET.
+    I giorni fino al 06/12/2026 provengono dai riepiloghi del vecchio sito.
+</p>
+
+<!-- Collegamenti a tutti i report: li usano i visitatori e i motori di ricerca -->
+<div class="card card-meteo mt-3 h-auto">
+  <h2 class="card-header">Tutti i report</h2>
+  <div class="card-body small">
+          <div class="d-flex flex-wrap column-gap-3 row-gap-1 mb-2">
+        <a class="fw-bold" href="?tipo=anno&amp;anno=2026">Anno 2026</a>
+                  <a href="?tipo=mese&amp;mese=2026-01">Gennaio</a>
+                  <a href="?tipo=mese&amp;mese=2026-02">Febbraio</a>
+                  <a href="?tipo=mese&amp;mese=2026-03">Marzo</a>
+                  <a href="?tipo=mese&amp;mese=2026-04">Aprile</a>
+                  <a href="?tipo=mese&amp;mese=2026-05">Maggio</a>
+                  <a href="?tipo=mese&amp;mese=2026-06">Giugno</a>
+                  <a href="?tipo=mese&amp;mese=2026-07">Luglio</a>
+                  <a href="?tipo=mese&amp;mese=2026-08">Agosto</a>
+                  <a href="?tipo=mese&amp;mese=2026-09">Settembre</a>
+                  <a href="?tipo=mese&amp;mese=2026-10">Ottobre</a>
+                  <a href="?tipo=mese&amp;mese=2026-11">Novembre</a>
+                  <a href="report.php">Dicembre</a>
+              </div>
+          <div class="d-flex flex-wrap column-gap-3 row-gap-1 mb-2">
+        <a class="fw-bold" href="?tipo=anno&amp;anno=2025">Anno 2025</a>
+                  <a href="?tipo=mese&amp;mese=2025-01">Gennaio</a>
+                  <a href="?tipo=mese&amp;mese=2025-02">Febbraio</a>
+                  <a href="?tipo=mese&amp;mese=2025-03">Marzo</a>
+                  <a href="?tipo=mese&amp;mese=2025-04">Aprile</a>
+                  <a href="?tipo=mese&amp;mese=2025-05">Maggio</a>
+                  <a href="?tipo=mese&amp;mese=2025-06">Giugno</a>
+                  <a href="?tipo=mese&amp;mese=2025-07">Luglio</a>
+                  <a href="?tipo=mese&amp;mese=2025-08">Agosto</a>
+                  <a href="?tipo=mese&amp;mese=2025-09">Settembre</a>
+                  <a href="?tipo=mese&amp;mese=2025-10">Ottobre</a>
+                  <a href="?tipo=mese&amp;mese=2025-11">Novembre</a>
+                  <a href="?tipo=mese&amp;mese=2025-12">Dicembre</a>
+              </div>
+          <div class="d-flex flex-wrap column-gap-3 row-gap-1 mb-2">
+        <a class="fw-bold" href="?tipo=anno&amp;anno=2024">Anno 2024</a>
+                  <a href="?tipo=mese&amp;mese=2024-05">Maggio</a>
+                  <a href="?tipo=mese&amp;mese=2024-06">Giugno</a>
+                  <a href="?tipo=mese&amp;mese=2024-07">Luglio</a>
+                  <a href="?tipo=mese&amp;mese=2024-08">Agosto</a>
+                  <a href="?tipo=mese&amp;mese=2024-09">Settembre</a>
+                  <a href="?tipo=mese&amp;mese=2024-10">Ottobre</a>
+                  <a href="?tipo=mese&amp;mese=2024-11">Novembre</a>
+                  <a href="?tipo=mese&amp;mese=2024-12">Dicembre</a>
+              </div>
+      </div>
+</div>
+
+</main>
+
+<footer class="piede">
+  <div class="container d-flex flex-wrap justify-content-between gap-2 py-3 small">
+    <span>© 2026 Comune di Sigillo – Osservatorio Meteorologico</span>
+    <span>
+      Previsioni: <a href="https://open-meteo.com/" rel="noopener">Open-Meteo.com</a> (CC BY 4.0) ·
+      Satellite: © 2026 <a href="https://www.eumetsat.int/" rel="noopener">EUMETSAT</a>
+    </span>
+    <span>Realizzato da Roberto Biagiotti – <a href="https://fleanet.it/" rel="noopener">fleanet.it</a></span>
+  </div>
+</footer>
+
+<script src="assets/vendor/bootstrap/bootstrap.bundle.min.js"></script>
+<script>
+  // Sul cellulare il menu scorre in orizzontale: porta in vista la voce della pagina attuale
+  document.querySelector(".menu .nav-link.active")?.scrollIntoView({ inline: "center", block: "nearest" });
+</script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"c5ecc5290a514e06b7b2f3d31e2447fc","r":1,"spa":2}' crossorigin="anonymous"></script>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a72996a68967e047',t:'MTc5ODcyMzI5OA=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a72996a68967e047',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>

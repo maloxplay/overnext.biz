@@ -178,3 +178,16 @@ test('pagina vera di sigillometeo.it (13 dicembre 2026, 11:16): titoli nelle car
   assert.equal(r.lettura.consolle_temperatura_min_c, -3.1);
   assert.equal(r.lettura.consolle_temperatura_max_c, 6);
 });
+
+test('pagina vera del 31 dicembre 2026: card-header in h2, temperatura attuale presente', () => {
+  const r = analizzaPagina(fx('completi-reale-2026-12-31.html'));
+  assert.equal(r.ok, true);
+  assert.equal(isoRoma(r.orologio), '2026-12-31T14:21:00+01:00');
+  assert.equal(r.lettura.temperatura_c, 12.2);
+  assert.equal(r.lettura.punto_rugiada_c, 8.3);
+  assert.equal(r.lettura.umidita_pct, 77);
+  assert.equal(r.lettura.consolle_temperatura_min_c, 10.2);
+  assert.equal(r.lettura.consolle_temperatura_max_c, 12.2);
+  assert.equal(r.lettura.pioggia_giorno_mm, 0);
+  assert.equal(r.lettura.wind_chill_c, 9.4);
+});
