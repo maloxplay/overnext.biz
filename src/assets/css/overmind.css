@@ -63,6 +63,7 @@
 .tema-b2 .eroe::after{background:linear-gradient(90deg,rgba(7,8,13,.86) 0%,rgba(7,8,13,.66) 32%,rgba(7,8,13,0) 68%)}
 .tema-b2 .eroe h1{font:800 clamp(28px,4.2vw,52px)/1.1 var(--sans);letter-spacing:-.015em;color:var(--testo);max-width:22ch}
 .tema-b2 .eroe .occhiello{display:inline-block;background:#1d2c05;color:var(--ac);border:1px solid #567f00;border-radius:6px;padding:2px 10px;letter-spacing:.4px}
+body.tema-b2.home .eroe .occhiello{border:2px solid var(--ac);border-radius:999px}
 .tema-b2 .eroe .motto{color:var(--mu);text-transform:none;letter-spacing:0;font-size:14px;opacity:1}
 .tema-b2 .tagline{color:var(--ac);letter-spacing:0;font:600 clamp(16px,1.6vw,19px)/1.4 var(--sans)}
 .tema-b2 .eroe-sub{color:#cfd4e4}
@@ -82,6 +83,7 @@
 .tema-b2 .badge{background:var(--p2);border:1px solid var(--ln);border-radius:20px;color:var(--mu);letter-spacing:0;font-weight:600}
 .tema-b2 .eroe-servizi{color:var(--mu)}
 .tema-b2 .eroe-servizi a{color:var(--ac);border:1px solid #567f00;background:#1d2c05;border-radius:6px;padding:3px 11px;font-weight:600}
+body.tema-b2.home .eroe-servizi a{border:2px solid var(--ac);border-radius:999px}
 .tema-b2 .eroe-servizi a:hover{background:#26380a}
 
 /* carte */
@@ -102,10 +104,10 @@
 .tema-b2 .scheda.segnaposto h3{color:var(--warn)}
 .tema-b2 .servizi-web .scheda.servizio b,.tema-b2 .live a,.tema-b2 .prova-misure b,.tema-b2 .portfolio-lista .url{color:var(--ac)}
 .tema-b2 .prove{background:var(--bg);border-top:1px solid var(--ln);border-bottom:1px solid var(--ln)}
-.tema-b2 .prove-lista li{font:600 14px/1.4 var(--sans);letter-spacing:0;color:var(--testo);background:var(--p1);border:1px solid var(--ln);border-left:3px solid var(--ac);border-radius:10px;padding:9px 14px}
-.tema-b2 .prove-lista li:nth-child(4n+2){border-left-color:var(--fucsia)}
-.tema-b2 .prove-lista li:nth-child(4n+3){border-left-color:var(--blu)}
-.tema-b2 .prove-lista li:nth-child(4n){border-left-color:var(--arancio)}
+.tema-b2 .prove-lista li{font:600 14px/1.4 var(--sans);letter-spacing:0;color:var(--testo);background:var(--p1);border:2px solid var(--ac);border-radius:999px;padding:9px 14px}
+.tema-b2 .prove-lista li:nth-child(4n+2){border-color:var(--fucsia)}
+.tema-b2 .prove-lista li:nth-child(4n+3){border-color:var(--blu)}
+.tema-b2 .prove-lista li:nth-child(4n){border-color:var(--arancio)}
 .tema-b2 .prove-lista a{color:var(--ac)}
 .tema-b2 .live b{color:var(--mu)}
 .tema-b2 .live time{color:var(--testo)}
