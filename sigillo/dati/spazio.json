@@ -1,5 +1,5 @@
 {
- "generato": "2026-12-31T16:44+01:00",
+ "generato": "2027-01-01T07:42+01:00",
  "telescopi": [
   {
    "titolo": "Scena spettacolare e colorata in Orione A",
@@ -154,6 +154,17 @@
  ],
  "nasa": [
   {
+   "titolo": "Gli eventi astronomici più rilevanti del 2027: la vostra guida annuale al cielo notturno",
+   "orig": null,
+   "sintesi": "L'inizio di un nuovo anno è dedicato a guardare avanti, ma noi preferiamo guardare in alto.",
+   "data": "31/12/2026",
+   "iso": "2026-12-31T15:00:00+00:00",
+   "fonte": "NASA",
+   "link": "https://www.nasa.gov/blogs/watch-the-skies/2026/12/31/most-notable-2027-astronomical-events-your-yearlong-guide-to-the-night-sky/",
+   "auto": true,
+   "en": false
+  },
+  {
    "titolo": "Spiegazione del conto alla rovescia del test di rifornimento Short Stack della NASA per la missione Artemis III",
    "orig": null,
    "sintesi": "Prima che la missione Artemis III invii gli astronauti della NASA Randy Bresnik, Andre Douglas, Frank Rubio e l'astronauta dell'ESA (Agenzia spaziale europea) Luca Parmitano a testare una serie di obiettivi di rendezvous e docking in orbita terrestre bassa con…",
@@ -205,17 +216,6 @@
    "iso": "2026-12-29T18:00:00+00:00",
    "fonte": "NASA",
    "link": "https://science.nasa.gov/blogs/mars/2026/12/29/nasa-builds-skyfall-missions-heat-shield/",
-   "auto": true,
-   "en": false
-  },
-  {
-   "titolo": "Inizia la passeggiata spaziale per completare l'installazione del modulo pompa sulla stazione",
-   "orig": null,
-   "sintesi": "L'astronauta della NASA Anil Menon e l'astronauta della CSA (Agenzia spaziale canadese) Joshua Kutryk hanno iniziato una passeggiata spaziale alle 7:06",
-   "data": "29/12/2026",
-   "iso": "2026-12-29T12:11:56+00:00",
-   "fonte": "NASA",
-   "link": "https://www.nasa.gov/blogs/spacestation/2026/12/29/spacewalk-begins-to-complete-pump-module-installation-on-station/",
    "auto": true,
    "en": false
   }
@@ -293,14 +293,14 @@
    {
     "nome": "Amazon Leo (LF-05)",
     "razzo": "Falcon 9 Block 5",
-    "quando": "08/01/2027 00:49",
-    "iso": "2027-01-07T23:49:00Z",
-    "stato": "da confermare",
+    "quando": "08/01/2027 00:59",
+    "iso": "2027-01-07T23:59:00Z",
+    "stato": "Go (confermato)",
     "tipo": "Comunicazioni",
     "orbita": "LEO (orbita bassa)",
     "base": "Space Launch Complex 40, Cape Canaveral SFS",
     "n_anno": 1,
-    "mission_en": "Amazon Leo, formerly known as Project Kuiper, is a mega constellation of satellites in Low Earth Orbit designed to offer broadband internet access managed by Kuiper Systems LLC, a subsidiary of Amazon. This constellation is planned to be composed of 3,276 satellites. The satellites are projected to be placed in 98 orbital planes in three orbital layers, one at 590 km, 610 km and 630 km altitude."
+    "mission_en": "Amazon Leo, formerly known as Project Kuiper, is a mega constellation of satellites in Low Earth Orbit designed to offer broadband internet access managed by Kuiper Systems LLC, a subsidiary of Amazon. This constellation is planned to be composed of 3,276 satellites. The satellites are projected to be placed in 98 orbital planes in three orbital layers, one at 590 km, 610 km and 630 km altitude. This launch will carry 24 satellites to orbit."
    },
    {
     "nome": "USSF-494",
@@ -429,80 +429,80 @@
   }
  ],
  "curiosita": {
-  "telescopio": "Hubble",
-  "testo": "Hubble è in orbita dal 24 aprile 1990 a circa 540 km di quota e il suo specchio misura 2,4 m: lo stesso diametro di quello di Roman, il suo erede a infrarossi con un campo visivo molto più ampio."
+  "telescopio": "Chandra",
+  "testo": "Chandra, lanciato il 23 luglio 1999 dallo Space Shuttle Columbia (STS-93), osserva i raggi X, che l'atmosfera blocca: la sua orbita ellittica lo porta fino a circa un terzo della distanza Terra–Luna."
  },
  "fonti": [
   {
    "nome": "NASA · Webb",
    "cosa": "feed RSS di missione, notizie del telescopio",
-   "ora": "31/12 16:44",
+   "ora": "01/01 07:42",
    "url": "https://www.nasa.gov/missions/webb/feed/"
   },
   {
    "nome": "NASA · Hubble",
    "cosa": "feed RSS di missione, notizie del telescopio",
-   "ora": "31/12 16:44",
+   "ora": "01/01 07:42",
    "url": "https://www.nasa.gov/missions/hubble/feed/"
   },
   {
    "nome": "NASA · Chandra",
    "cosa": "feed RSS di missione, notizie del telescopio",
-   "ora": "31/12 16:44",
+   "ora": "01/01 07:42",
    "url": "https://www.nasa.gov/missions/chandra/feed/"
   },
   {
    "nome": "NASA · Roman",
    "cosa": "feed RSS di missione, notizie del telescopio",
-   "ora": "31/12 16:44",
+   "ora": "01/01 07:42",
    "url": "https://www.nasa.gov/missions/roman-space-telescope/feed/"
   },
   {
    "nome": "NASA · TESS",
    "cosa": "feed RSS di missione, notizie del telescopio",
-   "ora": "31/12 16:44",
+   "ora": "01/01 07:42",
    "url": "https://www.nasa.gov/missions/tess/feed/"
   },
   {
    "nome": "NASA · SPHEREx",
    "cosa": "feed RSS di missione, notizie del telescopio",
-   "ora": "31/12 16:44",
+   "ora": "01/01 07:42",
    "url": "https://www.nasa.gov/missions/spherex/feed/"
   },
   {
    "nome": "NASA · blog missioni",
    "cosa": "feed RSS nasa.gov",
-   "ora": "31/12 16:44",
+   "ora": "01/01 07:42",
    "url": "https://www.nasa.gov/blogs/feed/"
   },
   {
    "nome": "NASA · umani nello spazio",
    "cosa": "feed RSS nasa.gov",
-   "ora": "31/12 16:44",
+   "ora": "01/01 07:42",
    "url": "https://www.nasa.gov/humans-in-space/feed/"
   },
   {
    "nome": "ASI · notizie",
    "cosa": "feed RSS asi.it (Agenzia Spaziale Italiana)",
-   "ora": "31/12 16:44",
+   "ora": "01/01 07:42",
    "url": "https://www.asi.it/feed/"
   },
   {
    "nome": "ASI · eventi",
    "cosa": "feed RSS eventi asi.it (data = inizio evento)",
-   "ora": "31/12 16:44",
+   "ora": "01/01 07:42",
    "url": "https://www.asi.it/eventi/feed/"
   },
   {
    "nome": "SpaceX · lanci",
    "cosa": "Launch Library 2 (The Space Devs), API pubblica: prossimi lanci SpaceX",
-   "ora": "31/12 16:44",
+   "ora": "01/01 07:42",
    "url": "https://ll.thespacedevs.com/"
   },
   {
    "nome": "Eventi spaziali",
    "cosa": "Launch Library 2: eventi (fly-by, attracchi, test) con data precisa",
-   "ora": "31/12 16:44",
+   "ora": "01/01 07:42",
    "url": "https://ll.thespacedevs.com/"
   }
  ],
