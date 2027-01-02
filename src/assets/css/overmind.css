@@ -114,6 +114,7 @@ body.tema-b2.home .eroe-servizi a{border:2px solid var(--ac);border-radius:999px
 .tema-b2 .prove-lista li.prova-link a:hover,.tema-b2 .prove-lista li.prova-link a:focus-visible{color:var(--testo)}
 
 /* Home: badge Tesla Powerwall sull'hero e scheda vicino alle qualifiche */
+body.tema-b2.home .eroe .in{position:static}
 body.tema-b2.home .tesla-pw-badge{position:absolute;top:78px;right:22px;z-index:3;display:block;width:min(280px,26vw);opacity:.94;line-height:0}
 body.tema-b2.home .tesla-pw-badge img{width:100%;height:auto}
 body.tema-b2.home .tesla-pw-badge:hover,body.tema-b2.home .tesla-pw-badge:focus-visible{opacity:1}
@@ -127,9 +128,9 @@ body.tema-b2.home .tesla-pw-badge:focus-visible{outline:2px solid var(--lime);ou
 .tema-b2 .tesla-powerwall-foto a{display:block;border-radius:16px;overflow:hidden}
 .tema-b2 .tesla-powerwall-foto img{width:100%;height:auto;border-radius:16px}
 .tema-b2 .tesla-powerwall-foto figcaption{margin:10px 0 0;font:600 14px/1.4 var(--sans);color:var(--testo);text-align:left}
-@media(max-width:760px){
-  body.tema-b2.home .tesla-pw-badge{top:68px;right:12px;width:min(148px,42vw)}
-  body.tema-b2.home .eroe .in{padding-top:168px}
+@media(max-width:767px){
+  body.tema-b2.home .eroe .in{position:relative}
+  body.tema-b2.home .tesla-pw-badge{position:static;top:auto;right:auto;width:min(260px,66vw);margin:16px auto 14px;opacity:1}
   .tema-b2 .prove-lista li.prova-link a{padding:8px 12px}
   .tema-b2 .tesla-powerwall{grid-template-columns:1fr;gap:16px;padding:16px}
   .tema-b2 .tesla-powerwall-marchio{width:min(200px,68%)}
