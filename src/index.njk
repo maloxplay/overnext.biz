@@ -21,6 +21,9 @@ argomenti: [generale, reti, bonding, starlink, telefonia, sicurezza, energia, ev
    <p class="eroe-servizi mono"><span>Anche per la tua presenza online:</span> <a href="#siti-web">Siti web per aziende</a> <a href="#social">Social media marketing</a></p>
   </div>
  </div>
+ <a class="tesla-pw-badge" href="{{ sito.elettrosystem.url }}" target="_blank" rel="noopener">
+  <img src="/img/brand/tesla-powerwall-certified-installer.png" width="984" height="534" alt="Tesla Powerwall Certified Installer">
+ </a>
  <p class="didascalia mono">C/2020 F3 NEOWISE · #iPhonegraphy · foto di Manuele overnext</p>
  <a class="scendi mono" href="#prove" aria-label="Scorri">▼</a>
 </section>
@@ -29,13 +32,30 @@ argomenti: [generale, reti, bonding, starlink, telefonia, sicurezza, energia, ev
  <div class="in">
   <ul class="prove-lista">
    <li>oltre <span class="conta" data-conta="100">100</span> antenne Starlink installate e gestite</li>
-   <li>{{ sito.qualifica2 }}</li>
+   <li class="prova-link"><a href="{{ sito.elettrosystem.url }}" target="_blank" rel="noopener">{{ sito.qualifica2 }}</a></li>
    <li>{{ sito.qualifica }}</li>
    <li>Partner <a href="{{ sito.vianova.url }}" rel="noopener">VIANOVA</a></li>
    <li>socio <a href="{{ sito.elettrosystem.url }}" rel="noopener">ELECTROSYSTEM</a></li>
    <li>collaborazione <a href="{{ sito.amsystem.url }}" rel="noopener">A.M. System</a></li>
    <li>software <a href="/software/"><span class="nc">iSINAPSi</span></a></li>
   </ul>
+  <article class="tesla-powerwall" id="tesla-powerwall">
+   <div class="tesla-powerwall-testo">
+    <img class="tesla-powerwall-marchio" src="/img/brand/tesla-powerwall-certified-installer.png" width="984" height="534" alt="">
+    <h2>Installatore Certificato Tesla Powerwall</h2>
+    <p>Installo e configuro Tesla Powerwall con <a href="{{ sito.elettrosystem.url }}" target="_blank" rel="noopener">ELECTROSYSTEM</a>.</p>
+    <p class="azioni"><a class="btn primario" href="{{ sito.elettrosystem.url }}" target="_blank" rel="noopener">Scopri ELECTROSYSTEM</a></p>
+   </div>
+   <figure class="tesla-powerwall-foto">
+    <a href="{{ sito.elettrosystem.url }}" target="_blank" rel="noopener">
+     <picture>
+      <source type="image/webp" srcset="/img/home/powerwall3-trifase.webp">
+      <img src="/img/home/powerwall3-trifase.jpg" width="1600" height="1200" alt="Garage con tre Tesla Powerwall 3 a parete, Wall Connector e un’auto con targa ESYGSA; in alto la scritta WWW.ESYGSA.COM" loading="lazy">
+     </picture>
+    </a>
+    <figcaption>Prima installazione di 3 Tesla Powerwall 3 su impianto trifase</figcaption>
+   </figure>
+  </article>
   {#- Riga "dal vivo": generata in build (Actions ogni mattina alle 06:40), nessun fetch lato client -#}
   <p class="live mono">
    {%- set ultimo = blog.post[0] -%}
